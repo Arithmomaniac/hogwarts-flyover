@@ -137,10 +137,9 @@ def prompt(row, texts, ids, inventory, control, feedback=False):
 
 
 async def plan_rows(rows, inventory, control, plan, save, feedback=False):
-    from copilot import CopilotClient
     gate = asyncio.Semaphore(WORKERS)
     failed = []
-    async with CopilotClient(mode="empty", base_directory=str(V.JUDGE_HOME.resolve()), use_logged_in_user=True) as client:
+    async with V.judge_client() as client:
         async def one(row):
             texts = suggestions(row["id"])
             ids = candidates(row, inventory, V.anchor_of(row, inventory))
@@ -156,8 +155,9 @@ async def plan_rows(rows, inventory, control, plan, save, feedback=False):
                     nano.append(usage.total_nano_aiu)
             async with gate:
                 start = time.monotonic()
-                session = await client.create_session(model=MODEL, reasoning_effort=EFFORT, available_tools=[],
-                                                      on_event=on_event)
+                session = await client.create_session(
+                    model=MODEL, inference={"reasoning_effort": EFFORT}, tools={"available_tools": []},
+                    events={"on_event": on_event})
                 try:
                     text = RULES + "\n\n" + prompt(row, texts, ids, inventory, control.get(row["id"], []), feedback)
                     for attempt in range(RETRIES + 1):

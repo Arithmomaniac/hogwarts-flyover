@@ -481,7 +481,9 @@ python -X utf8 -m tools.canon_arms adopt NAME                               # th
 python -X utf8 -m tools.scorecard --out _site/scorecard.html                 # the page, as the Pages workflow builds it
 ```
 
-The Copilot SDK needs Python 3.11 or later, while the build stays on 3.10, so `judge` runs in an environment of its own, built from [`requirements-judge.lock.txt`](requirements-judge.lock.txt) (compiled from [`requirements-judge.in`](requirements-judge.in) as its header says):
+The Microsoft Copilot SDK (`microsoft-copilot-sdk==2.0.4`, imported as `copilot`) needs Python 3.11 or later, while the build stays on 3.10, so `judge` runs in an environment of its own, built from [`requirements-judge.lock.txt`](requirements-judge.lock.txt) (compiled from [`requirements-judge.in`](requirements-judge.in) as its header says). Sync that environment rather than installing the old `github-copilot-sdk` beside it: both distributions own the same import namespace.
+
+The judge and camera-planning callers use an explicit spawned-stdio connection to the `copilot` executable on PATH, a dedicated runtime state directory, logged-in-user authentication and tool-free sessions. SDK v2 requires a compatible protocol-4 runtime; its default in-process hosting is deliberately not used here. New judge captures record SDK/runtime versions and protocol, including when a captured call is replayed. An SDK upgrade does not automatically rejudge existing evidence.
 
 ```
 uv venv build\judge-venv --python 3.12

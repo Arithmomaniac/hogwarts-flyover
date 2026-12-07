@@ -770,15 +770,33 @@ NO_STILL = {"verdict": "cannot-tell", "confidence": 1.0, "images": [],
             "reason": "No usable still: every frame of this row is blank or blocked by something close to the camera."}
 
 
+def judge_client():
+    import shutil
+    from copilot import CopilotClient, RuntimeConnection
+
+    cli = shutil.which("copilot")
+    if cli is None:
+        raise FileNotFoundError("The judge needs a compatible Copilot CLI on PATH.")
+    return CopilotClient(
+        mode="empty",
+        runtime=RuntimeConnection.for_spawned_stdio(path=cli, base_directory=str(JUDGE_HOME.resolve())),
+        github={"use_logged_in_user": True})
+
+
 async def judge_rows(jobs, views, model, effort, workers, retries, requests, record):
     """Judge each job (row, times) in sessions of its own, `times` over; record(row id, verdict, retries, AI credits,
     seconds) as each settles. The rows that could not be judged, with why."""
     import base64
     import time
-    from copilot import CopilotClient
+    from importlib.metadata import version
+    if not jobs:
+        return []
     ids = {r["id"] for r, _ in jobs}
     gate, failed = asyncio.Semaphore(workers), []
-    async with CopilotClient(mode="empty", base_directory=str(JUDGE_HOME.resolve()), use_logged_in_user=True) as client:
+    async with judge_client() as client:
+        status = await client.get_status()
+        execution = {"sdk": "microsoft-copilot-sdk", "sdk_version": version("microsoft-copilot-sdk"),
+                     "runtime_version": status.version, "protocol_version": status.protocol_version}
         async def one(row):
             images = usable(views[row["id"]])
             if not images:
@@ -803,8 +821,9 @@ async def judge_rows(jobs, views, model, effort, workers, retries, requests, rec
 
             async with gate:
                 start = time.monotonic()
-                session = await client.create_session(model=model, reasoning_effort=effort, available_tools=[],
-                                                      on_event=on_event)
+                session = await client.create_session(
+                    model=model, inference={"reasoning_effort": effort}, tools={"available_tools": []},
+                    events={"on_event": on_event})
 
                 async def ask(prompt):
                     nonlocal attach
@@ -818,7 +837,7 @@ async def judge_rows(jobs, views, model, effort, workers, retries, requests, rec
                     return
                 finally:
                     await session.disconnect()
-                record(row["id"], verdict, tries, sum(nano) / 1e9, time.monotonic() - start)
+                record(row["id"], verdict, tries, sum(nano) / 1e9, time.monotonic() - start, execution=execution)
         await asyncio.gather(*(one(r) for r, times in jobs for _ in range(times)))
     return failed
 
@@ -898,7 +917,8 @@ def replay_cached_samples(rows, views, requests, done, log_dir, seat, runs, reco
         for captured in captures:
             verdict = check_verdict(dict(captured["verdict"], row=rid), {rid}, {rid: usable(views[rid])})
             record(rid, verdict, captured["retries"], captured["aic"], captured["seconds"],
-                   sample_id=captured["sample_id"], cache_hit=True, source_page_hash=captured["page_hash"])
+                   sample_id=captured["sample_id"], cache_hit=True, source_page_hash=captured["page_hash"],
+                   execution=captured.get("execution"))
             replayed += 1
     return replayed
 
@@ -1003,7 +1023,8 @@ def cmd_judge(args):
     done = read_log(log, views["page_hash"], views["rows"], request_keys)
 
     with log.open("a", encoding="utf-8") as out:
-        def record(rid, verdict, tries, aic, seconds, sample_id=None, cache_hit=False, source_page_hash=None):
+        def record(rid, verdict, tries, aic, seconds, sample_id=None, cache_hit=False, source_page_hash=None,
+                   execution=None):
             context = requests.get(rid)
             sample_id = sample_id or uuid.uuid4().hex
             entry = {
@@ -1017,11 +1038,14 @@ def cmd_judge(args):
                 entry["request_key"] = context["key"]
             if source_page_hash:
                 entry["source_page_hash"] = source_page_hash
+            if execution:
+                entry["execution"] = execution
             if context and not cache_hit:
                 save_capture(log_dir, args.seat, context["key"], context["request"], {
                     "sample_id": sample_id, "row": rid, "page_hash": views["page_hash"], "model": args.model,
                     "effort": args.effort, "verdict": verdict, "retries": tries, "aic": round(aic, 3),
                     "seconds": round(seconds, 1),
+                    "execution": execution,
                     "captured_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 })
             out.write(json.dumps(entry, ensure_ascii=False) + "\n")

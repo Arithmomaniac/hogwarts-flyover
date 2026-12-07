@@ -34,7 +34,6 @@ async def main(argv):
     args = p.parse_args(argv)
     from typing import Literal
     from pydantic import BaseModel, ConfigDict
-    from copilot import CopilotClient
 
     class Cause(BaseModel):
         model_config = ConfigDict(extra="forbid")
@@ -58,10 +57,11 @@ async def main(argv):
         better = "; ".join(b for s in seats.values() for b in V.views_of(s))[:400]
         lines.append(f"- {k}: {doc[k]['assertion']}\n  judges: {reasons}\n  better views: {better or '-'}")
     nano = []
-    async with CopilotClient(mode="empty", base_directory=str(V.JUDGE_HOME.resolve()), use_logged_in_user=True) as client:
+    async with V.judge_client() as client:
         session = await client.create_session(
-            model="gpt-6.2-astra", reasoning_effort="medium", available_tools=[],
-            on_event=lambda e: nano.append(getattr(getattr(e.data, "copilot_usage", None), "total_nano_aiu", 0) or 0))
+            model="gpt-6.2-astra", inference={"reasoning_effort": "medium"}, tools={"available_tools": []},
+            events={"on_event": lambda e: nano.append(
+                getattr(getattr(e.data, "copilot_usage", None), "total_nano_aiu", 0) or 0)})
         prompt = PROMPT + "\n".join(lines)
         for _ in range(3):
             got = await session.send_and_wait_typed(prompt, Causes, timeout=900)

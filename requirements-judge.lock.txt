@@ -26,10 +26,6 @@ filelock==4.1.0 \
     --hash=sha256:2ce9818e3e2d8f284c1a964414447ef148d42a5fd5e2a477a7118e574b293ec1 \
     --hash=sha256:ad7f724afef953e731b1cc39bcd3a09166d72ed7fcdf29e6e88b1c3235c6715d
     # via -r requirements-judge.in
-github-copilot-sdk==1.0.35 \
-    --hash=md5:f3caccb50f2827990670a86fc3613e23 \
-    --hash=sha256:a13f2f791e8531e298d7e2b3e04d0232a10b45c9cd4036bcd83c3d69fd94f29a
-    # via -r requirements-judge.in
 h11==0.16.0 \
     --hash=md5:ab5835960dca6f63c9317c218f646e66 \
     --hash=md5:af51401a776fd654cfd98a197af9f21f \
@@ -47,7 +43,7 @@ httpx==0.28.1 \
     --hash=md5:7cb326b464b75a04aa57954631097aa4 \
     --hash=sha256:75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc \
     --hash=sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad
-    # via github-copilot-sdk
+    # via microsoft-copilot-sdk
 idna==3.20 \
     --hash=md5:922e0f674e2ea8035ae7bc07652677ec \
     --hash=md5:9481f70139501176693e1833735309ea \
@@ -56,6 +52,10 @@ idna==3.20 \
     # via
     #   anyio
     #   httpx
+microsoft-copilot-sdk==2.0.4 \
+    --hash=md5:0c94a1b6d46433d3ac487c47e96f71ce \
+    --hash=sha256:935e5b064810a9b1b79686bf1c124badc47013e1550663d90d1f66f916391afb
+    # via -r requirements-judge.in
 pillow==12.2.0 \
     --hash=md5:008fe70902ab1e3a2f6429131f5f4f51 \
     --hash=md5:04a568c0fbcd92d965c4e33f69161390 \
@@ -294,7 +294,7 @@ pydantic==2.14.4 \
     --hash=md5:41fb58f69ce1178360f1b95fc9e4311e \
     --hash=sha256:653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc \
     --hash=sha256:7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba
-    # via github-copilot-sdk
+    # via microsoft-copilot-sdk
 pydantic-core==2.50.5 \
     --hash=md5:020ea6e462f3dc8812673a1ee63fd600 \
     --hash=md5:051ee3bce464f4aa51a480d2f67c6747 \
@@ -582,7 +582,7 @@ python-dateutil==4.0.0 \
     --hash=md5:9b0f46c752484819f6471cdd6d4c1a86 \
     --hash=sha256:a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c \
     --hash=sha256:d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06
-    # via github-copilot-sdk
+    # via microsoft-copilot-sdk
 typing-extensions==4.16.0 \
     --hash=md5:7758284b826ec6ca6b722e7891bbd10d \
     --hash=md5:aaa249e7f620bbcecbcbf2b7b11fbd12 \

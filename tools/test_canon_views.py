@@ -3,10 +3,12 @@ agreement with the register follow their rules, a seat's verdicts are refused wh
 Hound's page, and the scorecard page lists every row, links each camera to the flyover and carries no page text. The
 scan reads White Hound's pages from the pinned cache, so those tests skip without it."""
 import asyncio
+import base64
 import copy
 import json
 import pathlib
 import re
+import sys
 import tempfile
 import unittest
 import urllib.parse
@@ -319,6 +321,64 @@ class VerdictTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             asyncio.run(V.settle(ask, "row-a", "brief", self.rows, self.views, retries=1))
         self.assertEqual(len(asked), 2)
+
+
+class JudgeRuntimeTests(unittest.IsolatedAsyncioTestCase):
+    async def test_v2_judge_preserves_isolation_attachments_and_records_runtime_provenance(self):
+        case = self
+        runtime = object()
+        payload = b"verified image bytes"
+        image = {"file": "still.png"}
+        verdict = {"verdict": "holds", "confidence": 0.8, "images": [image["file"]], "reason": "Open arches are visible."}
+        session = SimpleNamespace(
+            send_and_wait_typed=mock.AsyncMock(return_value=SimpleNamespace(model_dump=lambda: verdict)),
+            disconnect=mock.AsyncMock())
+        status = SimpleNamespace(version="test-runtime", protocol_version=4)
+
+        class Client:
+            def __init__(self, *, mode, runtime, github):
+                case.assertEqual(mode, "empty")
+                case.assertIs(runtime, connection.for_spawned_stdio.return_value)
+                case.assertTrue(github["use_logged_in_user"])
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *args):
+                pass
+
+            async def get_status(self):
+                return status
+
+            async def create_session(self, *, model, inference, tools, events):
+                case.assertEqual(model, "model-a")
+                case.assertEqual(inference["reasoning_effort"], V.EFFORT)
+                case.assertEqual(tools["available_tools"], [])
+                case.assertTrue(callable(events["on_event"]))
+                return session
+
+        connection = SimpleNamespace(for_spawned_stdio=mock.Mock(return_value=runtime))
+        sdk = SimpleNamespace(CopilotClient=Client, RuntimeConnection=connection)
+        recorded = mock.Mock()
+        with mock.patch.dict(sys.modules, {"copilot": sdk}), \
+                mock.patch("importlib.metadata.version", return_value="test-sdk"), \
+                mock.patch.object(V, "verified_image_bytes", return_value=[payload]), \
+                mock.patch.object(V, "verdict_type", return_value=object), \
+                mock.patch.object(V, "check_verdict", side_effect=lambda answer, *_: answer):
+            failed = await V.judge_rows(
+                [({"id": "row-a"}, 1)], {"row-a": [image]}, "model-a", V.EFFORT, 1, 0,
+                {"row-a": {"request": {}, "prompt": "Inspect the arches."}}, recorded)
+        self.assertEqual(failed, [])
+        connection.for_spawned_stdio.assert_called_once()
+        self.assertEqual(connection.for_spawned_stdio.call_args.kwargs["base_directory"], str(V.JUDGE_HOME.resolve()))
+        attachments = session.send_and_wait_typed.call_args.kwargs["attachments"]
+        self.assertEqual(base64.b64decode(attachments[0]["data"]), payload)
+        self.assertEqual(attachments[0]["displayName"], image["file"])
+        session.disconnect.assert_awaited_once()
+        execution = recorded.call_args.kwargs["execution"]
+        self.assertEqual(execution["runtime_version"], status.version)
+        self.assertEqual(execution["protocol_version"], status.protocol_version)
+        self.assertEqual(execution["sdk_version"], "test-sdk")
 
 
 class SightingTests(unittest.TestCase):
