@@ -393,6 +393,103 @@ python -X utf8 -m tools.canon reanchor              # after the pinned extracts 
 
 Like the manifest checker, they read the pages through `tools.whcache`, so they need the cache or the `whitehound-mirror` input (exit status 3 without them). `show` and `show-item` only print.
 
+#### The visual check and the scorecard
+
+Every row also has camera stills: `still` checks giving an anchor, a target offset from it with its height above the lake, and the camera's bearing, elevation, distance and hour. A row keeps its own live stills. `tools.canon_views shoot` adds the rest, marked `by: "auto-framed (tools.canon_views)"`:
+
+- a view along the row's first sightline (`los`) between two inventory objects;
+- a close-up and a context view of the row's anchor, framed as the inspection frames that object (its own views, else the first side where the G-buffer shows the subject clearly, the sun's side first).
+
+Rows about the dark are shot at 21:30, with every lamp lit; rows about evening sunlight or a sunset are shot at the first hour after 17:00 with the sun at most 6 degrees up. Every still's camera is placed by one rule before it is kept (`place`): when half its frame or more ends on something other than sky within 6 m of the camera, the eye moves along its line, towards its target by 3, 6, 12, 24 or 48 m (at most halfway) or back to 1.5, 2.5 or 4 times its distance, until its view is clear. A sightline's eye, which may stand in a wall or a wood, tries forward first; a framed view, whose subject may fill a close frame, tries back first. Each rendered still is probed again; one still blocked is reported, and no judge sees it. A page whose WebGL context is lost renders white frames, so every shot and probe checks the page, and a crash reopens it and redoes the row. Vision judges then look at each row's stills with its assertion, readings and passages, and never see the register's verdict. `judge` gives each row to one model in a fresh Copilot SDK session with no tools, the row's images attached. The model's answer is structured output: `holds`, `shows`, `omits` or `cannot-tell`, a confidence, the images it relied on (the schema offers only the row's own files) and a reason in its own words. A verdict that fails its checks, such as a reason that fails the no-text scan, goes back to the model in the same session with the reason it was refused.
+
+`canon_scorecard.json` at the root holds the cameras in world metres, each seat's verdicts, the council's verdict and its agreement with `holds`. The council's verdict is what every seat that could tell agrees on; with three or more such seats, a strict majority. A row the register measures to hold, whose stills the council finds without the thing, is `unseen` rather than `disagree`: the camera may miss the thing, or the scene may lack it, and only a look settles which. The scorecard only reports: nothing here changes `holds` or gates a build. Like `canon.json`, it is in no stage's inputs.
+
+The judges are not deterministic. Two full runs of the same seats on the same stills (one through subagents, one through `judge`) gave the same verdict on 372 (Opus) and 395 (Astra) of 432 rows; almost all the rest moved between a verdict and `cannot-tell`, and 8 between holding and failing. So every row where the council and the register conflict (neither `agree` nor `cannot-tell`) is judged at least three times per seat (`judge --runs 3 --unsettled`), and so is every `cannot-tell` row (`--agreement cannot-tell`); the seat's verdict is the majority of its runs, or `cannot-tell` without one. A row whose runs differ is marked `unstable`.
+
+A judge that cannot settle a row also says why: `another-view` when a still from another camera or hour could settle it, with one to three cameras that together would settle it (where to stand, what to aim at and when), or `no-view` when no still could (an interior, an event, a distance too long for any frame). For a `cannot-tell`, `unseen` or `split` row the scorecard then gives `fix`: `camera` when any seat says another view could, `structural` when every seat says none could.
+
+**The council.** The seats are Claude Opus 5.5 and GPT-6.2 Astra, the two models that set the register, each at high reasoning effort. A pilot on 40 stratified rows, weighted towards misses, first compared five models. Those judges were subagents given packets of rows, before `judge` existed; the costs are the session's usage ledger:
+
+| Model | AI credits | Cannot-tell (of 37) | Same verdict as the register, of those told | Register's misses found |
+|---|---|---|---|---|
+| Gemini 3.8 Flash | 112 | 12 | 13/25 | 5/13 |
+| Gemini 4 Argon | 237 | 16 | 14/21 | 3/10 |
+| GPT-6.1 Terra | 73 | 31 | 6/6 | 0/0 |
+| Claude Opus 5.5 | 454 | 21 | 11/16 | 3/8 |
+| GPT-6.2 Astra | 512 | 23 | 11/14 | 3/5 |
+
+The cheaper models commit more often but vary more: over all 432 rows, Flash disagreed with the register on 47 of the 307 it could tell. Terra mostly abstains.
+
+The scorecard's run used `judge`, one session per row. Its first pass cost 2,517 credits for Opus and 4,221 for Astra; a row took about 9 seconds. The camera check then moved 21 sightline eyes out of walls and woods, and the 24 rows whose stills changed were judged again. The 41 rows still in conflict with the register were judged twice more per seat, for about 1,600 credits. Finally every `cannot-tell` row was judged to three runs per seat and every `unseen` or `split` row to five, asking each judge whether another view could settle it, for about 6,300 credits. Across the final verdicts, Opus matched the register on 205 of the 230 rows it could tell, Astra on 194 of 207, and the two seats gave the same verdict on 356 of 432; 37 rows are unstable.
+
+**Better cameras, measured.** The 169 rows whose judges said another view could settle them then went through an experiment (`tools.canon_arms`, run as `/lever loop` then `/lever arms`). Four camera strategies, or arms, were each shot on the same 40 of those rows, judged three times per seat, and compared with the current stills judged afresh in the same round. The bar, set before any arm was judged: settle at least 15 more rows in 100, with the paired bootstrap 95% interval above zero, and no worse agreement with the register. Then the winner had to repeat on 40 held-out rows.
+
+| Arm | Rows settled, of 40 | Against the current stills (95% interval) | Settled rows matching the register |
+|---|---|---|---|
+| Current stills | 1 | | 0/1 |
+| Four sides of the anchor | 7 | +15 (+3 to +28) | 6/7 |
+| Ground-level daylight close-ups added | 9 | +20 (+8 to +35) | 8/9 |
+| One high view framing every place the row names | 14 | +33 (+18 to +48) | 14/14 |
+| **The judges' suggested views** | **24** | **+58 (+40 to +73)** | 20/24 |
+
+On the held-out rows the suggested views settled 23 of 40 against 0 (+58, 95% interval +43 to +73), 21 of them matching the register. So `tools.canon_arms.suggested_plan` asks Claude Opus 5.5 (medium effort) to turn each row's suggested views into up to three cameras, `shoot suggested` shoots them and `adopt suggested` writes them into `canon.json` as `still` checks marked `by: "judge-suggested, adopted from arm suggested (tools.canon_arms)"`. A row's adopted stills take the place of its auto-framed ones (its own stills stay first), and the arm's judge runs on those images join the scorecard's logs. The whole experiment and its adoption on all 169 rows cost about 23,000 credits of judging and planning, plus the agents that wrote the arms.
+
+**The cannot-tell rows, a second loop.** After that, 85 rows were still `cannot-tell`. The judges' reasons showed three kinds: cameras that still looked at a wall or sat on the lake's surface, places the judges could not pick out (which building is the inn), and claims no still can settle. The last are now `measured-only` (below). For the 65 others a second experiment ran unattended against a stricter metric, **trustworthy rows**: the council settles the row, both seats commit to the same verdict, and each seat's runs agree. Its bar, set beforehand: at least +15 points on 32 dev rows with the paired 95% interval above zero and the settled rows' match with the register no more than 10 points below control's, then at least +10 points on 33 held-out rows. `tools.canon_arms.causes` (one structured call) sorted the remaining failures into causes, and the arms came from the largest:
+
+| Arm | Trustworthy, of 32 | Settled | Against the current stills, trustworthy (95% interval) | Settled rows matching the register |
+|---|---|---|---|---|
+| Current stills | 0 | 2 | | 2/2 |
+| Judges told where each named place is in each image (`labels`) | 1 | 7 | +3 (0 to +9) | 7/7 |
+| Cameras moved until their target is visible (`visible`) | 0 | 4 | 0 | 3/4 |
+| Both | 3 | 8 | +9 (0 to +19) | 7/8 |
+| **Cameras planned again, told why the current stills failed (`replan`)** | **5** | **10** | **+16 (+3 to +28)** | 9/10 |
+| `replan` with labels | 5 | 12 | +16 (+3 to +28) | 10/12, below the guard |
+
+Labels make the judges commit more often but not agree more, so they add settled rows rather than trustworthy ones; blocked views were not the main cause. On the held-out rows `replan` gave 8 trustworthy rows against 0 (+24, 95% interval +9 to +39), and its settled rows matched the register 11 of 15 times against control's 2 of 5. An image audit of five newly settled rows found four verdicts that fit their stills; the fifth judged an interior from courtyard views, since the page has no interiors, and so shows as `unseen`. `tools.canon_arms.suggested_plan --arm replan --feedback` gives the planner each seat's reason for failing, and `replan` places every camera until its target is visible. It was adopted on the 65 rows and on the `unseen` and `split` rows. A second pass on the 33 rows still `cannot-tell` settled 4 (2 trustworthy), about what judging rows chosen for being `cannot-tell` again gives anyway, so it was not adopted. The round cost about 21,000 credits; its loop cards and ledger are kept outside the repository.
+
+**A third loop, on the cannot-tell and unstable rows.** It ran on the 33 `cannot-tell` rows and the 43 others where a seat's runs differ (37 dev rows, 39 held out), with the same metric and bar. Re-sorted, the largest causes were endpoints with no common frame (a distance, an order, a rise), views from outside where the row needs the inside, the wrong observer position, places without a key, and acceptance left implicit. `--brief` gives the judges `canon_views.ACCEPTANCE`: what may only be possible need not be shown happening, scale words are judged against things of known size, and a route needs its ends and the way between them. `plan` adds a high, steep daylight still framing every named place. `profile` adds a further daylight still from the side of the line between the two places farthest apart.
+
+| Arm, on 37 dev rows | Trustworthy | Settled | Against the current stills, trustworthy (95% interval) | Settled rows matching the register |
+|---|---|---|---|---|
+| Current stills | 2 | 15 | | 12/15 |
+| `brief` | 3 | 14 | +3 (−5 to +14) | 13/14 |
+| `plan` | 3 | 17 | +3 (0 to +8) | 15/17 |
+| `plan-brief` | 7 | 21 | +14 (+3 to +24) | 18/21 |
+| **`profile-brief`** | **10** | **20** | **+22 (+8 to +35)** | 19/20 |
+| `level-brief` (its side still kept at eye level) | 7 | 20 | +14 (+3 to +24) | 19/20 |
+
+Neither the brief nor the plan still helps alone. `profile-brief` cleared the dev bar; `place()` raises its side still over trees, so it is mostly a raised oblique, and keeping it level (`level-brief`) did worse, 7 of 37 level stills being blocked. On the held-out rows it gave 6 trustworthy rows against 2 (+10, 95% interval 0 to +23), and its settled rows matched the register 23 of 24 times against control's 18 of 20: at the bar, with the interval touching zero. It was adopted on the 76 sample rows on the user's decision: there, trustworthy rows went from 0 to 16 and rows where a seat wavers from 47 to 27. Every row was then judged to at least three runs by each seat (most had been judged once), which showed wavering a single run hid. The loop cost about 24,000 credits.
+
+`canon_scorecard.json` (stills of page `9fd37e79a05b`) sorts the rows as follows: 330 agree with `holds` (245 of them with both seats committed, 85 with one seat unable to tell), 1 more agrees that the row fails but differs on how, 7 are `unseen`, 15 disagree, 9 are split between the seats, 41 are `cannot-tell` and 29 are `measured-only`: no still can settle them (the length of an underground passage, which tower holds a dormitory, what lies on the lake bed, which the page draws only from above), so the register's measurement is their only evidence. Each seat judged every row at least three times; its verdict is the majority. 240 rows are trustworthy and 81 unstable. The judges say another camera could settle all 41 `cannot-tell` rows. Each disagreement is a lead for a re-check, not a ruling.
+
+The Pages workflow runs `tools/scorecard.py` (standard library only) and deploys `scorecard.html` beside the flyover. Clicking a row opens an overlay with the live flyover at the row's camera; the page loads once and is moved with `__hog.view`. The overlay also links to the same camera in a new tab. It shows the assertion, the register's verdict, each model's verdict, reason and suggested cameras, and the book passages; the register's notes are the authors' audit trail and stay off the page. The summary counts and the Show filter share one vocabulary (`CATEGORIES` in `tools/scorecard.py`), defined in a fold-out legend. The flyover takes a camera link of its own, `?eye=E,H,N&at=E,H,N&tod=H` in world metres, which starts it in free flight (`src/test_ui.py` checks both).
+
+```
+python -X utf8 -m tools.inspection.inventory                               # build/inspection/inventory.json, the anchors
+python -X utf8 -m tools.canon_views shoot [--only ROW,PREFIX*] [--reframe]  # stills into canon.json; shots and build/canon/views.json
+build\judge-venv\Scripts\python.exe -X utf8 -m tools.canon_views judge SEAT MODEL [--sample N] [--fresh]  # one seat's verdicts
+build\judge-venv\Scripts\python.exe -X utf8 -m tools.canon_views judge SEAT MODEL --runs 3 --unsettled    # after assemble
+python -X utf8 -m tools.canon_views compare SEAT...                          # each seat's agreement with holds, and with each other
+python -X utf8 -m tools.canon_views assemble SEAT...                         # canon_scorecard.json
+build\judge-venv\Scripts\python.exe -X utf8 -m tools.canon_arms.suggested_plan --rows ID,...           # cameras from the judges' suggested views
+python -X utf8 -m tools.canon_arms shoot NAME --rows dev|holdout|ID,...     # an arm's stills (control: the scorecard's own)
+python -X utf8 -m tools.canon_arms measure control NAME... --rows dev       # trustworthy and settled share per arm, paired against control
+python -X utf8 -m tools.canon_arms round control NAME... --rows dev         # shoot (both GPUs), judge both seats x3, measure; an arm named *-brief is judged with --brief
+build\judge-venv\Scripts\python.exe -X utf8 -m tools.canon_arms.causes                                # the unsettled rows' failures, sorted into causes
+build\judge-venv\Scripts\python.exe -X utf8 -m tools.canon_arms.suggested_plan --arm replan --feedback --rows ID,...  # cameras planned again
+python -X utf8 -m tools.canon_arms adopt NAME                               # the arm's stills into canon.json and the scorecard
+python -X utf8 -m tools.scorecard --out _site/scorecard.html                 # the page, as the Pages workflow builds it
+```
+
+The Copilot SDK needs Python 3.11 or later, while the build stays on 3.10, so `judge` runs in an environment of its own, built from [`requirements-judge.lock.txt`](requirements-judge.lock.txt) (compiled from [`requirements-judge.in`](requirements-judge.in) as its header says):
+
+```
+uv venv build\judge-venv --python 3.12
+uv pip sync requirements-judge.lock.txt --python build\judge-venv\Scripts\python.exe
+```
+
+It signs in as the logged-in Copilot user. On first use, the SDK downloads its pinned Copilot runtime. `judge` refuses shots of another page than the one in the tree. It judges six rows at a time (`--workers`) and appends each run, with the images it was shown and its AI credits, to `build/canon/judge/SEAT.jsonl`, so an interrupted run resumes where it stopped and a row whose stills change is judged again; `--fresh` starts the seat again. A row that still fails after `--retries` attempts is reported and left for the next run. After a page change, run `shoot` again (`--reframe` re-frames every row), then `judge --fresh` and `assemble`; until then the scorecard shows a banner that its shots are of another page.
+
 ## Location and coordinate systems
 
 ### A chosen anchor, not a discovered castle site

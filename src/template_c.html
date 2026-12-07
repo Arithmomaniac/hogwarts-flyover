@@ -159,6 +159,13 @@
   let qual = Q.has("q") ? Math.min(2, Math.max(0, +Q.get("q"))) : 1, dbg = +(Q.get("dbg") || 0), detail = Q.get("detail") === "0" ? 0 : 1;
   let scale = +(Q.get("scale") || 0.5); const adaptive = !Q.has("scale");
   let free = false, fp = [0, 0, 0], fyaw = 0, fpitch = 0, yawOff = 0, pitchOff = 0, drag = null, hud = Q.get("hud") !== "0";
+  // a camera link: ?eye=E,H,N&at=E,H,N (world metres) starts in free flight at eye, looking at at (__hog.view)
+  function aimAt(eye, at) {
+    const d = [at[0] - eye[0], at[1] - eye[1], at[2] - eye[2]];
+    free = true; fp = eye.slice(); fyaw = Math.atan2(d[0], d[2]); fpitch = Math.atan2(d[1], Math.hypot(d[0], d[2])); yawOff = pitchOff = 0;
+  }
+  const qPoint = (k) => { const v = (Q.get(k) || "").split(",").map(Number); return v.length === 3 && v.every(Number.isFinite) ? v : null; };
+  if (qPoint("eye") && qPoint("at")) aimAt(qPoint("eye"), qPoint("at"));
   // exterior meshes: the scene's buildings and set pieces (?meshes=0 shows the landscape alone, a diagnostic)
   let meshOn = Q.get("meshes") !== "0", meshGen = 0, meshDrawn = 0, meshReflected = 0, mainLevels = [0, 0, 0], mirrorLevels = [0, 0, 0], lastView = { jit: [0, 0], pos: [0, 0, 0], rot: [], tanH: 0 };
   let treesShown = false;                           // mesh trees (TREES_ON): whether the last frame drew them
@@ -998,6 +1005,7 @@
       return { limit: gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS), counts: Object.fromEntries(Object.entries(programs).map(([k, p]) => [k, count(p)])) };
     },
     camera(pos, yaw, pitch) { free = true; fp = pos.slice(); fyaw = yaw; fpitch = pitch; },
+    view(eye, at, h) { aimAt(eye, at); if (h !== undefined && h !== null) this.tod(h); showPlayback(); },
     treeVariantOf(r, H, con, u) {                   // the kit's variant a tree of crown radius r and height H takes (tileTrees)
       if (!treeKit) return null;
       const v = treeVariant(r, H, con, u);

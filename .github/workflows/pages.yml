@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - hogwarts-flyover.html
+      - canon.json
+      - canon_scorecard.json
+      - tools/scorecard.py
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -33,6 +36,9 @@ jobs:
         run: |
           mkdir _site
           cp hogwarts-flyover.html _site/index.html
+      - name: Build the book register's scorecard
+        shell: bash
+        run: python3 -X utf8 -m tools.scorecard --out _site/scorecard.html --flyover index.html
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Upload site only

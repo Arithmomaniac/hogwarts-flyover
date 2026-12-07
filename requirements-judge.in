@@ -1,0 +1,10 @@
+# The vision judges' environment (tools.canon_views judge, Python 3.12): the Copilot SDK needs Python 3.11 or later, and
+# the build stays on 3.10. The other pins are what tools.canon imports and Pillow, which canon_views fingerprints images with,
+# at the main lock's versions.
+# Regenerate the lock after any change here:
+#   uv pip compile requirements-judge.in --python-platform x86_64-pc-windows-msvc --python-version 3.12 --generate-hashes -o requirements-judge.lock.txt
+github-copilot-sdk==1.0.35
+filelock==4.1.0
+platformdirs==4.12.4
+psutil==7.2.2
+pillow==12.2.0
