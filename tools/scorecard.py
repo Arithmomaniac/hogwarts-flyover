@@ -38,15 +38,18 @@ def rows_data(canon, card, page_tag=None):
     """The rows the page shows, in the register's order."""
     E.validate_version(card)
     scored = card.get("rows", {}) if card else {}
+    inputs = E.measurement_inputs(ROOT) if any(s.get("measurement") for s in scored.values()) else None
     out = []
     for r in canon["rows"]:
         s = scored.get(r["id"], {})
         register = "holds" if r["holds"] is True else (r["failure"] if r["holds"] is False else "split")
-        assessment = E.assess_images(r, s.get("seats", {}), page_tag or (card or {}).get("page_hash"))
+        assessment = E.assess(r, s.get("seats", {}), page_tag or (card or {}).get("page_hash"),
+                              s.get("measurement"), inputs, s.get("image_review"))
         if s.get("errors") and assessment["outcome"] == E.UNRESOLVED:
             assessment["reason"] = E.ERROR
         out.append({
             "id": r["id"], "assertion": r["assertion"], "reading": r["reading"]["by"],
+            "reading_text": r["reading"].get("text"),
             "alternatives": [{"by": a.get("by"), "reading": a.get("reading"), "followed": a.get("followed")}
                              for a in r["alternatives"]],
             "objects": r["object"].get("inventory", []), "register": register,
@@ -55,7 +58,8 @@ def rows_data(canon, card, page_tag=None):
             "seats": s.get("seats", {}), "council": s.get("council"), "agreement": s.get("agreement"),
             "unstable": s.get("unstable", False), "fix": s.get("fix"), "seats_told": s.get("seats_told"),
             "trustworthy": s.get("trustworthy", False),
-            "assessment": assessment, "errors": s.get("errors", []),
+            "assessment": assessment, "measurement": s.get("measurement"), "image_review": s.get("image_review"),
+            "errors": s.get("errors", []),
         })
     return out
 
@@ -149,7 +153,8 @@ function draw() {
   const rows = shown();
   $("count").textContent = `${rows.length} of ${D.rows.length} rows`;
   $("tbody").innerHTML = rows.map((x) => `<tr data-id="${esc(x.id)}"><td><code>${esc(x.id)}</code></td>`
-    + `<td>${esc(x.assertion)}</td><td title="${esc(reason(x.assessment.reason))}">${resultChip(x)}</td>`
+    + `<td>${esc(x.assertion)}</td><td title="${esc(reason(x.assessment.reason))}">${resultChip(x)}`
+    + (x.assessment.route !== "images" ? `<div class="small muted">${esc(x.assessment.route)}</div>` : "") + `</td>`
     + seatNames.map((n) => `<td>${seatChip(x, n)}</td>`).join("") + "</tr>").join("");
 }
 for (const id of ["f-agree", "f-reg"]) $(id).addEventListener("change", draw);
@@ -172,6 +177,14 @@ function place(v) {
 function open(id) {
   const x = D.rows.find((r) => r.id === id);
   current = x;
+  const m = x.measurement, policy = m && D.measurements[m.procedure];
+  const measurement = !m ? "" : `<h3>Measurement</h3><b>${esc(policy.title)}</b>`
+    + `<p>${esc(reason(x.assessment.measurement.reason))}</p><p>${esc(policy.scope)}</p>`
+    + Object.entries(m.observed).map(([name, value]) => `<div>${esc(policy.values[name] || name)}: <b>${esc(Number(value).toFixed(2))} m</b></div>`).join("")
+    + `<p>Required: ${esc(policy.values[policy.metric])} at least ${esc(policy.minimum_m)} m; uncertainty ${esc(policy.uncertainty_m)} m.</p>`
+    + `<p>${esc(policy.limitations)}</p><details><summary>Measurement provenance</summary>`
+    + `<p>Procedure: <code>${esc(m.procedure)}</code>. Executed: ${esc(m.executed)}. Page: <code>${esc(m.page_hash)}</code>.</p>`
+    + Object.entries(m.inputs).map(([name, hash]) => `<div class="small"><code>${esc(name)}</code>: ${esc(hash)}</div>`).join("") + `</details>`;
   const alts = x.alternatives.map((a) => `<li>${esc(a.reading)} <span class="chip">${esc(a.by)}${a.followed === true ? ", followed" : a.followed === false ? ", not followed" : ""}</span></li>`).join("");
   const seats = seatNames.map((n) => x.seats[n] ? `<div class="seat">${seatChip(x, n)} <b>${esc(n)}</b>`
     + `<div class="small muted">${esc(reason(x.assessment.seats[n]?.reason))}`
@@ -184,13 +197,16 @@ function open(id) {
     + betterViews(x.seats[n]).slice(0, 2).map((b) => `<div class="muted">A camera that might settle it: ${esc(b)}</div>`).join("")
     + `</div>` : "").join("");
   $("side-body").innerHTML = `<h2><code>${esc(x.id)}</code></h2><div>${esc(x.assertion)}</div>`
+    + (x.reading_text ? `<p>Accepted interpretation: ${esc(x.reading_text)}</p>` : "")
     + `<h3>Current evidence</h3>${resultChip(x)} <span class="muted">${esc(x.assessment.route)}</span>`
     + `<p>${esc(reason(x.assessment.reason))}</p>`
+    + (x.image_review ? `<p><b>${x.assessment.image_review_current ? "Image coverage inspection" : "Earlier image inspection"} (${esc(x.image_review.by)}):</b> ${esc(x.image_review.reason)}</p>` : "")
     + x.errors.map((e) => `<p class="shows">Execution error: ${esc(e.seat || "")} ${esc(e.detail)}</p>`).join("")
+    + measurement
     + `<h3>Historical conclusion</h3>${chip(x.register, x.register === "split" ? "undecided" : verdictLabel(x.register))}`
     + ` <span class="muted">following the ${x.reading === "book" ? "books' own words" : esc(x.reading) + "'s reading"}</span>`
     + `<p class="small">An earlier reconciled review, not an automatic measurement or another independent image vote.</p>`
-    + `<h3>Image reviewers</h3><p class="small">Repeated agreement alone is not proof. A supported result requires sufficient current coverage from both reviewers. Earlier votes have not qualified under this rule.</p>${seats || "<p>Not judged.</p>"}`
+    + `<h3>Image reviewers</h3><p class="small">Repeated agreement alone is not proof. An image-supported result requires sufficient current coverage from both reviewers. Earlier votes have not qualified under this rule.</p>${seats || "<p>Not judged.</p>"}`
     + (alts ? `<h3>Other readings of the passage</h3><ul>${alts}</ul>` : "")
     + `<h3>Book passages</h3>` + x.cites.map((c) => c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.cite)}</a>` : esc(c.cite)).join(", ")
     + `<h3>Scene objects</h3>` + x.objects.map((o) => `<code>${esc(o)}</code>`).join(" ")
@@ -235,7 +251,8 @@ def render(canon, card, page_tag, flyover="index.html"):
     shot, verified = (card or {}).get("page_hash", "-"), canon.get("page_tag", "-")
     versions = (f"Historical audit: <code>{e(verified)}</code>. Image set: <code>{e(shot)}</code>. "
                 f"Current flyover: <code>{e(page_tag)}</code>.") if card else ""
-    data = {"rows": rows, "seats": seats, "flyover": flyover, "labels": E.LABELS, "reasons": E.REASONS}
+    data = {"rows": rows, "seats": seats, "flyover": flyover, "labels": E.LABELS, "reasons": E.REASONS,
+            "measurements": E.MEASUREMENTS}
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     e = html.escape
     summary = "".join(f'<span class="chip {k}">{e(label)}: {counts.get(k, 0)}</span>' for k, label in E.LABELS.items())
@@ -260,7 +277,8 @@ def render(canon, card, page_tag, flyover="index.html"):
 <p>Each row is an assertion about how Hogwarts and its grounds should look, from the books (<code>canon.json</code>).
 The result is a <b>supported pass</b>, a <b>supported failure</b>, or <b>unresolved</b>. Image support needs both
 Opus and Astra to report sufficient current observations in at least three independent calls each, without conflicting
-answers. This is evidence, not certainty; agreement alone does not establish coverage.</p>
+answers. A qualified measurement can settle its exact accepted condition; partial measurements cannot. This is
+evidence, not certainty; agreement alone does not establish coverage.</p>
 <p>Model cells show pass, contradiction, omission or cannot tell. <b>Earlier</b> means unqualified or stale evidence;
 <b>~</b> marks differing runs. Click a row for missing evidence, actual sample counts, historical conclusions and a live
 camera. A missing measurement stays unresolved. This page reports results; it changes neither the requirements nor the scene.</p>

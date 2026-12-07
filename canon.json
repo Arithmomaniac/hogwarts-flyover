@@ -11868,6 +11868,11 @@
       "dn": 111.83,
       "h": 36.5
      },
+     "eye_offset": {
+      "de": -18.06,
+      "dn": 105.11,
+      "h": 37.89
+     },
      "above": "lake",
      "bearing": 132.71,
      "elevation": 7.99,
@@ -11875,7 +11880,9 @@
      "hour": 9.0,
      "look_for": "A stone step is available in an outdoor court.",
      "role": "suggested-doorway-step-profile-se",
-     "by": "judge-suggested, adopted from arm replan (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     },
     {
      "kind": "still",
@@ -11884,6 +11891,11 @@
       "de": -25.34,
       "dn": 111.83,
       "h": 36.5
+     },
+     "eye_offset": {
+      "de": -43.53,
+      "dn": 128.62,
+      "h": 39.98
      },
      "above": "lake",
      "bearing": 312.71,
@@ -11892,7 +11904,9 @@
      "hour": 9.0,
      "look_for": "A stone step is available in an outdoor court.",
      "role": "suggested-doorway-step-profile-nw",
-     "by": "judge-suggested, adopted from arm replan (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     },
     {
      "kind": "still",
@@ -11902,6 +11916,11 @@
       "dn": 111.83,
       "h": 36.5
      },
+     "eye_offset": {
+      "de": -19.33,
+      "dn": 118.34,
+      "h": 38.06
+     },
      "above": "lake",
      "bearing": 42.71,
      "elevation": 9.99,
@@ -11909,7 +11928,9 @@
      "hour": 10.0,
      "look_for": "A stone step is available in an outdoor court.",
      "role": "suggested-doorway-base-close-sunlit",
-     "by": "judge-suggested, adopted from arm replan (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -13174,57 +13195,6 @@
      "kind": "still",
      "anchor": "castle/main-doors",
      "target": {
-      "de": -113.0,
-      "dn": -207.0,
-      "h": 36.0
-     },
-     "above": "lake",
-     "bearing": 118.6,
-     "elevation": 10.0,
-     "distance": 520.01,
-     "hour": 12.0,
-     "look_for": "The grass approach descends towards the pitch.",
-     "role": "suggested-profile-east",
-     "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
-    },
-    {
-     "kind": "still",
-     "anchor": "castle/main-doors",
-     "target": {
-      "de": -225.26,
-      "dn": -414.39,
-      "h": 4.1
-     },
-     "above": "lake",
-     "bearing": 28.6,
-     "elevation": 20.0,
-     "distance": 560.0,
-     "hour": 12.0,
-     "look_for": "The grass approach descends towards the pitch.",
-     "role": "suggested-aerial",
-     "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
-    },
-    {
-     "kind": "still",
-     "anchor": "castle/main-doors",
-     "target": {
-      "de": -113.0,
-      "dn": -207.0,
-      "h": 36.0
-     },
-     "above": "lake",
-     "bearing": 298.6,
-     "elevation": 8.0,
-     "distance": 540.0,
-     "hour": 14.0,
-     "look_for": "The grass approach descends towards the pitch.",
-     "role": "suggested-profile-west",
-     "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
-    },
-    {
-     "kind": "still",
-     "anchor": "castle/main-doors",
-     "target": {
       "de": -7.66,
       "dn": -5.49,
       "h": 37.5
@@ -13254,6 +13224,78 @@
      "look_for": "The grass approach descends towards the pitch.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "castle/main-doors",
+     "target": {
+      "de": -113.0,
+      "dn": -207.0,
+      "h": 36.0
+     },
+     "eye_offset": {
+      "de": 336.62,
+      "dn": -452.14,
+      "h": 126.3
+     },
+     "above": "lake",
+     "bearing": 118.6,
+     "elevation": 10.0,
+     "distance": 520.01,
+     "hour": 12.0,
+     "look_for": "The grass approach descends towards the pitch.",
+     "role": "suggested-profile-east",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "castle/main-doors",
+     "target": {
+      "de": -225.26,
+      "dn": -414.39,
+      "h": 4.1
+     },
+     "eye_offset": {
+      "de": 26.64,
+      "dn": 47.63,
+      "h": 195.63
+     },
+     "above": "lake",
+     "bearing": 28.6,
+     "elevation": 20.0,
+     "distance": 560.0,
+     "hour": 12.0,
+     "look_for": "The grass approach descends towards the pitch.",
+     "role": "suggested-aerial",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "castle/main-doors",
+     "target": {
+      "de": -113.0,
+      "dn": -207.0,
+      "h": 36.0
+     },
+     "eye_offset": {
+      "de": -582.5,
+      "dn": 48.98,
+      "h": 111.15
+     },
+     "above": "lake",
+     "bearing": 298.6,
+     "elevation": 8.0,
+     "distance": 540.0,
+     "hour": 14.0,
+     "look_for": "The grass approach descends towards the pitch.",
+     "role": "suggested-profile-west",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -13944,6 +13986,54 @@
      "look_for": "The small exterior leaves room for a tall occupant.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/hut-front",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 26.28
+     },
+     "eye_offset": {
+      "de": 9.5,
+      "dn": 10.7,
+      "h": 25.68
+     },
+     "above": "lake",
+     "bearing": 41.6,
+     "elevation": -2.4,
+     "distance": 14.32,
+     "hour": 17.0,
+     "look_for": "The small exterior leaves room for a tall occupant.",
+     "role": "close",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/hut-front",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 26.18
+     },
+     "eye_offset": {
+      "de": 26.1,
+      "dn": 11.8,
+      "h": 27.68
+     },
+     "above": "lake",
+     "bearing": 65.67,
+     "elevation": 3.0,
+     "distance": 28.68,
+     "hour": 17.0,
+     "look_for": "The small exterior leaves room for a tall occupant.",
+     "role": "context",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -16217,6 +16307,54 @@
      "look_for": "Net ascent to the castle, permitting the adopted local dip.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/gates-outside",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 23.16
+     },
+     "eye_offset": {
+      "de": -16.25,
+      "dn": -7.63,
+      "h": 24.07
+     },
+     "above": "lake",
+     "bearing": 244.85,
+     "elevation": 2.9,
+     "distance": 17.98,
+     "hour": 15.0,
+     "look_for": "Net ascent to the castle, permitting the adopted local dip.",
+     "role": "close",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/gates-outside",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 23.16
+     },
+     "eye_offset": {
+      "de": -94.07,
+      "dn": -44.17,
+      "h": 83.16
+     },
+     "above": "lake",
+     "bearing": 244.85,
+     "elevation": 30.0,
+     "distance": 120.0,
+     "hour": 15.0,
+     "look_for": "Net ascent to the castle, permitting the adopted local dip.",
+     "role": "context",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -18510,6 +18648,54 @@
      "look_for": "A building usable as changing rooms borders the playing area.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/changing-rooms",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 5.9
+     },
+     "eye_offset": {
+      "de": 0.35,
+      "dn": 16.1,
+      "h": 6.1
+     },
+     "above": "lake",
+     "bearing": 1.25,
+     "elevation": 0.71,
+     "distance": 16.11,
+     "hour": 16.0,
+     "look_for": "A building usable as changing rooms borders the playing area.",
+     "role": "close",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/changing-rooms",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 5.9
+     },
+     "eye_offset": {
+      "de": 3.15,
+      "dn": 145.41,
+      "h": 89.87
+     },
+     "above": "lake",
+     "bearing": 1.24,
+     "elevation": 30.0,
+     "distance": 167.94,
+     "hour": 16.0,
+     "look_for": "A building usable as changing rooms borders the playing area.",
+     "role": "context",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -18817,6 +19003,54 @@
      "look_for": "The shop windows have visible mullions.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "village/honeydukes",
+     "target": {
+      "de": 0.02,
+      "dn": 0.13,
+      "h": 19.96
+     },
+     "eye_offset": {
+      "de": 4.72,
+      "dn": 9.03,
+      "h": 17.44
+     },
+     "above": "lake",
+     "bearing": 27.84,
+     "elevation": -14.06,
+     "distance": 10.38,
+     "hour": 11.0,
+     "look_for": "The shop windows have visible mullions.",
+     "role": "close",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "village/honeydukes",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 20.35
+     },
+     "eye_offset": {
+      "de": 49.65,
+      "dn": 94.01,
+      "h": 81.73
+     },
+     "above": "lake",
+     "bearing": 27.84,
+     "elevation": 30.0,
+     "distance": 122.76,
+     "hour": 11.0,
+     "look_for": "The shop windows have visible mullions.",
+     "role": "context",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -22718,6 +22952,78 @@
      "look_for": "At least one position available to a team sees the doorway.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/pitch",
+     "target": {
+      "de": 225.26,
+      "dn": 414.39,
+      "h": 39.0
+     },
+     "eye_offset": {
+      "de": -0.01,
+      "dn": 0.01,
+      "h": 5.77
+     },
+     "above": "lake",
+     "bearing": 208.53,
+     "elevation": -4.03,
+     "distance": 472.82,
+     "hour": 14.0,
+     "look_for": "At least one position available to a team sees the doorway.",
+     "role": "sightline",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/pitch",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 4.1
+     },
+     "eye_offset": {
+      "de": 63.61,
+      "dn": 105.9,
+      "h": 90.95
+     },
+     "above": "lake",
+     "bearing": 30.99,
+     "elevation": 35.11,
+     "distance": 151.01,
+     "hour": 14.0,
+     "look_for": "At least one position available to a team sees the doorway.",
+     "role": "close",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/pitch",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 6.1
+     },
+     "eye_offset": {
+      "de": 3.6,
+      "dn": 90.9,
+      "h": 15.82
+     },
+     "above": "lake",
+     "bearing": 2.27,
+     "elevation": 6.1,
+     "distance": 91.49,
+     "hour": 14.0,
+     "look_for": "At least one position available to a team sees the doorway.",
+     "role": "context",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -26561,6 +26867,54 @@
      "look_for": "At least 13 distinct, visible openings to the observer's right in a credible upper-floor band.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "castle/flitwicks-office",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 51.0
+     },
+     "eye_offset": {
+      "de": 12.77,
+      "dn": -53.25,
+      "h": 62.64
+     },
+     "above": "lake",
+     "bearing": 166.51,
+     "elevation": 12.0,
+     "distance": 55.98,
+     "hour": 15.0,
+     "look_for": "At least 13 distinct, visible openings to the observer's right in a credible upper-floor band.",
+     "role": "close",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "castle/flitwicks-office",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 51.0
+     },
+     "eye_offset": {
+      "de": 33.93,
+      "dn": -141.43,
+      "h": 134.97
+     },
+     "above": "lake",
+     "bearing": 166.51,
+     "elevation": 30.0,
+     "distance": 167.94,
+     "hour": 15.0,
+     "look_for": "At least 13 distinct, visible openings to the observer's right in a credible upper-floor band.",
+     "role": "context",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -31027,6 +31381,54 @@
      "look_for": "At least one Herbology-to-cabin route descends overall.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "greenhouses/greenhouses-north",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 28.05
+     },
+     "eye_offset": {
+      "de": -203.18,
+      "dn": -48.74,
+      "h": 104.1
+     },
+     "above": "lake",
+     "bearing": 256.51,
+     "elevation": 20.0,
+     "distance": 222.35,
+     "hour": 15.0,
+     "look_for": "At least one Herbology-to-cabin route descends overall.",
+     "role": "close",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "greenhouses/greenhouses-north",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 28.05
+     },
+     "eye_offset": {
+      "de": -561.76,
+      "dn": -134.76,
+      "h": 361.59
+     },
+     "above": "lake",
+     "bearing": 256.51,
+     "elevation": 30.0,
+     "distance": 667.07,
+     "hour": 15.0,
+     "look_for": "At least one Herbology-to-cabin route descends overall.",
+     "role": "context",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -32673,7 +33075,8 @@
      "look_for": "Inspect the highest windows in the round tower. The material census, not the sky colour visible through them, decides whether they contain glass.",
      "image": "audits/astra/owlery.png",
      "by": "astra capture.py",
-     "verified_on": "720edefc4121"
+     "verified_on": "720edefc4121",
+     "superseded": true
     },
     {
      "kind": "material",
@@ -32717,6 +33120,78 @@
      "look_for": "Zero upper Owlery openings contain glazing.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "castle/west-tower",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 74.9
+     },
+     "eye_offset": {
+      "de": -27.98,
+      "dn": -27.88,
+      "h": 75.04
+     },
+     "above": "lake",
+     "bearing": 225.1,
+     "elevation": 0.2,
+     "distance": 39.5,
+     "hour": 15,
+     "look_for": "Inspect the highest windows in the round tower. The material census, not the sky colour visible through them, decides whether they contain glass.",
+     "role": "own",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "castle/west-tower",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 61.0
+     },
+     "eye_offset": {
+      "de": -47.7,
+      "dn": -77.8,
+      "h": 80.4
+     },
+     "above": "lake",
+     "bearing": 211.51,
+     "elevation": 12.0,
+     "distance": 93.3,
+     "hour": 15.0,
+     "look_for": "Zero upper Owlery openings contain glazing.",
+     "role": "close",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "castle/west-tower",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 61.0
+     },
+     "eye_offset": {
+      "de": -126.69,
+      "dn": -206.66,
+      "h": 200.95
+     },
+     "above": "lake",
+     "bearing": 211.51,
+     "elevation": 30.0,
+     "distance": 279.9,
+     "hour": 15.0,
+     "look_for": "Zero upper Owlery openings contain glazing.",
+     "role": "context",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": false,
@@ -33138,6 +33613,11 @@
       "dn": 0.0,
       "h": 26.28
      },
+     "eye_offset": {
+      "de": 9.5,
+      "dn": 10.7,
+      "h": 25.68
+     },
      "above": "lake",
      "bearing": 41.6,
      "elevation": -2.4,
@@ -33145,7 +33625,9 @@
      "hour": 17.0,
      "look_for": "Open standing room for the temporary carriage at approximately the quoted distance.",
      "role": "close",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     },
     {
      "kind": "still",
@@ -33155,6 +33637,11 @@
       "dn": 0.0,
       "h": 26.18
      },
+     "eye_offset": {
+      "de": 26.1,
+      "dn": 11.8,
+      "h": 27.68
+     },
      "above": "lake",
      "bearing": 65.67,
      "elevation": 3.0,
@@ -33162,7 +33649,9 @@
      "hour": 17.0,
      "look_for": "Open standing room for the temporary carriage at approximately the quoted distance.",
      "role": "context",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     },
     {
      "kind": "still",
@@ -33172,6 +33661,11 @@
       "dn": -0.65,
       "h": 23.68
      },
+     "eye_offset": {
+      "de": -19.7,
+      "dn": -74.45,
+      "h": 187.68
+     },
      "above": "lake",
      "bearing": 180.0,
      "elevation": 65.77,
@@ -33179,7 +33673,9 @@
      "hour": 15.0,
      "look_for": "Open standing room for the temporary carriage at approximately the quoted distance.",
      "role": "plan",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     },
     {
      "kind": "still",
@@ -33189,6 +33685,11 @@
       "dn": -0.65,
       "h": 25.38
      },
+     "eye_offset": {
+      "de": -17.72,
+      "dn": -60.62,
+      "h": 25.38
+     },
      "above": "lake",
      "bearing": 178.11,
      "elevation": 0.0,
@@ -33196,7 +33697,9 @@
      "hour": 15.0,
      "look_for": "Open standing room for the temporary carriage at approximately the quoted distance.",
      "role": "profile",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -35345,6 +35848,11 @@
       "dn": 156.5,
       "h": 19.66
      },
+     "eye_offset": {
+      "de": -268.16,
+      "dn": 319.94,
+      "h": 97.34
+     },
      "above": "lake",
      "bearing": 295.5,
      "elevation": 11.56,
@@ -35352,7 +35860,9 @@
      "hour": 12.0,
      "look_for": "Net rise towards the hut.",
      "role": "suggested-profile-meadow",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     },
     {
      "kind": "still",
@@ -35362,6 +35872,11 @@
       "dn": 0.0,
       "h": 20.66
      },
+     "eye_offset": {
+      "de": 148.07,
+      "dn": 310.44,
+      "h": 51.66
+     },
      "above": "lake",
      "bearing": 25.5,
      "elevation": 5.15,
@@ -35369,7 +35884,9 @@
      "hour": 12.0,
      "look_for": "Net rise towards the hut.",
      "role": "suggested-from-hut-to-gates",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     },
     {
      "kind": "still",
@@ -35379,6 +35896,11 @@
       "dn": 156.5,
       "h": 19.66
      },
+     "eye_offset": {
+      "de": 412.27,
+      "dn": -4.61,
+      "h": 85.65
+     },
      "above": "lake",
      "bearing": 115.5,
      "elevation": 10.0,
@@ -35386,7 +35908,9 @@
      "hour": 12.0,
      "look_for": "Net rise towards the hut.",
      "role": "suggested-aerial-over-pitch",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     },
     {
      "kind": "still",
@@ -35396,6 +35920,11 @@
       "dn": 156.68,
       "h": 18.76
      },
+     "eye_offset": {
+      "de": 74.67,
+      "dn": -73.39,
+      "h": 530.04
+     },
      "above": "lake",
      "bearing": 180.0,
      "elevation": 65.77,
@@ -35403,7 +35932,9 @@
      "hour": 15.0,
      "look_for": "Net rise towards the hut.",
      "role": "plan",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     },
     {
      "kind": "still",
@@ -35413,6 +35944,11 @@
       "dn": 156.68,
       "h": 20.46
      },
+     "eye_offset": {
+      "de": -238.7,
+      "dn": 306.04,
+      "h": 97.62
+     },
      "above": "lake",
      "bearing": 295.48,
      "elevation": 12.53,
@@ -35420,7 +35956,9 @@
      "hour": 15.0,
      "look_for": "Net rise towards the hut.",
      "role": "profile",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -46579,6 +47117,54 @@
      "look_for": "Two stone gateposts, each with a winged boar.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/boar",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 25.33
+     },
+     "eye_offset": {
+      "de": -2.8,
+      "dn": -3.5,
+      "h": 26.11
+     },
+     "above": "lake",
+     "bearing": 218.66,
+     "elevation": 9.87,
+     "distance": 4.55,
+     "hour": 14.0,
+     "look_for": "Two stone gateposts, each with a winged boar.",
+     "role": "close",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/boar",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 25.33
+     },
+     "eye_offset": {
+      "de": -64.92,
+      "dn": -81.15,
+      "h": 85.33
+     },
+     "above": "lake",
+     "bearing": 218.66,
+     "elevation": 30.0,
+     "distance": 120.0,
+     "hour": 14.0,
+     "look_for": "Two stone gateposts, each with a winged boar.",
+     "role": "context",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -60371,6 +60957,54 @@
      "look_for": "The gates can be shut together.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/gates-outside",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 23.16
+     },
+     "eye_offset": {
+      "de": -16.25,
+      "dn": -7.63,
+      "h": 24.07
+     },
+     "above": "lake",
+     "bearing": 244.85,
+     "elevation": 2.9,
+     "distance": 17.98,
+     "hour": 15.0,
+     "look_for": "The gates can be shut together.",
+     "role": "close",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/gates-outside",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 23.16
+     },
+     "eye_offset": {
+      "de": -94.07,
+      "dn": -44.17,
+      "h": 83.16
+     },
+     "above": "lake",
+     "bearing": 244.85,
+     "elevation": 30.0,
+     "distance": 120.0,
+     "hour": 15.0,
+     "look_for": "The gates can be shut together.",
+     "role": "context",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": false,
@@ -68881,6 +69515,54 @@
      "look_for": "A high pair of iron gates allows views between the bars.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/gates-outside",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 23.16
+     },
+     "eye_offset": {
+      "de": -16.25,
+      "dn": -7.63,
+      "h": 24.07
+     },
+     "above": "lake",
+     "bearing": 244.85,
+     "elevation": 2.9,
+     "distance": 17.98,
+     "hour": 15.0,
+     "look_for": "A high pair of iron gates allows views between the bars.",
+     "role": "close",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
+    },
+    {
+     "kind": "still",
+     "anchor": "grounds/gates-outside",
+     "target": {
+      "de": 0.0,
+      "dn": 0.0,
+      "h": 23.16
+     },
+     "eye_offset": {
+      "de": -94.07,
+      "dn": -44.17,
+      "h": 83.16
+     },
+     "above": "lake",
+     "bearing": 244.85,
+     "elevation": 30.0,
+     "distance": 120.0,
+     "hour": 15.0,
+     "look_for": "A high pair of iron gates allows views between the bars.",
+     "role": "context",
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": true,
@@ -91482,6 +92164,11 @@
       "dn": -0.0,
       "h": -8.0
      },
+     "eye_offset": {
+      "de": 25.61,
+      "dn": 25.62,
+      "h": 1.71
+     },
      "above": "lake",
      "bearing": 44.99,
      "elevation": 15.01,
@@ -91489,7 +92176,9 @@
      "hour": 12.0,
      "look_for": "Inspect bed cover for both exposed mud and dense aquatic plants in distinguishable regions, without prescribing garden productivity or a particular depth.",
      "role": "suggested-underwater-level",
-     "by": "judge-suggested, adopted from arm replan (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     },
     {
      "kind": "still",
@@ -91499,6 +92188,11 @@
       "dn": -0.0,
       "h": -10.0
      },
+     "eye_offset": {
+      "de": -12.55,
+      "dn": -34.46,
+      "h": 1.7
+     },
      "above": "lake",
      "bearing": 200.01,
      "elevation": 17.69,
@@ -91506,7 +92200,9 @@
      "hour": 12.0,
      "look_for": "Inspect bed cover for both exposed mud and dense aquatic plants in distinguishable regions, without prescribing garden productivity or a particular depth.",
      "role": "suggested-from-shallows-underwater",
-     "by": "judge-suggested, adopted from arm replan (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     },
     {
      "kind": "still",
@@ -91516,6 +92212,11 @@
       "dn": -0.0,
       "h": -9.0
      },
+     "eye_offset": {
+      "de": -18.37,
+      "dn": 18.37,
+      "h": 6.0
+     },
      "above": "lake",
      "bearing": 315.0,
      "elevation": 30.0,
@@ -91523,7 +92224,9 @@
      "hour": 12.0,
      "look_for": "Inspect bed cover for both exposed mud and dense aquatic plants in distinguishable regions, without prescribing garden productivity or a particular depth.",
      "role": "suggested-oblique-down",
-     "by": "judge-suggested, adopted from arm replan (tools.canon_arms)"
+     "by": "judge-suggested, adopted from arm evidence-control (tools.canon_arms)",
+     "brief": true,
+     "labelled": false
     }
    ],
    "holds": false,

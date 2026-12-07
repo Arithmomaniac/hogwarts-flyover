@@ -41,10 +41,11 @@ runs. `--fresh` bypasses captures and clears the seat log for this invocation. b
 written from it. When a row's images carry labels (tools.canon_arms shoot --labels: where each of the row's named places
 falls in the frame, from the scene's own model, via project and sighting), the brief gives them; a labelled run is
 logged as such and never counted as an unlabelled one. The SDK needs Python 3.11 or later,
-so `judge` runs in its own environment (requirements-judge.lock.txt). `assemble` merges seats into canon_scorecard.json
-at the repository root, which is in no stage's inputs: a row no still can settle (every seat says so, or it is about what
-lies under the lake, which the page draws only from above) is `measured-only`, and a row is `trustworthy` when both
-seats commit to one verdict and each seat's runs agree. Nothing here changes a row's `holds`: the scorecard reports.
+so `judge` runs in its own environment (requirements-judge.lock.txt). `assemble` (also `refresh`) makes no model calls:
+it merges exact-request evidence, coverage reviews and executed measurements into canon_scorecard.json. The shared
+canon_evidence policy decides supported pass, supported failure or unresolved. Historical `measured-only` and
+`trustworthy` fields remain diagnostics, not proof of a measurement or canonical compliance. Nothing here changes
+a row's `holds`: the scorecard reports.
 """
 import argparse
 import asyncio
@@ -557,8 +558,11 @@ def row_brief(row, images):
     lines = [f"### {row['id']}", "", f"- Assertion: {row['assertion']}",
              f"- Reading followed: {row['reading']['by']}" + (" (differs from White Hound)"
                                                               if row["reading"].get("differs_from_wh") else "")]
+    if row["reading"].get("text"):
+        lines.append("- Accepted interpretation: " + row["reading"]["text"])
     for alt in row["alternatives"]:
-        lines.append(f"- Other reading ({alt.get('by')}): {alt.get('reading')}")
+        status = "not followed" if alt.get("followed") is False else "context only"
+        lines.append(f"- Other reading ({alt.get('by')}; {status}): {alt.get('reading')}")
     for loc in row["quote"]:
         lines.append(f"- Book passage {loc['cite']}: \"{passage(loc)}\"")
     for loc in row["wh"]:
@@ -1226,6 +1230,14 @@ def cmd_assemble(args):
     seats = [refresh_seat(s["seat"], s["model"], s.get("effort", EFFORT), doc, views, JUDGE_LOG, VERDICT_DIR)
              for s in load_seats(args.seats)]
     current_page = page_tag()
+    measurement_path = VIEWS.with_name("measurements.json")
+    measurements = json.loads(measurement_path.read_text(encoding="utf-8")) if measurement_path.exists() else {}
+    if measurements and measurements.get("version") != E.MEASUREMENT_VERSION:
+        raise ValueError("unsupported measurement file version")
+    measured = measurements.get("rows", {})
+    inputs = E.measurement_inputs(ROOT) if measured else None
+    review_path = VIEWS.with_name("image_reviews.json")
+    reviews = json.loads(review_path.read_text(encoding="utf-8")) if review_path.exists() else {}
     rows = {}
     for row in doc["rows"]:
         mine = {s["seat"]: s["verdicts"][row["id"]] for s in seats if row["id"] in s["verdicts"]}
@@ -1247,7 +1259,11 @@ def cmd_assemble(args):
         told = [v["verdict"] for v in mine.values() if v["verdict"] != "cannot-tell"]
         r["seats_told"] = len(told)
         r["trustworthy"] = bool(mine) and len(told) == len(mine) and len(set(told)) == 1 and not r["unstable"]
-        r["assessment"] = E.assess_images(row, mine, current_page)
+        if row["id"] in measured:
+            r["measurement"] = measured[row["id"]]
+        if row["id"] in reviews:
+            r["image_review"] = reviews[row["id"]]
+        r["assessment"] = E.assess(row, mine, current_page, r.get("measurement"), inputs, r.get("image_review"))
         r["errors"] = [dict(error, seat=s["seat"]) for s in seats for error in s.get("errors", [])
                        if error["row"] == row["id"]]
         if r["errors"] and r["assessment"]["outcome"] == E.UNRESOLVED:

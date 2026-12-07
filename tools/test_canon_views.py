@@ -58,7 +58,8 @@ class StillTests(unittest.TestCase):
             r["file"] = V.camera_file(r["eye"], r["at"], r["hour"])
         original = V.to_still(anchor, (obj.at[0], obj.at[2]), lake, records[0]["eye"], records[0]["at"],
                               15.0, "The outline.", "close")
-        row = {"id": "test-row", "check": [original], "object": {"inventory": [anchor]}}
+        own = dict(original, by="earlier manual camera")
+        row = {"id": "test-row", "check": [original, own], "object": {"inventory": [anchor]}}
         doc = {"rows": [row]}
         session = SimpleNamespace(named={}, page=SimpleNamespace(evaluate=mock.AsyncMock(
             side_effect=lambda expression, *args: lake if expression == "DATA.meta.lake" else {"el": 0, "az": 90})))
@@ -80,6 +81,8 @@ class StillTests(unittest.TestCase):
                     mock.patch.object(review, "blank", return_value=False):
                 self.assertEqual(canon_arms.cmd_adopt(SimpleNamespace(name="test-arm")), 0)
                 out = asyncio.run(V.shoot_rows(doc, [row], {anchor: obj}, "nvidia", {}, reshoot=True))
+            self.assertTrue(own["superseded"])
+            self.assertIn(own, row["check"])
             self.assertEqual(len(out[row["id"]]), len(records))
             for expected, actual in zip(records, out[row["id"]]):
                 for key in ("eye", "at", "hour", "file", "brief"):
@@ -247,6 +250,20 @@ class JudgeRequestTests(unittest.TestCase):
         image = {"file": "a.png", "role": "close", "hour": 15.0}
         self.assertNotIn(V.ACCEPTANCE, V.judge_prompt(row, [image]))
         self.assertIn(V.ACCEPTANCE, V.judge_prompt(row, [dict(image, brief=True)]))
+
+    def test_judges_receive_the_accepted_reading_without_historical_results(self):
+        row = {"id": "test", "assertion": "The drive climbs.", "reading": {"by": "user", "text": "Net ascent; a dip is allowed."},
+               "alternatives": [{"by": "book", "reading": "Climbing without a dip.", "followed": False,
+                                 "result": "Earlier measured result.", "why": "Earlier reviewer verdict."}],
+               "check": [], "quote": [], "wh": []}
+        brief = "\n".join(V.row_brief(row, []))
+        self.assertIn(row["reading"]["text"], brief)
+        self.assertIn("not followed", brief)
+        self.assertNotIn(row["alternatives"][0]["result"], brief)
+        self.assertNotIn(row["alternatives"][0]["why"], brief)
+        key = V.E.requirement_key(row)
+        row["alternatives"][0]["result"] = "Changed historical measurement."
+        self.assertEqual(V.E.requirement_key(row), key)
     def test_replay_fills_only_missing_independent_samples_without_a_model_call(self):
         image_path = self.save_image()
         digest, size, mode = V.image_pixels(image_path)
@@ -569,6 +586,98 @@ class EvidenceTests(unittest.TestCase):
         self.seats = {name: {"verdict": "holds", "runs": ["holds"] * 3} for name in self.E.MODELS}
         self.assertEqual(self.assessment()["outcome"], self.E.UNRESOLVED)
         self.assertEqual(self.assessment()["reason"], self.E.LEGACY)
+
+    def test_current_observations_must_cite_the_samples_images(self):
+        sample = next(iter(self.seats.values()))["evaluation"]["samples"][0]["verdict"]
+        sample["observations"][0]["image"] = "unattached.png"
+        with self.assertRaises(ValueError):
+            self.assessment()
+
+    def test_an_inspected_coverage_gap_blocks_only_the_reviewed_evidence(self):
+        review = {"version": 1, "evidence_key": self.E.image_review_key(self.row, self.seats, self.page),
+                  "reason": "The endpoint is not in the supplied views.", "by": "Copilot image audit"}
+        result = self.E.assess_images(self.row, self.seats, self.page, review)
+        self.assertEqual(result["outcome"], self.E.UNRESOLVED)
+        self.assertEqual(result["reason"], self.E.INCOMPLETE)
+        next(iter(self.seats.values()))["evaluation"]["request_key"] = "new-views"
+        result = self.E.assess_images(self.row, self.seats, self.page, review)
+        self.assertFalse(result["image_review_current"])
+        self.assertEqual(result["outcome"], self.E.PASS)
+
+
+class MeasurementTests(unittest.TestCase):
+    def setUp(self):
+        self.E = V.E
+        self.rows = {r["id"]: r for r in canon.load(canon.CANON)["rows"]}
+        self.page = "current-page"
+        self.inputs = {"source": "current-hash"}
+
+    def record(self, procedure):
+        policy = self.E.MEASUREMENTS[procedure]
+        row = self.rows[policy["row"]]
+        values = {name: 0.0 for name in policy["values"]}
+        values[policy["metric"]] = policy["minimum_m"] + 2 * policy["uncertainty_m"]
+        record = {"version": self.E.MEASUREMENT_VERSION, "procedure": procedure, "row": row["id"],
+                  "requirement_key": self.E.measurement_key(row), "page_hash": self.page,
+                  "inputs": copy.deepcopy(self.inputs), "observed": values, "units": "m"}
+        return row, record, policy
+
+    def assess(self, row, record, seats=None):
+        return self.E.assess(row, seats or {}, self.page, record, self.inputs)
+
+    def test_shell_measurement_respects_the_bound_and_uncertainty(self):
+        row, record, policy = self.record(self.E.HUT_MEASUREMENT)
+        for offset, result in ((2, self.E.PASS), (0, self.E.UNRESOLVED), (-2, self.E.FAIL)):
+            record["observed"][policy["metric"]] = policy["minimum_m"] + offset * policy["uncertainty_m"]
+            self.assertEqual(self.assess(row, record)["outcome"], result)
+        record["units"] = "ft"
+        with self.assertRaises(ValueError):
+            self.assess(row, record)
+
+    def test_requirement_procedure_and_input_changes_invalidate_measurements(self):
+        row, record, _ = self.record(self.E.HUT_MEASUREMENT)
+        self.assertEqual(self.assess(row, record)["outcome"], self.E.PASS)
+        for name, value in (("page_hash", "old"), ("inputs", {"source": "old"}),
+                            ("requirement_key", "old")):
+            changed = dict(record, **{name: value})
+            self.assertEqual(self.assess(row, changed)["reason"], self.E.STALE)
+        row["check"][1]["result"] = "A revised historical annotation."
+        self.assertEqual(self.assess(row, record)["outcome"], self.E.PASS)
+        row["check"][1]["expect"] = "A new condition not covered by this procedure."
+        record["requirement_key"] = self.E.measurement_key(row)
+        self.assertEqual(self.assess(row, record)["reason"], self.E.STALE)
+
+    def test_net_rise_does_not_prove_a_walkable_route(self):
+        row, record, _ = self.record(self.E.RISE_MEASUREMENT)
+        result = self.assess(row, record)
+        self.assertEqual(result["outcome"], self.E.UNRESOLVED)
+        self.assertEqual(result["reason"], self.E.PARTIAL_MEASUREMENT)
+
+    def test_public_reader_rechecks_measurements_instead_of_trusting_the_saved_result(self):
+        row, record, _ = self.record(self.E.HUT_MEASUREMENT)
+        card = {"version": self.E.VERSION, "page_hash": self.page,
+                "rows": {row["id"]: {"measurement": record, "assessment": {"outcome": self.E.PASS}}}}
+        with mock.patch.object(self.E, "measurement_inputs", return_value=self.inputs):
+            current = scorecard.rows_data({"rows": [row]}, card, self.page)[0]
+            self.assertEqual(current["assessment"]["outcome"], self.E.PASS)
+            self.inputs["source"] = "changed"
+            stale = scorecard.rows_data({"rows": [row]}, card, self.page)[0]
+            self.assertEqual(stale["assessment"]["outcome"], self.E.UNRESOLVED)
+            self.assertEqual(stale["assessment"]["reason"], self.E.STALE)
+
+    def test_a_measurement_cannot_override_a_conflicting_supported_image_result(self):
+        row, record, policy = self.record(self.E.HUT_MEASUREMENT)
+        record["observed"][policy["metric"]] = policy["minimum_m"] - 2 * policy["uncertainty_m"]
+        answer = {"verdict": "holds", "coverage": self.E.SUFFICIENT, "missing": [],
+                  "images": ["hut.png"], "observations": [{"image": "hut.png", "detail": "The shell."}]}
+        seats = {name: {"evaluation": {
+            "version": self.E.EVALUATION_VERSION, "requirement_key": self.E.requirement_key(row),
+            "page_hash": self.page, "model": model, "request_key": "request",
+            "samples": [{"id": f"{name}-{i}", "verdict": answer} for i in range(self.E.MIN_SAMPLES)]}}
+                 for name, model in self.E.MODELS.items()}
+        result = self.assess(row, record, seats)
+        self.assertEqual(result["outcome"], self.E.UNRESOLVED)
+        self.assertEqual(result["reason"], self.E.CONFLICT)
 
 
 class SightingTests(unittest.TestCase):

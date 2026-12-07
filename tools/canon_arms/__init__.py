@@ -292,6 +292,9 @@ def cmd_adopt(args):
             continue
         obj = inventory[anchor]
         row["check"] = [c for c in row["check"] if not V.is_adopted(c)]   # an arm's stills replace any adopted before
+        for check in row["check"]:
+            if check["kind"] == "still" and check.get("by") != V.AUTO_BY:
+                check["superseded"] = True
         row["check"].extend(V.to_still(anchor, (obj.at[0], obj.at[2]), lake, r["eye"], r["at"], r["hour"], r["look_for"],
                                        r["role"]) | {"by": by, "brief": bool(r.get("brief")),
                                                      "labelled": bool(r.get("labels"))} for r in records)
