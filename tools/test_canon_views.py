@@ -46,6 +46,68 @@ class StillTests(unittest.TestCase):
             self.assertEqual(V.hour_of({"assertion": a}, 15.0), "low sun")
         self.assertEqual(V.hour_of({"assertion": "The windows are lit in the evening."}, 15.0), V.DUSK)
 
+    def test_adopting_and_reshooting_preserves_six_views_their_exact_pose_and_brief(self):
+        from tools import canon_arms
+        from tools.inspection import inventory as inv_mod, review, shoot
+        anchor, lake = "test-anchor", 200.0
+        obj = SimpleNamespace(id=anchor, at=[25, lake, 30], hour=15.0)
+        records = [{"eye": [float(i * 35), lake + i * 10, -50.0], "at": [25.0, lake + 1, 30.0],
+                    "hour": 15.0, "role": f"view-{i}", "look_for": "The outline.", "brief": True}
+                   for i in range(6)]
+        for r in records:
+            r["file"] = V.camera_file(r["eye"], r["at"], r["hour"])
+        original = V.to_still(anchor, (obj.at[0], obj.at[2]), lake, records[0]["eye"], records[0]["at"],
+                              15.0, "The outline.", "close")
+        row = {"id": "test-row", "check": [original], "object": {"inventory": [anchor]}}
+        doc = {"rows": [row]}
+        session = SimpleNamespace(named={}, page=SimpleNamespace(evaluate=mock.AsyncMock(
+            side_effect=lambda expression, *args: lake if expression == "DATA.meta.lake" else {"el": 0, "az": 90})))
+        browser = SimpleNamespace(close=mock.AsyncMock())
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            current, arm = root / "views.json", root / "arm.json"
+            current.write_text(json.dumps({"page_hash": "p", "rows": {row["id"]: [dict(records[0], role="close")]}}))
+            arm.write_text(json.dumps({"page_hash": "p", "rows": {row["id"]: records}}))
+            with mock.patch.object(canon, "load", return_value=doc), mock.patch.object(canon, "dump"), \
+                    mock.patch.object(inv_mod, "load", return_value=[obj]), \
+                    mock.patch.object(V, "VIEWS", current), mock.patch.object(V, "SHOTS", root / "shots"), \
+                    mock.patch.object(V, "place_of", return_value=(arm, root / "logs", root / "verdicts")), \
+                    mock.patch.object(V, "PAGE", arm), \
+                    mock.patch.object(shoot, "tree_code"), \
+                    mock.patch.object(shoot, "open_page", new=mock.AsyncMock(return_value=(browser, session, None, []))), \
+                    mock.patch.object(V, "render", new=mock.AsyncMock()), \
+                    mock.patch.object(V, "near_share", new=mock.AsyncMock(return_value=0)), \
+                    mock.patch.object(review, "blank", return_value=False):
+                self.assertEqual(canon_arms.cmd_adopt(SimpleNamespace(name="test-arm")), 0)
+                out = asyncio.run(V.shoot_rows(doc, [row], {anchor: obj}, "nvidia", {}, reshoot=True))
+            self.assertEqual(len(out[row["id"]]), len(records))
+            for expected, actual in zip(records, out[row["id"]]):
+                for key in ("eye", "at", "hour", "file", "brief"):
+                    self.assertEqual(actual.get(key), expected[key], key)
+
+
+class CaptureTests(unittest.IsolatedAsyncioTestCase):
+    async def test_a_crashed_capture_does_not_replace_an_existing_good_frame(self):
+        import io
+        from PIL import Image
+        image = io.BytesIO()
+        Image.new("RGB", (32, 32), "white").save(image, format="PNG")
+        async def screenshot(**kwargs):
+            if kwargs.get("path"):
+                pathlib.Path(kwargs["path"]).write_bytes(image.getvalue())
+            return image.getvalue()
+        session = SimpleNamespace(
+            settle=mock.AsyncMock(),
+            page=SimpleNamespace(evaluate=mock.AsyncMock(side_effect=[1, [False, "context lost"]]),
+                                 screenshot=mock.AsyncMock(side_effect=screenshot)))
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "frame.png"
+            prior = b"previous capture"
+            path.write_bytes(prior)
+            with self.assertRaises(V.PageCrash):
+                await V.render(session, [0, 3, 0], [0, 0, 1], 15, path)
+            self.assertEqual(path.read_bytes(), prior)
+
 
 class CouncilTests(unittest.TestCase):
     def test_the_council_agrees_only_when_every_seat_that_can_tell_does(self):
@@ -112,6 +174,10 @@ class CouncilTests(unittest.TestCase):
             log.write_text("\n".join(json.dumps(record) for record in records), encoding="utf-8")
             self.assertEqual(len(V.read_log(log, "p", views, {"r": "current"})["r"]), 2)
             self.assertEqual(V.read_log(log, "p", views, {"r": "changed"}), {})
+            records.append(dict(records[0], verdict={"verdict": "shows"}))
+            log.write_text("\n".join(json.dumps(record) for record in records), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                V.read_log(log, "p", views, {"r": "current"})
 
 
 class JudgeRequestTests(unittest.TestCase):
@@ -270,6 +336,52 @@ class JudgeRequestTests(unittest.TestCase):
                                {"row-a": request["key"]})["row-a"]
             self.assertEqual((len(fresh), fresh[0]["cache_hit"]), (1, False))
 
+    def test_refresh_assembles_only_exact_evidence_without_a_client_and_preserves_history_on_change(self):
+        from tools import canon_evidence as E
+        image_path = self.save_image()
+        doc = copy.deepcopy(canon.load(canon.CANON))
+        doc["rows"] = doc["rows"][:1]
+        row, = doc["rows"]
+        image = {"file": image_path.name, "eye": [0, 3, 0], "at": [0, 0, 1], "hour": 15,
+                 "role": "close", "look_for": "The object's outline."}
+        views = {"page_hash": "current-page", "rows": {row["id"]: [image]}}
+        views_path, out = self.root / "views.json", self.root / "card.json"
+        views_path.write_text(json.dumps(views), encoding="utf-8")
+        log_dir, verdict_dir = self.root / "judge", self.root / "verdicts"
+        log_dir.mkdir()
+        verdict_dir.mkdir()
+        answer = {"verdict": "holds", "confidence": 0.8, "reason": "The outline is visible.",
+                  "images": [image["file"]], "coverage": E.SUFFICIENT, "missing": [],
+                  "observations": [{"image": image["file"], "detail": "The outline is visible."}]}
+        with mock.patch.object(V, "SHOTS", self.shots), \
+                mock.patch.object(V, "VIEWS", views_path), \
+                mock.patch.object(V, "JUDGE_LOG", log_dir), \
+                mock.patch.object(V, "VERDICT_DIR", verdict_dir), \
+                mock.patch.object(V, "page_tag", return_value=views["page_hash"]), \
+                mock.patch.object(canon, "load", return_value=doc), \
+                mock.patch.object(V, "judge_client", side_effect=AssertionError("refresh started a runtime")):
+            for name, model in E.MODELS.items():
+                request = V.judge_request(row, [image], model, V.EFFORT)
+                records = [{"row": row["id"], "page_hash": views["page_hash"], "model": model,
+                            "request_key": request["key"], "requirement_key": E.requirement_key(row),
+                            "sample_id": f"{name}-{i}", "verdict": answer, "files": [image["file"]]}
+                           for i in range(E.MIN_SAMPLES)]
+                (log_dir / f"{name}.jsonl").write_text(
+                    "\n".join(json.dumps(r) for r in records), encoding="utf-8")
+                (verdict_dir / f"{name}.json").write_text(json.dumps(
+                    {"seat": name, "model": model, "page_hash": views["page_hash"], "verdicts": {}}), encoding="utf-8")
+            argv = ["refresh", *E.MODELS, "--out", str(out)]
+            self.assertEqual(V.main(argv), 0)
+            card = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(card["rows"][row["id"]]["assessment"]["outcome"], E.PASS)
+            self.assertEqual(scorecard.rows_data(doc, card, views["page_hash"])[0]["assessment"]["outcome"], E.PASS)
+            self.save_image(color=(80, 20, 30))
+            self.assertEqual(V.main(argv), 0)
+            card = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(card["rows"][row["id"]]["assessment"]["reason"], E.STALE)
+            self.assertEqual(len(card["rows"][row["id"]]["seats"]["opus"]["evaluation"]["samples"]), E.MIN_SAMPLES)
+            self.assertEqual(scorecard.rows_data(doc, card, views["page_hash"])[0]["assessment"]["outcome"], E.UNRESOLVED)
+
 
 class VerdictTests(unittest.TestCase):
     @classmethod
@@ -296,6 +408,19 @@ class VerdictTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 V.check_verdict(bad, self.rows, self.views)
         V.check_verdict(self.verdict(verdict="cannot-tell", images=[]), self.rows, self.views)
+
+    def test_sufficiency_requires_observations_and_all_parts_for_a_pass_but_not_for_a_decisive_failure(self):
+        from tools import canon_evidence as E
+        image = self.views["row-a"][0]["file"]
+        answer = self.verdict(images=[image], coverage=E.SUFFICIENT, missing=[],
+                              observations=[{"image": image, "detail": "The roof has a pointed tip."}])
+        self.assertEqual(V.check_verdict(answer, self.rows, self.views)["coverage"], E.SUFFICIENT)
+        for change in ({"missing": ["The second endpoint."]}, {"coverage": "partial"}, {"observations": []},
+                       {"observations": [{"image": "unseen.png", "detail": "A point."}]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                V.check_verdict(dict(answer, **change), self.rows, self.views)
+        answer.update(verdict="shows", missing=["The second endpoint."])
+        self.assertEqual(V.check_verdict(answer, self.rows, self.views)["verdict"], answer["verdict"])
 
     def quoting(self):
         line = next(x for x in canon.page_lines("wh-grounds") if len(x.split()) > 12 and "[" not in x)
@@ -381,6 +506,71 @@ class JudgeRuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(execution["sdk_version"], "test-sdk")
 
 
+class EvidenceTests(unittest.TestCase):
+    def setUp(self):
+        from tools import canon_evidence as E
+        self.E = E
+        self.row = {"id": "both-ends", "assertion": "The path joins the tower and the hut.",
+                    "reading": {"by": "book"}, "holds": True, "check": []}
+        self.page = "current-page"
+        self.answer = {"verdict": "holds", "coverage": E.SUFFICIENT, "missing": [],
+                       "images": ["ends.png"], "observations": [{"image": "ends.png", "detail": "Both ends are visible."}]}
+        self.seats = {
+            seat: {"evaluation": {"version": E.EVALUATION_VERSION, "requirement_key": E.requirement_key(self.row),
+                                  "page_hash": self.page, "model": model, "request_key": E.digest([seat, self.answer]),
+                                  "samples": [{"id": f"{seat}-{i}", "verdict": copy.deepcopy(self.answer)}
+                                              for i in range(E.MIN_SAMPLES)]}}
+            for seat, model in E.MODELS.items()}
+
+    def assessment(self):
+        return self.E.assess_images(self.row, self.seats, self.page)
+
+    def test_only_complete_current_repeated_evidence_supports_a_pass(self):
+        self.assertEqual(self.assessment()["outcome"], self.E.PASS)
+        first = next(iter(self.seats.values()))
+        first["evaluation"]["samples"][0]["verdict"]["missing"] = ["The hut is outside the frame."]
+        self.assertEqual(self.assessment()["reason"], self.E.INCOMPLETE)
+        self.assertEqual(self.assessment()["outcome"], self.E.UNRESOLVED)
+
+    def test_a_current_contradiction_can_fail_a_historical_pass(self):
+        for seat in self.seats.values():
+            for sample in seat["evaluation"]["samples"]:
+                sample["verdict"]["verdict"] = "shows"
+        self.assertEqual(self.assessment()["outcome"], self.E.FAIL)
+
+    def test_abstention_disagreement_and_duplicate_samples_do_not_confirm_a_pass(self):
+        original = copy.deepcopy(self.seats)
+        first = next(iter(self.seats))
+        for verdict, coverage, reason in (
+                ("cannot-tell", "partial", self.E.INCOMPLETE),
+                ("shows", self.E.SUFFICIENT, self.E.CONFLICT)):
+            self.seats = copy.deepcopy(original)
+            for sample in self.seats[first]["evaluation"]["samples"]:
+                sample["verdict"].update(verdict=verdict, coverage=coverage)
+            self.assertEqual(self.assessment()["reason"], reason)
+        self.seats = copy.deepcopy(original)
+        sample = self.seats[first]["evaluation"]["samples"][0]
+        self.seats[first]["evaluation"]["samples"] = [sample] * self.E.MIN_SAMPLES
+        self.assertEqual(self.assessment()["reason"], self.E.TOO_FEW)
+
+    def test_new_requirements_and_scene_versions_stale_evidence_but_history_and_cameras_do_not(self):
+        key = self.E.requirement_key(self.row)
+        self.row.update(holds=False, note="An earlier review changed.", check=[{"kind": "still"}])
+        self.assertEqual(self.E.requirement_key(self.row), key)
+        self.assertEqual(self.assessment()["outcome"], self.E.PASS)
+        self.row["reading"]["by"] = "a different accepted reading"
+        self.assertEqual(self.assessment()["reason"], self.E.STALE)
+        self.row["reading"]["by"] = "book"
+        self.page = "new-page"
+        self.assertEqual(self.assessment()["reason"], self.E.STALE)
+
+    def test_underwater_word_and_historical_agreement_do_not_supply_measurements(self):
+        self.row["assertion"] = "The lakebed is muddy."
+        self.seats = {name: {"verdict": "holds", "runs": ["holds"] * 3} for name in self.E.MODELS}
+        self.assertEqual(self.assessment()["outcome"], self.E.UNRESOLVED)
+        self.assertEqual(self.assessment()["reason"], self.E.LEGACY)
+
+
 class SightingTests(unittest.TestCase):
     # a camera at the origin looking north (+z), rotation the identity: [u, v, 1] @ I points along +z
     view = {"pos": [0.0, 0.0, 0.0], "res": [200, 100], "rot": [1, 0, 0, 0, 1, 0, 0, 0, 1], "tanH": 0.5, "jit": [0, 0]}
@@ -443,6 +633,27 @@ class ScorecardTests(unittest.TestCase):
 
     def test_a_scorecard_of_another_page_shows_the_stale_banner(self):
         self.assertIn("Cameras and verdicts may be out of date", scorecard.render(self.doc, self.card, "bbbbbbbbbbbb"))
+
+    def test_historical_verdicts_do_not_become_current_evidence_assessments(self):
+        row = scorecard.rows_data(self.doc, self.card)[0]
+        self.assertIn("assessment", row)
+        from tools import canon_evidence as E
+        self.assertEqual(row["assessment"]["outcome"], E.UNRESOLVED)
+
+    def test_unknown_scorecard_versions_are_rejected(self):
+        with self.assertRaises(ValueError):
+            scorecard.render(self.doc, dict(self.card, version=999), self.card["page_hash"])
+
+    def test_results_are_not_historical_agreement_and_execution_errors_remain_distinct(self):
+        from tools import canon_evidence as E
+        card = copy.deepcopy(self.card)
+        card["rows"][self.doc["rows"][0]["id"]]["errors"] = [{"code": E.ERROR, "detail": "Model unavailable."}]
+        data = self.data(scorecard.render(self.doc, card, card["page_hash"]))
+        self.assertEqual(data["rows"][0]["assessment"]["reason"], E.ERROR)
+        text = scorecard.render(self.doc, card, card["page_hash"])
+        self.assertNotIn("Register (measured)", text)
+        self.assertIn("Historical conclusion", text)
+        self.assertNotIn("Each judged every row at least three times", text)
 
     def test_the_page_carries_no_white_hound_text(self):
         try:

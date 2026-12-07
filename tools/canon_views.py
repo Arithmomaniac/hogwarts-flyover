@@ -60,7 +60,7 @@ import sys
 import uuid
 from pathlib import Path
 
-from tools import canon
+from tools import canon, canon_evidence as E
 from tools.paths import BUILD, PAGE, ROOT, page_tag, write_atomic
 
 OUT = BUILD / "canon"
@@ -91,10 +91,9 @@ MAX_MOVE_M = 150.0                  # no placement moves a camera farther than t
 EFFORT = "high"
 WORKERS = 6                         # rows judged at once
 TURN_S = 600                        # longest wait for one answer
-MAX_IMAGES = 4                      # images a row shows its judge
 PRECISION = 2
 REQUEST_VERSION = 1
-JUDGE_POLICY_VERSION = 1
+JUDGE_POLICY_VERSION = 2
 
 
 # ---------------------------------------------------------------------------------------------------- cameras as data
@@ -149,6 +148,8 @@ def to_still(anchor, anchor_xz, lake, eye, target, hour, look, role):
     return {"kind": "still", "anchor": anchor,
             "target": {"de": round(target[0] - anchor_xz[0], r), "dn": round(target[2] - anchor_xz[1], r),
                        "h": round(target[1] - lake, r)},
+            "eye_offset": {"de": round(eye[0] - anchor_xz[0], r), "dn": round(eye[2] - anchor_xz[1], r),
+                           "h": round(eye[1] - lake, r)},
             "above": "lake", "bearing": round(math.degrees(math.atan2(d[0], d[2])) % 360.0, r),
             "elevation": round(math.degrees(math.atan2(d[1], flat)), r), "distance": round(math.hypot(flat, d[1]), r),
             "hour": hour, "look_for": look, "role": role, "by": AUTO_BY}
@@ -161,6 +162,9 @@ def resolve_still(still, anchor_xz, lake):
     a, e, dist = math.radians(still["bearing"]), math.radians(still["elevation"]), still["distance"]
     eye = (target[0] + dist * math.cos(e) * math.sin(a), target[1] + dist * math.sin(e),
            target[2] + dist * math.cos(e) * math.cos(a))
+    if "eye_offset" in still:
+        p = still["eye_offset"]
+        eye = (anchor_xz[0] + p["de"], lake + p["h"], anchor_xz[1] + p["dn"])
     return tuple(round(v, PRECISION) for v in eye), tuple(round(v, PRECISION) for v in target)
 
 
@@ -175,6 +179,8 @@ def stills_of(row):
     own = [c for c in row["check"] if c["kind"] == "still" and not c.get("superseded")
            and c.get("by") != AUTO_BY and not is_adopted(c)]
     adopted = [c for c in row["check"] if c["kind"] == "still" and is_adopted(c)]
+    adopted = [dict(c, brief=True) if "brief" not in c and re.search(r"from arm (?:brief|[\w-]+-brief) ", c["by"])
+               else c for c in adopted]
     auto = [c for c in row["check"] if c["kind"] == "still" and c.get("by") == AUTO_BY]
     return own + (adopted or auto)
 
@@ -244,8 +250,9 @@ async def render(session, eye, target, hour, path):
         "([p, yaw, pitch, h]) => { __hog.camera(p, yaw, pitch); __hog.tod(h); return __hog.frames; }",
         [list(eye), yaw, pitch, hour])
     await session.settle(frames, shoot.SETTLE_FRAMES)
-    await session.page.screenshot(path=str(path))
-    await check_alive(session, path)
+    image = await session.page.screenshot(type="png")
+    await check_alive(session, image=image)
+    write_atomic(path, image)
 
 
 MAX_CRASHES = 5                     # page crashes a shoot survives by opening the page again
@@ -260,7 +267,7 @@ ALIVE = """() => { const c = document.querySelector('canvas'), gl = c && (c.getC
     return [!!window.__hog && !lost, (window.__hog || {}).error || (lost ? 'the WebGL context was lost' : null)]; }"""
 
 
-async def check_alive(session, path=None):
+async def check_alive(session, path=None, image=None):
     """RuntimeError when the page has crashed: it no longer answers, reports an error, or rendered a plain white
     frame (a crashed tab's page; no scene is one flat white). A crash must stop the run: every still after it would be
     blank, and every placement probe of it wrong."""
@@ -270,8 +277,9 @@ async def check_alive(session, path=None):
     except Exception as e:
         state = [False, f"{type(e).__name__}: {e}"]
     white = False
-    if path is not None:
-        with Image.open(path) as im:
+    if path is not None or image is not None:
+        import io
+        with Image.open(io.BytesIO(image) if image is not None else path) as im:
             stat = ImageStat.Stat(im.convert("L").reduce(8))
             white = stat.mean[0] > 250 and stat.stddev[0] < 1.0
     if not state[0] or state[1] or white:
@@ -469,7 +477,7 @@ async def shoot_rows(doc, rows, inventory, gpu, out, reframe=False, reshoot=Fals
                     new.append(to_still(anchor, xz, lake, de, dt, day, look, "close-day"))
                 row["check"].extend(new)
             records = []
-            for still in stills_of(row)[:MAX_IMAGES]:
+            for still in stills_of(row):
                 a_obj = inventory.get(still["anchor"], obj)
                 eye, target = resolve_still(still, (a_obj.at[0], a_obj.at[2]), lake)
                 hour = hour_num(still["hour"])
@@ -482,6 +490,10 @@ async def shoot_rows(doc, rows, inventory, gpu, out, reframe=False, reshoot=Fals
                                 "role": still.get("role", "own"), "look_for": still["look_for"],
                                 "blank": review.blank(SHOTS / name), "near": near[name],
                                 "blocked": near[name] >= BLOCKED})
+                if still.get("brief"):
+                    records[-1]["brief"] = True
+                if still.get("labelled"):
+                    records[-1]["labels"] = await labels_of(session, named_objects(row, inventory), eye, target, hour)
             out[row["id"]] = records
             for r in records:
                 if r["blocked"]:
@@ -566,8 +578,8 @@ RULES = """You are judging rendered frames of an offline WebGL flyover of Hogwar
 drawn from the Harry Potter books. The row's images are attached (each 1920x1080, from the finished page). Read its
 assertion, the book passages and the readings, and decide what the images show. Judge only from the images.
 
-The books' quoted words must be met; an interpretation (White Hound's or ours) may differ, so a row holds when the scene
-shows some reading the quoted words allow. Verdicts:
+The books' quoted words must be met. Evaluate the stated assertion under the followed reading; other readings are
+context, not permission to replace the assertion with an easier one. Verdicts:
 - "holds": the images show the scene meets the assertion.
 - "shows": the images show something the assertion or passage rules out.
 - "omits": the thing the assertion describes should be visible in these images, and is not there.
@@ -576,6 +588,17 @@ shows some reading the quoted words allow. Verdicts:
 
 Give a confidence from 0 to 1, and in "images" the file names of the images you relied on. Write the reason in your own
 words, at most 40 words; never copy five or more words in a row from a passage.
+
+Assess coverage separately: "sufficient", "partial", or "none". A holds verdict needs evidence for every necessary
+clause, object, relationship and specified observing position or lighting. A shows/omits verdict needs a decisive
+visible contradiction or an omission in a sufficiently observed expected location, not merely an object outside
+the frame. Otherwise answer cannot-tell. Do not infer interiors, a whole route from one endpoint, events from a
+static view, or numerical distances without a demonstrated scale. An assertion of possibility requires visible
+support for that possibility, not merely no visible contradiction.
+
+List missing requirements in "missing", and concrete image observations in "observations", each with an "image"
+file and "detail" in at most 25 of your own words. Distinguish an observation from an inference. A sufficient
+positive verdict must have no missing requirements. A decisive failure may leave other clauses unobserved.
 
 When the brief says where a place is in an image, take that as which thing it is; judge from the image itself what it
 looks like and whether it meets the assertion.
@@ -640,7 +663,8 @@ def output_schema(files):
     return {
         "type": "object",
         "additionalProperties": False,
-        "required": ["verdict", "confidence", "images", "reason", "view", "better_views"],
+        "required": ["verdict", "confidence", "images", "reason", "view", "better_views",
+                     "coverage", "missing", "observations"],
         "properties": {
             "verdict": {"type": "string", "enum": list(VERDICTS)},
             "confidence": {"type": "number"},
@@ -648,6 +672,11 @@ def output_schema(files):
             "reason": {"type": "string"},
             "view": {"type": "string", "enum": list(VIEW_CAUSES)},
             "better_views": {"type": "array", "items": {"type": "string"}},
+            "coverage": {"type": "string", "enum": list(E.COVERAGE)},
+            "missing": {"type": "array", "items": {"type": "string"}},
+            "observations": {"type": "array", "items": {
+                "type": "object", "additionalProperties": False, "required": ["image", "detail"],
+                "properties": {"image": {"type": "string", "enum": list(files)}, "detail": {"type": "string"}}}},
         },
     }
 
@@ -666,6 +695,7 @@ def judge_request(row, images, model, effort, pixel_cache=None):
     request = {
         "version": REQUEST_VERSION,
         "policy_version": JUDGE_POLICY_VERSION,
+        "requirement_key": E.requirement_key(row),
         "model": model,
         "effort": effort,
         "prompt": prompt,
@@ -732,6 +762,27 @@ def check_verdict(v, rows, views):
                          "in your own words")
     out = {"verdict": v["verdict"], "confidence": float(c), "images": sorted(cited),
            "reason": " ".join(v["reason"].split())}
+    if any(k in v for k in ("coverage", "missing", "observations")):
+        coverage, missing, observations = v.get("coverage"), v.get("missing"), v.get("observations")
+        if coverage not in E.COVERAGE or not isinstance(missing, list) or not isinstance(observations, list):
+            raise ValueError(f"{rid}: incomplete coverage assessment")
+        if not all(isinstance(s, str) and s.strip() for s in missing):
+            raise ValueError(f"{rid}: missing requirements must be nonempty descriptions")
+        for obs in observations:
+            if (not isinstance(obs, dict) or obs.get("image") not in cited
+                    or not isinstance(obs.get("detail"), str) or not obs["detail"].strip()):
+                raise ValueError(f"{rid}: observations must cite their own evidence images and describe what is visible")
+        if v["verdict"] != "cannot-tell" and (coverage != E.SUFFICIENT or not observations):
+            raise ValueError(f"{rid}: a committed verdict requires sufficient observed evidence")
+        if v["verdict"] == "holds" and missing:
+            raise ValueError(f"{rid}: a pass cannot leave required parts unobserved")
+        if v["verdict"] == "cannot-tell" and coverage == E.SUFFICIENT:
+            raise ValueError(f"{rid}: cannot-tell is not sufficient coverage")
+        canon.scan_text(missing, rid, rep, "missing")
+        canon.scan_text(observations, rid, rep, "observations")
+        if rep.fails:
+            raise ValueError(f"{rid}: describe missing requirements and observations in your own words")
+        out.update(coverage=coverage, missing=missing, observations=observations)
     if view is not None:
         out.update(view=view, better_views=better)
     return out
@@ -755,10 +806,14 @@ def verdict_type(files):
     numeric bounds: Claude's output schema refuses them, and check_verdict checks the confidence."""
     from typing import Literal
     from pydantic import ConfigDict, create_model
+    observation = create_model("Observation", __config__=ConfigDict(extra="forbid"),
+                               image=(Literal[tuple(files)], ...), detail=(str, ...))
     return create_model("Verdict", __config__=ConfigDict(extra="forbid"),
                         verdict=(Literal[VERDICTS], ...), confidence=(float, ...),
                         images=(list[Literal[tuple(files)]], ...), reason=(str, ...),
-                        view=(Literal[VIEW_CAUSES], ...), better_views=(list[str], ...))
+                        view=(Literal[VIEW_CAUSES], ...), better_views=(list[str], ...),
+                        coverage=(Literal[E.COVERAGE], ...), missing=(list[str], ...),
+                        observations=(list[observation], ...))
 
 
 def usable(images):
@@ -850,7 +905,7 @@ def labelled(images):
 def read_log(path, page_hash, views, request_keys=None):
     """{row id: [record, ...]} of a seat's log: the runs judged on this page with the images the row shows now."""
     got = collections.defaultdict(list)
-    seen_samples = collections.defaultdict(set)
+    seen_samples = collections.defaultdict(dict)
     if not path.exists():
         return got
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -861,13 +916,17 @@ def read_log(path, page_hash, views, request_keys=None):
                     rec.get("files") != sorted(im["file"] for im in usable(views[rid])) or \
                     rec.get("labelled", False) != labelled(views[rid]):
                 continue
-            if request_keys is not None and "request_key" in rec and rec["request_key"] != request_keys.get(rid):
+            if request_keys is not None and rec.get("request_key") != request_keys.get(rid):
                 continue
             sample_id = rec.get("sample_id")
             if sample_id and sample_id in seen_samples[rid]:
+                previous = seen_samples[rid][sample_id]
+                if any(previous.get(k) != rec.get(k) for k in
+                       ("verdict", "model", "effort", "requirement_key", "request_key")):
+                    raise ValueError(f"{rid}: conflicting duplicate sample {sample_id}")
                 continue
             if sample_id:
-                seen_samples[rid].add(sample_id)
+                seen_samples[rid][sample_id] = rec
             got[rid].append(rec)
     return got
 
@@ -948,6 +1007,15 @@ def majority(runs):
         top, n = causes.most_common(1)[0]
         out["view"] = top if n * 2 > len(said) else "mixed"
         out["better_views"] = list(dict.fromkeys(b for s in reversed(said) for b in views_of(s)))[:6]
+    identities = {(r.get("requirement_key"), r.get("request_key"), r.get("page_hash"), r.get("model")) for r in runs}
+    if (len(identities) == 1 and all(r.get("requirement_key") and r.get("request_key") and r.get("sample_id")
+                                   and r["verdict"].get("coverage") in E.COVERAGE for r in runs)):
+        requirement, request, page, model = identities.pop()
+        out["evaluation"] = {
+            "version": E.EVALUATION_VERSION, "requirement_key": requirement, "request_key": request,
+            "page_hash": page, "model": model,
+            "samples": [{"id": r["sample_id"], "verdict": r["verdict"]} for r in runs],
+        }
     return out
 
 
@@ -1036,6 +1104,7 @@ def cmd_judge(args):
             }
             if context:
                 entry["request_key"] = context["key"]
+                entry["requirement_key"] = context["request"]["requirement_key"]
             if source_page_hash:
                 entry["source_page_hash"] = source_page_hash
             if execution:
@@ -1043,6 +1112,7 @@ def cmd_judge(args):
             if context and not cache_hit:
                 save_capture(log_dir, args.seat, context["key"], context["request"], {
                     "sample_id": sample_id, "row": rid, "page_hash": views["page_hash"], "model": args.model,
+                    "requirement_key": context["request"]["requirement_key"],
                     "effort": args.effort, "verdict": verdict, "retries": tries, "aic": round(aic, 3),
                     "seconds": round(seconds, 1),
                     "execution": execution,
@@ -1064,11 +1134,9 @@ def cmd_judge(args):
         failed = asyncio.run(judge_rows(jobs, views["rows"], args.model, args.effort, args.workers, args.retries,
                                         requests, record))
     done = read_log(log, views["page_hash"], views["rows"], request_keys)
-    verdict_dir.mkdir(parents=True, exist_ok=True)
-    verdicts = {k: majority(runs) for k, runs in sorted(done.items())}
-    seat = {"seat": args.seat, "model": args.model, "effort": args.effort, "page_hash": views["page_hash"],
-            "verdicts": verdicts}
-    write_atomic(verdict_dir / f"{args.seat}.json", (json.dumps(seat, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+    seat = refresh_seat(args.seat, args.model, args.effort, doc, views, log_dir, verdict_dir, requests,
+                        [{"row": rid, "code": E.ERROR, "detail": why} for rid, why in failed])
+    verdicts = seat["verdicts"]
     runs = [r for rs in done.values() for r in rs]
     print(f"{args.seat}: {len(verdicts)} rows {dict(collections.Counter(v['verdict'] for v in verdicts.values()))}; "
           f"{sum(len(set(v['runs'])) > 1 for v in verdicts.values())} unstable; {len(runs)} runs, "
@@ -1125,13 +1193,39 @@ def load_seats(names):
     return seats
 
 
+def refresh_seat(name, model, effort, doc, views, log_dir, verdict_dir, requests=None, errors=None):
+    """Rebuild from exact captured calls, retaining older summaries as explicitly historical or stale evidence."""
+    if requests is None:
+        pixels = {}
+        requests = {r["id"]: judge_request(r, usable(views["rows"][r["id"]]), model, effort, pixels)
+                    for r in doc["rows"] if usable(views["rows"].get(r["id"], []))}
+    done = read_log(log_dir / f"{name}.jsonl", views["page_hash"], views["rows"],
+                    {rid: context["key"] for rid, context in requests.items()})
+    path = verdict_dir / f"{name}.json"
+    previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    verdicts = dict(previous.get("verdicts", {}))
+    for rid, verdict in verdicts.items():
+        verdict.setdefault("source_page_hash", previous.get("page_hash"))
+        verdict.setdefault("source_model", previous.get("model"))
+        evaluation = verdict.get("evaluation")
+        if evaluation:
+            evaluation["stale"] = (
+                evaluation["request_key"] != requests.get(rid, {}).get("key")
+                or evaluation["page_hash"] != views["page_hash"])
+    verdicts.update({rid: majority(runs) for rid, runs in done.items()})
+    seat = {"seat": name, "model": model, "effort": effort, "page_hash": views["page_hash"],
+            "verdicts": verdicts, "errors": previous.get("errors", []) if errors is None else errors}
+    verdict_dir.mkdir(parents=True, exist_ok=True)
+    write_atomic(path, (json.dumps(seat, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+    return seat
+
+
 def cmd_assemble(args):
     doc = canon.load(canon.CANON)
     views = json.loads(VIEWS.read_text(encoding="utf-8"))
-    seats = load_seats(args.seats)
-    for s in seats:
-        if s["page_hash"] != views["page_hash"]:
-            raise SystemExit(f"seat {s['seat']} judged page {s['page_hash']}, the shots are of {views['page_hash']}")
+    seats = [refresh_seat(s["seat"], s["model"], s.get("effort", EFFORT), doc, views, JUDGE_LOG, VERDICT_DIR)
+             for s in load_seats(args.seats)]
+    current_page = page_tag()
     rows = {}
     for row in doc["rows"]:
         mine = {s["seat"]: s["verdicts"][row["id"]] for s in seats if row["id"] in s["verdicts"]}
@@ -1149,11 +1243,16 @@ def cmd_assemble(args):
             rows[row["id"]]["fix"] = fix(mine.values())
         r = rows[row["id"]]
         if r["agreement"] == "cannot-tell" and (r.get("fix") == "structural" or UNDERWATER.search(row["assertion"])):
-            r["agreement"] = "measured-only"        # no still can settle it: the register's measurement is the evidence
+            r["agreement"] = "measured-only"        # legacy diagnostic; not proof of a measurement
         told = [v["verdict"] for v in mine.values() if v["verdict"] != "cannot-tell"]
         r["seats_told"] = len(told)
         r["trustworthy"] = bool(mine) and len(told) == len(mine) and len(set(told)) == 1 and not r["unstable"]
-    out = {"version": 3, "page_hash": views["page_hash"], "register_page_tag": doc["page_tag"],
+        r["assessment"] = E.assess_images(row, mine, current_page)
+        r["errors"] = [dict(error, seat=s["seat"]) for s in seats for error in s.get("errors", [])
+                       if error["row"] == row["id"]]
+        if r["errors"] and r["assessment"]["outcome"] == E.UNRESOLVED:
+            r["assessment"]["reason"] = E.ERROR
+    out = {"version": E.VERSION, "page_hash": views["page_hash"], "register_page_tag": doc["page_tag"],
            "generated": datetime.date.today().isoformat(),
            "seats": [{"seat": s["seat"], "model": s["model"]} for s in seats], "rows": rows}
     rep = canon.Report()
@@ -1163,6 +1262,7 @@ def cmd_assemble(args):
         raise SystemExit("\n".join(rep.fails[:20]))
     write_atomic(args.out, (json.dumps(out, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
     print(f"wrote {args.out}: " + str(dict(collections.Counter(r["agreement"] for r in rows.values()))))
+    print("current evidence: " + str(dict(collections.Counter(r["assessment"]["outcome"] for r in rows.values()))))
     print("what would settle the rest: " + str(dict(collections.Counter(
         (r["agreement"], r.get("fix")) for r in rows.values() if "fix" in r))))
     return 0
@@ -1216,13 +1316,13 @@ def main(argv):
     s.add_argument("--unsettled", action="store_true", help="the rows where the council and the register conflict")
     s.add_argument("--agreement", type=lambda v: [x for x in v.split(",") if x],
                    help="the scorecard's rows of these agreements, e.g. cannot-tell,unseen")
-    s = sub.add_parser("assemble")
+    s = sub.add_parser("assemble", aliases=["refresh"], help="refresh stored evidence without model calls")
     s.add_argument("seats", nargs="+")
     s.add_argument("--out", type=Path, default=SCORECARD)
     s = sub.add_parser("compare")
     s.add_argument("seats", nargs="+")
     ns = p.parse_args(argv)
-    return {"shoot": cmd_shoot, "judge": cmd_judge, "assemble": cmd_assemble,
+    return {"shoot": cmd_shoot, "judge": cmd_judge, "assemble": cmd_assemble, "refresh": cmd_assemble,
             "compare": cmd_compare}[ns.cmd](ns)
 
 

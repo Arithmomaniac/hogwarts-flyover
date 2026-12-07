@@ -293,7 +293,8 @@ def cmd_adopt(args):
         obj = inventory[anchor]
         row["check"] = [c for c in row["check"] if not V.is_adopted(c)]   # an arm's stills replace any adopted before
         row["check"].extend(V.to_still(anchor, (obj.at[0], obj.at[2]), lake, r["eye"], r["at"], r["hour"], r["look_for"],
-                                       r["role"]) | {"by": by} for r in records)
+                                       r["role"]) | {"by": by, "brief": bool(r.get("brief")),
+                                                     "labelled": bool(r.get("labels"))} for r in records)
         views["rows"][row["id"]] = arm_views["rows"][row["id"]]
         adopted.append(row["id"])
     canon.dump(canon.CANON, doc)

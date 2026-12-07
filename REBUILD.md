@@ -395,6 +395,20 @@ Like the manifest checker, they read the pages through `tools.whcache`, so they 
 
 #### The visual check and the scorecard
 
+**Evidence contract.** The assertion and accepted reading are the requirement. The register's `holds`, audit notes and earlier reviewer conclusions are historical evidence, not an automatic measurement or an accuracy oracle. `tools.canon check` validates the register and its source locators; it does not execute its measurement descriptions.
+
+Scorecard version 4 distinguishes **supported pass**, **supported failure** and **unresolved**, with the evidence route and a reason. The image route requires current evidence from both Opus and Astra: at least three independent samples per model, agreeing on the outcome, with sufficient coverage and cited observations. A pass needs every required part covered; a failure needs a decisive contradiction or an adequately observed omission. Missing endpoints, the wrong viewpoint, inferred interiors and uncalibrated numerical claims remain unresolved. Agreement and repeatability are diagnostics, not proof by themselves.
+
+Each current image evaluation identifies the requirement and accepted reading, page, exact request and independent sample IDs. The request fingerprint covers the complete prompt, output schema, models and decoded image pixels. Changing a requirement, interpretation, brief or image invalidates the corresponding evaluation. A replay is not a new independent sample. Legacy verdicts remain inspectable but are not promoted to coverage-qualified results without that evidence.
+
+`python -X utf8 -m tools.canon_views refresh opus astra` reconstructs seat summaries and the scorecard from stored calls without starting a runtime or making model calls; `assemble` is an alias. `judge --runs N` is the explicit paid top-up operation: use `--only ROW,...` for a bounded selection. Missing or stale evidence, incomplete coverage, disagreement and execution errors are distinct from a scene failure. Keywords and a model suggesting that no camera would help do not establish a measurement; fallback checks need identified current inputs, a reproducible procedure, units and an acceptance condition.
+
+The public table shows the current evidence result and the two image reviewers, not a comparison against historical `holds`. Row details retain the historical conclusion, actual run counts, observations, missing requirements and cameras. Agreement and repeatability can be filtered separately; neither makes an earlier-protocol judgment current.
+
+Ordinary shoots preserve the entire adopted view set instead of truncating it to four frames. New adopted stills retain the judging brief and label policy, and store the eye's offsets from the anchor and lake datum to avoid rounding a spherical camera back to a different position. Older `*-brief` adoption markers retain their brief on re-shoot. Screenshots are checked for a live renderer before being atomically published; a crashed capture does not replace a good stored frame.
+
+The following describes the camera machinery and **historical version-3 experiments**. Its `council`, `agreement`, `measured-only` and `trustworthy` fields retain their original meanings for compatibility. In particular, `measured-only` did not verify that a measurement existed, and `trustworthy` meant stable image consensus rather than canonical compliance.
+
 Every row also has camera stills: `still` checks giving an anchor, a target offset from it with its height above the lake, and the camera's bearing, elevation, distance and hour. A row keeps its own live stills. `tools.canon_views shoot` adds the rest, marked `by: "auto-framed (tools.canon_views)"`:
 
 - a view along the row's first sightline (`los`) between two inventory objects;
@@ -408,7 +422,7 @@ The judges are not deterministic. Two full runs of the same seats on the same st
 
 A judge that cannot settle a row also says why: `another-view` when a still from another camera or hour could settle it, with one to three cameras that together would settle it (where to stand, what to aim at and when), or `no-view` when no still could (an interior, an event, a distance too long for any frame). For a `cannot-tell`, `unseen` or `split` row the scorecard then gives `fix`: `camera` when any seat says another view could, `structural` when every seat says none could.
 
-**The council.** The seats are Claude Opus 5.5 and GPT-6.2 Astra, the two models that set the register, each at high reasoning effort. A pilot on 40 stratified rows, weighted towards misses, first compared five models. Those judges were subagents given packets of rows, before `judge` existed; the costs are the session's usage ledger:
+**The historical image council.** The seats are Claude Opus 5.5 and GPT-6.2 Astra, each at high reasoning effort. These models were also used in the earlier mixed-evidence audits, whose reconciled conclusions are not two additional independent image votes. A pilot on 40 stratified rows, weighted towards misses, first compared five models. Those judges were subagents given packets of rows, before `judge` existed; the costs are the session's usage ledger:
 
 | Model | AI credits | Cannot-tell (of 37) | Same verdict as the register, of those told | Register's misses found |
 |---|---|---|---|---|

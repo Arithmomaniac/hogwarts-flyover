@@ -8,6 +8,7 @@ on:
       - canon.json
       - canon_scorecard.json
       - tools/scorecard.py
+      - tools/canon_evidence.py
       - .github/workflows/pages.yml
   workflow_dispatch:
 
