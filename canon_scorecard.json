@@ -2,7 +2,7 @@
  "version": 4,
  "page_hash": "9fd37e79a05b",
  "register_page_tag": "720edefc4121",
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "seats": [
   {
    "seat": "opus",
@@ -4814,6 +4814,11 @@
       "omits",
       "cannot-tell"
      ],
+     "files": [
+      "cam-36de12760342.png",
+      "cam-6defcfe598f9.png",
+      "cam-7780966fb3b4.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "c0c26052c6b0f70d5295a1b75c1d1a6ee92343c0aa75f513125af8fe92c08c67",
@@ -4972,6 +4977,11 @@
       "cannot-tell",
       "cannot-tell",
       "omits"
+     ],
+     "files": [
+      "cam-36de12760342.png",
+      "cam-6defcfe598f9.png",
+      "cam-7780966fb3b4.png"
      ],
      "evaluation": {
       "version": 1,
@@ -5663,6 +5673,11 @@
       "holds",
       "holds"
      ],
+     "files": [
+      "cam-0b06a4d1dfdc.png",
+      "cam-1f8b9ecc08d1.png",
+      "cam-5109d5b7f2b7.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "1ac83856b862139ded25a300da6f79fb89c4861fc6a6004d0315c2e5d53b1094",
@@ -5796,6 +5811,11 @@
       "holds",
       "holds",
       "holds"
+     ],
+     "files": [
+      "cam-0b06a4d1dfdc.png",
+      "cam-1f8b9ecc08d1.png",
+      "cam-5109d5b7f2b7.png"
      ],
      "evaluation": {
       "version": 1,
@@ -6315,6 +6335,10 @@
       "holds",
       "holds"
      ],
+     "files": [
+      "cam-cc279caa50c0.png",
+      "cam-d73c6e1c9a4b.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "587aa899037a5639510c4d0c1712657eaef889a96f6297dc4622b06756b34aa9",
@@ -6454,6 +6478,10 @@
       "holds",
       "holds"
      ],
+     "files": [
+      "cam-cc279caa50c0.png",
+      "cam-d73c6e1c9a4b.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "587aa899037a5639510c4d0c1712657eaef889a96f6297dc4622b06756b34aa9",
@@ -6559,7 +6587,7 @@
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "3f13e669a4e391b76ec13c7dbc99bc8467d6062fcc1a75d2e8289e4662c60b0b",
      "tools/canon_measurements.py": "2f0fd2d480ff9d1892400bd02d85853ae2a5b548b91e9640b2597c2700219da2",
-     "tools/canon_evidence.py": "26ed65a0c7f2490604c6e2b95111ef8ca84ebe310089c25449905ba1968c4f0b",
+     "tools/canon_evidence.py": "9dfb22be001fcbd48c16c8ebff8115c09a7f531887cceadd2ae2700edf0fa1e9",
      "requirements.lock.txt": "ffe1aabc56f05c9c454440280dfffd97bb7b68f4660fa659a7729292d279e1db",
      "src/assemble.py": "e449d835b9372be2eea65c525c1c915866c831691dd978d213b2b68cb21677e0",
      "src/assets_testing.py": "c91bd1a6150cfa5da2e16e54a577559194002330d577279de51b64060f48bd37",
@@ -6618,7 +6646,7 @@
      "eaves_above_floor": 3.0479566033417314
     },
     "units": "m",
-    "executed": "2026-12-07T17:47:49.823459+00:00",
+    "executed": "2026-12-08T14:43:43.201792+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -7537,6 +7565,10 @@
       "cannot-tell",
       "cannot-tell"
      ],
+     "files": [
+      "cam-7fed72e03c08.png",
+      "cam-893969379901.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "c50c5db2e1744ea7a36b7c8640787cc1518bd29d44a44284e823612c6c1963be",
@@ -7706,6 +7738,10 @@
       "cannot-tell",
       "cannot-tell",
       "cannot-tell"
+     ],
+     "files": [
+      "cam-7fed72e03c08.png",
+      "cam-893969379901.png"
      ],
      "evaluation": {
       "version": 1,
@@ -8777,6 +8813,10 @@
       "holds",
       "holds"
      ],
+     "files": [
+      "cam-4605795ed5c4.png",
+      "cam-9f47936e577a.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "1ab3ce7b5bb29603471e5a150c0851b3056d9eeb1833f5774c8c05819b26c9e4",
@@ -8899,6 +8939,10 @@
       "holds",
       "holds",
       "holds"
+     ],
+     "files": [
+      "cam-4605795ed5c4.png",
+      "cam-9f47936e577a.png"
      ],
      "evaluation": {
       "version": 1,
@@ -9190,6 +9234,10 @@
       "holds",
       "holds"
      ],
+     "files": [
+      "cam-b86496aba49e.png",
+      "cam-d498200e253c.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "f50c60da4c3e1b1c954073fa863b48fd8139e9cbf32c4773308720c6aa410978",
@@ -9300,6 +9348,10 @@
       "holds",
       "holds",
       "holds"
+     ],
+     "files": [
+      "cam-b86496aba49e.png",
+      "cam-d498200e253c.png"
      ],
      "evaluation": {
       "version": 1,
@@ -11047,6 +11099,11 @@
       "cannot-tell",
       "cannot-tell"
      ],
+     "files": [
+      "cam-46790e3803d3.png",
+      "cam-9f11ec7a0c0c.png",
+      "cam-e2e5ca00ae93.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "354f0e0bc27a196e4fe778c014856c57ce00c3393c8e6bf684213a982426c9ae",
@@ -11220,6 +11277,11 @@
       "cannot-tell",
       "cannot-tell",
       "cannot-tell"
+     ],
+     "files": [
+      "cam-46790e3803d3.png",
+      "cam-9f11ec7a0c0c.png",
+      "cam-e2e5ca00ae93.png"
      ],
      "evaluation": {
       "version": 1,
@@ -12976,6 +13038,10 @@
       "holds",
       "cannot-tell"
      ],
+     "files": [
+      "cam-5c155ee7a8e2.png",
+      "cam-6fb79dab60d2.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "cefc8115347f5ce01eb847b0e9d122369a21f2045ba2d0ba3ba62a4b4b342c77",
@@ -13129,6 +13195,10 @@
       "cannot-tell",
       "cannot-tell",
       "cannot-tell"
+     ],
+     "files": [
+      "cam-5c155ee7a8e2.png",
+      "cam-6fb79dab60d2.png"
      ],
      "evaluation": {
       "version": 1,
@@ -15241,6 +15311,10 @@
       "cannot-tell",
       "cannot-tell"
      ],
+     "files": [
+      "cam-5315e752548e.png",
+      "cam-f59c28d859d5.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "970c5579004fd5e89a19a307dd27e2120846649b2aaa1cf519620c604aab2f5a",
@@ -15402,6 +15476,10 @@
       "cannot-tell",
       "cannot-tell",
       "cannot-tell"
+     ],
+     "files": [
+      "cam-5315e752548e.png",
+      "cam-f59c28d859d5.png"
      ],
      "evaluation": {
       "version": 1,
@@ -16311,6 +16389,11 @@
       "holds",
       "holds"
      ],
+     "files": [
+      "cam-4638c809eefa.png",
+      "cam-4a0b07e2da1b.png",
+      "cam-9f61265a10b3.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "345f425a3dde7ba734df8e9387dedd789ad9041132292dff61da64a39f7a3dc1",
@@ -16451,6 +16534,11 @@
       "cannot-tell",
       "cannot-tell",
       "cannot-tell"
+     ],
+     "files": [
+      "cam-4638c809eefa.png",
+      "cam-4a0b07e2da1b.png",
+      "cam-9f61265a10b3.png"
      ],
      "evaluation": {
       "version": 1,
@@ -16713,6 +16801,12 @@
       "cannot-tell",
       "cannot-tell"
      ],
+     "files": [
+      "cam-783f90f5e5a8.png",
+      "cam-aebe92c77272.png",
+      "cam-cc279caa50c0.png",
+      "cam-d73c6e1c9a4b.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "77795be3cf167d99a0cb9e38a7b7894e58793a7f8db1f578e003e3f73e7f2eec",
@@ -16869,6 +16963,12 @@
       "cannot-tell",
       "cannot-tell",
       "cannot-tell"
+     ],
+     "files": [
+      "cam-783f90f5e5a8.png",
+      "cam-aebe92c77272.png",
+      "cam-cc279caa50c0.png",
+      "cam-d73c6e1c9a4b.png"
      ],
      "evaluation": {
       "version": 1,
@@ -17829,6 +17929,13 @@
       "cannot-tell",
       "cannot-tell"
      ],
+     "files": [
+      "cam-1096b6d02018.png",
+      "cam-8278cf95948b.png",
+      "cam-d0018d8af8b5.png",
+      "cam-db13f6b769f0.png",
+      "cam-ea8e226d7271.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "e350fc15d213ac2d823bfa9c39f2d14955f0bc2ee3f954c33aadfbfa4b3b5835",
@@ -17998,6 +18105,13 @@
       "cannot-tell",
       "cannot-tell"
      ],
+     "files": [
+      "cam-1096b6d02018.png",
+      "cam-8278cf95948b.png",
+      "cam-d0018d8af8b5.png",
+      "cam-db13f6b769f0.png",
+      "cam-ea8e226d7271.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "e350fc15d213ac2d823bfa9c39f2d14955f0bc2ee3f954c33aadfbfa4b3b5835",
@@ -18131,7 +18245,7 @@
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "3f13e669a4e391b76ec13c7dbc99bc8467d6062fcc1a75d2e8289e4662c60b0b",
      "tools/canon_measurements.py": "2f0fd2d480ff9d1892400bd02d85853ae2a5b548b91e9640b2597c2700219da2",
-     "tools/canon_evidence.py": "26ed65a0c7f2490604c6e2b95111ef8ca84ebe310089c25449905ba1968c4f0b",
+     "tools/canon_evidence.py": "9dfb22be001fcbd48c16c8ebff8115c09a7f531887cceadd2ae2700edf0fa1e9",
      "requirements.lock.txt": "ffe1aabc56f05c9c454440280dfffd97bb7b68f4660fa659a7729292d279e1db",
      "src/assemble.py": "e449d835b9372be2eea65c525c1c915866c831691dd978d213b2b68cb21677e0",
      "src/assets_testing.py": "c91bd1a6150cfa5da2e16e54a577559194002330d577279de51b64060f48bd37",
@@ -18192,7 +18306,7 @@
      "maximum_water_depth": 0.0
     },
     "units": "m",
-    "executed": "2026-12-07T17:47:50.041205+00:00",
+    "executed": "2026-12-08T14:43:43.277530+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -23114,6 +23228,10 @@
       "holds",
       "holds"
      ],
+     "files": [
+      "cam-39070d83e7f2.png",
+      "cam-789fbdeb8fc0.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "0272d52115ea9b2b0a1ec82060bf05b52ac6b7c9de307bb2386c1c356c658e65",
@@ -23244,6 +23362,10 @@
       "holds",
       "holds",
       "holds"
+     ],
+     "files": [
+      "cam-39070d83e7f2.png",
+      "cam-789fbdeb8fc0.png"
      ],
      "evaluation": {
       "version": 1,
@@ -29828,6 +29950,10 @@
       "omits",
       "omits"
      ],
+     "files": [
+      "cam-7fed72e03c08.png",
+      "cam-893969379901.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "567f89bf804e1045ea472cd64602e26bf1b8f0132b6698198eb57308895b741b",
@@ -29966,6 +30092,10 @@
       "omits",
       "omits",
       "omits"
+     ],
+     "files": [
+      "cam-7fed72e03c08.png",
+      "cam-893969379901.png"
      ],
      "evaluation": {
       "version": 1,
@@ -33836,6 +33966,10 @@
       "holds",
       "holds"
      ],
+     "files": [
+      "cam-7fed72e03c08.png",
+      "cam-893969379901.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "4b06b3bc1c747551808e588ec9520f8ea929fd667c61e01bb9be578368f019b4",
@@ -33970,6 +34104,10 @@
       "holds",
       "holds",
       "holds"
+     ],
+     "files": [
+      "cam-7fed72e03c08.png",
+      "cam-893969379901.png"
      ],
      "evaluation": {
       "version": 1,
@@ -47214,6 +47352,11 @@
       "cannot-tell",
       "cannot-tell"
      ],
+     "files": [
+      "cam-2611260e2811.png",
+      "cam-c674baf1022a.png",
+      "cam-e1ea71bd31d0.png"
+     ],
      "evaluation": {
       "version": 1,
       "requirement_key": "41a83abf27e37a06799f083fc48a7a2be0ac0b4054ada476030b40ecb69c2eda",
@@ -47371,6 +47514,11 @@
       "cannot-tell",
       "cannot-tell",
       "cannot-tell"
+     ],
+     "files": [
+      "cam-2611260e2811.png",
+      "cam-c674baf1022a.png",
+      "cam-e1ea71bd31d0.png"
      ],
      "evaluation": {
       "version": 1,

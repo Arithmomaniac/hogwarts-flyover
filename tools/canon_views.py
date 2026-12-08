@@ -825,8 +825,8 @@ def usable(images):
     return [im for im in images if not im.get("blank") and not im.get("blocked")]
 
 
-NO_STILL = {"verdict": "cannot-tell", "confidence": 1.0, "images": [],
-            "reason": "No usable still: every frame of this row is blank or blocked by something close to the camera."}
+NO_STILL = {"code": E.NO_USABLE_STILLS, "verdict": "cannot-tell", "confidence": 1.0, "images": [],
+            "reason": E.NO_USABLE_STILLS_REASON}
 
 
 def judge_client():
@@ -842,7 +842,7 @@ def judge_client():
         github={"use_logged_in_user": True})
 
 
-async def judge_rows(jobs, views, model, effort, workers, retries, requests, record):
+async def judge_rows(jobs, views, page_hash, model, effort, workers, retries, requests, record):
     """Judge each job (row, times) in sessions of its own, `times` over; record(row id, verdict, retries, AI credits,
     seconds) as each settles. The rows that could not be judged, with why."""
     import base64
@@ -859,7 +859,7 @@ async def judge_rows(jobs, views, model, effort, workers, retries, requests, rec
         async def one(row):
             images = usable(views[row["id"]])
             if not images:
-                record(row["id"], dict(NO_STILL), 0, 0.0, 0.0)
+                record(row["id"], dict(NO_STILL, source_page_hash=page_hash), 0, 0.0, 0.0)
                 return
             request = requests[row["id"]]
             try:
@@ -922,6 +922,8 @@ def read_log(path, page_hash, views, request_keys=None):
                 continue
             if request_keys is not None and rec.get("request_key") != request_keys.get(rid):
                 continue
+            if not rec.get("files") and E.is_no_usable_stills(rec.get("verdict", {})):
+                rec = dict(rec, verdict=dict(rec["verdict"], code=E.NO_USABLE_STILLS))
             sample_id = rec.get("sample_id")
             if sample_id and sample_id in seen_samples[rid]:
                 previous = seen_samples[rid][sample_id]
@@ -1005,6 +1007,8 @@ def majority(runs):
         chosen_run = {"verdict": "cannot-tell", "confidence": 0.0, "images": [],
                       "reason": "Its runs disagree with no majority: " + ", ".join(verdicts) + "."}
     out = dict(chosen_run, runs=verdicts)
+    if any("files" in run for run in runs):
+        out["files"] = sorted({file for run in runs for file in run.get("files", [])})
     said = [r["verdict"] for r in runs if r["verdict"].get("view")]
     if said:
         causes = collections.Counter(s["view"] for s in said)
@@ -1135,7 +1139,8 @@ def cmd_judge(args):
                 if len(done.get(r["id"], [])) < args.runs]
         print(f"{args.seat} ({args.model}, {args.effort}): {sum(n for _, n in jobs)} runs on {len(jobs)} rows to judge, "
               f"{len(rows) - len(jobs)} rows already have {args.runs}", flush=True)
-        failed = asyncio.run(judge_rows(jobs, views["rows"], args.model, args.effort, args.workers, args.retries,
+        failed = asyncio.run(judge_rows(jobs, views["rows"], views["page_hash"], args.model, args.effort,
+                                        args.workers, args.retries,
                                         requests, record))
     done = read_log(log, views["page_hash"], views["rows"], request_keys)
     seat = refresh_seat(args.seat, args.model, args.effort, doc, views, log_dir, verdict_dir, requests,
@@ -1266,7 +1271,9 @@ def cmd_assemble(args):
         r["assessment"] = E.assess(row, mine, current_page, r.get("measurement"), inputs, r.get("image_review"))
         r["errors"] = [dict(error, seat=s["seat"]) for s in seats for error in s.get("errors", [])
                        if error["row"] == row["id"]]
-        if r["errors"] and r["assessment"]["outcome"] == E.UNRESOLVED:
+        seat_models = {seat["seat"]: seat["model"] for seat in seats}
+        if (E.has_required_model_error(r["errors"], seat_models)
+                and r["assessment"]["outcome"] == E.UNRESOLVED):
             r["assessment"]["reason"] = E.ERROR
     out = {"version": E.VERSION, "page_hash": views["page_hash"], "register_page_tag": doc["page_tag"],
            "generated": datetime.date.today().isoformat(),

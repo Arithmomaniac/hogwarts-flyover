@@ -16,6 +16,8 @@ COVERAGE = (SUFFICIENT, "partial", "none")
 MISSING = "missing-evidence"
 LEGACY = "legacy-evidence"
 STALE = "stale-evidence"
+NO_USABLE_STILLS = "no-usable-stills"
+NO_USABLE_STILLS_REASON = "No usable still: every frame of this row is blank or blocked by something close to the camera."
 TOO_FEW = "too-few-samples"
 INCOMPLETE = "incomplete-coverage"
 UNSTABLE = "unstable"
@@ -55,6 +57,7 @@ REASONS = {
     MISSING: "No current evidence for a required reviewer.",
     LEGACY: "Earlier judgments did not assess evidence coverage under this protocol.",
     STALE: "The evidence belongs to a different requirement, request or scene version.",
+    NO_USABLE_STILLS: "No usable stills were available, so no model review was run.",
     TOO_FEW: "Fewer than three independent current samples from a reviewer.",
     INCOMPLETE: "The available observations do not cover the requirement or a decisive contradiction.",
     UNSTABLE: "A reviewer's repeated current judgments differ.",
@@ -79,6 +82,29 @@ def requirement_key(row):
     return digest(requirement)
 
 
+def is_no_usable_stills(verdict):
+    if verdict.get("evaluation") or verdict.get("files"):
+        return False
+    return verdict.get("code") == NO_USABLE_STILLS or (
+        verdict.get("verdict") == "cannot-tell"
+        and verdict.get("confidence") == 1.0
+        and verdict.get("images") == []
+        and verdict.get("reason") == NO_USABLE_STILLS_REASON
+    )
+
+
+def is_required_seat(seat, model):
+    return seat in MODELS and MODELS[seat] == model
+
+
+def has_required_model_error(errors, seat_models):
+    return any(
+        error.get("seat") is None
+        or is_required_seat(error["seat"], seat_models.get(error["seat"]))
+        for error in errors
+    )
+
+
 def validate_version(card):
     if card and card.get("version") not in (None, 1, 2, 3, VERSION):
         raise ValueError(f"unsupported scorecard version: {card.get('version')!r}")
@@ -89,6 +115,10 @@ def seat_state(row, verdict, page_hash, model):
         return {"reason": MISSING}
     evaluation = verdict.get("evaluation")
     if not evaluation:
+        if verdict.get("source_page_hash") and verdict["source_page_hash"] != page_hash:
+            return {"reason": STALE}
+        if is_no_usable_stills(verdict):
+            return {"reason": NO_USABLE_STILLS}
         return {"reason": LEGACY}
     if evaluation.get("version") != EVALUATION_VERSION:
         raise ValueError(f"{row['id']}: unsupported image evaluation version")
