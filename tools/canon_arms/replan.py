@@ -14,9 +14,9 @@ async def stills(ctx, row):
     planned = await suggested.planned(ctx, row)
     if not planned:
         return suggested.control(ctx, row)
-    size = (ctx.obj.size or 0.0) if ctx.obj else 0.0
     placed = []
     for s in planned:
-        eye, _ = await ctx.place(s["eye"], s["at"], s["hour"], need_target=True, size=size)
+        s = dict(s)
+        eye, _ = await ctx.place(s["eye"], s["at"], s["hour"], need_target=True, size=s.pop("size"))
         placed.append(dict(s, eye=eye))
     return placed

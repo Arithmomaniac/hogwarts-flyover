@@ -145,9 +145,7 @@ async def plan_rows(rows, inventory, control, plan, save, feedback=False):
         async def one(row):
             texts = suggestions(row["id"])
             ids = candidates(row, inventory, V.anchor_of(row, inventory))
-            if not texts or not ids:
-                plan["rows"][row["id"]], plan["credits"][row["id"]] = [], 0.0
-                save()
+            if not texts or not ids:            # not saved: a later run plans it once the judges suggest views
                 return
             nano = []
 
@@ -174,6 +172,9 @@ async def plan_rows(rows, inventory, control, plan, save, feedback=False):
                         raise ValueError(f"refused cameras: {bad}")
                 except Exception as e:
                     failed.append((row["id"], f"{type(e).__name__}: {e}"))
+                    plan.setdefault("failed_credits", {})[row["id"]] = round(
+                        plan.get("failed_credits", {}).get(row["id"], 0.0) + sum(nano) / 1e9, 3)
+                    save()
                     return
                 finally:
                     await session.disconnect()
@@ -199,13 +200,13 @@ def main(argv):
     plan = {"rows": {}, "credits": {}}
     if PLAN.exists() and not a.fresh:
         plan = json.loads(PLAN.read_text(encoding="utf-8"))
-    rows = [r for r in canon.load(canon.CANON)["rows"] if r["id"] in ids and r["id"] not in plan["rows"]]
+    rows = [r for r in canon.load(canon.CANON)["rows"] if r["id"] in ids and not plan["rows"].get(r["id"])]
     inventory = {o["id"]: SimpleNamespace(**o) for o in json.loads(INVENTORY.read_text(encoding="utf-8"))}
     control = json.loads(V.VIEWS.read_text(encoding="utf-8"))["rows"]
     PLAN.parent.mkdir(parents=True, exist_ok=True)
 
     def save():
-        plan["total_credits"] = round(sum(plan["credits"].values()), 3)
+        plan["total_credits"] = round(sum(plan["credits"].values()) + sum(plan.get("failed_credits", {}).values()), 3)
         write_atomic(PLAN, json.dumps(plan, indent=1).encode("utf-8"))
     failed = asyncio.run(plan_rows(rows, inventory, control, plan, save, a.feedback))
     save()

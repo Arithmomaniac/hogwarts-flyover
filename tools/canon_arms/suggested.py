@@ -42,7 +42,8 @@ async def planned(ctx, row):
             continue
         hour = c["hour"]
         eye, _ = await ctx.place((x, max(y, surface + V.EYE_M), z), at, hour)
-        out.append({"eye": eye, "at": at, "hour": hour, "role": "suggested-" + c["role"].removeprefix("suggested-")})
+        out.append({"eye": eye, "at": at, "hour": hour, "role": "suggested-" + c["role"].removeprefix("suggested-"),
+                    "size": ctx.inventory[c["target"]].size or 0.0})
     return out
 
 

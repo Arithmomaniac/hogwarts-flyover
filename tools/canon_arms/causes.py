@@ -65,10 +65,16 @@ async def main(argv):
         prompt = PROMPT + "\n".join(lines)
         for _ in range(3):
             got = await session.send_and_wait_typed(prompt, Causes, timeout=900)
-            if len([c for c in got.causes if c.name.strip() and c.rows]) >= 3:
+            assigned = [r for c in got.causes for r in c.rows]
+            if (0 < len(got.causes) <= 8 and all(c.name.strip() and c.rows for c in got.causes)
+                    and sorted(assigned) == sorted(rows)):
                 break
-            prompt = ("That answer was empty. Sort the rows listed above into 3 to 8 named causes, each with its rows, "
-                      "every row in one cause.")
+            prompt = ("That answer did not sort every listed row exactly once. Sort the rows listed above into at most 8 "
+                      "named causes, each with its rows, every row in exactly one cause, using only the listed ids.")
+        else:
+            await session.disconnect()
+            print("no usable sorting after three tries; nothing written", file=sys.stderr)
+            return 1
         await session.disconnect()
     known = set(rows)
     causes = [dict(c.model_dump(), rows=[r for r in c.rows if r in known]) for c in got.causes]

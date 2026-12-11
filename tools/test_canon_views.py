@@ -1127,7 +1127,7 @@ class CameraStrategyTests(unittest.IsolatedAsyncioTestCase):
         async def place(eye, _target, _hour, **_kwargs):
             return eye, 0.0
 
-        ctx = SimpleNamespace(arm="replan", obj=None, lake=lake, inventory={"target": object()},
+        ctx = SimpleNamespace(arm="replan", obj=None, lake=lake, inventory={"target": SimpleNamespace(size=8.0)},
                               control={"row": control}, point=point, water=water,
                               place=mock.AsyncMock(side_effect=place))
         return ctx, cam, wet, dry
@@ -1141,6 +1141,7 @@ class CameraStrategyTests(unittest.IsolatedAsyncioTestCase):
             result = await suggested.stills(ctx, {"id": "row"})
         self.assertEqual([s["role"] for s in result], ["suggested-" + dry["role"]])
         self.assertAlmostEqual(result[0]["eye"][1], ctx.lake + cam["h"])
+        self.assertEqual(result[0]["size"], ctx.inventory["target"].size)
         with mock.patch.object(suggested, "_plan", {"row": [wet]}):
             self.assertEqual(await suggested.stills(ctx, {"id": "row"}), control)
         self.assertEqual(ctx.place.await_count, 1)
@@ -1161,7 +1162,7 @@ class CameraStrategyTests(unittest.IsolatedAsyncioTestCase):
 
         row = {"id": "row"}
         dry_view_below_lake = {"eye": (1.0, 172.22, 3.0), "at": (4.0, 168.0, 6.0), "hour": 12.0,
-                               "role": "suggested-clearing"}
+                               "role": "suggested-clearing", "size": 3.5}
         placed = []
 
         async def place(eye, _target, _hour, **kwargs):
@@ -1171,7 +1172,7 @@ class CameraStrategyTests(unittest.IsolatedAsyncioTestCase):
         async def ground(_x, _z):
             return 168.20
 
-        ctx = SimpleNamespace(arm="replan", obj=None, lake=284.0, inventory={"target": object()},
+        ctx = SimpleNamespace(arm="replan", obj=SimpleNamespace(size=40.0), lake=284.0, inventory={"target": object()},
                               control={"row": []}, ground=ground, place=place)
         plan = {"rows": {"row": [{"target": "target", "role": "clearing", "distance": 60.0,
                                   "elevation": 0.0, "hour": 12.0}]}}
@@ -1179,7 +1180,9 @@ class CameraStrategyTests(unittest.IsolatedAsyncioTestCase):
                 mock.patch.object(pathlib.Path, "read_text", return_value=json.dumps(plan)), \
                 mock.patch.object(suggested, "planned", new=mock.AsyncMock(return_value=[dry_view_below_lake])):
             result = await replan.stills(ctx, row)
-        self.assertEqual(placed, [(dry_view_below_lake["eye"], {"need_target": True, "size": 0.0})])
+        self.assertEqual(placed, [(dry_view_below_lake["eye"], {"need_target": True,
+                                                                "size": dry_view_below_lake["size"]})])
+        self.assertNotIn("size", result[0])
         self.assertEqual(result[0]["eye"], (99.0, 99.0, 99.0))
 
     async def test_replan_keeps_control_fallback_views_in_place(self):
