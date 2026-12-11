@@ -106,6 +106,24 @@ def payload_part(asset):
     return tris, attr, n / np.linalg.norm(n, axis=1, keepdims=True)
 
 
+def hut_frame(tris, attr, normal):
+    """The decoded hut's centre, frontage, depth, unit front/right, and floor at the foot of its front door."""
+    import shapely
+    import mesh_geometry
+    import mesh_grounds
+
+    walls = tris[np.all(attr == mesh_grounds.WEATHERBOARD, axis=1)].reshape(-1, 3)
+    cx, cz, width, depth, axis = mesh_geometry.fit_rectangle(shapely.MultiPoint(walls[:, [0, 2]]).convex_hull)
+    centre = np.array([cx, cz])
+    front = np.array([-axis[1], axis[0]])
+    front = front if front @ -centre > 0 else -front
+    right = np.array([-front[1], front[0]])
+    u, w = (tris[..., [0, 2]] - centre) @ right, (tris[..., [0, 2]] - centre) @ front
+    door = (np.all(attr == mesh_grounds.PLANKS, axis=1) & (np.abs(normal[:, [0, 2]] @ front) > 0.95)
+            & (np.abs(u).max(axis=1) < 1.0) & (np.abs(np.abs(w.mean(axis=1)) - depth / 2) < 0.4))
+    return centre, width, depth, front, right, float(tris[door][:, :, 1].min())
+
+
 # ---------------------------------------------------------------- trimesh as an independent oracle on the decoded payload
 SLIVER_M2 = 1e-3      # 16-bit quantization may turn a triangle smaller than this over; it then shades from its normals
 
