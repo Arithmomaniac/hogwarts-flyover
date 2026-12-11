@@ -5,7 +5,10 @@ scan reads White Hound's pages from the pinned cache, so those tests skip withou
 import asyncio
 import base64
 import copy
+import fnmatch
+import html
 import json
+import math
 import pathlib
 import re
 import sys
@@ -20,6 +23,17 @@ from tools import canon, canon_views as V, scorecard
 from tools.inputs import Blocked
 
 
+def page_evaluate(lake, water):
+    """A fake page.evaluate: the lake datum, the sun, and water(x, z) -> (bed, surface) for canon_views.GROUND_JS."""
+    def evaluate(expression, *args):
+        if expression == "DATA.meta.lake":
+            return lake
+        if expression == V.GROUND_JS:
+            return list(water(*args[0]))
+        return {"el": 0, "az": 90}
+    return mock.AsyncMock(side_effect=evaluate)
+
+
 class StillTests(unittest.TestCase):
     def test_a_still_resolves_to_the_camera_it_was_made_from(self):
         anchor, lake = (-120.5, 340.25), 200.0
@@ -31,6 +45,49 @@ class StillTests(unittest.TestCase):
             for a, b in zip(got[0] + got[1], eye + target):
                 self.assertAlmostEqual(a, b, delta=0.05)
 
+    def test_retired_legacy_still_matches_its_stored_camera_at_its_own_anchor(self):
+        from types import SimpleNamespace
+        old_anchor = SimpleNamespace(id="old", at=[100.0, 200.0, 50.0])
+        current_anchor = SimpleNamespace(id="current", at=[-100.0, 200.0, -50.0])
+        eye, target, lake = (140.0, 240.0, 80.0), (105.0, 215.0, 60.0), 200.0
+        still = V.to_still("old", (100.0, 50.0), lake, eye, target, 15.0, "x", "close")
+        still.pop("eye_offset")
+        frame = {"eye": list(eye), "at": list(target), "hour": 15.0, "look_for": "x", "role": "close"}
+        inventory = {"old": old_anchor, "current": current_anchor}
+
+        self.assertTrue(V.frame_matches_retired_still(frame, still, inventory, lake))
+        self.assertFalse(V.frame_matches_retired_still(dict(frame, hour=16.0), still, inventory, lake))
+        self.assertFalse(V.frame_matches_retired_still(
+            dict(frame, eye=[eye[0] + 1.0, eye[1], eye[2]]), still, inventory, lake))
+
+    def test_retired_legacy_still_matches_a_camera_resolved_from_its_spherical_pose(self):
+        from types import SimpleNamespace
+        still = {"anchor": "tower", "target": {"de": 0.0, "dn": 0.0, "h": 61.0}, "bearing": 211.51,
+                 "elevation": 12.0, "distance": 111.96, "hour": 15.0}
+        anchor = SimpleNamespace(id="tower", at=[-2.24, 284.0, -166.25])
+        eye, target = V.resolve_still(still, (anchor.at[0], anchor.at[2]), 284.0)
+        frame = {"eye": list(eye), "at": list(target), "hour": still["hour"], "role": "close", "look_for": "x"}
+
+        self.assertEqual(V.to_still("tower", (anchor.at[0], anchor.at[2]), 284.0, frame["eye"], frame["at"],
+                                    frame["hour"], frame["look_for"], frame["role"])["distance"], 111.97)
+        self.assertTrue(V.frame_matches_retired_still(frame, still, {"tower": anchor}, 284.0))
+
+    def test_lake_level_comes_from_page_data_not_a_camera_manifest(self):
+        with tempfile.TemporaryDirectory() as d:
+            page = pathlib.Path(d) / "page.html"
+            page.write_text('<script>const DATA={"meta":{"lake":284.0}};</script>', encoding="utf-8")
+            with mock.patch.object(V, "PAGE", page):
+                self.assertEqual(V.lake_level(V.page_tag(page)), 284.0)
+                with self.assertRaisesRegex(SystemExit, "not the cameras' page"):
+                    V.lake_level("stale-page")
+
+    def test_inventory_positions_load_from_json_without_importing_the_inventory_builder(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "inventory.json"
+            path.write_text(json.dumps([{"id": "tower", "at": [1.0, 2.0, 3.0]}]), encoding="utf-8")
+            with mock.patch.object(V, "INVENTORY", path):
+                self.assertEqual(V.load_inventory_positions(), {"tower": {"at": [1.0, 2.0, 3.0]}})
+
     def test_a_dark_assertion_is_shot_at_dusk(self):
         self.assertEqual(V.hour_of({"assertion": "Lamps are lit along the street at night."}, 15.0), V.DUSK)
         self.assertEqual(V.hour_of({"assertion": "The lake lies south of the castle."}, 15.0), 15.0)
@@ -41,6 +98,95 @@ class StillTests(unittest.TestCase):
         adopted = {"kind": "still", "by": V.ADOPTED_BY.format(arm="suggested")}
         self.assertEqual(V.stills_of({"check": [auto, own]}), [own, auto])
         self.assertEqual(V.stills_of({"check": [auto, adopted, own]}), [own, adopted])
+        self.assertEqual(V.stills_of({"check": [auto, dict(adopted, superseded=True), own]}), [own, auto])
+
+    def test_a_superseded_auto_framed_still_is_not_shot(self):
+        close = {"kind": "still", "by": V.AUTO_BY, "role": "close"}
+        context = dict(close, role="context")
+        self.assertEqual(V.stills_of({"check": [dict(close, superseded=True), context]}), [context])
+
+    def test_a_still_in_the_lake_is_skipped_and_the_others_are_shot(self):
+        from tools.inspection import review, shoot
+        anchor, lake = "test-anchor", 200.0
+        obj = SimpleNamespace(id=anchor, at=[25, lake, 30], hour=15.0)
+        target = (25.0, lake + 1, 30.0)
+        dry_eye, wet_eye = (60.0, lake - 40, -50.0), (0.0, lake - 10, 0.0)     # the first over ground below the lake
+        waters = {(dry_eye[0], dry_eye[2]): (dry_eye[1] - 5,) * 2, (wet_eye[0], wet_eye[2]): (lake - 30, lake)}
+        row = {"id": "test-row", "object": {"inventory": [anchor]},
+               "check": [V.to_still(anchor, (obj.at[0], obj.at[2]), lake, eye, target, 15.0, "x", role)
+                         for eye, role in ((dry_eye, "dry"), (wet_eye, "wet"))]}
+        session = SimpleNamespace(named={}, page=SimpleNamespace(
+            evaluate=page_evaluate(lake, lambda x, z: waters[(x, z)])))
+        browser = SimpleNamespace(close=mock.AsyncMock())
+        render = mock.AsyncMock()
+        with tempfile.TemporaryDirectory() as d, mock.patch("playwright.async_api.async_playwright"), \
+                mock.patch.object(V, "SHOTS", pathlib.Path(d)), mock.patch.object(V, "PAGE", pathlib.Path(__file__)), \
+                mock.patch.object(shoot, "tree_code"), \
+                mock.patch.object(shoot, "open_page", new=mock.AsyncMock(return_value=(browser, session, None, []))), \
+                mock.patch.object(V, "render", new=render), \
+                mock.patch.object(V, "near_share", new=mock.AsyncMock(return_value=0)), \
+                mock.patch.object(review, "blank", return_value=False):
+            out = asyncio.run(V.shoot_rows({"rows": [row]}, [row], {anchor: obj}, "nvidia", {}))
+        self.assertEqual([r["eye"] for r in out[row["id"]]], [list(dry_eye)])
+        self.assertEqual([call.args[1] for call in render.await_args_list], [dry_eye])
+
+    def test_adopting_an_arm_does_not_revive_a_retired_still(self):
+        from tools import canon_arms
+        from tools.inspection import inventory as inv_mod
+        anchor, lake = "test-anchor", 200.0
+        obj = SimpleNamespace(id=anchor, at=[25, lake, 30], hour=15.0)
+        xz, target = (obj.at[0], obj.at[2]), [25.0, lake + 1, 30.0]
+
+        def record(role, eye):
+            return {"eye": eye, "at": target, "hour": 15.0, "role": role, "look_for": "x",
+                    "file": V.camera_file(eye, target, 15.0)}
+
+        close, wet, dry = (record("close", [60.0, lake + 20, -50.0]), record("wet", [0.0, lake - 10, 0.0]),
+                           record("dry", [80.0, lake + 30, -40.0]))
+        still = lambda r: V.to_still(anchor, xz, lake, r["eye"], r["at"], r["hour"], r["look_for"], r["role"])
+        retired = still(wet) | {"by": V.ADOPTED_BY.format(arm="old-arm"), "superseded": True}
+        row = {"id": "test-row", "check": [still(close), retired], "object": {"inventory": [anchor]}}
+        lake_row = {"id": "lake-row", "check": [still(close)], "object": {"inventory": [anchor]}}
+        arms = {"both": [wet, dry], "retired-only": [wet]}
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            current = root / "views.json"
+            current.write_text(json.dumps({"page_hash": "p", "rows": {r["id"]: [close] for r in (row, lake_row)}}))
+            for name, records in arms.items():
+                (root / f"{name}.json").write_text(json.dumps({"page_hash": "p", "rows": {row["id"]: records}}))
+            with mock.patch.object(canon, "load", return_value={"rows": [lake_row, row]}), \
+                    mock.patch.object(canon, "dump"), \
+                    mock.patch.object(inv_mod, "load", return_value=[obj]), mock.patch.object(V, "VIEWS", current), \
+                    mock.patch.object(V, "lake_level", return_value=lake), \
+                    mock.patch.object(canon_arms, "page_tag", return_value="p"), \
+                    mock.patch.object(V, "place_of", side_effect=lambda n: (root / f"{n}.json", root / n, root)):
+                for name in arms:
+                    with self.subTest(arm=name):
+                        self.assertEqual(canon_arms.cmd_adopt(SimpleNamespace(name=name)), 0)
+                        self.assertIn(retired, row["check"])
+                        self.assertEqual([s["role"] for s in V.stills_of(row)], [dry["role"]])
+                        views = json.loads(current.read_text())["rows"][row["id"]]
+                        self.assertEqual([r["file"] for r in views], [dry["file"]])
+
+    def test_adopting_an_arm_from_a_stale_page_is_rejected(self):
+        from tools import canon_arms
+        row = {"id": "test-row", "check": [], "object": {"inventory": []}}
+        doc = {"rows": [row]}
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            current, arm = root / "views.json", root / "arm.json"
+            current.write_text(json.dumps({"page_hash": "old-page", "rows": {}}), encoding="utf-8")
+            arm.write_text(json.dumps({"page_hash": "old-page", "rows": {}}), encoding="utf-8")
+            page = root / "page.html"
+            page.write_text('<script>const DATA={"meta":{"lake":284.0}};</script>', encoding="utf-8")
+            with mock.patch.object(canon, "load", return_value=doc), \
+                    mock.patch.object(V, "VIEWS", current), \
+                    mock.patch.object(V, "place_of", return_value=(arm, root / "logs", root / "verdicts")), \
+                    mock.patch.object(V, "PAGE", page), \
+                    mock.patch("tools.inspection.inventory.load",
+                               side_effect=AssertionError("inventory must not load")):
+                with self.assertRaisesRegex(SystemExit, "not the cameras' page"):
+                    canon_arms.cmd_adopt(SimpleNamespace(name="test-arm"))
 
     def test_evening_sunlight_is_shot_with_the_sun_low_not_in_the_dark(self):
         for a in ("Low evening sunlight passes through the open entrance.", "Sunset can appear behind the tree line."):
@@ -62,8 +208,8 @@ class StillTests(unittest.TestCase):
         own = dict(original, by="earlier manual camera")
         row = {"id": "test-row", "check": [original, own], "object": {"inventory": [anchor]}}
         doc = {"rows": [row]}
-        session = SimpleNamespace(named={}, page=SimpleNamespace(evaluate=mock.AsyncMock(
-            side_effect=lambda expression, *args: lake if expression == "DATA.meta.lake" else {"el": 0, "az": 90})))
+        session = SimpleNamespace(named={}, page=SimpleNamespace(
+            evaluate=page_evaluate(lake, lambda x, z: (lake - 10, lake - 10))))
         browser = SimpleNamespace(close=mock.AsyncMock())
         with tempfile.TemporaryDirectory() as d:
             root = pathlib.Path(d)
@@ -74,6 +220,8 @@ class StillTests(unittest.TestCase):
                     mock.patch.object(inv_mod, "load", return_value=[obj]), \
                     mock.patch.object(V, "VIEWS", current), mock.patch.object(V, "SHOTS", root / "shots"), \
                     mock.patch.object(V, "place_of", return_value=(arm, root / "logs", root / "verdicts")), \
+                    mock.patch.object(V, "lake_level", return_value=lake), \
+                    mock.patch.object(canon_arms, "page_tag", return_value="p"), \
                     mock.patch.object(V, "PAGE", arm), \
                     mock.patch.object(shoot, "tree_code"), \
                     mock.patch.object(shoot, "open_page", new=mock.AsyncMock(return_value=(browser, session, None, []))), \
@@ -111,6 +259,22 @@ class CaptureTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(V.PageCrash):
                 await V.render(session, [0, 3, 0], [0, 0, 1], 15, path)
             self.assertEqual(path.read_bytes(), prior)
+
+
+class InWaterTests(unittest.IsolatedAsyncioTestCase):
+    async def test_only_an_eye_below_a_water_surface_is_in_water(self):
+        lake = 284.0
+
+        def session(bed, surface):
+            return SimpleNamespace(page=SimpleNamespace(evaluate=page_evaluate(lake, lambda x, z: (bed, surface))))
+
+        self.assertTrue(await V.in_water(session(lake - 30, lake), (1.0, lake - 10, 3.0)))
+        self.assertFalse(await V.in_water(session(lake - 30, lake), (1.0, lake + 1, 3.0)))
+        self.assertFalse(await V.in_water(session(lake - 116, lake - 116), (1.0, lake - 112, 3.0)))  # dry, far below
+        bank = lake - 0.045         # a planned eye inside a dry bank just below the datum is lifted, not dropped
+        self.assertFalse(await V.in_water(session(bank, bank), (1.0, lake - 1, 3.0)))
+        pond = lake + 40
+        self.assertTrue(await V.in_water(session(pond - 3, pond), (1.0, pond - 2, 3.0)))
 
 
 class CouncilTests(unittest.TestCase):
@@ -205,6 +369,81 @@ class JudgeRequestTests(unittest.TestCase):
                 return V.judge_request({"id": "row-a"}, [{"file": "still.png"}], model, effort)
             with mock.patch.object(V, "output_schema", return_value=schema):
                 return V.judge_request({"id": "row-a"}, [{"file": "still.png"}], model, effort)
+
+    def test_judge_arm_excludes_frames_for_retired_stills(self):
+        from types import SimpleNamespace
+        old_anchor = SimpleNamespace(id="old", at=[100.0, 200.0, 50.0])
+        lake_anchor = SimpleNamespace(id="lake", at=[0.0, 200.0, 0.0])
+        lake_frame = {"eye": [0.0, 220.0, 10.0], "at": [0.0, 210.0, 0.0], "hour": 15.0,
+                      "role": "close", "look_for": "lake"}
+        retired_frame = {"eye": [140.0, 240.0, 80.0], "at": [105.0, 215.0, 60.0], "hour": 15.0,
+                         "role": "close", "look_for": "x", "file": "retired.png"}
+        lake_still = V.to_still("lake", (0.0, 0.0), 200.0, lake_frame["eye"], lake_frame["at"], 15.0,
+                                "lake", "close")
+        retired_still = V.to_still("old", (100.0, 50.0), 200.0, retired_frame["eye"], retired_frame["at"],
+                                   15.0, "x", "close")
+        retired_still.pop("eye_offset")
+        retired_still.update(by=V.ADOPTED_BY.format(arm="old-arm"), superseded=True)
+        row = {"id": "retired-row", "check": [retired_still], "object": {"inventory": ["old"]}}
+        lake_row = {"id": "lake-row", "check": [lake_still], "object": {"inventory": ["lake"]}}
+        doc = {"rows": [lake_row, row]}
+        arm_views = {"page_hash": "page", "rows": {row["id"]: [retired_frame]}}
+        current_views = {"page_hash": "page", "rows": {lake_row["id"]: [lake_frame]}}
+        arm_path, current_path = self.root / "arm.json", self.root / "current.json"
+        arm_path.write_text(json.dumps(arm_views), encoding="utf-8")
+        current_path.write_text(json.dumps(current_views), encoding="utf-8")
+        args = SimpleNamespace(arm="experiment", unsettled=False, agreement=None, only=None, sample=None, fresh=False,
+                               seat="seat-a", model="model-a", effort="high", runs=1, workers=1, retries=0)
+
+        async def no_visible_frames(jobs, views, *_args):
+            self.assertEqual([row["id"] for row, _ in jobs], ["retired-row"])
+            self.assertEqual(views, {"retired-row": []})
+            return []
+
+        with mock.patch.object(V, "place_of", return_value=(arm_path, self.root / "logs", self.root / "verdicts")), \
+                mock.patch.object(V, "VIEWS", current_path), \
+                mock.patch.object(V, "page_tag", return_value="page"), \
+                mock.patch.object(V, "lake_level", return_value=200.0), \
+                mock.patch.object(V, "load_inventory_positions",
+                                  return_value={"old": {"at": old_anchor.at}, "lake": {"at": lake_anchor.at}}), \
+                mock.patch.object(V, "judge_request", return_value={"key": "key", "request": {"requirement_key": "q"}}), \
+                mock.patch.object(V, "read_log", return_value={}), \
+                mock.patch.object(V, "replay_cached_samples"), \
+                mock.patch.object(V, "judge_rows", side_effect=no_visible_frames), \
+                mock.patch.object(V, "refresh_seat", return_value={"verdicts": {}}), \
+                mock.patch.object(canon, "load", return_value=doc), mock.patch.object(canon, "grams"):
+            self.assertEqual(V.cmd_judge(args), 0)
+
+    def test_judge_rows_records_no_stills_without_starting_judge_runtime(self):
+        records = []
+        row = {"id": "retired-row"}
+        with mock.patch.object(V, "judge_client", side_effect=AssertionError("empty views need no judge runtime")):
+            failed = asyncio.run(V.judge_rows([(row, 1)], {"retired-row": []}, "page", "model-a", "high", 1, 0,
+                                              {}, lambda *args, **kwargs: records.append((args, kwargs))))
+        self.assertEqual(failed, [])
+        self.assertEqual(records[0][0][0], "retired-row")
+        self.assertEqual(records[0][0][1]["code"], V.E.NO_USABLE_STILLS)
+
+    def test_no_stills_result_replaces_a_prior_arm_verdict(self):
+        log_dir, verdict_dir = self.root / "logs", self.root / "verdicts"
+        log_dir.mkdir()
+        verdict_dir.mkdir()
+        row = {"id": "retired-row"}
+        (log_dir / "seat-a.jsonl").write_text(json.dumps({
+            "row": row["id"], "page_hash": "page", "model": "model-a", "effort": "high", "files": [],
+            "labelled": False, "verdict": dict(V.NO_STILL, source_page_hash="page"),
+            "retries": 0, "aic": 0.0, "seconds": 0.0,
+        }) + "\n", encoding="utf-8")
+        (verdict_dir / "seat-a.json").write_text(json.dumps({
+            "page_hash": "page", "model": "model-a",
+            "verdicts": {row["id"]: {"verdict": "shows", "confidence": 0.9, "images": ["old.png"]}},
+        }), encoding="utf-8")
+
+        seat = V.refresh_seat("seat-a", "model-a", "high", {"rows": [row]},
+                              {"page_hash": "page", "rows": {row["id"]: []}}, log_dir, verdict_dir, {})
+
+        self.assertEqual(seat["verdicts"][row["id"]]["verdict"], "cannot-tell")
+        self.assertEqual(seat["verdicts"][row["id"]]["code"], V.E.NO_USABLE_STILLS)
 
     def test_request_key_tracks_full_request_but_not_png_encoding(self):
         self.save_image(compress_level=0)
@@ -382,7 +621,7 @@ class JudgeRequestTests(unittest.TestCase):
             for name, model in E.MODELS.items():
                 request = V.judge_request(row, [image], model, V.EFFORT)
                 records = [{"row": row["id"], "page_hash": views["page_hash"], "model": model,
-                            "request_key": request["key"], "requirement_key": E.requirement_key(row),
+                            "request_key": request["key"], "requirement_key": E.requirement_key(row), "instruction_key": E.instruction_key(row),
                             "sample_id": f"{name}-{i}", "verdict": answer, "files": [image["file"]]}
                            for i in range(E.MIN_SAMPLES)]
                 (log_dir / f"{name}.jsonl").write_text(
@@ -557,7 +796,7 @@ class EvidenceTests(unittest.TestCase):
         self.answer = {"verdict": "holds", "coverage": E.SUFFICIENT, "missing": [],
                        "images": ["ends.png"], "observations": [{"image": "ends.png", "detail": "Both ends are visible."}]}
         self.seats = {
-            seat: {"evaluation": {"version": E.EVALUATION_VERSION, "requirement_key": E.requirement_key(self.row),
+            seat: {"evaluation": {"version": E.EVALUATION_VERSION, "requirement_key": E.requirement_key(self.row), "instruction_key": E.instruction_key(self.row),
                                   "page_hash": self.page, "model": model, "request_key": E.digest([seat, self.answer]),
                                   "samples": [{"id": f"{seat}-{i}", "verdict": copy.deepcopy(self.answer)}
                                               for i in range(E.MIN_SAMPLES)]}}
@@ -565,6 +804,17 @@ class EvidenceTests(unittest.TestCase):
 
     def assessment(self):
         return self.E.assess_images(self.row, self.seats, self.page)
+
+    def test_a_follow_up_review_goes_stale_with_the_reviewers_instructions(self):
+        key = self.E.image_review_key(self.row, self.seats, self.page)
+        self.row["check"] = [{"kind": "presence", "anchor": "tower", "expect": "A paved path joins them."}]
+        self.assertNotEqual(self.E.image_review_key(self.row, self.seats, self.page), key)
+
+    def test_changing_what_reviewers_are_told_to_look_for_makes_their_samples_stale(self):
+        self.assertEqual(self.assessment()["outcome"], self.E.PASS)
+        self.row["check"] = [{"kind": "presence", "anchor": "tower", "expect": "A paved path joins them."}]
+        self.assertEqual(self.E.requirement_key(self.row), self.seats["opus"]["evaluation"]["requirement_key"])
+        self.assertEqual(self.assessment()["reason"], self.E.STALE)
 
     def test_old_no_stills_sentinels_are_distinguished_from_model_abstentions(self):
         legacy = dict(V.NO_STILL)
@@ -682,11 +932,19 @@ class MeasurementTests(unittest.TestCase):
         policy = self.E.MEASUREMENTS[procedure]
         row = self.rows[policy["row"]]
         values = {name: 0.0 for name in policy["values"]}
-        values[policy["metric"]] = policy["minimum_m"] + 2 * policy["uncertainty_m"]
+        self.margin(policy, values, 2)
         record = {"version": self.E.MEASUREMENT_VERSION, "procedure": procedure, "row": row["id"],
                   "requirement_key": self.E.measurement_key(row), "page_hash": self.page,
                   "inputs": copy.deepcopy(self.inputs), "observed": values, "units": "m"}
         return row, record, policy
+
+    @staticmethod
+    def margin(policy, values, k, only=None):
+        """Put each condition's value (or only one's) k uncertainties on its passing side of the bound."""
+        for c in policy["conditions"]:
+            if only in (None, c["metric"]):
+                values[c["metric"]] = (c["minimum_m"] + k * policy["uncertainty_m"] if "minimum_m" in c
+                                       else c["maximum_m"] - k * policy["uncertainty_m"])
 
     def assess(self, row, record, seats=None):
         return self.E.assess(row, seats or {}, self.page, record, self.inputs)
@@ -694,7 +952,7 @@ class MeasurementTests(unittest.TestCase):
     def test_shell_measurement_respects_the_bound_and_uncertainty(self):
         row, record, policy = self.record(self.E.HUT_MEASUREMENT)
         for offset, result in ((2, self.E.PASS), (0, self.E.UNRESOLVED), (-2, self.E.FAIL)):
-            record["observed"][policy["metric"]] = policy["minimum_m"] + offset * policy["uncertainty_m"]
+            self.margin(policy, record["observed"], offset)
             self.assertEqual(self.assess(row, record)["outcome"], result)
         record["units"] = "ft"
         with self.assertRaises(ValueError):
@@ -712,6 +970,68 @@ class MeasurementTests(unittest.TestCase):
         row["check"][1]["expect"] = "A new condition not covered by this procedure."
         record["requirement_key"] = self.E.measurement_key(row)
         self.assertEqual(self.assess(row, record)["reason"], self.E.STALE)
+
+    def test_a_current_coverage_inspection_does_not_explain_a_measured_result(self):
+        row, record, _ = self.record(self.E.HUT_MEASUREMENT)
+        review = {"version": 1, "by": "Copilot image audit", "reason": "The views cannot show it.",
+                  "evidence_key": self.E.image_review_key(row, {}, self.page)}
+        card = {"rows": {row["id"]: {"measurement": record, "image_review": review}}}
+        with mock.patch.object(self.E, "measurement_inputs", return_value=self.inputs):
+            result = scorecard.rows_data({"rows": [row]}, card, self.page)[0]
+        self.assertTrue(result["assessment"]["image_review_current"])
+        self.assertEqual(result["method"], self.assess(row, record)["route"])
+        self.assertEqual(result["display_result"], self.E.PASS)
+        self.assertFalse(result["coverage_review"])
+
+    def test_every_condition_must_hold_and_a_maximum_bounds_from_above(self):
+        row, record, policy = self.record(self.E.SHACK_MEASUREMENT)
+        self.assertEqual(self.assess(row, record)["outcome"], self.E.PASS)
+        self.margin(policy, record["observed"], -2, only=policy["conditions"][1]["metric"])
+        self.assertEqual(self.assess(row, record)["outcome"], self.E.FAIL)
+        row, record, policy = self.record(self.E.SHIP_MEASUREMENT)
+        (bound,) = policy["conditions"]
+        self.assertEqual(self.assess(row, record)["outcome"], self.E.PASS)
+        record["observed"][bound["metric"]] = bound["maximum_m"] + 2 * policy["uncertainty_m"]
+        self.assertEqual(self.assess(row, record)["outcome"], self.E.FAIL)
+
+    def test_a_single_candidate_search_can_pass_but_not_fail(self):
+        row, record, policy = self.record(self.E.DESCENT_MEASUREMENT)
+        self.assertTrue(policy["pass_only"])
+        self.margin(policy, record["observed"], -2)
+        self.assertEqual(self.assess(row, record)["outcome"], self.E.UNRESOLVED)
+
+    def test_an_inconclusive_run_settles_nothing(self):
+        row, record, _ = self.record(self.E.HUT_MEASUREMENT)
+        record["inconclusive"] = "the walk never reached its destination"
+        self.assertEqual(self.assess(row, record)["reason"], self.E.PARTIAL_MEASUREMENT)
+
+    def test_a_stale_measurement_leaves_current_inconclusive_images_as_the_evidence(self):
+        row, record, _ = self.record(self.E.HUT_MEASUREMENT)
+        answer = {"verdict": "cannot-tell", "coverage": "partial", "missing": ["The ridge."], "images": ["hut.png"],
+                  "observations": [{"image": "hut.png", "detail": "The front."}]}
+        seats = {name: {"evaluation": {
+            "version": self.E.EVALUATION_VERSION, "requirement_key": self.E.requirement_key(row),
+            "instruction_key": self.E.instruction_key(row), "page_hash": self.page, "model": model,
+            "request_key": "request", "samples": [{"id": f"{name}-{i}", "verdict": answer}
+                                                  for i in range(self.E.MIN_SAMPLES)]}}
+                 for name, model in self.E.MODELS.items()}
+        record["page_hash"] = "old"
+        result = self.assess(row, record, seats)
+        self.assertEqual((result["route"], result["reason"]), ("images", self.E.INCOMPLETE))
+        self.assertEqual(result["measurement"]["reason"], self.E.STALE)
+
+    def test_a_stale_measurement_keeps_one_reviewers_current_images_when_the_other_is_missing(self):
+        row, record, _ = self.record(self.E.HUT_MEASUREMENT)
+        answer = {"verdict": "cannot-tell", "coverage": "partial", "missing": ["The ridge."], "images": ["hut.png"],
+                  "observations": [{"image": "hut.png", "detail": "The front."}]}
+        (name, model), *_ = self.E.MODELS.items()
+        seats = {name: {"evaluation": {
+            "version": self.E.EVALUATION_VERSION, "requirement_key": self.E.requirement_key(row),
+            "instruction_key": self.E.instruction_key(row), "page_hash": self.page, "model": model,
+            "request_key": "request", "samples": [{"id": f"s-{i}", "verdict": answer}
+                                                  for i in range(self.E.MIN_SAMPLES)]}}}
+        record["page_hash"] = "old"
+        self.assertEqual(self.assess(row, record, seats)["route"], "images")
 
     def test_net_rise_does_not_prove_a_walkable_route(self):
         row, record, _ = self.record(self.E.RISE_MEASUREMENT)
@@ -733,11 +1053,11 @@ class MeasurementTests(unittest.TestCase):
 
     def test_a_measurement_cannot_override_a_conflicting_supported_image_result(self):
         row, record, policy = self.record(self.E.HUT_MEASUREMENT)
-        record["observed"][policy["metric"]] = policy["minimum_m"] - 2 * policy["uncertainty_m"]
+        self.margin(policy, record["observed"], -2)
         answer = {"verdict": "holds", "coverage": self.E.SUFFICIENT, "missing": [],
                   "images": ["hut.png"], "observations": [{"image": "hut.png", "detail": "The shell."}]}
         seats = {name: {"evaluation": {
-            "version": self.E.EVALUATION_VERSION, "requirement_key": self.E.requirement_key(row),
+            "version": self.E.EVALUATION_VERSION, "requirement_key": self.E.requirement_key(row), "instruction_key": self.E.instruction_key(row),
             "page_hash": self.page, "model": model, "request_key": "request",
             "samples": [{"id": f"{name}-{i}", "verdict": answer} for i in range(self.E.MIN_SAMPLES)]}}
                  for name, model in self.E.MODELS.items()}
@@ -751,7 +1071,7 @@ class MeasurementTests(unittest.TestCase):
             public = scorecard.rows_data({"rows": [row]}, card, self.page)[0]
             self.assertEqual(public["method"], result["route"])
             self.assertTrue(public["uses_images"])
-            record["observed"][policy["metric"]] = policy["minimum_m"]
+            self.margin(policy, record["observed"], 0)
             image_only = scorecard.rows_data({"rows": [row]}, card, self.page)[0]
             self.assertEqual(image_only["method"], self.E.assess_images(row, seats, self.page)["route"])
             self.assertEqual(image_only["display_result"], self.E.PASS)
@@ -763,6 +1083,155 @@ class MeasurementTests(unittest.TestCase):
             self.assertEqual(partial["display_result"], self.E.UNRESOLVED)
             self.assertFalse(partial["uses_images"])
             self.assertEqual(partial["views"], public["views"])
+
+
+class CameraStrategyTests(unittest.IsolatedAsyncioTestCase):
+    async def test_profile_arm_keeps_its_minimum_distance_for_one_place(self):
+        from tools.canon_arms import plan, profile
+
+        class Context:
+            inventory = {}
+            arm = ""
+
+            async def point(self, _):
+                return 10.0, 5.0, -20.0
+
+            async def ground(self, _x, _z):
+                return 0.0
+
+            async def place(self, eye, target, _hour, **_kwargs):
+                self.placed = eye, target
+                return eye, 0.0
+
+        ctx = Context()
+        with mock.patch.object(plan, "stills", new=mock.AsyncMock(return_value=[])), \
+                mock.patch.object(V, "named_objects", return_value=[object()]):
+            await profile.stills(ctx, {"id": "row"})
+        eye, target = ctx.placed
+        distance = math.dist((eye[0], eye[2]), (target[0], target[2]))
+        self.assertAlmostEqual(distance, plan.MIN_SPAN_M)
+
+    @staticmethod
+    def lake_plan_context(control):
+        """A target 10 m below the lake's surface; a camera north of it is over water, south of it over dry ground."""
+        lake, dry_floor = 284.0, 168.2
+        cam = {"target": "target", "de": 0.0, "dn": 0.0, "h": -10.0, "elevation": 0.0, "distance": 60.0, "hour": 12.0}
+        wet, dry = dict(cam, role="wet", bearing=0.0), dict(cam, role="dry", bearing=180.0)
+
+        async def point(_obj):
+            return 0.0, lake, 0.0
+
+        async def water(_x, z):
+            return (dry_floor, lake) if z > 0 else (dry_floor, dry_floor)
+
+        async def place(eye, _target, _hour, **_kwargs):
+            return eye, 0.0
+
+        ctx = SimpleNamespace(arm="replan", obj=None, lake=lake, inventory={"target": object()},
+                              control={"row": control}, point=point, water=water,
+                              place=mock.AsyncMock(side_effect=place))
+        return ctx, cam, wet, dry
+
+    async def test_suggested_drops_cameras_in_the_lake_and_falls_back_to_control_without_any(self):
+        from tools.canon_arms import suggested
+
+        control = [{"eye": (1.0, 2.0, 3.0), "at": (4.0, 5.0, 6.0), "hour": 12.0, "role": "control"}]
+        ctx, cam, wet, dry = self.lake_plan_context(control)
+        with mock.patch.object(suggested, "_plan", {"row": [wet, dry]}):
+            result = await suggested.stills(ctx, {"id": "row"})
+        self.assertEqual([s["role"] for s in result], ["suggested-" + dry["role"]])
+        self.assertAlmostEqual(result[0]["eye"][1], ctx.lake + cam["h"])
+        with mock.patch.object(suggested, "_plan", {"row": [wet]}):
+            self.assertEqual(await suggested.stills(ctx, {"id": "row"}), control)
+        self.assertEqual(ctx.place.await_count, 1)
+
+    async def test_replan_keeps_control_in_place_when_every_planned_camera_is_in_the_lake(self):
+        from tools.canon_arms import replan
+
+        control = [{"eye": (1.0, 2.0, 3.0), "at": (4.0, 5.0, 6.0), "hour": 12.0, "role": "control"}]
+        ctx, _, wet, _ = self.lake_plan_context(control)
+        with mock.patch.object(pathlib.Path, "exists", return_value=False), \
+                mock.patch.object(pathlib.Path, "read_text", return_value=json.dumps({"rows": {"row": [wet]}})):
+            result = await replan.stills(ctx, {"id": "row"})
+        self.assertEqual(result, control)
+        ctx.place.assert_not_awaited()
+
+    async def test_replan_checks_visibility_for_dry_views_below_lake_level(self):
+        from tools.canon_arms import replan, suggested
+
+        row = {"id": "row"}
+        dry_view_below_lake = {"eye": (1.0, 172.22, 3.0), "at": (4.0, 168.0, 6.0), "hour": 12.0,
+                               "role": "suggested-clearing"}
+        placed = []
+
+        async def place(eye, _target, _hour, **kwargs):
+            placed.append((eye, kwargs))
+            return (99.0, 99.0, 99.0), 0.0
+
+        async def ground(_x, _z):
+            return 168.20
+
+        ctx = SimpleNamespace(arm="replan", obj=None, lake=284.0, inventory={"target": object()},
+                              control={"row": []}, ground=ground, place=place)
+        plan = {"rows": {"row": [{"target": "target", "role": "clearing", "distance": 60.0,
+                                  "elevation": 0.0, "hour": 12.0}]}}
+        with mock.patch.object(pathlib.Path, "exists", return_value=False), \
+                mock.patch.object(pathlib.Path, "read_text", return_value=json.dumps(plan)), \
+                mock.patch.object(suggested, "planned", new=mock.AsyncMock(return_value=[dry_view_below_lake])):
+            result = await replan.stills(ctx, row)
+        self.assertEqual(placed, [(dry_view_below_lake["eye"], {"need_target": True, "size": 0.0})])
+        self.assertEqual(result[0]["eye"], (99.0, 99.0, 99.0))
+
+    async def test_replan_keeps_control_fallback_views_in_place(self):
+        from tools.canon_arms import replan
+
+        row = {"id": "row"}
+        control = [{"eye": (1.0, 2.0, 3.0), "at": (4.0, 5.0, 6.0), "hour": 12.0, "role": "control"}]
+        ctx = SimpleNamespace(arm="replan", obj=None, lake=0.0, inventory={}, control={"row": control},
+                              place=mock.AsyncMock(return_value=((99.0, 99.0, 99.0), 0.0)))
+        plan = {"rows": {"row": []}}
+        with mock.patch.object(pathlib.Path, "exists", return_value=False), \
+                mock.patch.object(pathlib.Path, "read_text", return_value=json.dumps(plan)):
+            result = await replan.stills(ctx, row)
+        self.assertEqual(result, control)
+        ctx.place.assert_not_awaited()
+
+    async def test_arms_treat_a_row_without_control_views_as_having_none(self):
+        from tools import canon_arms
+        from tools.canon_arms import plan
+
+        row = {"id": "row"}
+        with tempfile.TemporaryDirectory() as d:
+            views = pathlib.Path(d) / "views.json"
+            views.write_text(json.dumps({"page_hash": "p", "rows": {}}))
+            with mock.patch.object(V, "VIEWS", views):
+                self.assertEqual(await canon_arms.shoot_arm("control", [row], {}, "nvidia"), {row["id"]: []})
+        with mock.patch.object(V, "named_objects", return_value=[]):
+            self.assertEqual(await plan.stills(SimpleNamespace(control={}, inventory={}), row), [])
+
+    async def test_suggested_fallback_filters_blank_and_blocked_control_views(self):
+        from tools.canon_arms import suggested
+
+        good = {"eye": (0.0, 2.0, 0.0), "at": (0.0, 0.0, 1.0), "hour": 12.0, "role": "good"}
+        blank = {**good, "role": "blank", "blank": True}
+        blocked = {**good, "role": "blocked", "blocked": True}
+        ctx = SimpleNamespace(inventory={}, control={"row": [good, blank, blocked]})
+        with mock.patch.object(suggested, "_plan", {"row": []}):
+            result = await suggested.stills(ctx, {"id": "row"})
+        self.assertEqual([still["role"] for still in result], ["good"])
+
+
+class PagesTriggerTests(unittest.TestCase):
+    def test_pages_workflow_runs_when_any_measurement_input_changes(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        workflow = (root / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        match = re.search(r"(?m)^    paths:\n((?:^      - .+\n)+)", workflow)
+        self.assertIsNotNone(match)
+        patterns = [line.strip()[2:] for line in match.group(1).splitlines()]
+        inputs = V.E.measurement_inputs(root)
+        missing = [path for path in inputs
+                   if not any(fnmatch.fnmatchcase(path, pattern) for pattern in patterns)]
+        self.assertEqual(missing, [])
 
 
 class SightingTests(unittest.TestCase):
@@ -823,10 +1292,10 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual(q["eye"], ["1.5,300,-2.25"])
         self.assertEqual(q["at"], ["0,250,10"])
         self.assertEqual(q["tod"], ["21.5"])
-        self.assertNotIn("Cameras and verdicts may be out of date", text)
+        self.assertNotIn('<div class="banner">', text)
 
     def test_a_scorecard_of_another_page_shows_the_stale_banner(self):
-        self.assertIn("Cameras and verdicts may be out of date", scorecard.render(self.doc, self.card, "bbbbbbbbbbbb"))
+        self.assertIn('<div class="banner">', scorecard.render(self.doc, self.card, "bbbbbbbbbbbb"))
 
     def test_historical_verdicts_do_not_become_current_evidence_assessments(self):
         row = scorecard.rows_data(self.doc, self.card)[0]
@@ -842,54 +1311,76 @@ class ScorecardTests(unittest.TestCase):
         stored["seats"] = {name: copy.deepcopy(verdict) for name in V.E.MODELS}
         return card
 
-    def test_retained_image_evidence_is_pending_recheck_not_a_failed_recheck(self):
+    @staticmethod
+    def current_seat(row, page, model, verdict):
+        answer = {"verdict": verdict, "coverage": V.E.SUFFICIENT, "images": ["still.png"],
+                  "observations": [{"image": "still.png", "detail": "The required feature."}]}
+        if verdict == "cannot-tell":
+            answer.update(coverage=V.E.COVERAGE[1], missing=["The required feature."], observations=[])
+        return {"verdict": verdict, "evaluation": {
+            "version": V.E.EVALUATION_VERSION, "requirement_key": V.E.requirement_key(row), "instruction_key": V.E.instruction_key(row),
+            "page_hash": page, "model": model, "request_key": "current-request",
+            "samples": [{"id": f"sample-{i}", "verdict": copy.deepcopy(answer)} for i in range(V.E.MIN_SAMPLES)]}}
+
+    def test_earlier_image_verdicts_are_not_shown_as_evidence(self):
         card = self.earlier_card()
         doc = {"rows": [self.doc["rows"][0]]}
         text = scorecard.render(doc, card, card["page_hash"])
         row = self.data(text)["rows"][0]
-        stored = card["rows"][row["id"]]
-        self.assertEqual(row["assessment"]["outcome"], V.E.UNRESOLVED)
-        self.assertEqual(row["display_result"], scorecard.NOT_RECHECKED)
-        self.assertEqual(row["image_agreement"], scorecard.BOTH_PASS)
-        self.assertEqual(row["seats"], stored["seats"])
-        self.assertEqual([{k: v for k, v in view.items() if k != "query"} for view in row["views"]], stored["views"])
-        self.assertIn(f'{scorecard.RESULT_LABELS[scorecard.NOT_RECHECKED]}: 1', text)
-        self.assertIn(f'{scorecard.RESULT_LABELS[V.E.UNRESOLVED]}: 0', text)
-        self.assertIn(f'{scorecard.IMAGE_LABELS[scorecard.BOTH_PASS]}: 1', text)
-
-    def test_pending_recheck_does_not_hide_changed_scenes_partial_rechecks_or_errors(self):
-        card = self.earlier_card()
-        doc = {"rows": [self.doc["rows"][0]]}
-        changed_scene = scorecard.rows_data(doc, card, "changed-page")[0]
-        self.assertEqual(changed_scene["display_result"], V.E.UNRESOLVED)
-        for reason in (V.E.INCOMPLETE, V.E.ERROR, V.E.STALE):
-            with self.subTest(reason=reason):
-                assessment = {"outcome": V.E.UNRESOLVED, "route": "images", "reason": reason,
-                              "seats": {"opus": {"reason": reason}, "astra": {"reason": V.E.LEGACY}}}
-                with mock.patch.object(V.E, "assess", return_value=assessment):
-                    row = scorecard.rows_data(doc, card, card["page_hash"])[0]
-                self.assertEqual(row["display_result"], V.E.UNRESOLVED)
-        card["rows"][doc["rows"][0]["id"]]["errors"] = [{"code": V.E.ERROR, "detail": "Unavailable."}]
-        row = scorecard.rows_data(doc, card, card["page_hash"])[0]
         self.assertEqual(row["display_result"], V.E.UNRESOLVED)
+        self.assertEqual(row["method"], scorecard.NO_METHOD)
+        self.assertEqual(row["image_agreement"], scorecard.ABSTAINS)
+        self.assertFalse(row["uses_images"])
+        self.assertFalse(any(state["current"] for state in row["displayed_seats"].values()))
+        self.assertIn(f'{scorecard.RESULT_LABELS[V.E.UNRESOLVED]}: 1', text)
+        self.assertIn(f'{scorecard.IMAGE_LABELS[scorecard.BOTH_PASS]}: 0', text)
 
-    def test_method_filter_distinguishes_an_earlier_image_review_from_a_camera_without_a_review(self):
-        doc = {"rows": self.doc["rows"][:2]}
+    def test_plain_text_covers_every_evidence_code_and_measured_value(self):
+        self.assertEqual(set(scorecard.REASON_TEXT), set(V.E.REASONS))
+        self.assertEqual(set(scorecard.MEASUREMENT_TEXT), set(V.E.MEASUREMENTS))
+        for procedure, policy in V.E.MEASUREMENTS.items():
+            self.assertEqual(set(scorecard.MEASUREMENT_TEXT[procedure]["values"]), set(policy["values"]))
+
+    def test_a_current_coverage_inspection_is_the_images_result_not_an_earlier_review(self):
         card = self.earlier_card()
-        old = card["rows"][doc["rows"][0]["id"]]
-        card["rows"][doc["rows"][1]["id"]] = {"views": old["views"]}
-        page = scorecard.render(doc, card, card["page_hash"])
-        earlier, camera_only = self.data(page)["rows"]
-        self.assertEqual(earlier["method"], scorecard.HISTORICAL_IMAGES)
-        self.assertEqual(earlier["display_result"], scorecard.NOT_RECHECKED)
-        self.assertFalse(earlier["uses_images"])
-        self.assertEqual(camera_only["method"], scorecard.NO_METHOD)
-        self.assertFalse(camera_only["uses_images"])
-        self.assertEqual(camera_only["display_result"], V.E.UNRESOLVED)
-        options = re.search(r'<select id="f-method">(.*?)</select>', page, re.DOTALL)
-        assert options is not None
-        options = options[1]
-        self.assertEqual(re.findall(r'value="([^"]*)"', options), ["", earlier["method"], camera_only["method"]])
+        row = self.doc["rows"][0]
+        stored = card["rows"][row["id"]]
+        stored["image_review"] = {"version": 1, "by": "Copilot image audit", "reason": "The views cannot show it.",
+                                  "evidence_key": V.E.image_review_key(row, stored["seats"], card["page_hash"])}
+        result = scorecard.rows_data({"rows": [row]}, card, card["page_hash"])[0]
+        self.assertTrue(result["assessment"]["image_review_current"])
+        self.assertEqual(result["assessment"]["reason"], V.E.INCOMPLETE)
+        self.assertEqual(result["method"], result["assessment"]["route"])
+        self.assertEqual(result["display_result"], V.E.UNRESOLVED)
+        self.assertFalse(result["uses_images"])
+        self.assertTrue(result["coverage_review"])
+
+    def test_current_coverage_review_does_not_explain_errors_or_missing_images(self):
+        card = self.earlier_card()
+        row = self.doc["rows"][0]
+        stored = card["rows"][row["id"]]
+        stored["image_review"] = {"version": 1, "by": "Copilot image audit", "reason": "The views cannot show it.",
+                                  "evidence_key": V.E.image_review_key(row, stored["seats"], card["page_hash"])}
+
+        stored["errors"] = [{"code": V.E.ERROR}]
+        result = scorecard.rows_data({"rows": [row]}, card, card["page_hash"])[0]
+        self.assertEqual(result["assessment"]["reason"], V.E.ERROR)
+        self.assertFalse(result["coverage_review"])
+
+        stored["seats"] = {}
+        stored["image_review"]["evidence_key"] = V.E.image_review_key(row, stored["seats"], card["page_hash"])
+        result = scorecard.rows_data({"rows": [row]}, card, card["page_hash"])[0]
+        self.assertEqual(result["method"], scorecard.NO_METHOD)
+        self.assertEqual(result["assessment"]["reason"], V.E.ERROR)
+        self.assertFalse(result["coverage_review"])
+
+        stored["errors"] = []
+        stored["seats"] = {name: dict(V.NO_STILL, source_page_hash=card["page_hash"])
+                           for name in V.E.MODELS}
+        stored["image_review"]["evidence_key"] = V.E.image_review_key(row, stored["seats"], card["page_hash"])
+        result = scorecard.rows_data({"rows": [row]}, card, card["page_hash"])[0]
+        self.assertEqual(result["method"], scorecard.NO_METHOD)
+        self.assertFalse(result["coverage_review"])
 
     def test_no_usable_stills_are_not_reported_as_an_image_review(self):
         row = self.doc["rows"][0]
@@ -906,7 +1397,7 @@ class ScorecardTests(unittest.TestCase):
         self.assertFalse(result["uses_images"])
         self.assertEqual(result["image_agreement"], scorecard.ABSTAINS)
         page_html = scorecard.render({"rows": [row]}, card, page)
-        self.assertIn(scorecard.IMAGE_LABELS[scorecard.ABSTAINS], page_html)
+        self.assertIn(html.escape(scorecard.IMAGE_LABELS[scorecard.ABSTAINS]), page_html)
         self.assertIn('"no_usable_stills": "no-usable-stills"', page_html)
         stale = scorecard.rows_data({"rows": [row]}, card, "changed-page")[0]
         self.assertEqual(stale["assessment"]["reason"], V.E.STALE)
@@ -933,7 +1424,7 @@ class ScorecardTests(unittest.TestCase):
             verdict["source_page_hash"] = "older-page"
         result = scorecard.rows_data({"rows": [row]}, card, card["page_hash"])[0]
         self.assertEqual(result["assessment"]["reason"], V.E.STALE)
-        self.assertEqual(result["method"], scorecard.HISTORICAL_IMAGES)
+        self.assertEqual(result["method"], scorecard.NO_METHOD)
         self.assertFalse(result["uses_images"])
         self.assertEqual(result["display_result"], V.E.UNRESOLVED)
 
@@ -954,7 +1445,7 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual(failed["assessment"]["reason"], V.E.ERROR)
         self.assertFalse(failed["uses_images"])
 
-    def test_configured_alias_seats_classify_stale_reviews_as_history(self):
+    def test_configured_alias_seats_with_stale_reviews_are_not_evidence(self):
         row = self.doc["rows"][0]
         card: dict[str, Any] = copy.deepcopy(self.card)
         card["seats"] = [
@@ -966,10 +1457,10 @@ class ScorecardTests(unittest.TestCase):
             "s2": {"verdict": "holds", "source_page_hash": "older-page"},
         }
         result = scorecard.rows_data({"rows": [row]}, card, card["page_hash"])[0]
-        self.assertEqual(result["method"], scorecard.HISTORICAL_IMAGES)
+        self.assertEqual(result["method"], scorecard.NO_METHOD)
         self.assertFalse(result["uses_images"])
         self.assertEqual(result["displayed_seats"]["s1"]["reason"], V.E.STALE)
-        self.assertIn("Object.values(x.displayed_seats)", scorecard.SCRIPT)
+        self.assertFalse(result["displayed_seats"]["s1"]["current"])
 
     def test_unversioned_model_response_with_a_still_is_not_mislabeled_as_skipped(self):
         row = self.doc["rows"][0]
@@ -990,7 +1481,7 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual(summary["files"], ["still.png"])
         self.assertFalse(V.E.is_no_usable_stills(summary))
         self.assertNotEqual(result["seats"]["opus"].get("code"), V.E.NO_USABLE_STILLS)
-        self.assertEqual(result["method"], scorecard.HISTORICAL_IMAGES)
+        self.assertEqual(result["method"], scorecard.NO_METHOD)
 
     def test_configured_current_and_stale_seats_keep_their_own_states(self):
         row = self.doc["rows"][0]
@@ -1002,7 +1493,7 @@ class ScorecardTests(unittest.TestCase):
         answer = {"verdict": "cannot-tell", "coverage": V.E.COVERAGE[1],
                   "missing": ["The required feature."], "images": ["still.png"], "observations": []}
         evaluation = {
-            "version": V.E.EVALUATION_VERSION, "requirement_key": V.E.requirement_key(row),
+            "version": V.E.EVALUATION_VERSION, "requirement_key": V.E.requirement_key(row), "instruction_key": V.E.instruction_key(row),
             "page_hash": page, "model": models[0], "request_key": "current-request",
             "samples": [{"id": f"sample-{i}", "verdict": copy.deepcopy(answer)}
                         for i in range(V.E.MIN_SAMPLES)],
@@ -1019,7 +1510,6 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual(result["method"], result["assessment"]["route"])
         self.assertTrue(result["uses_images"])
         self.assertFalse(result["displayed_seats"]["s1"]["used_for_result"])
-        self.assertIn("x.displayed_seats[n]?.samples", scorecard.SCRIPT)
 
     def test_alias_errors_do_not_override_the_required_assessment(self):
         row = self.doc["rows"][0]
@@ -1029,7 +1519,7 @@ class ScorecardTests(unittest.TestCase):
         seat_models = {seat["seat"]: seat["model"] for seat in card["seats"]}
         self.assertFalse(V.E.has_required_model_error(card["rows"][row["id"]]["errors"], seat_models))
         alias_result = scorecard.rows_data({"rows": [row]}, card, card["page_hash"])[0]
-        self.assertEqual(alias_result["display_result"], scorecard.NOT_RECHECKED)
+        self.assertEqual(alias_result["display_result"], V.E.UNRESOLVED)
         self.assertEqual(alias_result["assessment"]["reason"], V.E.LEGACY)
         self.assertEqual(alias_result["errors"][0]["seat"], "s1")
 
@@ -1040,26 +1530,19 @@ class ScorecardTests(unittest.TestCase):
         required_result = scorecard.rows_data({"rows": [row]}, card, card["page_hash"])[0]
         self.assertEqual(required_result["assessment"]["reason"], V.E.ERROR)
 
-    def test_not_rechecked_current_alias_keeps_details_without_enabling_live_pane(self):
+    def test_a_current_alias_review_is_shown_but_not_counted(self):
         row = self.doc["rows"][0]
         card = self.earlier_card()
         page = card["page_hash"]
         model = V.E.MODELS["opus"]
         card["seats"] = [{"seat": "s1", "model": model}]
-        answer = {"verdict": "cannot-tell", "coverage": V.E.COVERAGE[1],
-                  "missing": ["The required feature."], "images": ["still.png"], "observations": []}
-        evaluation = {
-            "version": V.E.EVALUATION_VERSION, "requirement_key": V.E.requirement_key(row),
-            "page_hash": page, "model": model, "request_key": "current-request",
-            "samples": [{"id": f"sample-{i}", "verdict": copy.deepcopy(answer)}
-                        for i in range(V.E.MIN_SAMPLES)],
-        }
-        card["rows"][row["id"]]["seats"]["s1"] = {"verdict": "cannot-tell", "evaluation": evaluation}
+        card["rows"][row["id"]]["seats"]["s1"] = self.current_seat(row, page, model, "cannot-tell")
         result = scorecard.rows_data({"rows": [row]}, card, page)[0]
-        self.assertEqual(result["display_result"], scorecard.NOT_RECHECKED)
-        self.assertEqual(result["method"], scorecard.HISTORICAL_IMAGES)
-        self.assertFalse(result["uses_images"])
+        self.assertEqual(result["display_result"], V.E.UNRESOLVED)
+        self.assertEqual(result["method"], "images")
+        self.assertTrue(result["uses_images"])
         self.assertEqual(result["displayed_seats"]["s1"]["reason"], V.E.INCOMPLETE)
+        self.assertTrue(result["displayed_seats"]["s1"]["current"])
         self.assertFalse(result["displayed_seats"]["s1"]["used_for_result"])
         self.assertTrue(result["views"])
 
@@ -1067,7 +1550,8 @@ class ScorecardTests(unittest.TestCase):
         card = json.loads(scorecard.SCORECARD.read_text(encoding="utf-8"))
         rows = scorecard.rows_data(canon.load(canon.CANON), card, scorecard.page_hash(scorecard.PAGE))
         measurement_ids = {policy["row"] for policy in V.E.MEASUREMENTS.values()}
-        measurement_rows = [row for row in rows if row["id"] in measurement_ids]
+        measurement_rows = [row for row in rows if row["id"] in measurement_ids
+                            and row["assessment"]["route"] == "measurement"]
         self.assertTrue(measurement_rows)
         for row in measurement_rows:
             self.assertFalse(row["uses_images"])
@@ -1083,7 +1567,7 @@ class ScorecardTests(unittest.TestCase):
         answer = {"verdict": "cannot-tell", "coverage": V.E.COVERAGE[1],
                   "missing": ["The required feature."], "images": ["still.png"], "observations": []}
         evaluation = {
-            "version": V.E.EVALUATION_VERSION, "requirement_key": V.E.requirement_key(row),
+            "version": V.E.EVALUATION_VERSION, "requirement_key": V.E.requirement_key(row), "instruction_key": V.E.instruction_key(row),
             "page_hash": page, "model": model, "request_key": "current-request",
             "samples": [{"id": f"sample-{i}", "verdict": copy.deepcopy(answer)}
                         for i in range(V.E.MIN_SAMPLES)],
@@ -1106,17 +1590,16 @@ class ScorecardTests(unittest.TestCase):
         answer = {"verdict": "holds", "coverage": V.E.SUFFICIENT, "images": ["still.png"],
                   "observations": [{"image": "still.png", "detail": "The required feature is visible."}]}
         evaluation = {
-            "version": V.E.EVALUATION_VERSION, "requirement_key": V.E.requirement_key(row),
+            "version": V.E.EVALUATION_VERSION, "requirement_key": V.E.requirement_key(row), "instruction_key": V.E.instruction_key(row),
             "page_hash": page, "model": model, "request_key": "current-request",
             "samples": [{"id": f"sample-{i}", "verdict": copy.deepcopy(answer)}
                         for i in range(V.E.MIN_SAMPLES)],
         }
         card["rows"][row["id"]]["seats"]["s1"] = {"verdict": "holds", "evaluation": evaluation}
         result = scorecard.rows_data({"rows": [row]}, card, page)[0]
-        self.assertEqual(result["display_result"], scorecard.NOT_RECHECKED)
+        self.assertEqual(result["display_result"], V.E.UNRESOLVED)
         self.assertEqual(result["displayed_seats"]["s1"]["reason"], V.E.SUFFICIENT)
-        self.assertIn("reviewerReason(noReview ? D.no_usable_stills : state?.reason)", scorecard.SCRIPT)
-        self.assertIn("reviewerReason(x.displayed_seats[n]?.reason)", scorecard.SCRIPT)
+        self.assertFalse(result["displayed_seats"]["s1"]["used_for_result"])
 
     def test_stale_no_stills_code_is_cleared_when_files_prove_a_call(self):
         row = self.doc["rows"][0]
@@ -1137,7 +1620,7 @@ class ScorecardTests(unittest.TestCase):
         answer = {"verdict": "cannot-tell", "coverage": "partial", "missing": ["The required feature."],
                   "images": ["still.png"], "observations": []}
         evaluation = {
-            "version": V.E.EVALUATION_VERSION, "requirement_key": V.E.requirement_key(row),
+            "version": V.E.EVALUATION_VERSION, "requirement_key": V.E.requirement_key(row), "instruction_key": V.E.instruction_key(row),
             "page_hash": page, "model": model, "request_key": "current-request",
             "samples": [{"id": f"sample-{i}", "verdict": copy.deepcopy(answer)}
                         for i in range(V.E.MIN_SAMPLES)],
@@ -1151,7 +1634,7 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual(result["method"], V.E.assess_images(row, result["seats"], page)["route"])
         self.assertTrue(result["uses_images"])
 
-    def test_current_no_stills_mixed_with_legacy_is_not_marked_not_rechecked(self):
+    def test_current_no_stills_mixed_with_legacy_is_not_checked(self):
         row = self.doc["rows"][0]
         card = self.earlier_card()
         page = card["page_hash"]
@@ -1161,29 +1644,27 @@ class ScorecardTests(unittest.TestCase):
         result = scorecard.rows_data({"rows": [row]}, card, page)[0]
         self.assertEqual(result["assessment"]["reason"], V.E.NO_USABLE_STILLS)
         self.assertEqual(result["display_result"], V.E.UNRESOLVED)
-        self.assertNotEqual(result["display_result"], scorecard.NOT_RECHECKED)
-        self.assertEqual(result["method"], scorecard.HISTORICAL_IMAGES)
+        self.assertEqual(result["method"], scorecard.NO_METHOD)
         self.assertFalse(result["uses_images"])
 
     def test_image_agreement_uses_the_configured_seats_displayed_in_the_table(self):
         row = self.doc["rows"][0]
         card = copy.deepcopy(self.card)
+        page = card["page_hash"]
         card["seats"] = [{"seat": name, "model": name} for name in ("s1", "s2")]
-        card["rows"][row["id"]]["seats"] = {
-            "s1": {"verdict": "holds"}, "s2": {"verdict": "holds"},
-        }
-        result = scorecard.rows_data({"rows": [row]}, card, card["page_hash"])[0]
+        card["rows"][row["id"]]["seats"] = {name: self.current_seat(row, page, name, "holds") for name in ("s1", "s2")}
+        result = scorecard.rows_data({"rows": [row]}, card, page)[0]
         self.assertEqual(result["image_agreement"], scorecard.BOTH_PASS)
-        self.assertEqual(result["method"], scorecard.HISTORICAL_IMAGES)
-        rendered = scorecard.render({"rows": [row]}, card, card["page_hash"])
+        rendered = scorecard.render({"rows": [row]}, card, page)
         self.assertIn(f'{scorecard.IMAGE_LABELS[scorecard.BOTH_PASS]}: 1', rendered)
         card["seats"] = []
-        hidden_reviewers = scorecard.rows_data({"rows": [row]}, card, card["page_hash"])[0]
+        hidden_reviewers = scorecard.rows_data({"rows": [row]}, card, page)[0]
         self.assertEqual(hidden_reviewers["image_agreement"], scorecard.ABSTAINS)
 
-    def test_stored_image_summary_does_not_drop_abstentions_or_reconcile_with_the_register(self):
+    def test_image_summary_counts_only_current_answers_and_keeps_abstentions(self):
         card = self.earlier_card()
-        doc = {"rows": self.doc["rows"][:5]}
+        page = card["page_hash"]
+        doc = {"rows": self.doc["rows"][:6]}
         template = card["rows"][doc["rows"][0]["id"]]
         pairs = [(("holds", "holds"), scorecard.BOTH_PASS),
                  (("shows", "omits"), scorecard.BOTH_FAIL),
@@ -1192,13 +1673,15 @@ class ScorecardTests(unittest.TestCase):
                  (("holds", None), scorecard.ABSTAINS)]
         for row, (votes, _) in zip(doc["rows"], pairs):
             stored = copy.deepcopy(template)
-            stored["seats"] = {name: dict(template["seats"][name], verdict=vote)
-                               for name, vote in zip(V.E.MODELS, votes) if vote is not None}
+            stored["seats"] = {name: self.current_seat(row, page, model, vote)
+                               for (name, model), vote in zip(V.E.MODELS.items(), votes) if vote is not None}
             card["rows"][row["id"]] = stored
-        text = scorecard.render(doc, card, card["page_hash"])
+        card["rows"][doc["rows"][5]["id"]] = copy.deepcopy(template)
+        pairs.append((("holds", "holds"), scorecard.ABSTAINS))
+        text = scorecard.render(doc, card, page)
         rows = self.data(text)["rows"]
         self.assertEqual([r["image_agreement"] for r in rows], [expected for _, expected in pairs])
-        self.assertIn(f'{scorecard.IMAGE_LABELS[scorecard.ABSTAINS]}: 2', text)
+        self.assertIn(f'{html.escape(scorecard.IMAGE_LABELS[scorecard.ABSTAINS])}: 3', text)
 
     def test_unknown_scorecard_versions_are_rejected(self):
         with self.assertRaises(ValueError):
@@ -1212,7 +1695,7 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual(data["rows"][0]["assessment"]["reason"], E.ERROR)
         text = scorecard.render(self.doc, card, card["page_hash"])
         self.assertNotIn("Register (measured)", text)
-        self.assertIn("Historical conclusion", text)
+        self.assertIn(scorecard.REGISTER_HEADING, text)
         self.assertNotIn("Each judged every row at least three times", text)
 
     def test_the_page_carries_no_white_hound_text(self):

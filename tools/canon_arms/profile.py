@@ -21,7 +21,7 @@ async def stills(ctx, row):
     dx, dz = b[0] - a[0], b[2] - a[2]
     span = math.hypot(dx, dz)
     if span < 1.0:
-        dx, dz, span = 1.0, 0.0, max(plan.MIN_SPAN_M, 1.0)
+        dx, dz, span = 1.0, 0.0, 1.0
     mx, mz = (a[0] + b[0]) / 2, (a[2] + b[2]) / 2
     at = (mx, await ctx.ground(mx, mz) + EYE_M, mz)
     back = max(span, plan.MIN_SPAN_M)

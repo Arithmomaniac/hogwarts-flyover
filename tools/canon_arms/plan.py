@@ -10,7 +10,7 @@ MIN_SPAN_M = 60.0
 
 
 async def stills(ctx, row):
-    keep = [{k: im[k] for k in ("eye", "at", "hour", "role")} for im in ctx.control[row["id"]]
+    keep = [{k: im[k] for k in ("eye", "at", "hour", "role")} for im in ctx.control.get(row["id"], [])
             if not im.get("blank") and not im.get("blocked")][:MAX_STILLS - 1]
     places = [await ctx.point(o) for o in V.named_objects(row, ctx.inventory)]
     if not places:

@@ -10,6 +10,10 @@ on:
       - tools/scorecard.py
       - tools/canon_evidence.py
       - tools/canon_measurements.py
+      - build/**
+      - src/**
+      - requirements.lock.txt
+      - georef.json
       - .github/workflows/pages.yml
   workflow_dispatch:
 

@@ -11,10 +11,12 @@ PLAN = ARMS / "replan" / "plan.json"
 async def stills(ctx, row):
     own = ARMS / getattr(ctx, "arm", "replan") / "plan.json"       # a later pass (replan2...) plans into its own arm
     suggested._plan = json.loads((own if own.exists() else PLAN).read_text(encoding="utf-8"))["rows"]
-    out = await suggested.stills(ctx, row)
+    planned = await suggested.planned(ctx, row)
+    if not planned:
+        return suggested.control(ctx, row)
     size = (ctx.obj.size or 0.0) if ctx.obj else 0.0
     placed = []
-    for s in out:
+    for s in planned:
         eye, _ = await ctx.place(s["eye"], s["at"], s["hour"], need_target=True, size=size)
         placed.append(dict(s, eye=eye))
     return placed

@@ -70,6 +70,10 @@ class Ctx:
         await self.session.fetch_ground((x, z))
         return self.session.ground(x, z)
 
+    async def water(self, x, z):
+        """(bed, surface) of the ground at (x, z) (canon_views.water_at)."""
+        return await V.water_at(self.session, x, z)
+
     async def frame(self, obj, hour):
         """((close eye, target), (context eye, target)) of an inventory object, as the scorecard frames it."""
         return await V.frame_object(self.session, obj, self.sun, self.code, hour)
@@ -111,7 +115,7 @@ async def shoot_arm(name, rows, inventory, gpu, strategy=None, labels=False, bri
     control = json.loads(V.VIEWS.read_text(encoding="utf-8"))["rows"]
     out = {}
     if mod is None and not labels:
-        return {r["id"]: [dict(im, brief=True) if brief else im for im in control[r["id"]]] for r in rows}
+        return {r["id"]: [dict(im, brief=True) if brief else im for im in control.get(r["id"], [])] for r in rows}
     V.SHOTS.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as pw:
         browser, session, _, errors = await shoot.open_page(pw, PAGE, gpu, shoot.SCALE)
@@ -128,7 +132,7 @@ async def shoot_arm(name, rows, inventory, gpu, strategy=None, labels=False, bri
             ctx.row, ctx.anchor = row, V.anchor_of(row, inventory)
             ctx.obj = inventory.get(ctx.anchor)
             try:
-                wanted = ([{k: im[k] for k in ("eye", "at", "hour", "role")} for im in control[row["id"]]
+                wanted = ([{k: im[k] for k in ("eye", "at", "hour", "role")} for im in control.get(row["id"], [])
                            if not im.get("blank") and not im.get("blocked")] if mod is None
                           else await mod.stills(ctx, row))[:MAX_STILLS]
             except Exception as e:      # a strategy that fails on a row leaves it without stills: it counts against the arm
@@ -139,6 +143,10 @@ async def shoot_arm(name, rows, inventory, gpu, strategy=None, labels=False, bri
                 eye = tuple(round(v, V.PRECISION) for v in w["eye"])
                 at = tuple(round(v, V.PRECISION) for v in w["at"])
                 hour = round(ctx.hour(w["hour"]), 2)
+                if await V.in_water(session, eye):
+                    print(f"{row['id']}: skipped camera {w.get('role', name)}: the renderer has no underwater view",
+                          flush=True)
+                    continue
                 file = V.camera_file(eye, at, hour)
                 if not (V.SHOTS / file).exists() or review.blank(V.SHOTS / file):
                     await V.render(session, eye, at, hour, V.SHOTS / file)
@@ -275,30 +283,36 @@ def cmd_adopt(args):
     those images copied into the scorecard's logs."""
     from tools.inspection import inventory as inv_mod
     doc = canon.load(canon.CANON)
-    inventory = {o.id: o for o in inv_mod.load(inv_mod.OUT_DIR / "inventory.json")}
     arm_views = json.loads(V.place_of(args.name)[0].read_text(encoding="utf-8"))
     views = json.loads(V.VIEWS.read_text(encoding="utf-8"))
     if arm_views["page_hash"] != views["page_hash"]:
         raise SystemExit(f"the arm's stills are of page {arm_views['page_hash']}, the scorecard's of {views['page_hash']}")
-    lake = next(rec["at"][1] - st["target"]["h"] for row in doc["rows"] for st in V.stills_of(row)
-                for rec in views["rows"].get(row["id"], [])
-                if st.get("by") == V.AUTO_BY and st.get("role") == rec.get("role") == "close")   # the lake level the stills used
+    lake = V.lake_level(arm_views["page_hash"])
+    inventory = {o.id: o for o in inv_mod.load(inv_mod.OUT_DIR / "inventory.json")}
     by = V.ADOPTED_BY.format(arm=args.name)
     adopted = []
     for row in doc["rows"]:
-        records = [r for r in arm_views["rows"].get(row["id"], []) if not r.get("blank") and not r.get("blocked")]
         anchor = V.anchor_of(row, inventory)
-        if not records or anchor is None:
+        if anchor is None:
             continue
         obj = inventory[anchor]
-        row["check"] = [c for c in row["check"] if not V.is_adopted(c)]   # an arm's stills replace any adopted before
+        xz = (obj.at[0], obj.at[2])
+        # an adopted or auto-framed still marked superseded was retired (the renderer has no underwater view): an arm
+        # shot before then may still hold its camera, which adopting must not bring back
+        live = [r for r in arm_views["rows"].get(row["id"], [])
+                if not any(V.frame_matches_retired_still(r, still, inventory, lake)
+                           for still in V.retired_stills(row))]
+        records = [r for r in live if not r.get("blank") and not r.get("blocked")]
+        if not records:
+            continue
+        row["check"] = [c for c in row["check"] if not V.is_adopted(c) or c.get("superseded")]   # an arm's stills replace any adopted before
         for check in row["check"]:
             if check["kind"] == "still" and check.get("by") != V.AUTO_BY:
                 check["superseded"] = True
-        row["check"].extend(V.to_still(anchor, (obj.at[0], obj.at[2]), lake, r["eye"], r["at"], r["hour"], r["look_for"],
+        row["check"].extend(V.to_still(anchor, xz, lake, r["eye"], r["at"], r["hour"], r["look_for"],
                                        r["role"]) | {"by": by, "brief": bool(r.get("brief")),
                                                      "labelled": bool(r.get("labels"))} for r in records)
-        views["rows"][row["id"]] = arm_views["rows"][row["id"]]
+        views["rows"][row["id"]] = live
         adopted.append(row["id"])
     canon.dump(canon.CANON, doc)
     write_atomic(V.VIEWS, json.dumps(views, indent=1).encode("utf-8"))

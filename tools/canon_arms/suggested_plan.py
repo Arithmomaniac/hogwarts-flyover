@@ -110,9 +110,11 @@ def bearing_of(eye, at):
 
 
 def failures(rid):
-    """Why the scorecard's judges could not settle a row on its current stills: each seat's verdict and reason."""
+    """Why the scorecard's judges could not settle a row on its current stills: each seat's verdict, reason and the
+    evidence it said the stills lack."""
     card = json.loads(V.SCORECARD.read_text(encoding="utf-8"))["rows"].get(rid, {})
-    return [f"{n}: {s['verdict']}: {s['reason']}" for n, s in card.get("seats", {}).items()]
+    return [f"{n}: {s['verdict']}: {s['reason']}" + (f" Missing: {'; '.join(s['missing'])}" if s.get("missing") else "")
+            for n, s in card.get("seats", {}).items()]
 
 
 def prompt(row, texts, ids, inventory, control, feedback=False):

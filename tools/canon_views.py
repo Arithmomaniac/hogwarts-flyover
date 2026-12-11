@@ -67,6 +67,7 @@ from tools.paths import BUILD, PAGE, ROOT, page_tag, write_atomic
 OUT = BUILD / "canon"
 SHOTS = OUT / "shots"
 VIEWS = OUT / "views.json"
+INVENTORY = BUILD / "inspection" / "inventory.json"
 JUDGE_LOG = OUT / "judge"
 JUDGE_HOME = OUT / "judge-home"         # the Copilot runtime's own state for the judges' sessions
 VERDICT_DIR = OUT / "verdicts"
@@ -124,13 +125,9 @@ def sightline(row, inventory):
 
 
 def look_for(row):
-    """What a still asks its viewer to look for: the first live check's expectation (or selection), else the
-    assertion. These are already the register's own words, so they pass its no-text scan."""
-    for c in live(row):
-        for k in ("expect", "select"):
-            if c.get(k):
-                return c[k]
-    return row["assertion"]
+    """What a still asks its viewer to look for (canon_evidence.look_for). These are already the register's own words,
+    so they pass its no-text scan."""
+    return E.look_for(row)
 
 
 def hour_of(row, default):
@@ -169,9 +166,83 @@ def resolve_still(still, anchor_xz, lake):
     return tuple(round(v, PRECISION) for v in eye), tuple(round(v, PRECISION) for v in target)
 
 
+def retired_stills(row):
+    return [c for c in row["check"] if c["kind"] == "still" and c.get("superseded")
+            and (is_adopted(c) or c.get("by") == AUTO_BY)]
+
+
+def frame_matches_retired_still(frame, still, inventory, lake):
+    anchor = inventory.get(still.get("anchor"))
+    if anchor is None:
+        return False
+    at = anchor["at"] if isinstance(anchor, dict) else anchor.at
+    anchor_xz = (at[0], at[2])
+    encoded = to_still(still["anchor"], anchor_xz, lake, frame["eye"], frame["at"], frame["hour"],
+                       frame.get("look_for", ""), frame.get("role", ""))
+    fields = ("target", "bearing", "elevation", "distance", "hour")
+    if all(encoded.get(field) == still.get(field) for field in fields) and (
+            "eye_offset" not in still or encoded["eye_offset"] == still["eye_offset"]):
+        return True
+    eye, target = resolve_still(still, anchor_xz, lake)
+    return (frame["hour"] == still["hour"] and math.dist(frame["eye"], eye) <= 0.05
+            and math.dist(frame["at"], target) <= 0.05)
+
+
+def exclude_retired_arm_frames(doc, views, inventory, lake):
+    rows = {}
+    for row in doc["rows"]:
+        rid = row["id"]
+        if rid in views["rows"]:
+            rows[rid] = [frame for frame in views["rows"][rid]
+                         if not any(frame_matches_retired_still(frame, still, inventory, lake)
+                                    for still in retired_stills(row))]
+    return dict(views, rows=rows)
+
+
+def lake_level(expected_page_hash):
+    page_bytes = PAGE.read_bytes()
+    actual_page_hash = hashlib.sha256(page_bytes).hexdigest()[:12]
+    if actual_page_hash != expected_page_hash:
+        raise SystemExit(f"the page is {actual_page_hash}, not the cameras' page {expected_page_hash}: shoot again")
+    page = page_bytes.decode("utf-8")
+    marker = "const DATA="
+    if page.count(marker) != 1:
+        raise ValueError(f"{PAGE}: expected one embedded DATA object")
+    start = page.index(marker) + len(marker)
+    data, end = json.JSONDecoder().raw_decode(page, start)
+    if page[end] != ";":
+        raise ValueError(f"{PAGE}: embedded DATA object does not end with a semicolon")
+    return float(data["meta"]["lake"])
+
+
+def load_inventory_positions():
+    return {record["id"]: {"at": record["at"]}
+            for record in json.loads(INVENTORY.read_text(encoding="utf-8"))}
+
+
 def camera_file(eye, target, hour):
     key = json.dumps([list(eye), list(target), hour])
     return "cam-" + hashlib.sha256(key.encode()).hexdigest()[:12] + ".png"
+
+
+GROUND_JS = "([x, z]) => __hog.ground(x, z)"
+
+
+async def water_at(session, x, z):
+    """(bed, surface) of the page's ground at (x, z): the surface is above the bed only where water lies over it."""
+    bed, surface = await session.page.evaluate(GROUND_JS, [x, z])
+    return bed, surface
+
+
+def is_underwater(eye, bed, surface):
+    """An eye is in water when water lies over the bed there and the eye is more than 0.5 m below its surface; dry
+    ground has no water whatever its height against the lake datum."""
+    return surface > bed and eye[1] < surface - 0.5
+
+
+async def in_water(session, eye):
+    """The renderer has no underwater view: it lifts such an eye above the surface, so callers skip these cameras."""
+    return is_underwater(eye, *await water_at(session, eye[0], eye[2]))
 
 
 def stills_of(row):
@@ -179,10 +250,10 @@ def stills_of(row):
     any, else the auto-framed ones."""
     own = [c for c in row["check"] if c["kind"] == "still" and not c.get("superseded")
            and c.get("by") != AUTO_BY and not is_adopted(c)]
-    adopted = [c for c in row["check"] if c["kind"] == "still" and is_adopted(c)]
+    adopted = [c for c in row["check"] if c["kind"] == "still" and is_adopted(c) and not c.get("superseded")]
     adopted = [dict(c, brief=True) if "brief" not in c and re.search(r"from arm (?:brief|[\w-]+-brief) ", c["by"])
                else c for c in adopted]
-    auto = [c for c in row["check"] if c["kind"] == "still" and c.get("by") == AUTO_BY]
+    auto = [c for c in row["check"] if c["kind"] == "still" and c.get("by") == AUTO_BY and not c.get("superseded")]
     return own + (adopted or auto)
 
 
@@ -482,6 +553,10 @@ async def shoot_rows(doc, rows, inventory, gpu, out, reframe=False, reshoot=Fals
                 a_obj = inventory.get(still["anchor"], obj)
                 eye, target = resolve_still(still, (a_obj.at[0], a_obj.at[2]), lake)
                 hour = hour_num(still["hour"])
+                if await in_water(session, eye):
+                    print(f"{row['id']}: skipped still {still.get('role', 'own')}: the renderer has no underwater view",
+                          flush=True)
+                    continue
                 name = camera_file(eye, target, hour)
                 if reshoot or not (SHOTS / name).exists() or review.blank(SHOTS / name):
                     await render(session, eye, target, hour, SHOTS / name)
@@ -850,6 +925,16 @@ async def judge_rows(jobs, views, page_hash, model, effort, workers, retries, re
     from importlib.metadata import version
     if not jobs:
         return []
+    image_jobs = []
+    for row, times in jobs:
+        if usable(views[row["id"]]):
+            image_jobs.append((row, times))
+        else:
+            for _ in range(times):
+                record(row["id"], dict(NO_STILL, source_page_hash=page_hash), 0, 0.0, 0.0)
+    if not image_jobs:
+        return []
+    jobs = image_jobs
     ids = {r["id"] for r, _ in jobs}
     gate, failed = asyncio.Semaphore(workers), []
     async with judge_client() as client:
@@ -858,9 +943,6 @@ async def judge_rows(jobs, views, page_hash, model, effort, workers, retries, re
                      "runtime_version": status.version, "protocol_version": status.protocol_version}
         async def one(row):
             images = usable(views[row["id"]])
-            if not images:
-                record(row["id"], dict(NO_STILL, source_page_hash=page_hash), 0, 0.0, 0.0)
-                return
             request = requests[row["id"]]
             try:
                 image_payloads = verified_image_bytes(request["request"], images)
@@ -1071,6 +1153,11 @@ def cmd_judge(args):
     views = json.loads(views_path.read_text(encoding="utf-8"))
     if views["page_hash"] != page_tag():
         raise SystemExit(f"the shots are of page {views['page_hash']}, not {page_tag()}: shoot again")
+    if args.arm:
+        retired_rows = {row["id"] for row in doc["rows"] if retired_stills(row)} & set(views["rows"])
+        if retired_rows:
+            inventory = load_inventory_positions()
+            views = exclude_retired_arm_frames(doc, views, inventory, lake_level(views["page_hash"]))
     wanted = (UNSETTLED if args.unsettled else ()) + tuple(args.agreement or ())
     only = (args.only or []) + (by_agreement(wanted) if wanted else [])
     rows = [r for r in chosen(doc["rows"], only or None) if r["id"] in views["rows"]]
@@ -1222,6 +1309,10 @@ def refresh_seat(name, model, effort, doc, views, log_dir, verdict_dir, requests
                 evaluation["request_key"] != requests.get(rid, {}).get("key")
                 or evaluation["page_hash"] != views["page_hash"])
     verdicts.update({rid: majority(runs) for rid, runs in done.items()})
+    rows = {r["id"]: r for r in doc["rows"]}
+    for rid in done:                # their requests are current, so they were asked the row's current instructions
+        if "evaluation" in verdicts[rid] and rid in rows:
+            verdicts[rid]["evaluation"]["instruction_key"] = E.instruction_key(rows[rid])
     seat = {"seat": name, "model": model, "effort": effort, "page_hash": views["page_hash"],
             "verdicts": verdicts, "errors": previous.get("errors", []) if errors is None else errors}
     verdict_dir.mkdir(parents=True, exist_ok=True)

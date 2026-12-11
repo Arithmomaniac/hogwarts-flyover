@@ -1,10 +1,11 @@
-"""Current evidence for every requirement in canon.json, with historical findings in row details and live cameras.
+"""Current evidence for every requirement in canon.json, in plain English, with live cameras for image-based results.
 
     python3 -X utf8 -m tools.scorecard [--out _site/scorecard.html] [--flyover index.html]
 
 Standard library only, so the Pages workflow runs it without the build's environment. The page holds the register's
 own words (its assertions and readings, which canon.py's no-text scan has passed), the judges' reasons (scanned
-by canon_views.assemble), the closing citations and links to White Hound's pages, and no book text. For image-based
+by canon_views.assemble), the closing citations and links to White Hound's pages, and no book text. Only evidence that
+is current for the scene and the requirement is shown; older image verdicts are left out. For image-based
 results the overlay loads the flyover (`--flyover`, beside the scorecard) and moves its camera with __hog.view; its link opens
 the same camera in a new tab (?eye=E,H,N&at=E,H,N&tod=H). A banner shows when the scorecard's shots were taken on a page
 other than the one beside it.
@@ -23,19 +24,132 @@ ROOT = Path(__file__).resolve().parents[1]
 CANON = ROOT / "canon.json"
 SCORECARD = ROOT / "canon_scorecard.json"
 PAGE = ROOT / "hogwarts-flyover.html"
-NOT_RECHECKED = "not-rechecked"
-RESULT_LABELS = {**E.LABELS, NOT_RECHECKED: "Not rechecked"}
+RESULT_LABELS = {E.PASS: "Passes", E.FAIL: "Fails", E.UNRESOLVED: "Not settled"}
 BOTH_PASS, BOTH_FAIL, DIFFERENT, ABSTAINS = "both-pass", "both-fail", "different", "abstains"
-IMAGE_LABELS = {BOTH_PASS: "All pass", BOTH_FAIL: "All report failure",
-                DIFFERENT: "Disagree", ABSTAINS: "At least one cannot tell or did not review"}
+IMAGE_LABELS = {BOTH_PASS: "All say it passes", BOTH_FAIL: "All say it fails",
+                DIFFERENT: "They disagree", ABSTAINS: "At least one can't tell or hasn't looked"}
 NO_METHOD = "none"
-HISTORICAL_IMAGES = "earlier-images"
-METHOD_LABELS = {"images": "Image review", "measurement": "Measurement",
-                 "images + measurement": "Images + measurement", HISTORICAL_IMAGES: "Earlier image review",
-                 NO_METHOD: "Not evaluated"}
-MEASUREMENT_CODE = {
-    E.HUT_MEASUREMENT: "Uses the decoded hut walls and the foot of the front door to measure ridge and eaves height.",
-    E.RISE_MEASUREMENT: "Samples the blended ground from the gates to the hut front and compares the two endpoint heights.",
+METHOD_LABELS = {"images": "AI looked at pictures", "measurement": "Measured in the 3D scene",
+                 "images + measurement": "Pictures and measurement", NO_METHOD: "Not checked yet"}
+REVIEWER_NAMES = {"opus": "Claude Opus", "astra": "GPT Astra"}
+READERS = {"book": "the books", "ours": "the authors", "user": "the site owner", "wh": "White Hound"}
+REGISTER_HEADING = "Authors' recorded verdict"
+VERDICT_LABELS = {"holds": "Passes", "shows": "Shows the opposite", "omits": "Missing",
+                  "cannot-tell": "Can't tell", "split": "Undecided"}
+CURRENT_IMAGE_REASONS = (E.TOO_FEW, E.INCOMPLETE, E.UNSTABLE, E.SUFFICIENT)
+SEAT_LABELS = {E.TOO_FEW: "Too few looks", E.INCOMPLETE: "Can't tell", E.UNSTABLE: "Changes its answer"}
+# Plain-English page text for canon_evidence's codes. Kept here: canon_evidence.py is a measurement input, so
+# rewording it there would mark every measurement out of date.
+REASON_TEXT = {
+    E.MISSING: "At least one of the two AI reviewers has not looked at the current scene, and no measurement settles it.",
+    E.LEGACY: "The picture reviews on file were made under older checking rules, so they don't count.",
+    E.STALE: "The scene or the requirement changed after the last check, so it needs checking again.",
+    E.NO_USABLE_STILLS: "Every saved picture was blank or blocked, so the AI reviewers had nothing to look at.",
+    E.TOO_FEW: f"Each AI reviewer must look at least {E.MIN_SAMPLES} times; at least one hasn't yet.",
+    E.INCOMPLETE: "The AI reviewers looked, but the pictures don't show enough to decide.",
+    E.UNSTABLE: "An AI reviewer gave different answers on different looks.",
+    E.CONFLICT: "The evidence points both ways, so it isn't settled.",
+    E.ERROR: "The AI check failed to run. This is a tooling problem, not a problem with the scene.",
+    E.SUFFICIENT: f"Both AI reviewers looked at least {E.MIN_SAMPLES} times and gave the same answer each time.",
+    E.MEASURED: "Measured in the 3D scene.",
+    E.PARTIAL_MEASUREMENT: "Measured in the 3D scene, but the measurement alone can't settle it.",
+}
+MEASUREMENT_TEXT = {
+    E.HUT_MEASUREMENT: {
+        "title": "Height of Hagrid's hut",
+        "scope": "Height of the roof above the floor at the front door, for the hut's outside walls and roof.",
+        "values": {"ridge_above_floor": "Roof ridge above the floor", "eaves_above_floor": "Roof edge above the floor"},
+        "limitations": "The inside of the hut isn't modelled, so this says nothing about rooms or ceilings.",
+    },
+    E.RISE_MEASUREMENT: {
+        "title": "Ground rise from the school gates to Hagrid's hut",
+        "scope": "Ground height sampled every 4 m or less, in a straight line from gate to hut.",
+        "values": {"net_rise": "Rise between the gates and the hut", "distance": "Distance between the gates and the hut",
+                   "lowest_relative_to_gates": "Lowest point compared with the gates",
+                   "maximum_water_depth": "Deepest water on the way"},
+        "limitations": "A rise alone doesn't show a walkable path; trees and buildings in the way aren't checked.",
+    },
+    E.SHACK_MEASUREMENT: {
+        "title": "How high the Shrieking Shack stands above Hogsmeade",
+        "scope": "Compares the ground under the Shack with the ground under every other building in the village.",
+        "values": {"above_highest_other_building": "Shack above the highest other building",
+                   "above_three_broomsticks": "Shack above the Three Broomsticks"},
+        "limitations": "Only compares where the buildings stand; the path up to the Shack isn't checked.",
+    },
+    E.SHIP_MEASUREMENT: {
+        "title": "Distance from the Durmstrang ship to dry land",
+        "scope": "Finds where the hull meets the lake and the nearest dry bank, checking every half metre within "
+                 "30 m of the ship.",
+        "values": {"gap_to_dry_ground": "Gap from the hull to dry ground",
+                   "deck_above_lake": "Height of the deck above the lake there",
+                   "plank_length": "Plank needed from the deck to the bank"},
+        "limitations": "The ship is a fixed model: no gangway, steps or people getting off are modelled.",
+    },
+    E.LONDON_MEASUREMENT: {
+        "title": "Direction and distance from London",
+        "scope": "The straight course over the globe from King's Cross station to the castle's real-world location.",
+        "values": {"distance": "Distance from King's Cross",
+                   "north_lead": "How far north the course heads beyond its sideways drift (positive means within 45 "
+                                 "degrees of north)"},
+        "limitations": "Checks where the school is, not the railway's own route.",
+    },
+    E.HOLLOW_MEASUREMENT: {
+        "title": "Rain pooling on the vegetable patch",
+        "scope": "How deep rain would stand on the patch if it couldn't drain, and how much of the shortest clear walk "
+                 "starting at the main doors' steps and ending at the closest greenhouse in the north group crosses "
+                 "the patch.",
+        "values": {"median_depth_over_patch": "Typical depth of standing rain on the patch",
+                   "deepest_over_patch": "Deepest standing rain on the patch",
+                   "walk_on_patch": "Distance walked on the patch", "walk_length": "Length of the walk"},
+        "limitations": "Rain soaking in or drains aren't modelled, and the walk is the shortest clear one, not a "
+                       "drawn path.",
+    },
+    E.APPROACH_MEASUREMENT: {
+        "title": "Walking to the greenhouses across the vegetable beds",
+        "scope": "The shortest clear walks from the castle doors and from Hagrid's hut to each group of greenhouses; "
+                 "the group whose walk crosses the beds most counts.",
+        "values": {"castle_walk_on_patch": "From the castle, distance walked on the beds",
+                   "cabin_walk_on_patch": "From the hut, distance walked on the beds"},
+        "limitations": "The shortest clear walk stands in for the path people take; gaps in the patch's low wall "
+                       "aren't modelled.",
+    },
+    E.DESCENT_MEASUREMENT: {
+        "title": "Descent on foot from the castle steps to a low lake bank",
+        "scope": "Searches every walk from the foot of the castle steps over open ground, never steeper than 30%, to "
+                 "the lake's edge, and follows the shortest one that reaches a low bank.",
+        "values": {"bank_above_lake": "Height of the bank above the lake",
+                   "lawn_lead": "How much more of the walk is on lawn than off it",
+                   "walk_length": "Length of the walk", "net_descent": "Total drop from the steps to the bank",
+                   "greatest_climb": "Biggest uphill stretch on the way"},
+        "limitations": "Slopes are read on a 2 m grid, and trees from how dense the woods are rather than single "
+                       "trunks.",
+    },
+    E.RING_MEASUREMENT: {
+        "title": "Open ground about 200 yards from Hagrid's hut",
+        "scope": "Looks at all ground 170-196 m from the hut's front door and counts what is open lawn or meadow, "
+                 "free of trees, buildings, walls and water.",
+        "values": {"open_on_mid_ring": "Open share, as a length of a circle 183 m out (40% is 460 m)"},
+        "limitations": "Trees are read from how dense the woods are; no carriage is placed.",
+    },
+    E.LAWN_MEASUREMENT: {
+        "title": "A flat lawn for the first flying lesson",
+        "scope": "Finds open lawns flatter than a 5% slope that, seen from the castle, lie away from the Forbidden "
+                 "Forest, and measures the biggest.",
+        "values": {"largest_side": "Size of the biggest one, as the side of a square of the same area (1,600 m2 is "
+                                   "40 m)"},
+        "limitations": "Only the slope of the ground is checked, not how smooth the grass is.",
+    },
+    E.ROAD_MEASUREMENT: {
+        "title": "Road from Hogsmeade's High Street up to the school gates",
+        "scope": "Ground height every 2 m along the road from where it leaves the High Street to the gates, and along "
+                 "the High Street itself.",
+        "values": {"highest_above_junction": "Highest point of the road above the High Street end",
+                   "gates_above_junction": "Gates above the High Street end",
+                   "total_ascent": "Total uphill along the road",
+                   "lowest_relative_to_junction": "Lowest point compared with the High Street end",
+                   "platform_above_high_street": "Castle platform above the highest part of the High Street"},
+        "limitations": "The road is read from the map's road layer on a 2 m grid.",
+    },
 }
 
 
@@ -48,18 +162,14 @@ def camera_query(view):
     return f"?pause=1&eye={f(view['eye'])}&at={f(view['at'])}&tod={view['hour']:g}"
 
 
-def image_agreement(seats, seat_names):
-    if not seat_names:
+def image_agreement(states, seat_names):
+    """What the configured reviewers' current pictures reviews say; older verdicts count as not having looked."""
+    outcomes = [states.get(name, {}).get("outcome") for name in seat_names]
+    if not outcomes or None in outcomes:
         return ABSTAINS
-    reviewers = [seats.get(name, {}) for name in seat_names]
-    votes = [reviewer.get("verdict") for reviewer in reviewers]
-    if any(reviewer.get("code") == E.NO_USABLE_STILLS for reviewer in reviewers):
-        return ABSTAINS
-    if any(v not in ("holds", "shows", "omits") for v in votes):
-        return ABSTAINS
-    if all(v == "holds" for v in votes):
+    if all(o == E.PASS for o in outcomes):
         return BOTH_PASS
-    return DIFFERENT if "holds" in votes else BOTH_FAIL
+    return DIFFERENT if E.PASS in outcomes else BOTH_FAIL
 
 
 def rows_data(canon, card, page_tag=None):
@@ -67,6 +177,9 @@ def rows_data(canon, card, page_tag=None):
     E.validate_version(card)
     scored = card.get("rows", {}) if card else {}
     inputs = E.measurement_inputs(ROOT) if any(s.get("measurement") for s in scored.values()) else None
+    current_page = page_tag or (card or {}).get("page_hash")
+    configured_seats = [seat for seat in (card or {}).get("seats", []) if seat.get("seat") and seat.get("model")]
+    seat_models = {seat["seat"]: seat["model"] for seat in configured_seats} or E.MODELS
     out = []
     for r in canon["rows"]:
         s = scored.get(r["id"], {})
@@ -77,54 +190,31 @@ def rows_data(canon, card, page_tag=None):
             elif verdict.get("code") == E.NO_USABLE_STILLS:
                 verdict.pop("code")
         register = "holds" if r["holds"] is True else (r["failure"] if r["holds"] is False else "split")
-        assessment = E.assess(r, seats, page_tag or (card or {}).get("page_hash"),
-                              s.get("measurement"), inputs, s.get("image_review"))
-        configured_seats = [seat for seat in (card or {}).get("seats", [])
-                            if seat.get("seat") and seat.get("model")]
-        seat_models = ({seat["seat"]: seat["model"] for seat in configured_seats}
-                       or E.MODELS)
+        assessment = E.assess(r, seats, current_page, s.get("measurement"), inputs, s.get("image_review"))
         if (E.has_required_model_error(s.get("errors", []), seat_models)
                 and assessment["outcome"] == E.UNRESOLVED):
             assessment["reason"] = E.ERROR
-        state_reasons = [state["reason"] for state in assessment["seats"].values()]
-        not_rechecked = (assessment["outcome"] == E.UNRESOLVED
-                         and assessment["reason"] == E.LEGACY
-                         and bool(state_reasons)
-                         and all(reason == E.LEGACY for reason in state_reasons)
-                         and (not page_tag or card.get("page_hash") == page_tag))
-        current_page = page_tag or (card or {}).get("page_hash")
-        displayed_states = {
-            name: E.seat_state(r, seats.get(name), current_page, model)
-            for name, model in seat_models.items()
-        }
-        current_image_reasons = (E.TOO_FEW, E.INCOMPLETE, E.UNSTABLE, E.SUFFICIENT)
-        has_current_images = any(state["reason"] in current_image_reasons
-                                 for state in assessment["seats"].values()) or any(
-                                     state["reason"] in current_image_reasons
-                                     for state in displayed_states.values())
-        uses_images = (assessment["route"] in ("images", "images + measurement")
-                       and has_current_images and not not_rechecked)
+        displayed_states = {name: E.seat_state(r, seats.get(name), current_page, model)
+                            for name, model in seat_models.items()}
+        for state in displayed_states.values():
+            state["current"] = state["reason"] in CURRENT_IMAGE_REASONS
+        has_current_images = any(state["reason"] in CURRENT_IMAGE_REASONS
+                                 for state in [*assessment["seats"].values(), *displayed_states.values()])
+        uses_images = assessment["route"] in ("images", "images + measurement") and has_current_images
         for name, model in seat_models.items():
             displayed_states[name]["used_for_result"] = (
-                E.is_required_seat(name, model) and uses_images
-                and displayed_states[name]["reason"] in current_image_reasons
-            )
-        has_historical_review = any(
-            state["reason"] in (E.LEGACY, E.STALE)
-            and not E.is_no_usable_stills(seats.get(name, {}))
-            for name, state in {**assessment["seats"], **displayed_states}.items()
-        )
-        has_model_review = any(
-            (verdict.get("evaluation") or "verdict" in verdict)
-            and not E.is_no_usable_stills(verdict)
-            for verdict in seats.values()
-        )
-        historical_images = (assessment["route"] == "images" and bool(seats) and not uses_images
-                             and has_historical_review)
-        method = (HISTORICAL_IMAGES if not_rechecked or historical_images else
-                  NO_METHOD if assessment["route"] == "images" and not uses_images and not has_model_review else
-                  assessment["route"] if seats or s.get("measurement") or s.get("errors") else NO_METHOD)
-        configured_seats = [seat.get("seat") for seat in configured_seats]
+                E.is_required_seat(name, model) and uses_images and displayed_states[name]["current"])
+        has_model_review = any((verdict.get("evaluation") or "verdict" in verdict)
+                               and not E.is_no_usable_stills(verdict) for verdict in seats.values())
+        coverage_review = (bool(assessment.get("image_review_current")) and assessment["route"] == "images"
+                           and assessment["reason"] == E.INCOMPLETE and has_model_review)
+        measured = assessment.get("measurement")
+        if assessment["route"] != "images" and measured and measured["reason"] != E.STALE:
+            method = assessment["route"]
+        elif uses_images or coverage_review:
+            method = "images"
+        else:
+            method = NO_METHOD
         out.append({
             "id": r["id"], "assertion": r["assertion"], "reading": r["reading"]["by"],
             "reading_text": r["reading"].get("text"),
@@ -133,14 +223,11 @@ def rows_data(canon, card, page_tag=None):
             "objects": r["object"].get("inventory", []), "register": register,
             "status": r["status"], "cites": s.get("cites") or [{"cite": q["cite"]} for q in r["quote"]],
             "views": [dict(v, query=camera_query(v)) for v in s.get("views", [])],
-            "seats": seats, "council": s.get("council"), "agreement": s.get("agreement"),
-            "unstable": s.get("unstable", False), "fix": s.get("fix"), "seats_told": s.get("seats_told"),
-            "trustworthy": s.get("trustworthy", False),
-            "assessment": assessment, "measurement": s.get("measurement"), "image_review": s.get("image_review"),
-            "displayed_seats": displayed_states,
-            "method": method, "uses_images": uses_images,
-            "display_result": NOT_RECHECKED if not_rechecked else assessment["outcome"],
-            "image_agreement": image_agreement(seats, configured_seats),
+            "seats": seats, "assessment": assessment, "measurement": s.get("measurement"),
+            "image_review": s.get("image_review"), "displayed_seats": displayed_states,
+            "method": method, "uses_images": uses_images, "coverage_review": coverage_review,
+            "display_result": assessment["outcome"],
+            "image_agreement": image_agreement(displayed_states, [seat["seat"] for seat in configured_seats]),
             "errors": s.get("errors", []),
         })
     return out
@@ -191,8 +278,7 @@ code { font: 12px ui-monospace, Consolas, monospace; }
 .seat-match { color: var(--ok); } .seat-clash { color: var(--bad); font-weight: 600; } .seat-neutral { color: var(--muted); }
 .supported-pass { color: var(--ok); } .supported-failure { color: var(--bad); } .unresolved { color: var(--muted); }
 .both-pass { color: var(--ok); } .both-fail { color: var(--bad); } .different { color: var(--warn); }
-.abstains { color: var(--muted); } .not-rechecked { color: var(--info); } .no-usable-stills { color: var(--muted); }
-.earlier { opacity: .7; } .small { font-size: 12px; }
+.abstains { color: var(--muted); } .small { font-size: 12px; }
 .views button { font: inherit; margin: 2px 4px 2px 0; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line);
   background: var(--chip); color: var(--fg); cursor: pointer; }
 .views button.on { border-color: var(--info); color: var(--info); }
@@ -202,63 +288,66 @@ a { color: var(--info); }
 
 SCRIPT = r"""
 const D = JSON.parse(document.getElementById("data").textContent);
+const C = D.codes;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const controls = document.querySelector(".controls");
 const updateControlsHeight = () => document.documentElement.style.setProperty("--controls-height", `${controls.getBoundingClientRect().height}px`);
 updateControlsHeight();
 new ResizeObserver(updateControlsHeight).observe(controls);
-const chip = (v, label) => `<span class="chip ${esc(v || "none")}">${esc(label ?? v ?? "not judged")}</span>`;
+const chip = (cls, label) => `<span class="chip ${esc(cls || "none")}">${esc(label)}</span>`;
 const seatNames = D.seats.map((s) => s.seat);
+const who = (n) => D.reviewer_names[n] || n;
+const reader = (by) => D.readers[by] || by;
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const both = D.required.map(who).join(" and ");
 const clock = (h) => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`;
-const reason = (code) => D.reasons[code] || code || "Evidence has not been evaluated.";
-const reviewerReason = (code) => code === D.sufficient
-  ? "This reviewer reports sufficient current evidence."
-  : reason(code);
-const resultChip = (x) => chip(x.display_result, D.labels[x.display_result]);
-const resultReason = (x) => x.display_result === "not-rechecked"
-  ? "Earlier image judgments and cameras are retained; the newer coverage check has not been run on this row."
-  : reason(x.assessment.reason);
-function methodReason(x) {
-  if (x.method === "none") return x.assessment.reason === D.no_usable_stills
-    ? reason(x.assessment.reason) : "No image review or measurement is on file. A camera position alone is not an evaluation.";
-  if (x.method === D.historical_images) {
-    return "Earlier image judgments and cameras are retained, but the saved evidence does not qualify as current for this row.";
+const day = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const why = (code) => D.reasons[code] || "";
+const resultLabel = (x) => D.labels[x.display_result];
+const resultChip = (x) => chip(x.display_result, resultLabel(x));
+const isCurrent = (x, n) => Boolean(x.seats[n] && x.displayed_seats[n]?.current);
+const REMEASURE = "The scene or the measuring code changed after it was measured, so it needs measuring again.";
+const NOT_CHECKED = [C.missing, C.legacy, C.stale, C.no_usable_stills, C.error];
+function summary(x) {
+  const r = x.assessment.reason, out = resultLabel(x).toLowerCase();
+  if (x.method === "none") {
+    if (x.assessment.measurement?.reason === C.stale) return "Not checked against the current scene. " + REMEASURE;
+    const noStills = Object.values(x.displayed_seats).some((s) => s.reason === C.no_usable_stills);
+    return "Not checked against the current scene. "
+      + why(NOT_CHECKED.includes(r) ? r : noStills ? C.no_usable_stills : C.missing);
   }
-  if (x.method === "measurement") {
-    const noReviews = Object.values(x.seats).length
-      && Object.values(x.seats).every((v) => v.code === D.no_usable_stills);
-    const why = Object.keys(x.seats).length && !noReviews
-      ? "The image reviews did not settle this requirement." : "No usable image review is on file.";
-    return why + " " + resultReason(x);
+  if (x.display_result === "unresolved") {
+    return x.coverage_review ? "The AI reviewers looked, and a follow-up check found the pictures can't settle this." : why(r);
   }
-  if (x.method === "images + measurement") {
-    return x.assessment.outcome === "unresolved"
-      ? "The image reviews and the measurement were considered together. " + resultReason(x)
-      : "The image reviews and the measurement support the same result.";
-  }
-  return resultReason(x);
+  if (x.method === "measurement") return `Measured in the 3D scene: ${out}.`;
+  if (x.method === "images + measurement") return `The pictures and the measurement agree: ${out}.`;
+  return `${both} each looked at the pictures at least ${D.min_samples} times and agreed: ${out}.`;
+}
+function seatChip(x, n) {
+  if (!isCurrent(x, n)) return `<span class="chip none" title="No current review">—</span>`;
+  const state = x.displayed_seats[n], v = x.seats[n];
+  if (state.reason !== C.sufficient) return chip("cannot-tell", D.seat_labels[state.reason]);
+  const verdict = state.outcome === "supported-pass" ? "holds" : ["shows", "omits"].includes(v.verdict) ? v.verdict : "shows";
+  return chip(verdict, D.verdicts[verdict]);
 }
 const betterViews = (v) => v.better_views || (v.better_view ? [v.better_view] : []);
-$("thead").innerHTML = "<tr><th>Row</th><th>Assertion</th><th>Evaluation method</th><th>Verification</th>"
-  + seatNames.map((n) => `<th>${esc(n)}</th>`).join("") + "</tr>";
-const verdictLabel = (v) => ({holds: "Pass", shows: "Contradiction", omits: "Omission", "cannot-tell": "Cannot tell"})[v] || v;
-function seatChip(x, n) {
-  const v = x.seats[n];
-  if (!v) return chip(null, "-");
-  const state = x.displayed_seats[n], earlier = !state || ["legacy-evidence", "stale-evidence"].includes(state.reason);
-  const outdated = D.scene_changed || state?.reason === "stale-evidence";
-  const wavers = v.runs && new Set(v.runs).size > 1;
-  const noReview = v.code === D.no_usable_stills;
-  const title = reviewerReason(noReview ? D.no_usable_stills : state?.reason) + (v.runs ? " Runs: " + v.runs.join(", ") : "");
-  const label = noReview ? "Not reviewed" : verdictLabel(v.verdict);
-  return `<span class="chip ${noReview ? "no-usable-stills" : esc(v.verdict)}${outdated ? " earlier" : ""}" title="${esc(title)}">${esc(label)}${wavers ? " ~" : ""}${outdated ? " · out of date" : earlier ? " · earlier" : ""}</span>`;
+function reviewer(x, n) {
+  const v = x.seats[n], state = x.displayed_seats[n], seen = v.observations || [];
+  const times = state.samples ?? 0;
+  return `<div class="seat"><b>${esc(who(n))}</b> ${seatChip(x, n)} <span class="small muted">looked ${times} time${times === 1 ? "" : "s"}`
+    + `${x.uses_images && !state.used_for_result ? "; not counted in the result" : ""}</span>`
+    + (v.reason ? `<div class="reason">${esc(v.reason)}</div>` : "")
+    + (v.missing || []).map((s) => `<div class="small">Couldn't see: ${esc(s)}</div>`).join("")
+    + (seen.length ? `<details class="small"><summary>What it saw (${seen.length})</summary>`
+      + seen.map((o) => `<div><code>${esc(o.image)}</code>: ${esc(o.detail)}</div>`).join("") + `</details>` : "")
+    + betterViews(v).slice(0, 2).map((b) => `<div class="small muted">A camera that might settle it: ${esc(b)}</div>`).join("")
+    + `</div>`;
 }
+$("thead").innerHTML = "<tr><th>Row</th><th>Requirement</th><th>How checked</th><th>Result</th>"
+  + seatNames.map((n) => `<th>${esc(who(n))}</th>`).join("") + "</tr>";
 function diagnostic(x, choice) {
-  const states = Object.values(x.displayed_seats);
-  if (choice === "unstable") return x.unstable;
-  if (choice === "stale" && D.scene_changed) return true;
-  if (choice === "legacy" || choice === "stale") return states.some((s) => s.reason === choice + "-evidence");
+  if (choice === "unstable") return Object.values(x.displayed_seats).some((s) => s.reason === C.unstable);
   if (choice === "same") return ["both-pass", "both-fail"].includes(x.image_agreement);
   return x.image_agreement === choice;
 }
@@ -272,7 +361,7 @@ function draw() {
   $("count").textContent = `${rows.length} of ${D.rows.length} rows`;
   $("tbody").innerHTML = rows.map((x) => `<tr data-id="${esc(x.id)}"><td><code>${esc(x.id)}</code></td>`
     + `<td>${esc(x.assertion)}</td><td>${esc(D.methods[x.method])}</td>`
-    + `<td title="${esc(resultReason(x))}">${resultChip(x)}</td>`
+    + `<td title="${esc(summary(x))}">${resultChip(x)}</td>`
     + seatNames.map((n) => `<td>${seatChip(x, n)}</td>`).join("") + "</tr>").join("");
 }
 for (const id of ["f-method", "f-agree", "f-reg"]) $(id).addEventListener("change", draw);
@@ -293,75 +382,62 @@ function place(v) {
     viewWait = setInterval(() => { const h = frame.contentWindow.__hog; if (h && h.ready) { clearInterval(viewWait); h.view(v.eye, v.at, v.hour); } }, 500);
   }
 }
+function measured(x) {
+  const m = x.measurement;
+  if (!m) return "";
+  if (x.assessment.measurement.reason === C.stale) return "";
+  const p = D.measurements[m.procedure];
+  const rule = p.conditions.map((c) => `${esc(p.values[c.metric].charAt(0).toLowerCase() + p.values[c.metric].slice(1))} must be ${"minimum_m" in c ? "at least" : "at most"} ${esc(c.minimum_m ?? c.maximum_m)} m`).join("; ");
+  if (m.inconclusive) return `<h3>What was measured</h3><p><b>${esc(p.title)}.</b> ${esc(p.scope)}</p>`
+    + `<p>The measurement could not finish: ${esc(m.inconclusive)}. It settles nothing.</p>`;
+  return `<h3>What was measured</h3><p><b>${esc(p.title)}.</b> ${esc(p.scope)}</p><ul>`
+    + Object.entries(m.observed).map(([k, v]) => `<li>${esc(p.values[k] || k)}: <b>${esc(Number(v).toFixed(2))} m</b></li>`).join("")
+    + `</ul><p>To pass: ${rule} (allowing ${esc(p.uncertainty_m)} m for measuring error).</p><p>${esc(p.limitations)}</p>`
+    + `<p class="small muted">Measured ${esc(day(m.executed))}. This page checks that neither the scene nor the measuring code has changed since.</p>`;
+}
+function code(x, reviewed) {
+  const at = (file, fn) => `<code>tools/${file}.py</code> <code>${fn}()</code>`;
+  const lines = [];
+  if (reviewed) {
+    lines.push(`${at("canon_views", "judge_rows")} sends the saved pictures to the AI reviewers.`,
+      `${at("canon_evidence", "assess_images")} decides whether their answers count.`);
+  }
+  if (x.image_review && x.assessment.image_review_current) {
+    lines.push(`<code>build/canon/image_reviews.json</code> holds the follow-up picture check, applied by ${at("canon_evidence", "assess_images")}.`);
+  }
+  if (x.measurement) {
+    lines.push(`${at("canon_measurements", "measure")} runs <code>${esc(x.measurement.procedure)}</code> on the 3D scene.`,
+      `${at("canon_evidence", "measurement_state")} checks it is up to date and applies the pass rule.`);
+  }
+  lines.push(`${at("canon_evidence", "assess")} turns the evidence into the result. Opening this page reruns nothing.`);
+  return `<details><summary>How this was checked (code)</summary><ul class="small">`
+    + lines.map((l) => `<li>${l}</li>`).join("") + `</ul></details>`;
+}
 function open(id) {
   const x = D.rows.find((r) => r.id === id);
   current = x;
-  const m = x.measurement, policy = m && D.measurements[m.procedure];
   const showCamera = x.uses_images && x.views.length > 0;
-  if (!showCamera) {
-    clearInterval(viewWait);
-    if (frame) { frame.remove(); frame = null; }
-  }
-  const code = (x.uses_images
-    ? `<p>For current image reviews, <code>tools/canon_views.py: judge_rows()</code> sends saved camera stills to the models. `
-      + `<code>tools/canon_evidence.py: assess_images()</code> checks whether stored observations qualify as evidence. `
-      + `Only the required Opus/Astra seats contribute to the result; other configured seats remain visible for inspection. `
-      + `Opening this page does not rerun the models.</p>`
-    : x.method === "earlier-images"
-      ? `<p>Earlier saved verdicts came from <code>tools/canon_views.py: judge_rows()</code>. `
-        + `<code>tools/canon_evidence.py: seat_state()</code> checks their requirement, request, scene version and coverage; `
-        + `they do not qualify as current image evidence. Opening this page does not rerun the models.</p>` : "")
-    + (m && x.method !== "images" ? `<p><code>tools/canon_measurements.py: measure()</code> runs `
-      + `<code>${esc(m.procedure)}</code> on the scene geometry. ${esc(D.measurement_code[m.procedure])} `
-      + `<code>tools/canon_evidence.py: measurement_state()</code> checks that the inputs still match and applies `
-      + `the threshold, uncertainty and coverage rules to the saved values.</p>` : "")
-    + (x.method === "images + measurement" ? `<p><code>tools/canon_evidence.py: assess()</code> combines the two `
-      + `checks and leaves conflicting evidence unresolved.</p>` : "");
-  const measurement = !m ? "" : `<h3>Measurement</h3><b>${esc(policy.title)}</b>`
-    + `<p>${esc(reason(x.assessment.measurement.reason))}</p><p>${esc(policy.scope)}</p>`
-    + Object.entries(m.observed).map(([name, value]) => `<div>${esc(policy.values[name] || name)}: <b>${esc(Number(value).toFixed(2))} m</b></div>`).join("")
-    + `<p>Required: ${esc(policy.values[policy.metric])} at least ${esc(policy.minimum_m)} m; uncertainty ${esc(policy.uncertainty_m)} m.</p>`
-    + `<p>${esc(policy.limitations)}</p><details><summary>Measurement provenance</summary>`
-    + `<p>Procedure: <code>${esc(m.procedure)}</code>. Executed: ${esc(m.executed)}. Page: <code>${esc(m.page_hash)}</code>.</p>`
-    + Object.entries(m.inputs).map(([name, hash]) => `<div class="small"><code>${esc(name)}</code>: ${esc(hash)}</div>`).join("") + `</details>`;
-  const alts = x.alternatives.map((a) => `<li>${esc(a.reading)} <span class="chip">${esc(a.by)}${a.followed === true ? ", followed" : a.followed === false ? ", not followed" : ""}</span></li>`).join("");
-  const seats = seatNames.map((n) => x.seats[n] ? `<div class="seat">${seatChip(x, n)} <b>${esc(n)}</b>`
-    + `<div class="small muted">${esc(reviewerReason(x.displayed_seats[n]?.reason))}`
-    + ` ${x.displayed_seats[n]?.samples ?? 0} independent current samples; ${x.seats[n].runs?.length ?? 1} stored runs.`
-    + `${x.displayed_seats[n]?.used_for_result ? "" : " Not used in the required Opus/Astra result."}</div>`
-    + (x.seats[n].runs && x.seats[n].runs.length > 1 ? ` <span class="muted">(runs: ${esc(x.seats[n].runs.join(", "))})</span>` : "")
-    + `<div class="reason">${esc(x.seats[n].reason)}</div>`
-    + (x.seats[n].coverage ? `<div class="small">Reported coverage: ${esc(x.seats[n].coverage)}.</div>` : "")
-    + (x.seats[n].missing || []).map((s) => `<div class="small">Missing: ${esc(s)}</div>`).join("")
-    + (x.seats[n].observations || []).map((o) => `<div class="small"><code>${esc(o.image)}</code>: ${esc(o.detail)}</div>`).join("")
-    + betterViews(x.seats[n]).slice(0, 2).map((b) => `<div class="muted">A camera that might settle it: ${esc(b)}</div>`).join("")
-    + `</div>` : "").join("");
-  const savedCameras = !x.uses_images && x.views.length
-    ? `<details><summary>Saved camera positions (not used for this result)</summary><ul>` + x.views.map((v) =>
-      `<li><a href="${esc(D.flyover + v.query)}" target="_blank" rel="noopener">${esc(v.role)} · ${clock(v.hour)}</a>`
-      + (v.look_for ? ` — ${esc(v.look_for)}` : "") + `</li>`).join("") + `</ul></details>` : "";
-  const imageHistory = (x.image_review ? `<p><b>${x.assessment.image_review_current ? "Image coverage inspection" : "Earlier image inspection"} (${esc(x.image_review.by)}):</b> ${esc(x.image_review.reason)}</p>` : "") + seats;
-  const noImageCalls = Object.values(x.seats).length
-    && Object.values(x.seats).every((v) => v.code === D.no_usable_stills);
-  const historySummary = noImageCalls ? "Image reviewer status" : "Image reviews (not used for this result)";
-  $("side-body").innerHTML = `<h2><code>${esc(x.id)}</code></h2><div>${esc(x.assertion)}</div>`
-    + (x.reading_text ? `<p>Accepted interpretation: ${esc(x.reading_text)}</p>` : "")
-    + `<h3>Verification</h3>${resultChip(x)}`
-    + `<p><b>Evaluation method:</b> ${esc(D.methods[x.method])}</p><p>${esc(methodReason(x))}</p>`
-    + x.errors.map((e) => `<p class="shows">Execution error: ${esc(e.seat || "")} ${esc(e.detail)}</p>`).join("")
-    + measurement
-    + (code ? `<h3>Verification code</h3>${code}` : "")
-    + `<h3>Historical conclusion</h3>${chip(x.register, x.register === "split" ? "undecided" : verdictLabel(x.register))}`
-    + ` <span class="muted">following the ${x.reading === "book" ? "books' own words" : esc(x.reading) + "'s reading"}</span>`
-    + `<p class="small">An earlier reconciled review, not an automatic measurement or another independent image vote.</p>`
-    + (x.uses_images ? `<h3>Image reviewers</h3>${imageHistory || "<p>Not judged.</p>"}` : imageHistory
-      ? `<details><summary>${historySummary}</summary>${imageHistory}</details>` : "")
-    + savedCameras
-    + (alts ? `<h3>Other readings of the passage</h3><ul>${alts}</ul>` : "")
+  const reviewers = seatNames.filter((n) => isCurrent(x, n)).map((n) => reviewer(x, n)).join("");
+  const inspection = x.image_review && x.assessment.image_review_current
+    ? `<p><b>Follow-up picture check (${esc(x.image_review.by)}):</b> ${esc(x.image_review.reason)}</p>` : "";
+  const alts = x.alternatives.map((a) => `<li>${esc(a.reading)} <span class="chip">${esc(cap(reader(a.by)))}${a.followed === true ? ", used here" : a.followed === false ? ", not used" : ""}</span></li>`).join("");
+  $("side-body").innerHTML = `<h2>${esc(x.assertion)}</h2><div class="small muted"><code>${esc(x.id)}</code></div>`
+    + (x.reading_text ? `<p>How it's read: ${esc(x.reading_text)}</p>` : "")
+    + `<h3>Result</h3>${resultChip(x)} <span class="muted">${esc(D.methods[x.method])}</span><p class="reason">${esc(summary(x))}</p>`
+    + inspection
+    + x.errors.map((e) => `<p class="shows">The AI check failed to run${e.seat ? ` for ${esc(who(e.seat))}` : ""}${e.detail ? ": " + esc(e.detail) : "."}</p>`).join("")
+    + measured(x)
+    + (x.uses_images ? `<h3>What the AI reviewers said</h3>${reviewers}`
+      : reviewers ? `<details><summary>What the AI reviewers said (not used for this result)</summary>${reviewers}</details>` : "")
+    + (showCamera ? `<h3>Pictures</h3><div class="views">` + x.views.map((v, k) => `<button data-k="${k}">${esc(v.role.replace(/^suggested-/, "").replace(/-/g, " "))} · ${clock(v.hour)}${v.blocked ? " · blocked" : ""}</button>`).join("")
+      + `</div><p id="look"></p>` : x.uses_images ? "<p>No camera is saved for this row.</p>" : "")
+    + `<h3>${esc(D.register_heading)}</h3>${chip(x.register, D.verdicts[x.register] || x.register)}`
+    + ` <span class="muted">following ${x.reading === "book" ? "the books' own words" : "the reading by " + esc(reader(x.reading))}</span>`
+    + `<p class="small muted">Checked by hand by the authors when the list was made. Shown for comparison; not part of the result above.</p>`
+    + (alts ? `<h3>Other ways to read the passage</h3><ul>${alts}</ul>` : "")
     + `<h3>Book passages</h3>` + x.cites.map((c) => c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.cite)}</a>` : esc(c.cite)).join(", ")
-    + `<h3>Scene objects</h3>` + x.objects.map((o) => `<code>${esc(o)}</code>`).join(" ")
-    + (showCamera ? `<h3>Cameras</h3><div class="views">` + x.views.map((v, k) => `<button data-k="${k}">${esc(v.role.replace(/^suggested-/, "").replace(/-/g, " "))} · ${clock(v.hour)}${v.blocked ? " · blocked" : ""}</button>`).join("")
-      + `</div><p id="look"></p>` : x.uses_images ? "<p>No camera is available for this review.</p>" : "");
+    + `<h3>Objects in the scene</h3>` + x.objects.map((o) => `<code>${esc(o)}</code>`).join(" ")
+    + code(x, Boolean(reviewers));
   $("panel").classList.toggle("details-only", !showCamera);
   $("live").hidden = !showCamera;
   $("overlay").classList.add("open");
@@ -389,12 +465,10 @@ draw();
 
 
 CATEGORIES = (
-    ("same", "Configured reviewers agree on pass/fail", "all configured reviewers' stored verdicts say pass, or all say failure; this includes earlier judgments."),
-    ("different", "Configured reviewers disagree", "configured reviewers have different pass/fail verdicts."),
-    ("abstains", "At least one cannot tell or did not review", "at least one configured reviewer has no committed verdict; this is not confirmation."),
-    ("unstable", "A model's runs differ", "at least one model changed its answer across stored runs (~ in the table)."),
-    ("legacy", "Earlier protocol", "earlier image judgments and cameras are retained; explicit coverage has not been rechecked."),
-    ("stale", "Evidence no longer current", "a requirement, scene or exact request no longer matches."),
+    ("same", "AI reviewers agree", "every AI reviewer's current answer is the same pass or the same fail."),
+    ("different", "AI reviewers disagree", "the AI reviewers' current answers differ."),
+    ("abstains", IMAGE_LABELS[ABSTAINS], "at least one AI reviewer has no settled answer on the current pictures."),
+    ("unstable", "An AI reviewer changes its answer", "an AI reviewer gave different answers on different looks."),
 )
 def render(canon, card, page_tag, flyover="index.html"):
     rows = rows_data(canon, card, page_tag)
@@ -405,15 +479,16 @@ def render(canon, card, page_tag, flyover="index.html"):
     e = html.escape
     stale = card and card.get("page_hash") != page_tag
     shot, verified = (card or {}).get("page_hash", "-"), canon.get("page_tag", "-")
-    versions = (f"Historical audit: <code>{e(verified)}</code>. Image set: <code>{e(shot)}</code>. "
-                f"Current flyover: <code>{e(page_tag)}</code>.") if card else ""
-    data = {"rows": rows, "seats": seats, "flyover": flyover, "labels": RESULT_LABELS, "methods": METHOD_LABELS, "reasons": E.REASONS,
-            "image_labels": IMAGE_LABELS, "scene_changed": bool(stale), "measurements": E.MEASUREMENTS,
-            "no_usable_stills": E.NO_USABLE_STILLS, "historical_images": HISTORICAL_IMAGES,
-            "sufficient": E.SUFFICIENT,
-            "measurement_code": MEASUREMENT_CODE}
+    versions = (f"Pictures taken of flyover version <code>{e(shot)}</code>; this flyover is <code>{e(page_tag)}</code>. "
+                f"The authors' verdicts were checked on <code>{e(verified)}</code>.") if card else ""
+    measurements = {k: {**policy, **MEASUREMENT_TEXT[k]} for k, policy in E.MEASUREMENTS.items()}
+    data = {"rows": rows, "seats": seats, "flyover": flyover, "labels": RESULT_LABELS, "methods": METHOD_LABELS,
+            "reasons": REASON_TEXT, "verdicts": VERDICT_LABELS, "seat_labels": SEAT_LABELS,
+            "reviewer_names": REVIEWER_NAMES, "readers": READERS, "required": list(E.MODELS), "register_heading": REGISTER_HEADING,
+            "min_samples": E.MIN_SAMPLES, "measurements": measurements,
+            "codes": {"missing": E.MISSING, "legacy": E.LEGACY, "stale": E.STALE, "no_usable_stills": E.NO_USABLE_STILLS,
+                      "error": E.ERROR, "sufficient": E.SUFFICIENT, "unstable": E.UNSTABLE}}
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    e = html.escape
     summary = "".join(f'<span class="chip {k}">{e(label)}: {counts[k]}</span>' for k, label in RESULT_LABELS.items())
     image_summary = "".join(f'<span class="chip {k}">{e(label)}: {image_counts[k]}</span>'
                             for k, label in IMAGE_LABELS.items())
@@ -421,38 +496,35 @@ def render(canon, card, page_tag, flyover="index.html"):
                              for k, label in METHOD_LABELS.items() if method_counts[k])
     cameras = sum(bool(r["views"]) for r in rows)
     legend = "".join(f"<li><b>{e(t)}</b>: {e(d)}</li>" for _, t, d in CATEGORIES)
-    models = ", ".join(f"{e(s['seat'])} ({e(s['model'])})" for s in seats) or "none yet"
+    models = ", ".join(f"{e(REVIEWER_NAMES.get(s['seat'], s['seat']))} (<code>{e(s['model'])}</code>)"
+                       for s in seats) or "none yet"
     banner = ""
     if not card:
-        banner = '<div class="banner">No image evaluations yet: canon_scorecard.json is missing.</div>'
+        banner = '<div class="banner">No AI picture reviews yet: canon_scorecard.json is missing.</div>'
     elif stale:
-        banner = (f'<div class="banner">The images show page <code>{e(card["page_hash"])}</code>; the flyover beside '
-                  f'this page is <code>{e(page_tag)}</code>. Cameras and verdicts may be out of date.</div>')
+        banner = (f'<div class="banner">The pictures were taken of an older version of the flyover '
+                  f'(<code>{e(card["page_hash"])}</code>; this one is <code>{e(page_tag)}</code>), so picture-based '
+                  f'results need checking again.</div>')
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book requirements scorecard: Hogwarts flyover</title><style>{STYLE}</style></head>
 <body>
 <header>
 <h1>Book requirements scorecard</h1>
-<p>Each book requirement gets one verification result. We start with camera images. When images alone cannot
-answer the question, a measurement can settle it or show what is still unknown. If supported findings conflict, the
-result stays unresolved. The <b>Evaluation method</b> column shows which evidence the result uses.</p>
+<p>Each row is something the books say about Hogwarts and its grounds, checked against the 3D flyover. AI reviewers look at pictures taken in the flyover; where pictures can't settle it, the 3D scene is measured directly. Only checks against the current scene count. Click a row to see why it got its result.</p>
 {banner}
-<h2>Verification results</h2>
+<h2>Results</h2>
 <div class="summary" id="verification-summary">{summary}</div>
-<p><b>Not rechecked</b> means the earlier image review is retained; <b>unresolved</b> means the available evidence
-does not settle the requirement. Click a row to inspect its evidence and verification code. Image-based checks also show their cameras.</p>
-<div class="summary" id="image-summary"><b>Image reviewers' verdicts:</b> {image_summary}</div>
-<p>These are inputs to verification, not a second result. An image-supported result needs sufficient observations in
-at least {E.MIN_SAMPLES} independent reviews from each model, without conflicting answers. The Opus and Astra columns
-also keep earlier verdicts; <b>~</b> marks differing runs.</p>
-<details><summary>Models, cameras and filters</summary><p>{cameras} of {len(rows)} rows have cameras. Models: {models}. {versions}</p><ul>{legend}</ul></details>
+<p><b>Not settled</b> means the current evidence can't decide it yet, or it hasn't been checked against the current scene.</p>
+<div class="summary" id="image-summary"><b>AI reviewers on the current pictures:</b> {image_summary}</div>
+<p>A pass or fail from pictures needs each AI reviewer to look at least {E.MIN_SAMPLES} times and give the same answer every time.</p>
+<details><summary>Versions and filter help</summary><p>{cameras} of {len(rows)} rows have saved cameras. AI reviewers: {models}. {versions}</p><ul>{legend}</ul></details>
 </header>
 <div class="controls">
-<label>Evaluation method <select id="f-method"><option value="">All methods</option>{method_options}</select></label>
-<label>Verification <select id="f-reg"><option value="">All results</option>{"".join(f'<option value="{v}">{e(t)}</option>' for v, t in RESULT_LABELS.items())}</select></label>
-<label>Models <select id="f-agree"><option value="">All</option>{"".join(f'<option value="{v}">{e(t)}</option>' for v, t, _ in CATEGORIES)}</select></label>
-<label>Search <input id="f-text" type="search" placeholder="row, assertion or object"></label>
+<label>How checked <select id="f-method"><option value="">All</option>{method_options}</select></label>
+<label>Result <select id="f-reg"><option value="">All</option>{"".join(f'<option value="{v}">{e(t)}</option>' for v, t in RESULT_LABELS.items())}</select></label>
+<label>AI reviewers <select id="f-agree"><option value="">All</option>{"".join(f'<option value="{v}">{e(t)}</option>' for v, t, _ in CATEGORIES)}</select></label>
+<label>Search <input id="f-text" type="search" placeholder="row, requirement or object"></label>
 <span id="count"></span>
 </div>
 <table><thead id="thead"></thead><tbody id="tbody"></tbody></table>
