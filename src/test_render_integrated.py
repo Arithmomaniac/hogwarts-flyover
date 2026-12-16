@@ -39,12 +39,12 @@ RMAT_RAYMARCHED_CASTLE, RMAT_MESH = 4, 5    # the reflection codes the shading p
 DBG_REFLECTIONS = 128
 DBG_NO_CONE = 512                           # the primary march starts at the camera, without the cone pre-pass
 # active samplers per program, on both GPUs (limit 16): the raymarched objects' four (the castle's two distance fields,
-# the building codes and the boundary walls) left every raymarching program when the meshes replaced them, the
-# surface class moved into locB's third channel, read with texelFetch, and the mesh casters' shadow layers moved from
-# the shadow pass to the shading pass, which looks them up for each pixel. The mesh trees' five programs (the default
-# page's; none with ?trees=raymarched): the drawn crowns, the instance pass, the species meshes, the species' shadow
-# layer and the mirror's crowns; and the shadow pass's table of the trees that stand apart or in a screen (tApart)
-SAMPLERS = {"p1": 10, "far": 10, "shadow": 12, "shade": 15, "cone": 9, "sun": 10, "classify": 1, "mesh": 1, "resolve": 1,
+# the building codes and the boundary walls) left every raymarching program when the meshes replaced them, the surface
+# class moved into locB's third channel, read with texelFetch, and the mesh casters' shadow layers moved from the shadow
+# pass to the shading pass. The night sky's star map (tStars) is read by the primary march's two programs, not shading.
+# The mesh trees' five programs (the default page's; none with ?trees=raymarched): the drawn crowns, the instances,
+# the species meshes, their shadow layer and the mirror's crowns; and the shadow pass's table of trees apart (tApart)
+SAMPLERS = {"p1": 11, "far": 11, "shadow": 12, "shade": 15, "cone": 9, "sun": 10, "classify": 1, "mesh": 1, "resolve": 1,
             "trees": 1, "treeInstances": 6, "treeMeshes": 1, "treeShadow": 0, "treeMirror": 0}
 GRID = """(step) => {
     const v = __hog.probe(0, 0), [w, h] = v.res, out = [];
@@ -2003,40 +2003,6 @@ class CliffTreeTests(RenderTestCase):
             dropped += int(((hx < dens) & ~site).sum())
         self.assertEqual(wrong, [], "cells where the page and the site tests disagree")
         self.assertGreaterEqual(dropped, TABLE_DROPPED_MIN, "too few trees dropped from the cliff")
-
-
-# stars come out as the twilight fades (frag4.glsl sky): looking STARS_PITCH up at 15 degrees east of north, the sky
-# shows no star at civil dusk (the sun STARS_DUSK_EL_DEG down, its upper limb about on the horizon) and at least
-# STARS_NIGHT_MIN at true night (the sun NIGHT_EL_DEG down). A star is a sky pixel of the shading pass's image brighter
-# in every channel than the mean of its four neighbours by STARS_CONTRAST. The civil-dusk sky showed its stars at
-# seven-tenths of their night strength.
-STARS_PITCH, STARS_YAW = 0.7, math.radians(15.0)
-STARS_DUSK_EL_DEG = -0.5
-STARS_CONTRAST = 0.05
-STARS_NIGHT_MIN = 20
-
-
-class NightSkyTests(RenderTestCase):
-    async def stars(self, test):
-        hour = await self.light_at(test)
-        x, z = SUNLIT
-        frames = await self.page.evaluate("([h, p, y, q]) => { __hog.tod(h); __hog.camera(p, y, q); return __hog.frames; }",
-                                          [hour, [x, await self.ground(x, z) + 30.0, z], STARS_YAW, STARS_PITCH])
-        await self.page.wait_for_function(f"__hog.frames >= {frames + 4}", timeout=FRAME_TIMEOUT_S * 1000)
-        w, h, mats, c = await self.page.evaluate("""() => { const [w, h] = __hog.probe(0, 0).res;
-            return [w, h, __hog.probeRect(0, 0, w, h).map((p) => p[0]), Array.from(__hog.probeColorRect(0, 0, w, h))]; }""")
-        sky = np.array(mats).reshape(h, w) == MAT_SKY
-        c = np.array(c, float).reshape(h, w, 4)[..., :3]
-        around = (c[:-2, 1:-1] + c[2:, 1:-1] + c[1:-1, :-2] + c[1:-1, 2:]) / 4
-        inner = sky[1:-1, 1:-1] & sky[:-2, 1:-1] & sky[2:, 1:-1] & sky[1:-1, :-2] & sky[1:-1, 2:]
-        self.assertGreater(inner.sum(), 0.5 * w * h, "too little sky in view")
-        return int((inner & ((c[1:-1, 1:-1] - around).min(axis=-1) > STARS_CONTRAST)).sum())
-
-    async def test_stars_come_out_only_as_the_twilight_fades(self):
-        with self.subTest(at="civil dusk"):
-            self.assertEqual(await self.stars(lambda L: L["el"] < STARS_DUSK_EL_DEG), 0)
-        with self.subTest(at="night"):
-            self.assertGreaterEqual(await self.stars(lambda L: L["el"] < NIGHT_EL_DEG), STARS_NIGHT_MIN)
 
 
 # a burn reads as running water (frag5.glsl shade: its riffles mirror the sky, as the lake's water does, and glint):

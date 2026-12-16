@@ -21,6 +21,10 @@ out vec4 outColor;
 #endif
 #ifdef SPLIT_P1
 uniform sampler2D tMeshT;  // the mesh depth pre-pass: radial distance to the nearest opaque mesh along this pixel's ray (1e30: none)
+uniform highp usampler2D tStars;   // the night sky's star map (template_b.html skyMap): its cell table, then its star list
+uniform mat3 uStarRot;     // world -> the star map's J2000 frame at this hour (template_c.html starFrame)
+uniform float uStarLim;    // the faintest magnitude the eye sees at the zenith, from the sun's depression (starLimit)
+uniform vec2 uStarMag;     // a star's magnitude from its byte in the map: offset, step
 #endif
 #ifdef SPLIT_SH
 uniform sampler2D tG0; uniform sampler2D tG6;

@@ -2,16 +2,22 @@
 
 The set pieces' shading branches, their reflection albedos and the lamp glow come from the material registry
 (src/materials), filled in where the sources hold its markers. The meshes' decoder is meshoptimizer's, inlined from
-src/vendor after src/meshopt.py checks it against its pinned hash. Standard library only. src/shaders.py reads the
-fragment source and the program-building script from here.
+src/vendor after src/meshopt.py checks it against its pinned hash. The night sky's stars come from src/stars.json
+(tools/stars.py), packed by `stars`. Standard library only. src/shaders.py reads the fragment source and the
+program-building script from here.
 """
-import os, sys
+import base64, json, os, struct, sys, zlib
 
 import materials
 import meshopt
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.dirname(SRC)
+# the star table's packing: right ascension in 65536 steps of the circle and declination in 65535 steps from pole to
+# pole (u16 each); V magnitude and B-V colour index as u8 = (value - offset) * scale, B-V 255 where unknown
+STAR_MAG = (-2.0, 25.0)
+STAR_CI = (-0.5, 64.0)
+STAR_CI_UNKNOWN = 255
 
 
 def read(*p):
@@ -39,6 +45,24 @@ def part_b():
                           materials.LAMP_CODES_MARKER)
 
 
+def quantized(value, offset, scale, top=254):
+    return min(max(round((value - offset) * scale), 0), top)
+
+
+def stars():
+    """`const STARS`: the star table's `n` stars as four planes, right ascension and declination as little-endian u16,
+    then V magnitude and B-V as u8, deflated and base64-encoded, with the scales the page decodes them by."""
+    rows = json.loads(read(SRC, "stars.json"))["stars"]
+    ra = [round(r[2] / 360 * 65536) % 65536 for r in rows]
+    dec = [round((r[3] + 90) / 180 * 65535) for r in rows]
+    mag = [quantized(r[4], *STAR_MAG, top=255) for r in rows]
+    ci = [STAR_CI_UNKNOWN if r[5] is None else quantized(r[5], *STAR_CI) for r in rows]
+    packed = struct.pack(f"<{len(rows)}H{len(rows)}H{len(rows)}B{len(rows)}B", *ra, *dec, *mag, *ci)
+    body = {"n": len(rows), "mag": STAR_MAG, "ci": STAR_CI, "ciUnknown": STAR_CI_UNKNOWN,
+            "b64": base64.b64encode(zlib.compress(packed, 9)).decode("ascii")}
+    return "const STARS = " + json.dumps(body, separators=(",", ":")) + ";"
+
+
 def page(meshes_js=None):
     """The page, with build/meshes.js or the payload at `meshes_js`."""
     html = read(SRC, "template.html")
@@ -47,6 +71,7 @@ def page(meshes_js=None):
     data = read(WORK, "build", "data.js")
     assert "</script" not in data
     html = once(html, "/*__DATA__*/", data.strip())
+    html = once(html, "/*__STARS__*/", stars())
     decoder = meshopt.vendored("meshopt_decoder.cjs")      # checked against its pinned SHA256
     assert "</script" not in decoder
     html = once(html, "/*__MESHOPT__*/", decoder.strip())

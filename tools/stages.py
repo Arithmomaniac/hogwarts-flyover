@@ -333,7 +333,7 @@ def s2_stage():
     def inputs_():
         return {"parts": {f: key_of(part_inputs(f)) for f in families()}, "code": code("src/build_meshes.py", "src/assemble.py"),
                 "sources": files(*PAGE_SOURCES), "materials": tree("src/materials"),
-                "data": files("build/data.js", "src/mesh_scene.json"), **environment()}
+                "data": files("build/data.js", "src/mesh_scene.json", "src/stars.json"), **environment()}
 
     def run(key):
         log = log_path("s2", key)

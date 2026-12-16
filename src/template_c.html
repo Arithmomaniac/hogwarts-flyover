@@ -1,15 +1,48 @@
   // ---------------------------------------------------------------- sun on 1 September 1991 at the castle site
   const LAT = X.castle_ll[0], LON = X.castle_ll[1], RAD = Math.PI / 180;
-  function sunAt(hBST) {
+  function skyClock(hBST) {                         // days from J2000.0 to that hour, and the site's sidereal time (radians)
     const d = (Date.UTC(1991, 8, 1) + (hBST - 1) * 3600e3 - Date.UTC(2000, 0, 1, 12)) / 864e5;
+    const gmst = ((18.697374558 + 24.06570982441908 * d) % 24 + 24) % 24;
+    return { d, lst: (gmst * 15 + LON) * RAD };
+  }
+  function sunAt(hBST) {
+    const { d, lst } = skyClock(hBST);
     const g = (357.529 + 0.98560028 * d) * RAD, q = 280.459 + 0.98564736 * d;
     const L = (q + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * RAD, e = (23.439 - 3.6e-7 * d) * RAD;
     const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)), dec = Math.asin(Math.sin(e) * Math.sin(L));
-    const gmst = ((18.697374558 + 24.06570982441908 * d) % 24 + 24) % 24;
-    const ha = (gmst * 15 + LON) * RAD - ra, la = LAT * RAD;
+    const ha = lst - ra, la = LAT * RAD;
     const el = Math.asin(Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha));
     const az = Math.atan2(-Math.sin(ha), Math.tan(dec) * Math.cos(la) - Math.sin(la) * Math.cos(ha));
     return { el, az };
+  }
+  // the precession from J2000 to the mean equator and equinox d days after J2000.0 (IAU 1976, Lieske et al. 1977), as rows
+  function precession(d) {
+    const T = d / 36525, sec = RAD / 3600;
+    const ze = (2306.2181 + (0.30188 + 0.017998 * T) * T) * T * sec, z = (2306.2181 + (1.09468 + 0.018203 * T) * T) * T * sec;
+    const th = (2004.3109 - (0.42665 + 0.041833 * T) * T) * T * sec;
+    const [cze, sze, cz, sz, cth, sth] = [Math.cos(ze), Math.sin(ze), Math.cos(z), Math.sin(z), Math.cos(th), Math.sin(th)];
+    return [[cze * cth * cz - sze * sz, -sze * cth * cz - cze * sz, -sth * cz],
+            [cze * cth * sz + sze * cz, -sze * cth * sz + cze * cz, -sth * sz],
+            [cze * sth, -sze * sth, cth]];
+  }
+  const PRECESSION = precession(skyClock(0).d);     // up to 0.12 degrees over the 8.3 years, the same all night
+  // the stars' frame at that hour, for frag4.glsl's starLight: world (east, up, north) to the J2000 equator of the sky
+  // map, through the hour's sidereal time, the site's latitude and the precession, as a column-major mat3
+  function starFrame(hBST) {
+    const { lst } = skyClock(hBST), la = LAT * RAD, [c, s, cl, sl] = [Math.cos(lst), Math.sin(lst), Math.cos(la), Math.sin(la)];
+    const toWorld = [[-s, c, 0], [cl * c, cl * s, sl], [-sl * c, -sl * s, cl]];     // equator of date -> east, up, north
+    const m = toWorld.map((row) => [0, 1, 2].map((j) => row[0] * PRECESSION[0][j] + row[1] * PRECESSION[1][j] + row[2] * PRECESSION[2][j]));
+    return new Float32Array(m.flat());              // m's rows are the frame's columns: J2000 = transpose(m) * world
+  }
+  // the faintest magnitude the eye sees at the zenith as the sun sinks, by the sun's depression (degrees): no star while
+  // it is less than 4 degrees down, the first-magnitude stars by the end of civil twilight (6), down to about 5.4 by the
+  // end of nautical twilight (12) and the whole catalogue, to 6.5, by full dark (18); linear between, held beyond
+  const STAR_LIMIT = [[0, -6], [4, -0.5], [6, 1.5], [12, 5.4], [18, 6.6]];
+  function starLimit(depression) {
+    const k = STAR_LIMIT.findIndex(([d]) => d > depression);
+    if (k <= 0) return k === 0 ? STAR_LIMIT[0][1] : STAR_LIMIT[STAR_LIMIT.length - 1][1];
+    const [[d0, m0], [d1, m1]] = [STAR_LIMIT[k - 1], STAR_LIMIT[k]];
+    return mixf(m0, m1, (depression - d0) / (d1 - d0));
   }
   const EXPOSURE_KEY = 0.85;   // exposure x metered light; calibrated on the opening view (18:30 BST)
   function lighting(hBST) {
@@ -28,7 +61,8 @@
     const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
     const meter = lum(sunCol) * Math.max(s, 0) + lum(skyCol);
     const exposure = Math.min(mixf(6, 1.35, sstep(-0.12, 0.2, s)), EXPOSURE_KEY / meter);
-    return { dir, sunCol, skyCol, horCol, glow, dusk: 1 - sstep(-0.05, 0.06, s), exposure, meter, el: deg, az: (az / RAD + 360) % 360 };
+    return { dir, sunCol, skyCol, horCol, glow, dusk: 1 - sstep(-0.05, 0.06, s), exposure, meter, el: deg, az: (az / RAD + 360) % 360,
+             starRot: starFrame(hBST), starLim: starLimit(-deg) };
   }
 
   // ---------------------------------------------------------------- flight path (castle-relative metres: E, N)
@@ -769,6 +803,7 @@
       gl.uniformMatrix3fv(UU.uCamRot, false, rot); gl.uniform1f(UU.uTanHalf, tanH);
       gl.uniform3fv(UU.uSunDir, L.dir); gl.uniform3fv(UU.uSunCol, L.sunCol); gl.uniform3fv(UU.uSkyCol, L.skyCol); gl.uniform3fv(UU.uHorCol, L.horCol); gl.uniform3fv(UU.uGlow, L.glow);
       gl.uniform1f(UU.uDusk, L.dusk); gl.uniform1f(UU.uExposure, L.exposure); gl.uniform1i(UU.uQual, qual); gl.uniform1i(UU.uDbg, dbg); gl.uniform1i(UU.uDetail, detail);
+      gl.uniformMatrix3fv(UU.uStarRot, false, L.starRot); gl.uniform1f(UU.uStarLim, L.starLim);
       if (TREES_ON) gl.uniform1i(UU.uTreeRefl, treeRefl ? 1 : 0);
     };
     if (cone) {                                       // stencil 1 marks far blocks; the FAR_TILE variant draws those, the full shader the rest
@@ -1023,6 +1058,24 @@
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER, gFbo); gl.readBuffer(gl.COLOR_ATTACHMENT0 + 2); gl.readPixels(x, y, w, h, gl.RGBA, gl.FLOAT, a);
       gl.readBuffer(gl.COLOR_ATTACHMENT0); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
       return a;
+    },
+    stars: () => ({ stars: starMap.stars, entries: starMap.entries, densest: starMap.densest, rows: starMap.rows }),
+    // the stars' light (linear, before the clouds) the primary march found for every internal pixel of a rectangle, row
+    // by row (runs of five): material, reflection's material, r, g, b. The light is along the pixel's ray where it leaves
+    // the scene (material 0) and along its reflected ray where water's does (material 2, reflection's material 0); 0
+    // elsewhere
+    probeStars(x, y, w, h) {
+      const a = [0, 1, 5].map(() => new Float32Array(4 * w * h)), out = new Float32Array(5 * w * h);
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, gFbo);
+      [0, 1, 5].forEach((k, i) => { gl.readBuffer(gl.COLOR_ATTACHMENT0 + k); gl.readPixels(x, y, w, h, gl.RGBA, gl.FLOAT, a[i]); });
+      gl.readBuffer(gl.COLOR_ATTACHMENT0); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
+      for (let i = 0; i < w * h; i++) {
+        const code = a[0][4 * i + 1], mat = code & 7, rmat = (code >> 3) & 7;
+        const light = mat === 0 ? a[1] : mat === 2 && rmat === 0 ? a[2] : null;
+        out[5 * i] = mat; out[5 * i + 1] = rmat;
+        if (light) out.set(light.subarray(4 * i, 4 * i + 3), 5 * i + 2);
+      }
+      return out;
     },
     probeSun(x, y) {                                // the shading pass's sun term at internal pixel (x, y): the march's, upsampled, and the mesh casters'
       return sunTerm()[4 * (y * fw + x)];
