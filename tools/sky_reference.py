@@ -5,8 +5,9 @@
 """The night sky's reference positions (src/test_render_sky.py REFERENCE): the altitude and azimuth of the test's stars
 as astropy computes them, independently of the page, for the castle's site (castle_ll in build/data.js) at the test's
 hours on 1 September 1991 (BST, an hour ahead of UTC), from the stars' J2000 places in src/stars.json and without
-refraction, which the page leaves out. astropy is not among the repository's packages, so run this with uv, and paste
-what it prints over REFERENCE:
+refraction, which the page leaves out. The azimuth runs from north through east, -180 to 180 degrees, so that none reads
+as a height written out (src/test_assets_datum.py). astropy is not among the repository's packages, so run this with uv,
+and paste what it prints over REFERENCE:
 
     uv run --script tools/sky_reference.py
 """
@@ -41,7 +42,7 @@ def main():
         seen = stars.transform_to(AltAz(obstime=when, location=site, pressure=0 * u.hPa))
         print(f"    {hour}: {{")
         for (hip, name), alt, az in zip(STARS.items(), seen.alt.deg, seen.az.deg):
-            print(f"        {hip}: ({alt:.4f}, {az:.4f}),   # {name}")
+            print(f"        {hip}: ({alt:.4f}, {(az + 180) % 360 - 180:.4f}),   # {name}")
         print("    },")
     print("}")
 

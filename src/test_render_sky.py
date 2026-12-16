@@ -25,19 +25,20 @@ VEGA, SHELIAK, ELTANIN = 91262, 92420, 87833                       # Hipparcos n
 SKY_UP_M = 300.0                                                   # the camera's height over the lake, clear of the hills
 
 # where an independent calculation puts the test's stars (Polaris, the Plough's seven, Cassiopeia's five) at the site
-# at two hours BST: astropy's altitude and azimuth (degrees) from their J2000 places in src/stars.json, without
-# refraction, as tools/sky_reference.py prints them (astropy 7.2). The hour between them turns the sky by 15 degrees.
+# at two hours BST: astropy's altitude and azimuth (degrees, the azimuth from north through east, -180 to 180) from their
+# J2000 places in src/stars.json, without refraction, as tools/sky_reference.py prints them (astropy 7.2). The hour
+# between them turns the sky by 15 degrees.
 REFERENCE_SITE = (57.541954649253036, -5.075977649056908)
 REFERENCE = {
     22.5: {
         11767: (57.4260, 1.4262),   # Polaris
-        54061: (34.9826, 334.6891),   # Dubhe
-        53910: (30.1329, 331.9407),   # Merak
-        58001: (31.5677, 322.8851),   # Phecda
-        59774: (36.0615, 322.1845),   # Megrez
-        62956: (38.6215, 316.1601),   # Alioth
-        65378: (40.7687, 311.2247),   # Mizar
-        67301: (39.2812, 302.7218),   # Alkaid
+        54061: (34.9826, -25.3109),   # Dubhe
+        53910: (30.1329, -28.0593),   # Merak
+        58001: (31.5677, -37.1149),   # Phecda
+        59774: (36.0615, -37.8155),   # Megrez
+        62956: (38.6215, -43.8399),   # Alioth
+        65378: (40.7687, -48.7753),   # Mizar
+        67301: (39.2812, -57.2782),   # Alkaid
         3179: (52.6426, 59.9405),   # Schedar
         746: (57.5520, 59.5208),   # Caph
         4427: (53.0172, 52.2173),   # Navi
@@ -46,13 +47,13 @@ REFERENCE = {
     },
     23.5: {
         11767: (57.6289, 1.4373),   # Polaris
-        54061: (32.0309, 342.4275),   # Dubhe
-        53910: (26.8871, 340.6393),   # Merak
-        58001: (27.2115, 331.7712),   # Phecda
-        59774: (31.5823, 330.3985),   # Megrez
-        62956: (33.4623, 324.3565),   # Alioth
-        65378: (35.0977, 319.4623),   # Mizar
-        67301: (32.8659, 311.8717),   # Alkaid
+        54061: (32.0309, -17.5725),   # Dubhe
+        53910: (26.8871, -19.3607),   # Merak
+        58001: (27.2115, -28.2288),   # Phecda
+        59774: (31.5823, -29.6015),   # Megrez
+        62956: (33.4623, -35.6435),   # Alioth
+        65378: (35.0977, -40.5377),   # Mizar
+        67301: (32.8659, -48.1283),   # Alkaid
         3179: (59.8692, 67.2824),   # Schedar
         746: (64.7122, 65.4700),   # Caph
         4427: (59.6404, 57.9968),   # Navi
@@ -70,8 +71,8 @@ SPOT_WINDOW = 8
 # FIELD_DARK's altitude and above is drawn at full dark (the sun FIELD_DARK's depression down), and to FIELD_NAUTICAL's
 # at the end of nautical twilight: its pixel or one beside it carries star light. FIELD_VIEWS: where the views look
 # (azimuth, altitude), over cube faces' edges of the sky map as well as their middles. On NVIDIA they held 987 and 212
-# such stars, and to magnitude 5 at the end of nautical twilight 403, all drawn; at full dark 39 of the 1,384 to 6.3, near
-# the eye's limit after the air's dimming, were not
+# such stars, and to magnitude 5 at the end of nautical twilight about 403, all drawn; at full dark 38 of the 1,385 or so
+# to 6.3, near the eye's limit after the air's dimming, were not. The counts move by a star or two with the frame's jitter
 FIELD_DARK = (18.5, 6.0, 40.0)                  # the sun's depression, a star's magnitude, its altitude (degrees)
 FIELD_NAUTICAL = (12.5, 4.5, 30.0)
 FIELD_VIEWS = ((0.0, 45.0), (90.0, 50.0), (200.0, 60.0), (300.0, 45.0))
@@ -90,7 +91,7 @@ REDDER = 1.8
 # the loch mirrors the stars: at LOCH_HOUR, seen from LOCH_UP_M over the lake's centre looking LOCH_PITCH down to the
 # north, at least LOCH_GLINTS water pixels whose reflected ray leaves the scene carry star light, which by day none
 # does; and those pixels' display values (0-1, luminance) fall by at least LOCH_DIM on average with the stars off (debug
-# bit 33554432). On NVIDIA: 2,362 pixels, falling by 0.0136
+# bit 33554432). On NVIDIA: 2,400 to 2,500 pixels, falling by about 0.018
 LOCH_HOUR, LOCH_DAY_HOUR, LOCH_UP_M, LOCH_PITCH = 23.5, 15.0, 30.0, -0.3
 LOCH_GLINTS, LOCH_DIM = 500, 0.005
 

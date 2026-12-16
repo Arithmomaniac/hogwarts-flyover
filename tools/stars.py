@@ -5,6 +5,10 @@ src/stars.json, which this derives from it. The release is downloaded once into 
 pinned size and SHA256, and read from there. src/stars.json is committed, like the Blender exports, so building the page
 needs no download; run `build` again only to change what it holds.
 
+Hipparcos measured a close pair as one star, its magnitude the pair's light, and HYG lists some such pairs' components
+from the Gliese catalogue beside that star (Capella, Castor, Porrima). The table keeps the Hipparcos star alone, so the
+pair's light is counted once.
+
     python -X utf8 -m tools.stars fetch     # download the pinned release unless it is cached, and check it
     python -X utf8 -m tools.stars build     # write src/stars.json from it
 """
@@ -12,6 +16,7 @@ import csv
 import gzip
 import io
 import json
+import math
 import shutil
 import sys
 import urllib.request
@@ -25,12 +30,14 @@ URL = ("https://codeberg.org/astronexus/hyg/media/commit/53e3df311869e813ace5f1a
 SIZE, SHA256 = 13_636_362, "00b349893b9a53106dd488d8371e8d2fa586043e500bb3cdb8bff3931682197d"
 AGENT = {"User-Agent": "hogwarts-flyover data build (pinned downloads, low rate)"}
 LIMIT = 6.5                     # the faintest V magnitude kept: about the naked eye's limit under a dark sky
+DOUBLE = 30.0                   # arcseconds: a component this near its system's Hipparcos star is in that star's light
 TABLE = ROOT / "src" / "stars.json"
 HEADER = {
     "source": f"HYG database v4.4 ({RELEASE}) by David Nash, https://codeberg.org/astronexus/hyg",
     "licence": "CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/",
-    "about": f"every star to V magnitude {LIMIT} but the Sun: Hipparcos and Yale Bright Star numbers, J2000 right "
-             "ascension and declination (degrees), V magnitude and B-V colour index (null where unknown)",
+    "about": f"every star to V magnitude {LIMIT} but the Sun and the close companions whose light a Hipparcos star's "
+             "magnitude already holds: Hipparcos and Yale Bright Star numbers, J2000 right ascension and declination "
+             "(degrees), V magnitude and B-V colour index (null where unknown)",
     "columns": ["hip", "hr", "ra", "dec", "mag", "ci"],
 }
 
@@ -56,12 +63,29 @@ def release(fetch=True):
     return path
 
 
+def apart(ra1, dec1, ra2, dec2):
+    """Arcseconds between two directions, their right ascensions and declinations in degrees."""
+    ra1, dec1, ra2, dec2 = map(math.radians, (ra1, dec1, ra2, dec2))
+    h = math.sin((dec2 - dec1) / 2) ** 2 + math.cos(dec1) * math.cos(dec2) * math.sin((ra2 - ra1) / 2) ** 2
+    return math.degrees(2 * math.asin(math.sqrt(h))) * 3600
+
+
 def stars(rows, limit=LIMIT):
-    """[hip, hr, ra, dec, mag, ci] for each of HYG's rows (dicts of its CSV) to magnitude `limit`, the Sun left out, in
-    the release's order. HYG gives right ascension in hours; the table gives it in degrees."""
+    """[hip, hr, ra, dec, mag, ci] for each of HYG's rows (dicts of its CSV) to magnitude `limit`, in the release's
+    order. Left out are the Sun and a row without a Hipparcos number that lies within DOUBLE arcseconds of a brighter
+    Hipparcos star of its system (HYG's comp_primary): that star's magnitude is the pair's light. Where the Hipparcos
+    star is the fainter (p Eridani), it is one component and the other is kept. HYG gives right ascension in hours;
+    the table gives it in degrees."""
+    bright = [r for r in rows if r["proper"] != "Sol" and r["mag"] and float(r["mag"]) <= limit]
+    systems = {}
+    for r in bright:
+        if r["hip"] and r["comp_primary"]:
+            systems.setdefault(r["comp_primary"], []).append(r)
+    place = lambda r: (float(r["ra"]) * 15, float(r["dec"]))
     out = []
-    for row in rows:
-        if row["proper"] == "Sol" or not row["mag"] or float(row["mag"]) > limit:
+    for row in bright:
+        if not row["hip"] and any(float(h["mag"]) < float(row["mag"]) and apart(*place(h), *place(row)) < DOUBLE
+                                  for h in systems.get(row["comp_primary"], ())):
             continue
         number = lambda k: int(row[k]) if row[k] else None
         out.append([number("hip"), number("hr"), round(float(row["ra"]) * 15, 5), round(float(row["dec"]), 5),
