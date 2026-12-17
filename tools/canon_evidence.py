@@ -352,7 +352,9 @@ def measurement_key(row):
 
 
 def measurement_inputs(root):
-    """Conservatively bind decoded geometry and its local Python procedures, without importing the renderer."""
+    """Conservatively bind decoded geometry and its local Python procedures, without importing the renderer. Files are
+    hashed with CRLF line endings read as LF, as Git stores this repository's text, so a Windows working copy whose
+    files have CRLF endings fingerprints as the LF checkout that Pages builds."""
     root = Path(root)
     paths = [root / "build" / f"{name}.js" for name in ("data", "meshes")]
     paths += [root / "tools" / f"{name}.py" for name in ("canon_measurements", "canon_evidence")]
@@ -360,8 +362,8 @@ def measurement_inputs(root):
     paths += sorted(p for p in (root / "src").glob("*.py") if not p.name.startswith("test_"))
     paths += sorted((root / "src").glob("*.json"))
     paths += sorted(p for p in (root / "src" / "vendor" / "meshoptimizer").glob("*") if p.is_file())
-    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
-            for p in paths}
+    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            if p.is_file() else None for p in paths}
 
 
 def measurement_state(row, record, page_hash, inputs):

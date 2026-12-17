@@ -65,6 +65,13 @@ class CanonTests(unittest.TestCase):
         row["reading"]["basis"] = ["decision:no-such-decision"]
         self.assertEqual(len(failures(self.doc, "no-such-decision")), 2)
 
+    def test_an_exclusion_names_a_ruling_that_exists(self):
+        entry = self.doc["excluded"][0]
+        entry["ruling"] = "no-such-ruling"
+        self.assertTrue(failures(self.doc, "no-such-ruling"))
+        entry["ruling"] = next(iter(self.doc["rulings"]))
+        self.assertFalse(failures(self.doc, f"excluded {entry['id']}"))
+
     def test_show_prints_from_the_cache_with_a_wayback_link_and_writes_nothing(self):
         before = canon.CANON.read_bytes()
         out = io.StringIO()

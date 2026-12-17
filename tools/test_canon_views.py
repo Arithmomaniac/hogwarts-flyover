@@ -971,6 +971,20 @@ class MeasurementTests(unittest.TestCase):
         record["requirement_key"] = self.E.measurement_key(row)
         self.assertEqual(self.assess(row, record)["reason"], self.E.STALE)
 
+    def test_a_crlf_copy_of_an_input_fingerprints_as_its_lf_original(self):
+        key = "tools/canon_evidence.py"
+        text = "UNCERTAINTY_M = 0.25\nprint(UNCERTAINTY_M)\n"
+        with tempfile.TemporaryDirectory() as root:
+            source = pathlib.Path(root, key)
+            source.parent.mkdir()
+            fingerprints = []
+            for body in (text, text.replace("\n", "\r\n"), text.replace("0.25", "0.5")):
+                source.write_bytes(body.encode("utf-8"))
+                fingerprints.append(self.E.measurement_inputs(root)[key])
+        lf, crlf, changed = fingerprints
+        self.assertEqual(crlf, lf)
+        self.assertNotEqual(changed, lf)
+
     def test_a_current_coverage_inspection_does_not_explain_a_measured_result(self):
         row, record, _ = self.record(self.E.HUT_MEASUREMENT)
         review = {"version": 1, "by": "Copilot image audit", "reason": "The views cannot show it.",
