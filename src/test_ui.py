@@ -161,6 +161,32 @@ class OverlayTests(EdgeTestCase):
         await page.evaluate("(k) => __hog.set(k)", second)
         await expect(page.locator("#status")).to_contain_text(f"flyover {second} /")
 
+    async def test_a_camera_link_starts_free_flight_at_its_eye_and_view_moves_it(self):
+        # the book register's scorecard links to ?eye=E,H,N&at=E,H,N&tod=H and moves its embedded page with __hog.view
+        page = self.page
+        lake = await page.evaluate("DATA.meta.lake")
+        eye, at = [40.0, lake + 220.0, -520.0], [40.0, lake + 100.0, -300.0]
+        url = page.url.split("?")[0] + "?pause=1&scale=0.35&tod=9.25&eye=%s&at=%s" % (
+            ",".join(f"{v:g}" for v in eye), ",".join(f"{v:g}" for v in at))
+        await page.goto(url)
+        await self.wait_until_interactive()
+        await expect(page.locator("#status")).to_contain_text("free flight")
+        await expect(page.locator("#todTxt")).to_have_text("09:15")
+
+        async def looks(eye, at):
+            view = await page.evaluate("__hog.probe(0, 0)")
+            d = [at[k] - eye[k] for k in range(3)]
+            n = sum(v * v for v in d) ** 0.5
+            for k in range(3):
+                self.assertAlmostEqual(view["pos"][k], eye[k], places=3)
+                self.assertAlmostEqual(view["rot"][6 + k], d[k] / n, places=4)
+        await looks(eye, at)
+        eye2, at2 = [-300.0, lake + 150.0, 200.0], [-100.0, lake + 40.0, 0.0]
+        frames = await page.evaluate("([e, a]) => { __hog.view(e, a, 14); return __hog.frames; }", [eye2, at2])
+        await page.wait_for_function(f"__hog.frames >= {frames + 3}")
+        await expect(page.locator("#todTxt")).to_have_text("14:00")
+        await looks(eye2, at2)
+
     async def test_frame_stats_use_wall_time_without_changing_movement_timing(self):
         page = self.page
         await page.get_by_text("Stats", exact=True).click()
