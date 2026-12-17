@@ -202,16 +202,60 @@ vec3 skyBase(vec3 rd) {
   return c + uSunCol * (0.05 * pow(sd, 4.) + 0.22 * pow(sd, 32.) + 0.5 * pow(sd, 300.));
 }
 
-vec3 sky(vec3 ro, vec3 rd) {
-  vec3 c = skyBase(rd);
+#ifdef SPLIT_P1
+// The stars' light along rd, linear (template_b.html skyMap holds the stars, template_c.html sets the frame and the
+// limit). Each star in the four cells of the map nearest the ray is a spot whose light falls 2.512 times per magnitude.
+// A star fainter than STAR_SAT keeps a spot STAR_PX internal pixels wide (its sigma) and dims; a brighter one's spot
+// also widens, by the fourth root of its light, so a bright star reads as a little larger as well as brighter rather than
+// as a pixel far past white. No spot is wider than a third of half the map's smallest cell, so the four cells always hold
+// it whole. The air dims a star by STAR_EXT magnitudes per air mass, and it fades in over half a magnitude as it passes
+// the eye's limit, which falls where the sky is brighter than at the zenith, towards the twilight's glow and the horizon.
+// Debug bit 33554432 leaves the stars out.
+#define STAR_LIST0 (((6 * (STAR_CELLS + 2) * (STAR_CELLS + 2) + 3) / 4 + STAR_W - 1) / STAR_W * STAR_W)
+#define STAR_PX 0.6
+#define STAR_SAT 2.
+#define STAR_GAIN 1.              // the peak of a star of magnitude STAR_SAT: near white at the night's exposure
+#define STAR_REACH 0.0086         // radians: half the map's smallest cell (0.99 degrees across, mid-edge, at 64 a face)
+#define STAR_EXT 0.25             // magnitudes per air mass
+#define STAR_BRIGHTEST -1.5       // no star shows while the limit is brighter than this (Sirius is -1.44)
+vec3 starLight(vec3 rd) {
+  if (rd.y <= 0. || uStarLim < STAR_BRIGHTEST || (uDbg & 33554432) != 0) return vec3(0.);
+  vec3 lw = vec3(0.2126, 0.7152, 0.0722);
+  float lim = uStarLim - 0.7525750 * log2(max(dot(skyBase(rd), lw) / dot(uSkyCol, lw), 1.));
+  float ext = STAR_EXT / (rd.y + 0.50572 * pow(asin(rd.y) * 57.29578 + 6.07995, -1.6364));   // Kasten-Young air mass
+  if (lim - ext < STAR_BRIGHTEST) return vec3(0.);
+  vec3 e = uStarRot * rd, a = abs(e);
+  int k = a.x >= a.y && a.x >= a.z ? 0 : (a.y >= a.z ? 1 : 2);
+  vec3 l = k == 0 ? e.yzx : (k == 1 ? e.zxy : e);       // the face's (u, v) are l.xy / l.z, as in skyMap's starCell
+  vec2 c = (atan(l.xy / l.z) * (4. / PI) + 1.) * (0.5 * float(STAR_CELLS)) + 1.;
+  ivec2 c0 = clamp(ivec2(floor(c - 0.5)), ivec2(0), ivec2(STAR_CELLS));
+  int f = (2 * k + (l.z < 0. ? 1 : 0)) * (STAR_CELLS + 2);
+  float sg = STAR_PX * 2. * uTanHalf / uRes.y;
+  vec3 sum = vec3(0.);
+  for (int q = ZERO; q < 4; q++) {
+    int cell = (f + c0.y + (q >> 1)) * (STAR_CELLS + 2) + c0.x + (q & 1);
+    uint ent = texelFetch(tStars, ivec2((cell >> 2) % STAR_W, (cell >> 2) / STAR_W), 0)[cell & 3];
+    int s0 = STAR_LIST0 + int(ent >> 12u), s1 = s0 + int(ent & 4095u);
+    for (int s = s0; s < s1; s++) {
+      uvec4 v = texelFetch(tStars, ivec2(s % STAR_W, s / STAR_W), 0);
+      float m = float(v.w >> 24u) * uStarMag.y + uStarMag.x + ext;
+      if (m > lim) continue;
+      float fl = exp2(-1.3287712 * (m - STAR_SAT)), r = min(sg * max(sqrt(sqrt(fl)), 1.), STAR_REACH / 3.);
+      vec3 w = uintBitsToFloat(v.xyz) - e;
+      float d2 = dot(w, w) / (r * r);
+      if (d2 > 9.) continue;
+      vec3 tint = vec3(uvec3(v.w >> 16u, v.w >> 8u, v.w) & 255u);
+      sum += tint / dot(tint, lw) * (fl * sg * sg / (r * r) * min((lim - m) * 2., 1.) * exp(-0.5 * d2));
+    }
+  }
+  return sum * STAR_GAIN;
+}
+#endif
+
+vec3 sky(vec3 ro, vec3 rd, vec3 stars) {            // stars: their light along rd, as the primary march found it
+  vec3 c = skyBase(rd) + stars;
   float sd = max(dot(rd, uSunDir), 0.);
   c += uSunCol * 18. * smoothstep(0.99985, 0.99995, sd) * step(0., rd.y);
-  if (rd.y > 0.) {
-    vec2 sc = rd.xz / (rd.y + 1.) * 520.;
-    // stars come out as the twilight fades, from the sun 3 degrees down to about 11 (none in a civil-dusk sky)
-    c += vec3(0.6, 0.65, 0.8) * step(0.9975, hash12(floor(sc))) * (1. - smoothstep(STARS_SUN_Y.x, STARS_SUN_Y.y, uSunDir.y))
-       * smoothstep(0.02, 0.2, rd.y) * 0.5;
-  }
   if (rd.y > 0.004) {
     float tc = (CLOUD_Y - ro.y) / rd.y;
     if (tc > 0.) {

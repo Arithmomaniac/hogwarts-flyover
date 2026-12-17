@@ -6,7 +6,7 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
   float t = r.t;
   vec3 p = ro + rd * t, L = uSunDir;
   bool primMiss = r.mat == 0, reflMiss = r.mat == 2 && r.rmat == 0;
-  vec3 skyc = (primMiss || reflMiss) ? sky(primMiss ? ro : p, primMiss ? rd : r.rd) : vec3(0.);
+  vec3 skyc = (primMiss || reflMiss) ? sky(primMiss ? ro : p, primMiss ? rd : r.rd, primMiss ? r.n : r.rn) : vec3(0.);
   if (primMiss) return skyc;
   TS s = r.s;
   vec3 gn = r.n;
@@ -355,14 +355,18 @@ void main() {
   vec3 rd = normalize(uCamRot * vec3(uv * uTanHalf, 1.));
   vec3 ro = uCamPos;
   Res r = trace(ro, rd);
-  // G-buffer (float32): code packs mat, rmat, shadow flag and loop iterations; material-specific slots
+  // G-buffer (float32): code packs mat, rmat, shadow flag and loop iterations; material-specific slots. A ray that leaves
+  // the scene keeps its stars' light in slot 1's xyz, and water whose reflected ray leaves it the light along that ray
+  // in slot 5's xyz (trace() keeps the primary ray as r.rd where there is no water), slots those records leave unused
+  bool open = r.mat == 0 || (r.mat == 2 && r.rmat == 0);
+  vec3 stars = open ? starLight(r.rd) : vec3(0.);
   float code = float(r.mat + 8 * r.rmat + (r.shf ? 64 : 0)) + 128. * r.it;
   gOut0 = vec4(r.t, code, r.mat == 3 ? r.s.conF : (r.mat == 2 ? r.rconF : 0.), r.mat == 2 ? r.rt : 0.);
-  gOut1 = vec4(r.n, r.s.gy);
+  gOut1 = vec4(r.mat == 0 ? stars : r.n, r.s.gy);
   gOut2 = r.mat == 3 ? r.s.tc : vec4(r.s.g.lw, r.s.g.la.r, r.s.dens, r.s.wy);
   gOut3 = r.mat == 3 ? r.s.tp : (r.mat == 2 ? vec4(r.wn, r.rp.x) : vec4(r.s.g.luv, 0., 0.));
   gOut4 = vec4(r.rd, r.rp.z);
-  gOut5 = vec4(r.rn, r.rp.y);
+  gOut5 = vec4(r.mat == 2 && r.rmat == 0 ? stars : r.rn, r.rp.y);
   gOut6 = r.shf ? vec4(r.so, r.stt) : vec4(r.sh, 0., 0., -1.);   // no march: the sun term trace() settled on
 }
 #elif defined(SPLIT_SH)

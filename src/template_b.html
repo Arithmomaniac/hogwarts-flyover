@@ -180,7 +180,7 @@
     STATION: v2(poi("Hogsmeade station").p), GRAWP: v2(poi("Grawp's clearing").p), NTW: String(tw.length),
     CAS_CLS: `vec2[6](${M.castle.cls.map((c) => v2(c)).join(",")})`, TREE_N: String(TREE_N), TREE_G0: fl(TREE_N / 2),
     SATGAIN: "1.3", FOG_DENS: "(1.0/24000.0)", MESH_SH_LAYERS: "6",
-    STARS_SUN_Y: "vec2(-0.2,-0.05)",                 // the sun's height (sine) from which the stars shine fully, and none
+    STAR_CELLS: "64", STAR_W: "1024",               // the sky map's cells a side per cube face, and its texels a row (skyMap)
     // lamplight behind lit windows: black-body tints in linear sRGB (candles ~2200 K, the train's lamps ~2700 K, dim
     // oil lamps ~2400 K); daylight-white glows would read as white once the night exposure lifts them
     CANDLE: "vec3(1.0,0.29,0.022)", LAMP: "vec3(1.0,0.4,0.095)", DIMLAMP: "vec3(1.0,0.34,0.06)",
@@ -199,6 +199,73 @@ vec3 lampGlow(int mat, float aux) {
   if (TREES_ON) defs.MESH_TREES = "1";
   const fragSrc = $("fragSrc").textContent.replace("//__DEFINES__", Object.entries(defs).map(([k, v]) => `#define ${k} ${v}`).join("\n"))
     .replace("//__LAMPS__", lampGlsl);
+
+  // ---------------------------------------------------------------- the night sky's stars (src/stars.json, packed by assemble.py)
+  // One RGBA32UI texture, which frag4.glsl's starLight reads. Its first rows are a cell table: an equal-angle cube map of
+  // the J2000 sky, STAR_CELLS cells a side per face and each face bordered by one cell more, holding the stars that
+  // project into it from the neighbouring faces, so the 2 x 2 cells nearest any ray hold every star within half a cell
+  // of it. Four cells to a texel, each its first star in the list << 12 | its count. The star list follows from the next
+  // whole row (STAR_LIST0), a star to a texel: its direction's float bits, then its magnitude byte << 24 | its tint.
+  const STAR_CELLS = +defs.STAR_CELLS, STAR_W = +defs.STAR_W, STAR_SIDE = STAR_CELLS + 2, STAR_UNIT = 13;   // beside T's 0-12
+  const STAR_TINT = 0.6;               // how far a star's black-body tint is kept from white: the eye sees star colours faintly
+  // the cell (with its face's border) that holds direction d on face (axis k, sign s), or -1 where that face's grid
+  // (border included) does not reach d; frag4.glsl starLight finds a ray's cells the same way
+  const starCell = (d, k, s) => {
+    const m = d[k];
+    if (m * s <= 0) return -1;
+    const lim = 1 + 2 / STAR_CELLS, a = Math.atan(d[(k + 1) % 3] / m) * 4 / Math.PI, b = Math.atan(d[(k + 2) % 3] / m) * 4 / Math.PI;
+    if (Math.abs(a) >= lim || Math.abs(b) >= lim) return -1;
+    const at = (v) => Math.min(Math.floor((v + 1) * 0.5 * STAR_CELLS + 1), STAR_SIDE - 1);
+    return ((2 * k + (s < 0 ? 1 : 0)) * STAR_SIDE + at(b)) * STAR_SIDE + at(a);
+  };
+  // a star's tint, in bytes, for colour index bv: the black body at Ballesteros' (2012) temperature for it, on Kim et
+  // al.'s (2002) fit of the Planckian locus, in linear sRGB at unit luminance and eased towards white by STAR_TINT
+  const starTint = (bv) => {
+    if (bv === null) return [255, 255, 255];
+    const T = Math.min(Math.max(4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62)), 1667), 25000), t = 1e3 / T;
+    const x = T < 4000 ? ((-0.2661239 * t - 0.2343589) * t + 0.8776956) * t + 0.17991
+                       : ((-3.0258469 * t + 2.1070379) * t + 0.2226347) * t + 0.24039;
+    const y = T < 2222 ? ((-1.1063814 * x - 1.3481102) * x + 2.18555832) * x - 0.20219683
+            : T < 4000 ? ((-0.9549476 * x - 1.37418593) * x + 2.09137015) * x - 0.16748867
+                       : ((3.081758 * x - 5.8733867) * x + 3.75112997) * x - 0.37001483;
+    const X = x / y, Z = (1 - x - y) / y;
+    const c = [3.2406 * X - 1.5372 - 0.4986 * Z, -0.9689 * X + 1.8758 + 0.0415 * Z, 0.0557 * X - 0.204 + 1.057 * Z].map((v) => Math.max(v, 0));
+    const lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], w = c.map((v) => 1 + (v / lum - 1) * STAR_TINT), top = Math.max(...w);
+    return w.map((v) => Math.round(255 * v / top));
+  };
+  async function skyMap() {
+    const n = STARS.n, raw = await inflate(STARS.b64), dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+    if (raw.length !== 6 * n) throw new Error("the star table does not match its count");
+    const dirs = new Float32Array(3 * n), word = new Uint32Array(n), per = new Uint32Array(6 * STAR_SIDE * STAR_SIDE), at = [];
+    for (let i = 0; i < n; i++) {
+      const ra = dv.getUint16(2 * i, true) / 65536 * 2 * Math.PI, dec = (dv.getUint16(2 * (n + i), true) / 65535 - 0.5) * Math.PI;
+      const d = [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec)], ci = raw[5 * n + i];
+      dirs.set(d, 3 * i);
+      const [r, g, b] = starTint(ci === STARS.ciUnknown ? null : ci / STARS.ci[1] + STARS.ci[0]);
+      word[i] = ((raw[4 * n + i] << 24) | (r << 16) | (g << 8) | b) >>> 0;
+      for (let k = 0; k < 3; k++) for (const s of [1, -1]) {
+        const c = starCell(d, k, s);
+        if (c >= 0) { at.push(c, i); per[c]++; }
+      }
+    }
+    const first = new Uint32Array(per.length), list0 = Math.ceil(Math.ceil(per.length / 4) / STAR_W) * STAR_W;
+    let total = 0, densest = 0;
+    for (let c = 0; c < per.length; c++) { first[c] = total; total += per[c]; densest = Math.max(densest, per[c]); }
+    if (total >= 1 << 20 || densest >= 1 << 12) throw new Error("the star map's cells overflow their entries");
+    const h = Math.ceil((list0 + total) / STAR_W), texels = new Uint32Array(4 * STAR_W * h), f = new Float32Array(texels.buffer);
+    for (let c = 0; c < per.length; c++) texels[c] = ((first[c] << 12) | per[c]) >>> 0;
+    const fill = new Uint32Array(per.length);
+    for (let p = 0; p < at.length; p += 2) {
+      const c = at[p], i = at[p + 1], t = 4 * (list0 + first[c] + fill[c]++);
+      f[t] = dirs[3 * i]; f[t + 1] = dirs[3 * i + 1]; f[t + 2] = dirs[3 * i + 2]; texels[t + 3] = word[i];
+    }
+    const tex = mkTex(STAR_W, h, gl.RGBA32UI, gl.RGBA_INTEGER, gl.UNSIGNED_INT, texels, gl.NEAREST);
+    return { tex, stars: n, entries: total, densest, rows: h };
+  }
+  let starMap;
+  try { starMap = await skyMap(); }
+  catch (e) { return fail("Could not decode the embedded stars: " + e); }
+  gl.activeTexture(gl.TEXTURE0 + STAR_UNIT); gl.bindTexture(gl.TEXTURE_2D, starMap.tex);
   const vsSrc = "#version 300 es\nvoid main(){ vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }";
   const upSrc = `#version 300 es
 precision highp float; uniform sampler2D tSrc; uniform vec2 uOut; out vec4 o;
@@ -1141,7 +1208,10 @@ void main() {
     return o;
   };
   const U = uniforms(prog);
+  // the primary march's sky map, and a star's magnitude from its byte (offset, step), as assemble.py packed it
+  const starStatic = (UU) => { gl.uniform1i(UU.tStars, STAR_UNIT); gl.uniform2f(UU.uStarMag, STARS.mag[0], 1 / STARS.mag[1]); };
   U.tMeshT && gl.uniform1i(U.tMeshT, MESH_T_UNIT);
+  starStatic(U);
   const tw4 = new Float32Array(tw.length * 4), tx4 = new Float32Array(tw.length * 4);
   tw.forEach((t, i) => { tw4.set(t.slice(0, 4), i * 4); tx4[i * 4] = t[4]; });   // the shading pass's mesh towers
   // split passes: shadow march (G-buffer units 22, 28) and shading (units 22-27, shadow 29)
@@ -1163,6 +1233,7 @@ void main() {
   setStatic(farP);
   const UF = uniforms(farP);
   UF.tMeshT && gl.uniform1i(UF.tMeshT, MESH_T_UNIT);
+  starStatic(UF);
   setStatic(clsP);
   const UK = uniforms(clsP);
   setStatic(meshP);

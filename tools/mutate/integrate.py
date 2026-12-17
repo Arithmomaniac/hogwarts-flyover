@@ -13,7 +13,8 @@ glasshouse's floor in its lawn or its dwarf wall short of the ground, glazing wi
 missing, shown through walls, over near panes, too dim or with a lantern's faces merged, the lake mirroring none or
 mirroring their display values, a skimming ray called ground
 in mid-air or stepping over ridges, a ray along the local grid's or tree table's edge out of steps in mid-air,
-the far canopy a lawn, the burns painted beds, the cliff's rock banded, lit by its short steps' normals, bumped on one lattice or shaded by its own steps, and stars in a civil-dusk sky.
+the far canopy a lawn, the burns painted beds, and the cliff's rock banded, lit by its short steps' normals, bumped on one lattice or shaded by its own steps. The night sky's
+mutations are tools/mutate/sky.py's.
 
 The page mutations rebuild the copy's page and need a browser (set HOG_GPU):
 
@@ -423,9 +424,6 @@ MUTATIONS = [
     Mutation("a burn's riffles flat", "frag5.glsl",
              "float k = 1. - smoothstep(0.25, 1.5, pix / max(abs(dot(gn, rd)), 0.25));", "float k = 0.;",
              ("test_render_integrated.BurnTests.test_a_burn_mirrors_the_sky_through_its_riffles",)),
-    Mutation("stars in a civil-dusk sky", "frag4.glsl",
-             "(1. - smoothstep(STARS_SUN_Y.x, STARS_SUN_Y.y, uSunDir.y))", "uDusk",
-             ("test_render_integrated.NightSkyTests.test_stars_come_out_only_as_the_twilight_fades",)),
     Mutation("trees grow over sheer drops", "frag5.glsl",
              "      if (k == 12 && !treeStands(ctr, r)) d = 0.;\n", "",
              (CLIFF + "test_no_tree_hangs_off_a_cliff", CLIFF + "test_the_tree_table_grows_the_trees_the_site_tests_see")),
