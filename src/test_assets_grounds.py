@@ -24,26 +24,11 @@ import mesh_source  # noqa: E402
 import railway  # noqa: E402
 from materials import code  # noqa: E402
 from mesh_source import Grid, decode, load_georef, sample  # noqa: E402
-from assets_testing import surface_heights, FT, payload_part  # noqa: E402
+from assets_testing import surface_heights, FT, payload_part, hut_frame  # noqa: E402
 
 # the faults trimesh finds in this family's decoded meshes today (assets_testing.mesh_faults), pinned: a new fault
 # fails, and so does a fix until this is updated
 MESH_FAULTS = {"winding": {}, "collapsed": {}}
-
-
-def hut_frame(tris, attr, normal):
-    """The built hut's centre (x, z), frontage and depth, unit front (toward the castle at the origin) and right (as
-    you face the front), and floor level (the foot of the front door)."""
-    walls = tris[np.all(attr == mesh_grounds.WEATHERBOARD, axis=1)].reshape(-1, 3)
-    cx, cz, width, depth, axis = mesh_geometry.fit_rectangle(shapely.MultiPoint(walls[:, [0, 2]]).convex_hull)
-    centre = np.array([cx, cz])
-    front = np.array([-axis[1], axis[0]])
-    front = front if front @ -centre > 0 else -front
-    right = np.array([-front[1], front[0]])                  # the viewer's right as they face the front (x east, z north)
-    u, w = (tris[..., [0, 2]] - centre) @ right, (tris[..., [0, 2]] - centre) @ front
-    door = (np.all(attr == mesh_grounds.PLANKS, axis=1) & (np.abs(normal[:, [0, 2]] @ front) > 0.95)
-            & (np.abs(u).max(axis=1) < 1.0) & (np.abs(np.abs(w.mean(axis=1)) - depth / 2) < 0.4))
-    return centre, width, depth, front, right, float(tris[door][:, :, 1].min())
 
 
 class HutTests(unittest.TestCase):

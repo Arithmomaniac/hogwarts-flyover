@@ -540,6 +540,8 @@ def check_doc(doc, name="canon.json"):
             rep.fail(where, "needs an allowed exclusion and an id not used by a row")
         if e.get("decision") not in ctx()["decisions"]:
             rep.fail(where, f"decision {e.get('decision')!r} does not exist")
+        if "ruling" in e and e["ruling"] not in rulings:
+            rep.fail(where, f"ruling {e['ruling']!r} is not in the rulings section")
         for n, loc in enumerate(e.get("quote", [])):
             resolve_locator(loc, f"{where} quote[{n}]", rep, True)
     check_accounted(doc, rep)
