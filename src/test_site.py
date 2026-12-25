@@ -30,10 +30,19 @@ import common  # noqa: E402
 X = common.SITES["x"]["anchor"]
 # The location review's results at X, kept as data: real-world measurements, not levels of the scene.
 REVIEW_AT_X = json.loads((ROOT / "tools" / "site" / "review_at_x.json").read_text(encoding="utf-8"))["results"]
+# The size and SHA256 of .npy files the original build wrote at Scardroy, which today's code must still write.
+ORIGINAL_OUTPUTS = json.loads((ROOT / "tools" / "site" / "original_outputs.json").read_text(encoding="utf-8"))
 
 
 def overpass_payload(elements, stamp):
     return json.dumps({"version": 0.6, "osm3s": {"timestamp_osm_base": stamp}, "elements": elements}).encode()
+
+
+def npy_pin(array):
+    """The size and SHA256 of the array's .npy file, as tools/site/original_outputs.json records them."""
+    file = io.BytesIO()
+    np.save(file, array)
+    return [len(file.getvalue()), hashlib.sha256(file.getvalue()).hexdigest()]
 
 
 def packed_meta():
@@ -210,20 +219,25 @@ class SiteTests(unittest.TestCase):
     def test_staging_glo30_reproduces_the_original_mosaic(self):
         from tools.site import stage
 
-        np.testing.assert_array_equal(stage.dem_mosaic("glo30"),
-                                      np.load(inputs.require("original-intermediates") / "dem" / "mosaic.npy"))
+        self.assertEqual(npy_pin(stage.dem_mosaic("glo30")), ORIGINAL_OUTPUTS["dem/mosaic.npy"])
 
-    def test_the_regional_imagery_and_plantations_reproduce_the_original_build(self):
+    def test_the_regional_imagery_reproduces_the_original_build(self):
         import build_regional
 
-        original = inputs.require("original-intermediates")
-        built = original / "build"
-        np.testing.assert_array_equal(build_regional.satellite_B(common.SITES["scardroy"]["anchor"], original / "s2tiles"),
-                                      np.load(built / "S_B.npy"))
+        tiles = inputs.unpack("scardroy", *(rel for rel in inputs.tree_manifest("scardroy") if rel.startswith("s2tiles/11_")))
+        with tempfile.TemporaryDirectory() as folder:
+            for rel, data in tiles.items():
+                Path(folder, Path(rel).name).write_bytes(data)
+            got = build_regional.satellite_B(common.SITES["scardroy"]["anchor"], folder)
+        self.assertEqual(npy_pin(got), ORIGINAL_OUTPUTS["build/S_B.npy"])
+
+    def test_the_plantations_reproduce_the_original_build(self):
+        import build_regional
+
         for name in build_regional.PLANTATIONS:
-            got = build_regional.plantations(name, np.load(built / f"S_{name}.npy"), np.load(built / f"R_{name}_bed.npy"),
-                                             np.load(built / f"R_{name}_surf.npy"))
-            np.testing.assert_array_equal(got, np.load(built / f"SF_{name}.npy"), name)
+            layers = [inputs.array("scardroy", f"build/{kind}.npy")
+                      for kind in (f"S_{name}", f"R_{name}_bed", f"R_{name}_surf")]
+            self.assertEqual(npy_pin(build_regional.plantations(name, *layers)), ORIGINAL_OUTPUTS[f"build/SF_{name}.npy"], name)
 
     def test_an_exact_channel_is_continuous_at_any_angle(self):
         import build_final
@@ -378,21 +392,6 @@ class SourceTests(unittest.TestCase):
         for name, source in sources.SOURCES.items():
             self.assertEqual(set(inputs.tree_manifest(name)), written(source.recipe), name)
 
-    def test_a_seed_is_copied_only_when_it_holds_the_pinned_bytes(self):
-        with tempfile.TemporaryDirectory() as folder:
-            seed = Path(folder) / "seed"
-            (seed / "dem").mkdir(parents=True)
-            good = b"the pinned tile"
-            pin = (len(good), hashlib.sha256(good).hexdigest())
-            target = Path(folder) / "out" / "tile.tif"
-            with mock.patch.dict(os.environ, {inputs.env_name("original-intermediates"): str(seed)}):
-                (seed / "dem" / "tile.tif").write_bytes(b"other bytes of a tile")
-                self.assertFalse(sources._seed(("original-intermediates", "dem"), "tile.tif", target, pin))
-                self.assertFalse(target.exists())
-                (seed / "dem" / "tile.tif").write_bytes(good)
-                self.assertTrue(sources._seed(("original-intermediates", "dem"), "tile.tif", target, pin))
-                self.assertEqual(target.read_bytes(), good)
-
     def test_the_gedtm30_window_holds_metres(self):
         import rasterio
 
@@ -424,23 +423,23 @@ class SourceTests(unittest.TestCase):
                 sources.fetch(OSTN15)
         self.assertEqual(fetched, [])
 
-    def test_pinning_fetches_afresh_without_seeds(self):
+    def test_pinning_fetches_afresh(self):
         seen = []
 
-        def fake_http(recipe, pins, out, seeding):
-            seen.append(((out / OSTN15_FILE).exists(), pins, seeding))
+        def fake_http(recipe, pins, out):
+            seen.append(((out / OSTN15_FILE).exists(), pins))
             (out / OSTN15_FILE).write_bytes(b"fresh bytes")
 
         with sandbox(OSTN15), mock.patch.dict(sources.FETCH, {sources.Http: fake_http}):
             (sources.folder(OSTN15) / OSTN15_FILE).write_bytes(b"stale bytes already cached")
             sources.fetch(OSTN15, pin=True)
-            self.assertEqual(seen, [(False, {}, False)])
+            self.assertEqual(seen, [(False, {})])
             self.assertEqual((sources.folder(OSTN15) / OSTN15_FILE).read_bytes(), b"fresh bytes")
 
     def test_pinning_sets_aside_a_pinned_copy_whose_pins_change(self):
         real = inputs.require(OSTN15) / OSTN15_FILE
 
-        def next_release(recipe, pins, out, seeding):
+        def next_release(recipe, pins, out):
             (out / OSTN15_FILE).write_bytes(b"the publisher's next release")
 
         with sandbox(OSTN15), mock.patch.dict(sources.FETCH, {sources.Http: next_release}):
@@ -452,7 +451,7 @@ class SourceTests(unittest.TestCase):
     def test_pinning_to_the_same_pins_keeps_a_single_copy(self):
         real = inputs.require(OSTN15) / OSTN15_FILE
         with sandbox(OSTN15), \
-                mock.patch.dict(sources.FETCH, {sources.Http: lambda recipe, pins, out, seeding: shutil.copy(real, out)}):
+                mock.patch.dict(sources.FETCH, {sources.Http: lambda recipe, pins, out: shutil.copy(real, out)}):
             shutil.copy(real, sources.folder(OSTN15))
             sources.fetch(OSTN15, pin=True)
             self.assertEqual([p.name for p in sources.folder(OSTN15).parent.iterdir()], [OSTN15])
@@ -460,7 +459,7 @@ class SourceTests(unittest.TestCase):
     def test_a_copy_that_cannot_be_set_aside_keeps_its_pins(self):
         real = inputs.require(OSTN15) / OSTN15_FILE
 
-        def next_release(recipe, pins, out, seeding):
+        def next_release(recipe, pins, out):
             (out / OSTN15_FILE).write_bytes(b"the publisher's next release")
 
         with sandbox(OSTN15), mock.patch.dict(sources.FETCH, {sources.Http: next_release}):
@@ -604,8 +603,9 @@ class TerrainTests(unittest.TestCase):
                                    np.column_stack(explicit.transform(*terrain.ll(E, N))), atol=0.05)
 
     def test_glo30_reads_as_the_production_sampler_does(self):
-        root = inputs.require("original-intermediates") / "dem"
-        mosaic = np.concatenate([np.load(root / "W006.npy"), np.load(root / "W005.npy")], axis=1)
+        from tools.site import stage
+
+        mosaic = stage.dem_mosaic("glo30")
         rng = np.random.default_rng(3)
         E, N = X[0] + rng.uniform(-36000, 36000, 500), X[1] + rng.uniform(-36000, 36000, 500)
         np.testing.assert_allclose(terrain.heights("glo30", E, N), common.dem_sample(mosaic, E, N), atol=1e-3)
@@ -1932,8 +1932,8 @@ class PackedSiteTests(unittest.TestCase):
 
     def osm_courses(self):
         """The carved OpenStreetMap watercourses through the local frame, each as castle-relative (E, N) every 2 m."""
-        source = "site-osm-x" if self.site is common.SITES["x"] else "original-intermediates"
-        osm = json.loads((inputs.require(source) / "osm.json").read_text(encoding="utf-8"))
+        osm = json.loads((inputs.require("site-osm-x") / "osm.json").read_bytes() if self.site is common.SITES["x"]
+                         else inputs.unpack("scardroy", "osm.json")["osm.json"])
         for el in osm["elements"]:
             if el["type"] != "way" or el.get("tags", {}).get("waterway") not in self.site["carve"]:
                 continue
@@ -2154,7 +2154,7 @@ class PackedSiteTests(unittest.TestCase):
         from scipy import ndimage as ndi
         import build_final
 
-        water = np.load(inputs.require("original-intermediates") / "build" / "cls_g.npy") == common.C_WATER
+        water = inputs.array("map-layers", "build/cls_g.npy") == common.C_WATER
         lab, _ = ndi.label(water)
         lake = lab == 1 + int(np.argmax(np.bincount(lab.ravel())[1:]))
         v, u = np.nonzero(build_final.drop_small(ndi.binary_opening(water & ~lake, iterations=1), 80))   # its streams
@@ -2185,7 +2185,7 @@ class PackedSiteTests(unittest.TestCase):
         from scipy import ndimage as ndi
         import build_final
 
-        water = np.load(inputs.require("original-intermediates") / "build" / "cls_g.npy") == common.C_WATER
+        water = inputs.array("map-layers", "build/cls_g.npy") == common.C_WATER
         lab, _ = ndi.label(water)
         lake = lab == 1 + int(np.argmax(np.bincount(lab.ravel())[1:]))
         streams = build_final.drop_small(ndi.binary_opening(water & ~lake, iterations=1), 80)
@@ -2254,7 +2254,7 @@ class PackedSiteTests(unittest.TestCase):
         import build_final
 
         E, N, _ = self.outflow_ink()
-        rv, ru = np.nonzero(np.load(inputs.require("original-intermediates") / "build" / "native_g.npz")["earth"])
+        rv, ru = np.nonzero(inputs.array("map-layers", "build/cls_g.npy") == common.C_EARTH)
         road = cKDTree(np.column_stack([np.asarray(c, float) for c in build_final.g2w(ru + 0.5, rv + 0.5)]))
         step = 0.25
         fe, fn = np.meshgrid(np.arange(E.min() - 8.0, E.max() + 8.0, step), np.arange(N.min() - 8.0, N.max() + 8.0, step))
@@ -2272,8 +2272,8 @@ class PackedSiteTests(unittest.TestCase):
         scene = json.loads((ROOT / "src" / "mesh_scene.json").read_text(encoding="utf-8"))
         cabin = np.array(next(a for a in scene["assets"] if a["id"] == "hut")["components"][0]["at"], float)
         gates = np.mean(np.array(self.meta["extras"]["gates"], float), axis=0)
-        named = json.loads((inputs.require("original-intermediates") / "build" / "castle_named.json").read_text(
-            encoding="utf-8"))
+        points = "build/castle_named.json"
+        named = json.loads(inputs.unpack("map-layers", points)[points])
         i, j = np.mgrid[0:self.grid.ny, 0:self.grid.nx]
         E, N = self.grid.to_world(i, j)
         road = self.layer("locA")[..., 0] / 255.0
@@ -2996,7 +2996,7 @@ class PackedSiteTests(unittest.TestCase):
         self.assertGreater(float(np.mean(surface[open_ground] == 4)), 0.98)
         slope = np.hypot(*np.gradient(self.layer("locBed"), self.grid.texel_size()[0]))
         self.assertLess(float(slope[ndi.binary_erosion(surface == 4)].max()), self.BEDS_GRADE)
-        hatched = np.load(inputs.require("original-intermediates") / "build" / "cls_g.npy") == common.C_UNDER
+        hatched = inputs.array("map-layers", "build/cls_g.npy") == common.C_UNDER
         v, u = np.nonzero(ndi.binary_erosion(features.plots(hatched), iterations=6))
         E, N = (np.asarray(c, float) for c in build_final.g2w(u + 0.5, v + 0.5))
         self.assertLess(float(self.ms.sample(trees, self.grid, E, N).max()), 0.05)
@@ -3219,7 +3219,7 @@ class PackedSiteTests(unittest.TestCase):
         """The ink of the Forest map's lettering, and of its compass rose's N, W, cross, E and S, whose extents in map
         pixels (x0, y0, x1, y1) are listed here, is as sparsely treed as the open moor round it (a mean tree density of up
         to 0.07, from the map's scattered trees), not wooded."""
-        classes = np.load(inputs.require("original-intermediates") / "build" / "cls_ff.npy")
+        classes = inputs.array("map-layers", "build/cls_ff.npy")
         density, grid = self.layer("forest")[..., 0] / 255.0, self.ms.Grid(self.meta["forest"])
         for x0, y0, x1, y1 in ((2092, 3313, 2849, 3372), (2739, 2849, 2771, 2883), (2538, 2915, 2577, 2952),
                                (2571, 2881, 2811, 3123), (2812, 3048, 2842, 3081), (2612, 3126, 2638, 3155)):
@@ -3232,7 +3232,7 @@ class PackedSiteTests(unittest.TestCase):
         as sparsely treed as the open moor, not rows of trees."""
         from scipy import ndimage as ndi
 
-        classes = np.load(inputs.require("original-intermediates") / "build" / "cls_ff.npy")
+        classes = inputs.array("map-layers", "build/cls_ff.npy")
         woods = ndi.binary_dilation((classes == common.C_DENSE) | (classes == common.C_UNDER), iterations=6)
         banks = ndi.binary_dilation(classes == common.C_WATER, iterations=3)
         ink = (classes == common.C_BLACK) & ~woods
@@ -3258,8 +3258,8 @@ class PackedSiteTests(unittest.TestCase):
 
     def real_ways(self, select):
         """The site's OpenStreetMap ways whose tags `select` picks: (tags, castle-relative E, N)."""
-        source = "site-osm-x" if self.site is common.SITES["x"] else "original-intermediates"
-        osm = json.loads((inputs.require(source) / "osm.json").read_text(encoding="utf-8"))
+        osm = json.loads((inputs.require("site-osm-x") / "osm.json").read_bytes() if self.site is common.SITES["x"]
+                         else inputs.unpack("scardroy", "osm.json")["osm.json"])
         for el in osm["elements"]:
             tags = el.get("tags", {})
             if el["type"] == "way" and el.get("geometry") and select(tags):

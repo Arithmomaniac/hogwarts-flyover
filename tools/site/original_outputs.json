@@ -1,0 +1,18 @@
+{
+ "build/SF_A.npy": [
+  641729,
+  "5ab664b49e69b690d56cd0774ca53793cd8e548fe5d8115c4c3f9edb44d2df37"
+ ],
+ "build/SF_M.npy": [
+  1002129,
+  "e2074ed5448510b4e5631be0afc2837d6a3b974b8d23bfdeaed7d5488aeafcc9"
+ ],
+ "build/S_B.npy": [
+  1083731,
+  "98f57653f475cfe0b324f589fdaa5920fbd164f2c1a529ffed6f6861e3aa8fe2"
+ ],
+ "dem/mosaic.npy": [
+  69120128,
+  "feeef1f58793f1c332a2bed25425708f6535cf92977b1d43b1b356e0477ecbd7"
+ ]
+}

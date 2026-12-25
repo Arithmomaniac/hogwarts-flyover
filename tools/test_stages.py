@@ -71,8 +71,8 @@ class KeyTests(unittest.TestCase):
 
     def test_the_site_tests_rerun_when_a_file_they_read_by_path_changes(self):
         with sandbox() as root:
-            for name in ("tools/site/review_at_x.json", "tools/site/locks/site-glo30.json", "tools/inputs.lock.json",
-                         "tools/original-intermediates.lock.json", "tools/stages.py"):
+            for name in ("tools/site/review_at_x.json", "tools/site/locks/site-glo30.json", "tools/site/locks/map-layers.json",
+                         "tools/inputs.lock.json", "tools/stages.py"):
                 with self.subTest(name=name):
                     before = stages.key_of(stages.suite_inputs("site"))
                     path = root / name

@@ -1,7 +1,7 @@
 """White Hound's registered layout in castle-relative metres and the earthworks model that places it on real terrain,
 ported from the location review (2026-10-31).
 
-The layout comes from the original build's traced map layers (the pinned original intermediates) through the project's
+The layout comes from the original build's traced map layers (the pinned input map-layers) through the project's
 registration (georef.json: 25.1 degree compass rotation, fixed map scales). Placing it with its castle at a TM anchor,
 the model engineers five features against the terrain's bed (existing water treated as 10 m below its surface):
   lake      cut the map outline's basin (the project's profile, 0.8-12.3 m deep) below lake level L
@@ -17,7 +17,8 @@ from functools import lru_cache
 import numpy as np
 from scipy import ndimage as ndi
 
-from tools.inputs import require
+from tools.inputs import array
+from tools.paths import ROOT
 from tools.site.sun import CLIFF
 from common import G_W, GX0, GY0, HX0, HY0, SGX, SGY, SHX, SHY, world_to_ff
 
@@ -47,32 +48,30 @@ def _from_map(mask, X, Z, to_px):
 def template():
     """The layout: feature masks on a 5 m castle-relative grid, sample points at 25 m and 10 m spacing, and the
     essays' marker points (feature_offsets.json)."""
-    root = require("original-intermediates")
-    meta = json.loads((root / "build" / "final_meta.json").read_text(encoding="utf-8"))
-    offs = json.loads((root / "feature_offsets.json").read_text(encoding="utf-8"))
+    offs = json.loads((ROOT / "feature_offsets.json").read_text(encoding="utf-8"))
     xs, zs = np.arange(XR[0], XR[1] + 1e-6, RES), np.arange(ZR[0], ZR[1] + 1e-6, RES)
     X, Z = np.meshgrid(xs, zs)                                      # row 0 = south
     grounds = lambda U, V: ((U - GX0) * SGX, (V - GY0) * SGY)       # noqa: E731
     hogs = lambda U, V: ((U - HX0) * SHX, (V - HY0) * SHY)          # noqa: E731
 
-    lake = ndi.binary_opening(_from_map(np.load(root / "lake_mask_grounds.npy"), X, Z, grounds), iterations=1)
+    lake = ndi.binary_opening(_from_map(array("map-layers", "lake_mask_grounds.npy"), X, Z, grounds), iterations=1)
     lab, n = ndi.label(lake)
     lake = ndi.binary_fill_holes(lab == 1 + int(np.argmax(ndi.sum(lake, lab, range(1, n + 1)))))  # the main body
     din = ndi.distance_transform_edt(lake) * RES
     dout = ndi.distance_transform_edt(~lake) * RES
 
-    cm = np.load(root / "build" / "castle_mass_g.npy")              # the grounds window from (1030, 560)
+    cm = array("map-layers", "build/castle_mass_g.npy")             # the grounds window from (1030, 560)
     castle = ndi.binary_closing(_from_map(cm, X, Z, lambda U, V: ((U - GX0) * SGX - 1030, (V - GY0) * SGY - 560)),
                                 iterations=2)
-    cls_g = np.load(root / "build" / "cls_g.npy")
+    cls_g = array("map-layers", "build/cls_g.npy")
     forest = _from_map((cls_g == C_DENSE) | (cls_g == C_UNDER), X, Z, grounds)
     lawn_g = _from_map(cls_g == C_LAWN, X, Z, grounds)
-    bld_h = _from_map(np.load(root / "build" / "cls_h.npy") == C_BUILD, X, Z, hogs)
+    bld_h = _from_map(array("map-layers", "build/cls_h.npy") == C_BUILD, X, Z, hogs)
     village = ndi.binary_closing(bld_h, iterations=4) | ndi.binary_dilation(bld_h, iterations=3)
     vlab, vn = ndi.label(village)
     village = np.isin(vlab, 1 + np.nonzero(ndi.sum(village, vlab, range(1, vn + 1)) > 400)[0])   # clusters over 1 ha
 
-    pc = np.array(meta["pitch"]["c"], float)
+    pc = np.array([-243.6, -485.9])                                  # the pitch's centre (meta.pitch)
     brg = np.radians(271.25)
     ux, uz = np.sin(brg), np.cos(brg)
     dx, dz = X - pc[0], Z - pc[1]
@@ -83,7 +82,7 @@ def template():
     t = ((X - ta[0]) * seg[0] + (Z - ta[1]) * seg[1]) / sl
     station = (t > -20) & (t < sl + 20) & (np.abs((X - ta[0]) * seg[1] - (Z - ta[1]) * seg[0]) / sl < 30)
 
-    cls_ff = np.load(root / "build" / "cls_ff.npy")
+    cls_ff = array("map-layers", "build/cls_ff.npy")
     U, V = world_to_ff(X, Z)
     ui, vi = np.round(U).astype(int), np.round(V).astype(int)
     ok = (ui >= 0) & (ui < cls_ff.shape[1]) & (vi >= 0) & (vi < cls_ff.shape[0])
