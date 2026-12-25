@@ -89,7 +89,8 @@ State shared by every worktree on the machine lives outside Git, in `%LOCALAPPDA
 
 | Path | Holds |
 | --- | --- |
-| `inputs.json` | This machine's copies of the external inputs |
+| `inputs.json` | Where this machine's copies of the external inputs are, for those kept elsewhere than `inputs\` |
+| `inputs\` | The permanent copies of the inputs that nothing can download again. Unlike `cache\`, it can't be refilled, so never clear it |
 | `cache\whitehound\` | White Hound's pages and images. The repository is public, so they are fetched (`python -X utf8 -m tools.whcache fetch`) rather than tracked |
 | `cache\tools\` | glslang, and Blender for the families modelled in it |
 | `cache\parts\` | The family payload parts that stage S1 builds, by key |
@@ -98,7 +99,9 @@ State shared by every worktree on the machine lives outside Git, in `%LOCALAPPDA
 | `locks\` | The GPU and quiet locks, and the heavy work now running |
 | `lock-waits.jsonl` | Every wait for a lock, logged once the lock is released |
 
-[`tools/inputs.lock.json`](tools/inputs.lock.json) pins the external inputs by SHA256. `python -X utf8 -m tools.inputs status` shows where each one is and whether it verifies, and `python -X utf8 -m tools.inputs set NAME PATH` records this machine's copy. A stage whose input is missing or changed is **blocked**.
+[`tools/inputs.lock.json`](tools/inputs.lock.json) pins the external inputs by SHA256. `python -X utf8 -m tools.inputs status` shows where each one is and whether it verifies, and `python -X utf8 -m tools.inputs set NAME PATH` records this machine's copy. A stage whose input is missing or changed is **blocked**. An input that nothing can download again belongs in the state folder's `inputs\`, where it is found without being recorded; never record one in a Copilot session's folder, which a disk cleanup may delete. The original build's 527 MB of intermediates, recorded that way, were lost in December 2026; the packs `map-layers` and `scardroy` hold the parts still needed, recovered byte for byte.
+
+A **pack** is an input kept as one compressed zip. Its manifest pins each file as it was before compression, so compression can't hide a change, and a step reads and checks only the files it uses (`inputs.unpack`, `inputs.array`). `python -X utf8 -m tools.inputs pack NAME FOLDER` writes one from its files, and refuses a file that differs from its pin.
 
 | Input | What it is | Needed by |
 | --- | --- | --- |
@@ -107,7 +110,8 @@ State shared by every worktree on the machine lives outside Git, in `%LOCALAPPDA
 | `baseline-s4-idle` | The frozen baseline page at Scardroy, from which `baseline-x` is made | `tools.site.baseline`, the site tests |
 | `baseline-x` | The frozen baseline page re-frozen at site X: its renderer, with the castle's and the fog's levels made relative to the lake and the page's colours for the surface classes X's data adds, X's `build/data.js` and the page's tour | S6 and `passes` (timing); parity at X |
 | `whitehound-mirror` | A local copy of White Hound's site; the text extracts and image index exist nowhere else | The manifest |
-| `original-intermediates` | The original build's intermediates | `tools.site.build`, for the layers that do not depend on the site |
+| `map-layers` | A pack (24 MB in 1.4 MB) of the layers the original build traced from White Hound's maps, the same at every site: the maps' class rasters, the castle's mass and named points, and the lake mask | `tools.site.build`, `tools.site.layout` (the location review's model), the site tests |
+| `scardroy` | A pack (44 MB in 15 MB) of what only the original location needs: its OpenStreetMap extracts and Sentinel-2 tiles, and the regional layers its plantation check reads | `tools.site.build scardroy`; two of the site tests |
 | `site-*` | The geographic sources for site X: elevation models, the OSTN15 grid, OpenStreetMap extracts and Sentinel-2 tiles | `tools.site.build` |
 
 S0 starts from `data-before-railway-x`. Unlike the other inputs, it is built in each worktree rather than shared: `python -X utf8 -m tools.site.build x` stages X's pinned sources, runs the data pipeline and writes the file to the worktree's `build/inputs/`, where `tools.inputs` finds it, then checks it against its pin. It takes a minute or two once `python -X utf8 -m tools.site.sources fetch` has fetched the sources. Until it has run, S0 reports blocked. Don't record the file in `inputs.json`: that file is shared by every worktree, and X's pin changes whenever its data does.
@@ -544,7 +548,7 @@ It signs in as the logged-in Copilot user. On first use, the SDK downloads its p
 
 The essay uses **57 degrees 30 minutes north, 5 degrees west** as "my standard reference point for purposes of calculating sunset times etc." That is not a precise, uniquely established castle position, and the essay names glens rather than the point as likely settings: Hogwarts "is probably close to either Glen Carron (best fit for the railway-line) or Glen Affric (best fit for the snow-covered mountain)", it might lie "somewhere at the end of Glenuaig", and Google Maps' placing of Hogsmeade at Glun Odhar in Strathconon Forest is "a perfectly feasible spot". This implementation places the castle at site X, **57.5420 N, 5.0760 W** (NH 1599 5437), on the shelf south of Loch Gowan at the head of Glen Carron, Ross-shire. The original build placed it near **57.5223 N, 4.9907 W**, in the River Meig glen near Scardroy, Strathconon. `SITES` in [`src/common.py`](src/common.py) keeps both, and the page names the site from its data.
 
-Site X lies 4,550 m west and 4,675 m north of the reference point in the projection below, about 6.5 km away. Scardroy lay 560 m east and 2,480 m north, about 2.54 km away; it was a placement choice intended to fit the fictional grounds into nearby mountain scenery. The original build's location searches survive as `search1.npz` to `search4.npz` in the pinned input `original-intermediates` ([`tools/inputs.lock.json`](tools/inputs.lock.json)), but they do not establish Scardroy as the best fit:
+Site X lies 4,550 m west and 4,675 m north of the reference point in the projection below, about 6.5 km away. Scardroy lay 560 m east and 2,480 m north, about 2.54 km away; it was a placement choice intended to fit the fictional grounds into nearby mountain scenery. The original build's location searches do not establish Scardroy as the best fit. Their results, `search1.npz` to `search4.npz`, were lost in December 2026 with the rest of the original build's intermediates, so these figures can't be checked against them:
 
 - The horizon-aware search (`search3.npz`: anchors within 5 km of the reference point on a 60 m grid, scored on earthworks, White Hound's horizon angles, the grounds' up-and-down ordering and distance) ranked a north-west glen site at TM (−2480, 4060) first. The grid point nearest Scardroy came 229th of 21,804.
 - Scardroy ranked first only in the last search (`search4.npz`: within 3.5 km on a 20 m grid), which scored earthworks, ordering, relief and distance but no horizons. The north-west glen site lay outside its range.
@@ -892,9 +896,9 @@ The saved final pipeline is `features.py` -> `build_final.py` -> `build_extras.p
 
 **Supported:** regenerate the night sky's star table, `src/stars.json`, from its pinned source. [`tools/stars.py`](tools/stars.py) fetches the HYG database's v4.4 release into the machine cache (`cache\sources\hyg\`), checked by size and SHA-256 (`python -X utf8 -m tools.stars fetch`), and writes the table from it (`build`). [`tools/test_stars.py`](tools/test_stars.py) checks the committed table against the release where it is cached.
 
-**Supported since the move to X:** regenerate site X's `build/data.js` from pinned sources. `python -X utf8 -m tools.site.sources fetch` fetches the geographic sources (elevation models, the OSTN15 grid, OpenStreetMap extracts and Sentinel-2 tiles), each pinned by size and SHA-256 in [`tools/inputs.lock.json`](tools/inputs.lock.json). `python -X utf8 -m tools.site.build x` stages them, runs the data pipeline and checks the result against its own pin, `data-before-railway-x` (see [Inputs and shared state](#inputs-and-shared-state)). The staging reproduces the original build's elevation mosaic, coarse imagery and plantation masks from the same sources, and `test_site` checks that it does.
+**Supported since the move to X:** regenerate site X's `build/data.js` from pinned sources. `python -X utf8 -m tools.site.sources fetch` fetches the geographic sources (elevation models, the OSTN15 grid, OpenStreetMap extracts and Sentinel-2 tiles), each pinned by size and SHA-256 in [`tools/inputs.lock.json`](tools/inputs.lock.json). `python -X utf8 -m tools.site.build x` stages them, runs the data pipeline and checks the result against its own pin, `data-before-railway-x` (see [Inputs and shared state](#inputs-and-shared-state)). The staging and the regional build reproduce the original build's elevation mosaic, coarse imagery and plantation masks from the same sources: `test_site` checks that they write the same files, by the sizes and hashes recorded in [`tools/site/original_outputs.json`](tools/site/original_outputs.json).
 
-**Not self-contained:** the layers that do not depend on the site come from the original build's intermediates, pinned as `original-intermediates`, rather than from the maps. They include:
+**Not self-contained:** the layers that do not depend on the site come from the original build, pinned as the pack `map-layers`, rather than from the maps. They are:
 
 - the map palette classifications (`build/cls_*.npy`) and the manual castle footprint and named-point extraction;
 - the grounds lake mask (`lake_mask_grounds.npy`).

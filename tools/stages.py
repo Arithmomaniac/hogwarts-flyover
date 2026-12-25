@@ -408,8 +408,7 @@ def suite_inputs(suite, gpu=None, shift=None):
         from tools import glslang                   # noqa: PLC0415
         parts["glslang"] = glslang.VERSION
     if suite == "site":                              # test_site also reads these by path
-        parts["site"] = {**tree("tools/site"), **files("tools/inputs.lock.json", "tools/original-intermediates.lock.json",
-                                                       "tools/stages.py")}
+        parts["site"] = {**tree("tools/site"), **files("tools/inputs.lock.json", "tools/stages.py")}
     if gpu:
         parts["browser"] = browser(gpu)
     return parts

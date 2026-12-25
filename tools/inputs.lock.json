@@ -5,7 +5,7 @@
     "size": 4858440,
     "sha256": "45c106cdf4b775f79313d7c4f458b23b68109dc3be9031862b2ff0fcc6df05bd",
     "about": "the frozen baseline page at Scardroy, main at 4c687c9 plus the uncommitted idle change; tools.site.baseline makes baseline-x, the frame-time and parity reference at X, from it",
-    "obtain": "It is files/baseline-s4-idle.html in Copilot session 66bca34b-296f-4bbc-a31f-5f89354e4d00."
+    "obtain": "It is kept as inputs/baseline-s4-idle.html in the state folder (%LOCALAPPDATA%/hogwarts-flyover). Nothing can download it, so never delete it."
   },
   "baseline-x": {
     "kind": "file",
@@ -21,7 +21,7 @@
     "size": 4737634,
     "sha256": "2d144c51654f2ef4be237b47537247adc5c018938b994c0bf9dbccadbe6438d6",
     "about": "Scardroy's build/data.js as pack.py and fix_berth.py left it, before the railway regrade, from the original build; kept for the record, since S0 has started from data-before-railway-x since the move to X and nothing needs it",
-    "obtain": "It is files/data-before-railway.js in Copilot session 66bca34b-296f-4bbc-a31f-5f89354e4d00."
+    "obtain": "It is kept as inputs/data-before-railway.js in the state folder (%LOCALAPPDATA%/hogwarts-flyover). Nothing can download it, so never delete it."
   },
   "data-before-railway-x": {
     "kind": "file",
@@ -31,19 +31,24 @@
     "about": "site X's build/data.js as pack.py and fix_berth.py leave it, before the railway regrade; the input of stage S0",
     "obtain": "Build it in this worktree: run `python -X utf8 -m tools.site.sources fetch`, then `python -X utf8 -m tools.site.build x`, which builds X's data from the pinned sources and writes this file to build/inputs/, where it is found. Don't record it in inputs.json, which every worktree shares."
   },
-  "original-intermediates": {
-    "kind": "tree",
-    "manifest": "original-intermediates.lock.json",
-    "include": ["build", "dem", "s2tiles", "src", "src_run", "feature_offsets.json", "georef.json",
-                "lake_mask_grounds.npy", "osm.json", "osm_water_wide.json", "samplesets.npz", "search1.npz",
-                "search2.npz", "search3.npz", "search4.npz"],
-    "about": "the original data build's inputs and intermediates: class rasters, castle masses, metadata and water layers, DEM and Sentinel-2 tiles, OSM extracts, the location searches and the original build scripts",
-    "obtain": "It is files/hogwarts in Copilot session dd39d8db-7f9d-4bc9-8a0d-c80aa8428778 (White Hound's pages there come from the White Hound cache instead)."
+  "map-layers": {
+    "kind": "pack",
+    "file": "map-layers.zip",
+    "manifest": "site/locks/map-layers.json",
+    "about": "the layers the original build traced from White Hound's maps, which every site's build starts from: the class rasters of the grounds, Hogsmeade and Forest maps, the castle's mass and named points, and the grounds' lake mask",
+    "obtain": "It is kept as inputs/map-layers.zip in the state folder (%LOCALAPPDATA%/hogwarts-flyover). Nothing can download it or rebuild it exactly, so never delete it. To write it again from another copy of its files, run `python -X utf8 -m tools.inputs pack map-layers FOLDER`."
+  },
+  "scardroy": {
+    "kind": "pack",
+    "file": "scardroy.zip",
+    "manifest": "site/locks/scardroy.json",
+    "about": "what only the original location, Scardroy, needs: its OpenStreetMap extracts and Sentinel-2 tiles, and the regional layers that test_site's plantation check reads",
+    "obtain": "It is kept as inputs/scardroy.zip in the state folder (%LOCALAPPDATA%/hogwarts-flyover). No tool rebuilds it, so never delete it. To write it again from another copy of its files, run `python -X utf8 -m tools.inputs pack scardroy FOLDER`. Site X's build needs none of it."
   },
   "whitehound-mirror": {
     "kind": "dir",
     "about": "a local copy of White Hound's pages, text extracts, images and image index (hogwarts/raw, hogwarts/txt, hogwarts/img, hogwarts/legend, whref, whref-index.json), from which tools/whcache.py fills its cache; tools/whcache.lock.json pins every file",
-    "obtain": "It is the files folder of Copilot session 66bca34b-296f-4bbc-a31f-5f89354e4d00. Without it the cache fetches what it can from the web; the text extracts and the image index exist only in the mirror."
+    "obtain": "It is kept as inputs/whitehound-mirror in the state folder (%LOCALAPPDATA%/hogwarts-flyover). Without it the cache fetches what it can from the web; the text extracts and the image index exist only in the mirror."
   },
   "site-glo30": {
     "kind": "tree",

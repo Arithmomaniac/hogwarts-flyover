@@ -2,11 +2,11 @@
 Sentinel-2 cloudless tiles.
 
 Each source is a `site-*` tree input in tools/inputs.lock.json whose files are pinned by size and SHA256 in
-tools/site/locks/<name>.json. `fetch` fills cache_dir("sources", name) from the pinned original intermediates where
-they hold the same bytes, otherwise from the publisher, checks every file against the pins and records the folder for
-this machine, so a stage gets it from tools.inputs.require(name). OpenStreetMap extracts are queried from Overpass at a
-pinned date and stored canonically (elements sorted, formatting fixed), so a later fetch reproduces the same bytes. A
-copy recorded with `python -X utf8 -m tools.inputs set NAME FOLDER` that verifies is used without fetching.
+tools/site/locks/<name>.json. `fetch` fills cache_dir("sources", name) from the publisher, checks every file against the
+pins and records the folder for this machine, so a stage gets it from tools.inputs.require(name). OpenStreetMap extracts
+are queried from Overpass at a pinned date and stored canonically (elements sorted, formatting fixed), so a later fetch
+reproduces the same bytes. A copy recorded with `python -X utf8 -m tools.inputs set NAME FOLDER` that verifies is used
+without fetching.
 
     python -X utf8 -m tools.site.sources fetch [NAME ...]   # fetch what is missing, verify it and record its place
     python -X utf8 -m tools.site.sources list               # every source with its licence and state
@@ -41,9 +41,8 @@ X = SITES["x"]["anchor"]
 
 @dataclass(frozen=True)
 class Http:
-    """Whole files, ((relative path, URL), ...); `seed` is an (input, folder) that may already hold the same bytes."""
+    """Whole files, ((relative path, URL), ...)."""
     files: tuple
-    seed: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -76,7 +75,6 @@ class Tiles:
     """Web-map tiles over ((z, x0, x1, y0, y1), ...) inclusive, stored flat as tiles/{z}_{x}_{y}.jpg."""
     url: str                # with {z}, {x} and {y}
     ranges: tuple
-    seed: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -142,7 +140,7 @@ def _glo30(tile):
 OSM_LICENCE, OSM_CREDIT = "ODbL 1.0", "© OpenStreetMap contributors"
 SOURCES = {
     "site-glo30": Source(
-        Http(tuple(_glo30(t) for t in ("N57_00_W006_00", "N57_00_W005_00")), seed=("original-intermediates", "dem")),
+        Http(tuple(_glo30(t) for t in ("N57_00_W006_00", "N57_00_W005_00"))),
         "Copernicus DEM licence: free use with attribution",
         "Copernicus GLO-30 DEM © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under "
         "COPERNICUS by the European Union and ESA"),
@@ -168,7 +166,7 @@ SOURCES = {
     "site-osm-water-x": Source(Overpass(water_query(X), OSM_DATE, "osm_water_wide.json"), OSM_LICENCE, OSM_CREDIT),
     "site-s2-x": Source(
         Tiles("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/{z}/{y}/{x}.jpg",
-              (tile_range(bounds(X, 12100), 14), tile_range(bounds(X, 36200), 11)), seed=("original-intermediates", "s2tiles")),
+              (tile_range(bounds(X, 12100), 14), tile_range(bounds(X, 36200), 11))),
         "CC BY-NC-SA 4.0",
         "Sentinel-2 cloudless 2023 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2023)"),
 }
@@ -237,19 +235,6 @@ def _holds(path, pin):
     return pin is None or (path.stat().st_size == pin[0] and sha256(path) == pin[1])
 
 
-def _seed(seed, rel, target, pin):
-    """Copy rel from the seed input's folder when it holds the pinned bytes; whether it did. Never without a pin."""
-    if not seed or pin is None:
-        return False
-    root = inputs.locate(seed[0])
-    candidate = root / seed[1] / Path(rel).name if root is not None else None
-    if candidate is None or not _holds(candidate, pin):
-        return False
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(candidate, target)
-    return True
-
-
 def _fill(target, pin, produce):
     """Write produce()'s bytes to target unless it already holds the pinned bytes."""
     if _holds(target, pin):
@@ -259,18 +244,18 @@ def _fill(target, pin, produce):
     return "fetched"
 
 
-def _http(recipe, pins, out, seeding):
+def _http(recipe, pins, out):
     import pooch
 
     for rel, url in recipe.files:
         target, pin = out / rel, pins.get(rel)
-        if _holds(target, pin) or (seeding and _seed(recipe.seed, rel, target, pin)):
+        if _holds(target, pin):
             continue
         pooch.retrieve(url, known_hash=f"sha256:{pin[1]}" if pin else None, fname=rel, path=out, progressbar=False,
                        downloader=pooch.HTTPDownloader(headers=AGENT, progressbar=False))
 
 
-def _zip_members(recipe, pins, out, seeding):
+def _zip_members(recipe, pins, out):
     archive = None
     for member in recipe.members:
         if _holds(out / member, pins.get(member)):
@@ -279,7 +264,7 @@ def _zip_members(recipe, pins, out, seeding):
         (out / member).write_bytes(archive.read(member))        # zipfile checks each member's CRC
 
 
-def _window(recipe, pins, out, seeding):
+def _window(recipe, pins, out):
     import rasterio
     from rasterio.windows import Window as RasterWindow
 
@@ -303,7 +288,7 @@ def _window(recipe, pins, out, seeding):
     meta.write_text(json.dumps(grid, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
-def _overpass(recipe, pins, out, seeding):
+def _overpass(recipe, pins, out):
     query = f'[out:json][timeout:900][date:"{recipe.date}"];({recipe.body});out geom;'
     _fill(out / recipe.file, pins.get(recipe.file),
           lambda: canonical_osm(_download(OVERPASS, data=urllib.parse.urlencode({"data": query}).encode(), timeout=1000)))
@@ -314,10 +299,10 @@ def tile_names(recipe):
             for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
 
 
-def _tiles(recipe, pins, out, seeding):
+def _tiles(recipe, pins, out):
     def one(rel):
-        target, pin = out / rel, pins.get(rel)
-        if _holds(target, pin) or (seeding and _seed(recipe.seed, rel, target, pin)):
+        target = out / rel
+        if _holds(target, pins.get(rel)):
             return
         z, x, y = (int(v) for v in Path(rel).stem.split("_"))
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -336,10 +321,8 @@ def folder(name):
 
 
 def recipe_record(recipe):
-    """The recipe as plain JSON data: what a source's pins were made from. Seeds are left out: they only save
-    downloads, since a seed is used only when it already holds the pinned bytes."""
-    fields = {k: v for k, v in dataclasses.asdict(recipe).items() if k != "seed"}
-    return json.loads(json.dumps({"kind": type(recipe).__name__, **fields}))
+    """The recipe as plain JSON data: what a source's pins were made from."""
+    return json.loads(json.dumps({"kind": type(recipe).__name__, **dataclasses.asdict(recipe)}))
 
 
 def write_recipe_record(name, recipe):
@@ -357,16 +340,16 @@ def _digest(pins):
 
 
 def _pin(name, recipe):
-    """Fetch the recipe afresh into an empty folder, with no seeds and nothing reused from the cache, pin what arrived
-    and record the recipe beside the pins; then put it in the cache. Before the pins change, a cached copy that held the
-    old pins is set aside as <name>.pinned-<digest of those pins>, and it is kept if they do change, since its publisher
-    may no longer serve those bytes. Whatever fails before the new pins are written leaves the old pins and copy."""
+    """Fetch the recipe afresh into an empty folder, with nothing reused from the cache, pin what arrived and record the
+    recipe beside the pins; then put it in the cache. Before the pins change, a cached copy that held the old pins is set
+    aside as <name>.pinned-<digest of those pins>, and it is kept if they do change, since its publisher may no longer
+    serve those bytes. Whatever fails before the new pins are written leaves the old pins and copy."""
     target, old = folder(name), _pins(name)
     old_intact = bool(old) and not inputs.problems(name, target)
     staging = cache_dir("sources", name + ".pinning")
     shutil.rmtree(staging)
     staging.mkdir()
-    FETCH[type(recipe)](recipe, {}, staging, False)
+    FETCH[type(recipe)](recipe, {}, staging)
     aside = target.with_name(f"{name}.pinned-{_digest(old)}")
     if old_intact and not aside.exists():
         target.rename(aside)
@@ -399,7 +382,7 @@ def fetch(name, pin=False):
         kept = inputs.locate(name)
         if kept is not None and not inputs.problems(name, kept):
             return kept
-        FETCH[type(recipe)](recipe, _pins(name), folder(name), True)
+        FETCH[type(recipe)](recipe, _pins(name), folder(name))
     found = inputs.problems(name, folder(name))
     if found:
         raise inputs.Blocked(f"source {name} does not match its pins: " + "; ".join(found[:5]))

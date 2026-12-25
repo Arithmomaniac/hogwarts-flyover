@@ -1,0 +1,26 @@
+{
+ "build/castle_mass_g.npy": [
+  310128,
+  "29619ec5f956e61a2edb250fbcc7ad25c9928828625a5d1de8e3ea30d398df56"
+ ],
+ "build/castle_named.json": [
+  486,
+  "468f4477088b7cc313f79388f3cdb766affdef5df16b480651e2d000840c15c5"
+ ],
+ "build/cls_ff.npy": [
+  9976128,
+  "d0d2f555c8041e6484a14b6e0257a71ea9663c5923c29f43195e02528a492533"
+ ],
+ "build/cls_g.npy": [
+  4696128,
+  "5569b57cebe8c175e023d9668e3e31659bfc6c2ff6f87b06c0246d8e1fe467d6"
+ ],
+ "build/cls_h.npy": [
+  3922963,
+  "cc46efff263a725098be70bcaee8b2b8d126d0f0aa57c1a231ed51250527aa79"
+ ],
+ "lake_mask_grounds.npy": [
+  4696128,
+  "b0dcde24905ef578e35fc5099ae60ada62a40f1377c162ce187a16dbffc261dc"
+ ]
+}
