@@ -884,8 +884,58 @@
   let idleSig = "", lastL = null;
   let last = performance.now(), ema = 33, frames = 0, fpsT = 0, fpsN = 0, fps = 0;
   const frameTimes = [];
+  // Adaptive resolution (off with ?scale=): the internal scale gives way so that the tour moves at 60 frames a second.
+  // From half to full it follows the GPU's own time for a frame, where the browser gives it: it falls once a window's
+  // frames take over FULL_MS (four in five of them within `cost`), and rises a step only when each of the last CALM_N
+  // windows leaves room for one (a frame costs at most as the scale's square; measured, as its power 1.3 to 1.6). On
+  // NVIDIA frames came late only past 18 ms. Without that timer late frames tell: more than LATE_N within CALM_N windows
+  // lower the scale, which then stays under the one that failed for RETRY_MS. LATE_MS lies between the gaps that 60, 120
+  // and 144 Hz displays give a frame in time for 60 a second and one that is not. Half is the floor for smoothness: a
+  // GPU too slow for 60 frames a second there keeps half, and is below it only while its frames would take over SLOW_MS
+  const HALF = 0.5, STEP = 0.05, WINDOW_N = 15, CALM_N = 8, FULL_MS = 15.5, ROOM_MS = 14, SLOW_MS = 45, LATE_MS = 20, LATE_N = 2, RETRY_MS = 30000;
+  const gpuTimer = adaptive ? gl.getExtension("EXT_disjoint_timer_query_webgl2") : null, timing = [];
+  let costs = [], seen = 0, late = 0, calm = 0, peak = 0, failed = Infinity, retryAt = 0;
+  function timed(draw) {
+    if (!gpuTimer || timing.length >= WINDOW_N) return draw();
+    const q = gl.createQuery();
+    gl.beginQuery(gpuTimer.TIME_ELAPSED_EXT, q);
+    const drawn = draw();
+    gl.endQuery(gpuTimer.TIME_ELAPSED_EXT);
+    timing.push({ q, scale });
+    return drawn;
+  }
+  function adapt(frameMs, now) {
+    while (timing.length && gl.getQueryParameter(timing[0].q, gl.QUERY_RESULT_AVAILABLE)) {
+      const a = timing.shift();
+      if (a.scale === scale) costs.push(gl.getQueryParameter(a.q, gl.QUERY_RESULT) / 1e6);
+      gl.deleteQuery(a.q);
+    }
+    if (frameMs > LATE_MS) late++;
+    if (++seen < WINDOW_N) return;
+    if (gpuTimer && gl.getParameter(gpuTimer.GPU_DISJOINT_EXT)) costs = [];
+    costs.sort((a, b) => a - b);
+    const cost = costs.length ? costs[Math.floor(0.8 * costs.length)] : 0;      // 0: not timed
+    const slow = cost || ema, up = Math.min(1, scale + STEP);
+    peak = Math.max(peak, cost); costs = []; seen = 0; calm++;
+    let to = scale, settled = true;
+    if (scale <= HALF && slow > SLOW_MS) to = Math.max(0.25, scale - STEP);
+    else if (scale < HALF) { if (slow * (up / scale) ** 1.5 < SLOW_MS) to = up; }
+    else if (cost > FULL_MS) to = Math.max(HALF, Math.min(scale - STEP, Math.floor(scale * (ROOM_MS / cost) ** (1 / 1.5) / STEP) * STEP));
+    else if (!cost && late > LATE_N) { failed = scale; retryAt = now + RETRY_MS; to = Math.max(HALF, scale - STEP); }
+    else if (calm < CALM_N) settled = false;
+    else if (cost ? peak * (up / scale) ** 2 < ROOM_MS : !late && (up < failed || now > retryAt)) to = up;
+    if (settled) { scale = Math.round(to / STEP) * STEP; calm = late = peak = 0; }
+  }
+  // the first draws can keep the GPU busy long after the page has sent them, so the loading screen stays, and the tour
+  // waits, until the GPU has finished the second frame
+  let opening = null;
   function loop(now) {
     const frameMs = now - last; last = now;
+    if (opening) {
+      if (gl.clientWaitSync(opening, 0, 0) === gl.TIMEOUT_EXPIRED) { requestAnimationFrame(loop); return; }
+      gl.deleteSync(opening); opening = null;
+      $("load").classList.add("hide"); window.__hog.ready = true;
+    }
     const dt = Math.min(frameMs / 1000, 0.1);
     const dialogOpen = !!document.querySelector("dialog[open]");
     if (!paused) simT += dt;
@@ -905,7 +955,7 @@
     }
     const sig = `${pos.join()}|${Array.from(f).join()}|${tod}|${qual}|${detail}|${dbg}|${simT}|${scale}|${cv.width}x${cv.height}|${meshOn && meshGen}`;
     const idle = histOk && accN >= IDLE_N && sig === idleSig && lastL !== null;
-    const L = idle ? lastL : render(pos, f);
+    const L = idle ? lastL : adaptive ? timed(() => render(pos, f)) : render(pos, f);
     idleSig = sig; lastL = L;
     setCaption(capn);
     frames++;
@@ -916,10 +966,7 @@
       if (fpsT > 0.5) { fps = fpsN / fpsT; fpsN = 0; fpsT = 0; }
       ema = ema * 0.9 + dt * 1000 * 0.1;
     }
-    if (adaptive && !idle && frames > 20 && frames % 15 === 0) {
-      if (ema > 45) scale = Math.max(0.25, Math.round((scale - 0.05) * 20) / 20);
-      else if (ema < 28) scale = Math.min(1, Math.round((scale + 0.05) * 20) / 20);
-    }
+    if (adaptive && !idle) adapt(frameMs, now);
     if (frames % 10 === 1) {
       const agl = pos[1] - gtop(pos[0], pos[2]);
       const lap = simT % TOTAL;                   // exact; adding TOTAL and wrapping again can round 60 s down to 59
@@ -931,7 +978,7 @@
         + `quality ${QN[qual]}, ${detail ? "full" : "lite"} detail · ${fps.toFixed(0)} loop fps at ${Math.round(scale * 100)}% resolution<br>`
         + `frame gaps (last ${n}): median ${median.toFixed(1)} ms · p95 ${times[Math.ceil(n * 0.95) - 1].toFixed(1)} ms · max ${times[n - 1].toFixed(1)} ms`;
     }
-    if (frames === 2) { $("load").classList.add("hide"); window.__hog.ready = true; }
+    if (frames === 2) { opening = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); }
     window.__hog.frames = frames;
     requestAnimationFrame(loop);
   }

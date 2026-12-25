@@ -339,10 +339,15 @@ def quiet(label, say=print, poll_s=5.0):
             log_wait("heavy work", label, holders, start, drained - began, time.perf_counter() - drained, say)
 
 
+def holds_quiet():
+    """Whether this process runs under the quiet lock, by the token that holding it hands on."""
+    holder = read(folder() / "quiet-token.json")
+    return bool(holder and alive(holder) and secrets.compare_digest(holder.get("token", ""), os.environ.get(TOKEN, "")))
+
+
 def require_quiet(what):
     """Refuse a timing run that does not hold the quiet lock: exit status 3, which the stage runner reads as blocked."""
-    holder = read(folder() / "quiet-token.json")
-    if not (holder and alive(holder) and secrets.compare_digest(holder.get("token", ""), os.environ.get(TOKEN, ""))):
+    if not holds_quiet():
         print(f"blocked: {what} times frames, so it needs the machine to itself: run it under the quiet lock, as "
               f"`python -X utf8 -m tools.locks quiet -- python -X utf8 {' '.join(sys.argv)}`, or through doit",
               file=sys.stderr)
