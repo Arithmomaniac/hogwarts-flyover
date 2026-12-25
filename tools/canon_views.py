@@ -43,7 +43,8 @@ falls in the frame, from the scene's own model, via project and sighting), the b
 logged as such and never counted as an unlabelled one. The SDK needs Python 3.11 or later,
 so `judge` runs in its own environment (requirements-judge.lock.txt). `assemble` (also `refresh`) makes no model calls:
 it merges exact-request evidence, coverage reviews and executed measurements into canon_scorecard.json. The shared
-canon_evidence policy decides supported pass, supported failure or unresolved. Historical `measured-only` and
+canon_evidence policy decides supported pass, supported failure or unresolved. A row that its evidence no longer judges on
+the current page keeps its last judged result, with that page's version, as `last_judged`. Historical `measured-only` and
 `trustworthy` fields remain diagnostics, not proof of a measurement or canonical compliance. Nothing here changes
 a row's `holds`: the scorecard reports.
 """
@@ -61,7 +62,7 @@ import sys
 import uuid
 from pathlib import Path
 
-from tools import canon, canon_evidence as E
+from tools import canon, canon_evidence as E, scorecard
 from tools.paths import BUILD, PAGE, ROOT, page_tag, write_atomic
 
 OUT = BUILD / "canon"
@@ -1332,6 +1333,8 @@ def cmd_assemble(args):
         raise ValueError("unsupported measurement file version")
     measured = measurements.get("rows", {})
     inputs = E.measurement_inputs(ROOT) if measured else None
+    previous = json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else {}
+    today = datetime.date.today().isoformat()
     review_path = VIEWS.with_name("image_reviews.json")
     reviews = json.loads(review_path.read_text(encoding="utf-8")) if review_path.exists() else {}
     rows = {}
@@ -1366,8 +1369,10 @@ def cmd_assemble(args):
         if (E.has_required_model_error(r["errors"], seat_models)
                 and r["assessment"]["outcome"] == E.UNRESOLVED):
             r["assessment"]["reason"] = E.ERROR
+        r["last_judged"] = (scorecard.judged_result(r, today) if scorecard.is_judged(r["assessment"])
+                            else scorecard.last_judged(previous.get("rows", {}).get(row["id"], {}), previous))
     out = {"version": E.VERSION, "page_hash": views["page_hash"], "register_page_tag": doc["page_tag"],
-           "generated": datetime.date.today().isoformat(),
+           "generated": today,
            "seats": [{"seat": s["seat"], "model": s["model"]} for s in seats], "rows": rows}
     rep = canon.Report()
     canon.grams()

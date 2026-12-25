@@ -4,13 +4,15 @@
 
 Standard library only, so the Pages workflow runs it without the build's environment. The page holds the register's
 own words (its assertions and readings, which canon.py's no-text scan has passed), the judges' reasons (scanned
-by canon_views.assemble), the closing citations and links to White Hound's pages, and no book text. Only evidence that
-is current for the scene and the requirement is shown; older image verdicts are left out. For image-based
+by canon_views.assemble), the closing citations and links to White Hound's pages, and no book text. A result counts only
+evidence that is current for the scene and the requirement. A row without a current result also shows its last judged one,
+labelled with the page version it was judged on and counted separately; older reviewers' words are left out. For image-based
 results the overlay loads the flyover (`--flyover`, beside the scorecard) and moves its camera with __hog.view; its link opens
 the same camera in a new tab (?eye=E,H,N&at=E,H,N&tod=H). A banner shows when the scorecard's shots were taken on a page
 other than the one beside it.
 """
 import argparse
+import datetime
 import hashlib
 import html
 import json
@@ -25,6 +27,8 @@ CANON = ROOT / "canon.json"
 SCORECARD = ROOT / "canon_scorecard.json"
 PAGE = ROOT / "hogwarts-flyover.html"
 RESULT_LABELS = {E.PASS: "Passes", E.FAIL: "Fails", E.UNRESOLVED: "Not settled"}
+LAST_LABELS = {E.PASS: "Passed then", E.FAIL: "Failed then", E.UNRESOLVED: "Not settled then"}
+CHANGED_LABEL = "Wording or ruling changed since"
 BOTH_PASS, BOTH_FAIL, DIFFERENT, ABSTAINS = "both-pass", "both-fail", "different", "abstains"
 IMAGE_LABELS = {BOTH_PASS: "All say it passes", BOTH_FAIL: "All say it fails",
                 DIFFERENT: "They disagree", ABSTAINS: "At least one can't tell or hasn't looked"}
@@ -162,6 +166,52 @@ def camera_query(view):
     return f"?pause=1&eye={f(view['eye'])}&at={f(view['at'])}&tod={view['hour']:g}"
 
 
+def is_judged(assessment):
+    """Whether an assessment settled its row, or weighed everything it rests on and could not. Until one does, the row's
+    last judged result stands beside it."""
+    if assessment["outcome"] != E.UNRESOLVED:
+        return True
+    return (assessment["reason"] != E.ERROR and (assessment.get("measurement") or {}).get("reason") != E.STALE
+            and all(s["reason"] in (E.INCOMPLETE, E.UNSTABLE, E.SUFFICIENT) for s in assessment["seats"].values()))
+
+
+def judged_result(stored, assembled):
+    """A judged row's result as the scorecard keeps it: its outcome, the page version, the date the results were assembled
+    (the reviewers' own dates are not recorded) and the keys of the wording its evidence answered."""
+    assessment = stored["assessment"]
+    judged_against, pages = {}, []
+    if "images" in assessment["route"]:
+        evaluation = stored["seats"][next(iter(E.MODELS))]["evaluation"]
+        judged_against.update({k: evaluation[k] for k in ("requirement_key", "instruction_key")})
+        pages.append(evaluation["page_hash"])
+    if "measurement" in assessment["route"]:
+        judged_against["measurement_key"] = stored["measurement"]["requirement_key"]
+        pages.append(stored["measurement"]["page_hash"])
+    return dict({k: assessment[k] for k in ("outcome", "route", "reason")}, page_hash=pages[0], assembled=assembled,
+                judged_against=judged_against)
+
+
+def last_judged(stored, card):
+    """A stored row's last judged result: the one its refresh kept, else (cards assembled before refreshes kept it) the
+    card's own assessment if that was judged. None when there is none."""
+    if "last_judged" in stored:
+        return stored["last_judged"]
+    if stored.get("assessment") and is_judged(stored["assessment"]):
+        return judged_result(stored, card["generated"])
+    return None
+
+
+def wording_changed(row, last):
+    now = {"requirement_key": E.requirement_key(row), "instruction_key": E.instruction_key(row),
+           "measurement_key": E.measurement_key(row)}
+    return any(now[k] != key for k, key in last["judged_against"].items())
+
+
+def long_date(iso):
+    day = datetime.date.fromisoformat(iso)
+    return f"{day.day} {day:%B %Y}"
+
+
 def image_agreement(states, seat_names):
     """What the configured reviewers' current pictures reviews say; older verdicts count as not having looked."""
     outcomes = [states.get(name, {}).get("outcome") for name in seat_names]
@@ -215,8 +265,12 @@ def rows_data(canon, card, page_tag=None):
             method = "images"
         else:
             method = NO_METHOD
+        last = None if is_judged(assessment) else last_judged(s, card)
+        if last:
+            last = {**{k: last[k] for k in ("outcome", "route", "reason", "page_hash", "assembled")},
+                    "changed": wording_changed(r, last)}
         out.append({
-            "id": r["id"], "assertion": r["assertion"], "reading": r["reading"]["by"],
+            "id": r["id"], "assertion": r["assertion"], "reading": r["reading"]["by"], "last_judged": last,
             "reading_text": r["reading"].get("text"),
             "alternatives": [{"by": a.get("by"), "reading": a.get("reading"), "followed": a.get("followed")}
                              for a in r["alternatives"]],
@@ -279,6 +333,7 @@ code { font: 12px ui-monospace, Consolas, monospace; }
 .supported-pass { color: var(--ok); } .supported-failure { color: var(--bad); } .unresolved { color: var(--muted); }
 .both-pass { color: var(--ok); } .both-fail { color: var(--bad); } .different { color: var(--warn); }
 .abstains { color: var(--muted); } .small { font-size: 12px; }
+.then { color: var(--muted); background: none; border: 1px dashed var(--line); } .changed { color: var(--warn); }
 .views button { font: inherit; margin: 2px 4px 2px 0; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line);
   background: var(--chip); color: var(--fg); cursor: pointer; }
 .views button.on { border-color: var(--info); color: var(--info); }
@@ -306,6 +361,8 @@ const day = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", mon
 const why = (code) => D.reasons[code] || "";
 const resultLabel = (x) => D.labels[x.display_result];
 const resultChip = (x) => chip(x.display_result, resultLabel(x));
+const thenChip = (l) => `<span class="chip then">${esc(D.last_labels[l.outcome])}</span>`;
+const judgedOn = (l) => `Judged on flyover version ${l.page_hash}, in results assembled on ${day(l.assembled)}.`;
 const isCurrent = (x, n) => Boolean(x.seats[n] && x.displayed_seats[n]?.current);
 const REMEASURE = "The scene or the measuring code changed after it was measured, so it needs measuring again.";
 const NOT_CHECKED = [C.missing, C.legacy, C.stale, C.no_usable_stills, C.error];
@@ -344,7 +401,9 @@ function reviewer(x, n) {
     + betterViews(v).slice(0, 2).map((b) => `<div class="small muted">A camera that might settle it: ${esc(b)}</div>`).join("")
     + `</div>`;
 }
+const hasLast = D.rows.some((x) => x.last_judged);
 $("thead").innerHTML = "<tr><th>Row</th><th>Requirement</th><th>How checked</th><th>Result</th>"
+  + (hasLast ? "<th>Last judged (not current)</th>" : "")
   + seatNames.map((n) => `<th>${esc(who(n))}</th>`).join("") + "</tr>";
 function diagnostic(x, choice) {
   if (choice === "unstable") return Object.values(x.displayed_seats).some((s) => s.reason === C.unstable);
@@ -353,7 +412,9 @@ function diagnostic(x, choice) {
 }
 function shown() {
   const a = $("f-agree").value, r = $("f-reg").value, m = $("f-method").value, q = $("f-text").value.toLowerCase();
+  const l = $("f-last")?.value;
   return D.rows.filter((x) => (!a || diagnostic(x, a)) && (!r || x.display_result === r) && (!m || x.method === m)
+    && (!l || (l === "changed" ? x.last_judged?.changed : x.last_judged?.outcome === l))
     && (!q || (x.id + " " + x.assertion + " " + x.objects.join(" ")).toLowerCase().includes(q)));
 }
 function draw() {
@@ -362,9 +423,10 @@ function draw() {
   $("tbody").innerHTML = rows.map((x) => `<tr data-id="${esc(x.id)}"><td><code>${esc(x.id)}</code></td>`
     + `<td>${esc(x.assertion)}</td><td>${esc(D.methods[x.method])}</td>`
     + `<td title="${esc(summary(x))}">${resultChip(x)}</td>`
+    + (!hasLast ? "" : x.last_judged ? `<td title="${esc(judgedOn(x.last_judged))}">${thenChip(x.last_judged)}${x.last_judged.changed ? `<div class="small changed">${esc(D.changed_label)}</div>` : ""}</td>` : "<td>—</td>")
     + seatNames.map((n) => `<td>${seatChip(x, n)}</td>`).join("") + "</tr>").join("");
 }
-for (const id of ["f-method", "f-agree", "f-reg"]) $(id).addEventListener("change", draw);
+for (const id of ["f-method", "f-agree", "f-reg", "f-last"]) $(id)?.addEventListener("change", draw);
 $("f-text").addEventListener("input", draw);
 $("tbody").addEventListener("click", (e) => { const tr = e.target.closest("tr"); if (tr) open(tr.dataset.id); });
 let frame = null, current = null, viewWait;
@@ -409,9 +471,17 @@ function code(x, reviewed) {
     lines.push(`${at("canon_measurements", "measure")} runs <code>${esc(x.measurement.procedure)}</code> on the 3D scene.`,
       `${at("canon_evidence", "measurement_state")} checks it is up to date and applies the pass rule.`);
   }
+  if (x.last_judged) lines.push(`${at("scorecard", "last_judged")} takes the last judged result from <code>canon_scorecard.json</code>.`);
   lines.push(`${at("canon_evidence", "assess")} turns the evidence into the result. Opening this page reruns nothing.`);
   return `<details><summary>How this was checked (code)</summary><ul class="small">`
     + lines.map((l) => `<li>${l}</li>`).join("") + `</ul></details>`;
+}
+function lastJudged(x) {
+  const l = x.last_judged;
+  if (!l) return "";
+  return `<h3>Last judged result (not current)</h3>${thenChip(l)} <span class="muted">${esc(D.methods[l.route])}</span>`
+    + `<p class="reason">${esc(judgedOn(l))} The dates of the individual judgments weren't kept.</p><p>At the time: ${esc(why(l.reason))}</p>`
+    + (l.changed ? "<p class='changed'>The requirement's wording, or a ruling on how to read it, has changed since, so this result answered an earlier version of the question.</p>" : "");
 }
 function open(id) {
   const x = D.rows.find((r) => r.id === id);
@@ -423,8 +493,9 @@ function open(id) {
   const alts = x.alternatives.map((a) => `<li>${esc(a.reading)} <span class="chip">${esc(cap(reader(a.by)))}${a.followed === true ? ", used here" : a.followed === false ? ", not used" : ""}</span></li>`).join("");
   $("side-body").innerHTML = `<h2>${esc(x.assertion)}</h2><div class="small muted"><code>${esc(x.id)}</code></div>`
     + (x.reading_text ? `<p>How it's read: ${esc(x.reading_text)}</p>` : "")
-    + `<h3>Result</h3>${resultChip(x)} <span class="muted">${esc(D.methods[x.method])}</span><p class="reason">${esc(summary(x))}</p>`
+    + `<h3>Current result</h3>${resultChip(x)} <span class="muted">${esc(D.methods[x.method])}</span><p class="reason">${esc(summary(x))}</p>`
     + inspection
+    + lastJudged(x)
     + x.errors.map((e) => `<p class="shows">The AI check failed to run${e.seat ? ` for ${esc(who(e.seat))}` : ""}${e.detail ? ": " + esc(e.detail) : "."}</p>`).join("")
     + measured(x)
     + (x.uses_images ? `<h3>What the AI reviewers said</h3>${reviewers}`
@@ -432,7 +503,8 @@ function open(id) {
     + (showCamera ? `<h3>Pictures</h3><div class="views">` + x.views.map((v, k) => `<button data-k="${k}">${esc(v.role.replace(/^suggested-/, "").replace(/-/g, " "))} · ${clock(v.hour)}${v.blocked ? " · blocked" : ""}</button>`).join("")
       + `</div><p id="look"></p>` : x.uses_images ? "<p>No camera is saved for this row.</p>" : "")
     + `<h3>${esc(D.register_heading)}</h3>${chip(x.register, D.verdicts[x.register] || x.register)}`
-    + ` <span class="muted">following ${x.reading === "book" ? "the books' own words" : "the reading by " + esc(reader(x.reading))}</span>`
+    + ` <span class="muted">${x.reading === "user" ? "(the site owner ruled on how to read this, perhaps after this verdict)"
+      : "following " + (x.reading === "book" ? "the books' own words" : "the reading by " + esc(reader(x.reading)))}</span>`
     + `<p class="small muted">Checked by hand by the authors when the list was made. Shown for comparison; not part of the result above.</p>`
     + (alts ? `<h3>Other ways to read the passage</h3><ul>${alts}</ul>` : "")
     + `<h3>Book passages</h3>` + x.cites.map((c) => c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.cite)}</a>` : esc(c.cite)).join(", ")
@@ -470,6 +542,27 @@ CATEGORIES = (
     ("abstains", IMAGE_LABELS[ABSTAINS], "at least one AI reviewer has no settled answer on the current pictures."),
     ("unstable", "An AI reviewer changes its answer", "an AI reviewer gave different answers on different looks."),
 )
+
+
+def last_judged_html(results):
+    """The summary and the filter of the results that are no longer current, apart from the current totals; empty when
+    every row has a current result."""
+    if not results:
+        return "", ""
+    e = html.escape
+    counts = Counter(r["outcome"] for r in results)
+    changed = sum(r["changed"] for r in results)
+    versions = "; ".join(f"on flyover version <code>{e(page)}</code>, in results assembled on {long_date(day)}"
+                         for page, day in sorted({(r["page_hash"], r["assembled"]) for r in results}, key=lambda v: v[::-1]))
+    chips = "".join(f'<span class="chip then">{e(label)}: {counts[k]}</span>' for k, label in LAST_LABELS.items())
+    options = "".join(f'<option value="{e(k)}">{e(label)} ({counts[k]})</option>' for k, label in LAST_LABELS.items())
+    return (f"""<h2>Last judged results (not current)</h2>
+<div class="summary" id="last-judged-summary">{chips}<span class="chip then changed">{e(CHANGED_LABEL)}: {changed}</span></div>
+<p>How the {len(results)} requirements with no current result came out the last time they were judged, {versions}. The dates of the individual judgments weren't kept. The flyover may have changed since, so these are not counted above.</p>""",
+            f'<label>Last judged <select id="f-last"><option value="">All</option>{options}'
+            f'<option value="changed">{e(CHANGED_LABEL)} ({changed})</option></select></label>')
+
+
 def render(canon, card, page_tag, flyover="index.html"):
     rows = rows_data(canon, card, page_tag)
     seats = (card or {}).get("seats", [])
@@ -485,7 +578,7 @@ def render(canon, card, page_tag, flyover="index.html"):
     data = {"rows": rows, "seats": seats, "flyover": flyover, "labels": RESULT_LABELS, "methods": METHOD_LABELS,
             "reasons": REASON_TEXT, "verdicts": VERDICT_LABELS, "seat_labels": SEAT_LABELS,
             "reviewer_names": REVIEWER_NAMES, "readers": READERS, "required": list(E.MODELS), "register_heading": REGISTER_HEADING,
-            "min_samples": E.MIN_SAMPLES, "measurements": measurements,
+            "min_samples": E.MIN_SAMPLES, "measurements": measurements, "last_labels": LAST_LABELS, "changed_label": CHANGED_LABEL,
             "codes": {"missing": E.MISSING, "legacy": E.LEGACY, "stale": E.STALE, "no_usable_stills": E.NO_USABLE_STILLS,
                       "error": E.ERROR, "sufficient": E.SUFFICIENT, "unstable": E.UNSTABLE}}
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -494,6 +587,7 @@ def render(canon, card, page_tag, flyover="index.html"):
                             for k, label in IMAGE_LABELS.items())
     method_options = "".join(f'<option value="{e(k)}">{e(label)} ({method_counts[k]})</option>'
                              for k, label in METHOD_LABELS.items() if method_counts[k])
+    last_section, last_filter = last_judged_html([r["last_judged"] for r in rows if r["last_judged"]])
     cameras = sum(bool(r["views"]) for r in rows)
     legend = "".join(f"<li><b>{e(t)}</b>: {e(d)}</li>" for _, t, d in CATEGORIES)
     models = ", ".join(f"{e(REVIEWER_NAMES.get(s['seat'], s['seat']))} (<code>{e(s['model'])}</code>)"
@@ -511,18 +605,20 @@ def render(canon, card, page_tag, flyover="index.html"):
 <body>
 <header>
 <h1>Book requirements scorecard</h1>
-<p>Each row is something the books say about Hogwarts and its grounds, checked against the 3D flyover. AI reviewers look at pictures taken in the flyover; where pictures can't settle it, the 3D scene is measured directly. Only checks against the current scene count. Click a row to see why it got its result.</p>
+<p>Each row is something the books say about Hogwarts and its grounds, checked against the 3D flyover. AI reviewers look at pictures taken in the flyover; where pictures can't settle it, the 3D scene is measured directly. Only checks against the current scene count as results. Click a row to see why it got its result.</p>
 {banner}
-<h2>Results</h2>
+<h2>Current results</h2>
 <div class="summary" id="verification-summary">{summary}</div>
 <p><b>Not settled</b> means the current evidence can't decide it yet, or it hasn't been checked against the current scene.</p>
 <div class="summary" id="image-summary"><b>AI reviewers on the current pictures:</b> {image_summary}</div>
 <p>A pass or fail from pictures needs each AI reviewer to look at least {E.MIN_SAMPLES} times and give the same answer every time.</p>
+{last_section}
 <details><summary>Versions and filter help</summary><p>{cameras} of {len(rows)} rows have saved cameras. AI reviewers: {models}. {versions}</p><ul>{legend}</ul></details>
 </header>
 <div class="controls">
 <label>How checked <select id="f-method"><option value="">All</option>{method_options}</select></label>
 <label>Result <select id="f-reg"><option value="">All</option>{"".join(f'<option value="{v}">{e(t)}</option>' for v, t in RESULT_LABELS.items())}</select></label>
+{last_filter}
 <label>AI reviewers <select id="f-agree"><option value="">All</option>{"".join(f'<option value="{v}">{e(t)}</option>' for v, t, _ in CATEGORIES)}</select></label>
 <label>Search <input id="f-text" type="search" placeholder="row, requirement or object"></label>
 <span id="count"></span>

@@ -633,12 +633,33 @@ class JudgeRequestTests(unittest.TestCase):
             card = json.loads(out.read_text(encoding="utf-8"))
             self.assertEqual(card["rows"][row["id"]]["assessment"]["outcome"], E.PASS)
             self.assertEqual(scorecard.rows_data(doc, card, views["page_hash"])[0]["assessment"]["outcome"], E.PASS)
+            self.assertEqual(card["rows"][row["id"]]["last_judged"]["assembled"], card["generated"])
+            del card["rows"][row["id"]]["last_judged"]          # as the cards assembled before it was kept
+            card["generated"] = "2026-12-17"
+            out.write_text(json.dumps(card), encoding="utf-8")
             self.save_image(color=(80, 20, 30))
-            self.assertEqual(V.main(argv), 0)
-            card = json.loads(out.read_text(encoding="utf-8"))
-            self.assertEqual(card["rows"][row["id"]]["assessment"]["reason"], E.STALE)
+            for _ in range(2):
+                self.assertEqual(V.main(argv), 0)
+                card = json.loads(out.read_text(encoding="utf-8"))
+                self.assertEqual(card["rows"][row["id"]]["assessment"]["reason"], E.STALE)
+                carried = card["rows"][row["id"]]["last_judged"]
+                self.assertEqual((carried["outcome"], carried["page_hash"], carried["assembled"]),
+                                 (E.PASS, views["page_hash"], "2026-12-17"))
             self.assertEqual(len(card["rows"][row["id"]]["seats"]["opus"]["evaluation"]["samples"]), E.MIN_SAMPLES)
             self.assertEqual(scorecard.rows_data(doc, card, views["page_hash"])[0]["assessment"]["outcome"], E.UNRESOLVED)
+
+            answer["verdict"] = "omits"
+            for name, model in E.MODELS.items():
+                request = V.judge_request(row, [image], model, V.EFFORT)
+                (log_dir / f"{name}.jsonl").write_text("\n".join(json.dumps(
+                    {"row": row["id"], "page_hash": views["page_hash"], "model": model, "request_key": request["key"],
+                     "requirement_key": E.requirement_key(row), "instruction_key": E.instruction_key(row),
+                     "sample_id": f"{name}-again-{i}", "verdict": answer, "files": [image["file"]]})
+                    for i in range(E.MIN_SAMPLES)), encoding="utf-8")
+            self.assertEqual(V.main(argv), 0)
+            card = json.loads(out.read_text(encoding="utf-8"))
+            replaced = card["rows"][row["id"]]["last_judged"]
+            self.assertEqual((replaced["outcome"], replaced["assembled"]), (E.FAIL, card["generated"]))
 
 
 class VerdictTests(unittest.TestCase):
@@ -1055,15 +1076,17 @@ class MeasurementTests(unittest.TestCase):
 
     def test_public_reader_rechecks_measurements_instead_of_trusting_the_saved_result(self):
         row, record, _ = self.record(self.E.HUT_MEASUREMENT)
-        card = {"version": self.E.VERSION, "page_hash": self.page,
-                "rows": {row["id"]: {"measurement": record, "assessment": {"outcome": self.E.PASS}}}}
+        card = {"version": self.E.VERSION, "page_hash": self.page, "generated": "2026-12-17",
+                "rows": {row["id"]: {"measurement": record, "assessment": self.assess(row, record)}}}
         with mock.patch.object(self.E, "measurement_inputs", return_value=self.inputs):
             current = scorecard.rows_data({"rows": [row]}, card, self.page)[0]
             self.assertEqual(current["assessment"]["outcome"], self.E.PASS)
+            self.assertIsNone(current["last_judged"])
             self.inputs["source"] = "changed"
             stale = scorecard.rows_data({"rows": [row]}, card, self.page)[0]
             self.assertEqual(stale["assessment"]["outcome"], self.E.UNRESOLVED)
             self.assertEqual(stale["assessment"]["reason"], self.E.STALE)
+            self.assertEqual(stale["last_judged"]["outcome"], self.E.PASS)
 
     def test_a_measurement_cannot_override_a_conflicting_supported_image_result(self):
         row, record, policy = self.record(self.E.HUT_MEASUREMENT)
@@ -1351,6 +1374,86 @@ class ScorecardTests(unittest.TestCase):
         self.assertFalse(any(state["current"] for state in row["displayed_seats"].values()))
         self.assertIn(f'{scorecard.RESULT_LABELS[V.E.UNRESOLVED]}: 1', text)
         self.assertIn(f'{scorecard.IMAGE_LABELS[scorecard.BOTH_PASS]}: 0', text)
+
+    def judged_card(self, row, verdict="holds", page="judged-page"):
+        """A card assembled on `page` when both reviewers' pictures were current there."""
+        seats = {name: self.current_seat(row, page, model, verdict) for name, model in V.E.MODELS.items()}
+        return {"version": V.E.VERSION, "page_hash": page, "generated": "2026-12-17",
+                "seats": [{"seat": name, "model": model} for name, model in V.E.MODELS.items()],
+                "rows": {row["id"]: {"views": [], "seats": seats, "assessment": V.E.assess(row, seats, page)}}}
+
+    def test_an_older_pages_result_is_shown_and_counted_only_as_last_judged(self):
+        doc = {"rows": copy.deepcopy(self.doc["rows"][:3])}
+        cards = [self.judged_card(row, verdict) for row, verdict in zip(doc["rows"], ("holds", "omits", "cannot-tell"))]
+        card = dict(cards[0], rows={rid: stored for c in cards for rid, stored in c["rows"].items()})
+        text = scorecard.render(doc, card, "newer-page")
+        rows = self.data(text)["rows"]
+        for row, outcome in zip(rows, (V.E.PASS, V.E.FAIL, V.E.UNRESOLVED)):
+            self.assertEqual((row["display_result"], row["method"]), (V.E.UNRESOLVED, scorecard.NO_METHOD))
+            last = row["last_judged"]
+            self.assertEqual((last["outcome"], last["page_hash"], last["assembled"], last["changed"]),
+                             (outcome, "judged-page", "2026-12-17", False))
+        totals = {name: re.search(rf'id="{name}">(.*?)</div>', text, re.S)[1]
+                  for name in ("verification-summary", "last-judged-summary")}
+        for outcome, label in scorecard.RESULT_LABELS.items():
+            self.assertIn(f"{label}: {3 if outcome == V.E.UNRESOLVED else 0}<", totals["verification-summary"])
+            self.assertIn(f"{scorecard.LAST_LABELS[outcome]}: 1<", totals["last-judged-summary"])
+        self.assertFalse(set(scorecard.RESULT_LABELS.values()) & set(scorecard.LAST_LABELS.values()))
+        self.assertIn("<code>judged-page</code>, in results assembled on 17 December 2026", text)
+
+    def test_a_current_result_has_no_last_judged_one_beside_it(self):
+        row = self.doc["rows"][0]
+        card = self.judged_card(row)
+        text = scorecard.render({"rows": [row]}, card, card["page_hash"])
+        self.assertIsNone(self.data(text)["rows"][0]["last_judged"])
+        self.assertNotIn('id="last-judged-summary"', text)
+
+    def test_a_last_judged_result_is_flagged_once_the_wording_it_judged_changes(self):
+        def reading(row):
+            row["reading"]["basis"] = ["ruling:a-later-one"]
+
+        def instructions(row):
+            row["check"].insert(0, {"kind": "presence", "anchor": "tower", "expect": "A paved path."})
+
+        def tolerance(row):
+            next(c for c in row["check"] if c["kind"] != "still" and not c.get("superseded"))["tolerance"] = "2 m"
+
+        pictured = copy.deepcopy(self.doc["rows"][0])
+        procedure, policy = next(iter(V.E.MEASUREMENTS.items()))
+        measured = copy.deepcopy(next(r for r in self.doc["rows"] if r["id"] == policy["row"]))
+        record = {"version": V.E.MEASUREMENT_VERSION, "procedure": procedure, "row": measured["id"],
+                  "requirement_key": V.E.measurement_key(measured), "page_hash": "judged-page", "inputs": {"source": "then"},
+                  "observed": {name: 100.0 for name in policy["values"]}, "units": "m"}
+        card = dict(self.judged_card(measured), rows={measured["id"]: {
+            "seats": {}, "measurement": record,
+            "assessment": V.E.assess(measured, {}, "judged-page", record, {"source": "then"})}})
+        for row, card, changes in ((pictured, self.judged_card(pictured), (reading, instructions)),
+                                   (measured, card, (reading, tolerance))):
+            [last] = [r["last_judged"] for r in scorecard.rows_data({"rows": [row]}, card, "newer-page")]
+            self.assertEqual((last["outcome"], last["changed"]), (V.E.PASS, False))
+            for change in changes:
+                with self.subTest(row=row["id"], change=change.__name__):
+                    edited = copy.deepcopy(row)
+                    change(edited)
+                    [last] = [r["last_judged"] for r in scorecard.rows_data({"rows": [edited]}, card, "newer-page")]
+                    self.assertEqual((last["outcome"], last["changed"]), (V.E.PASS, True))
+
+    def test_a_partial_recheck_does_not_replace_the_last_judged_result(self):
+        row = self.doc["rows"][0]
+        page = "newer-page"
+        unsure = {name: self.current_seat(row, page, model, "cannot-tell") for name, model in V.E.MODELS.items()}
+        few = copy.deepcopy(unsure)
+        few["astra"]["evaluation"]["samples"].pop()
+        old = self.judged_card(row)["rows"][row["id"]]
+        stale = {"outcome": V.E.UNRESOLVED, "reason": V.E.STALE}
+        for name, seats, extra, replaces in (
+                ("one reviewer still on the old page", dict(old["seats"], opus=unsure["opus"]), {}, False),
+                ("one reviewer short of looks", few, {}, False),
+                ("a failed run", unsure, {"reason": V.E.ERROR}, False),
+                ("its measurement not rerun", unsure, {"measurement": stale}, False),
+                ("both reviewers done", unsure, {}, True)):
+            with self.subTest(name):
+                self.assertEqual(scorecard.is_judged(dict(V.E.assess(row, seats, page), **extra)), replaces)
 
     def test_plain_text_covers_every_evidence_code_and_measured_value(self):
         self.assertEqual(set(scorecard.REASON_TEXT), set(V.E.REASONS))
