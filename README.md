@@ -34,7 +34,7 @@ Click the scene to use keyboard shortcuts; inputs, buttons and dialogs keep thei
 
 **Stats** shows animation-loop FPS and the median, 95th-percentile (p95), and maximum frame gaps over the last 120 intervals. These use uncapped elapsed time, not the capped movement step. They measure animation-loop cadence, not GPU execution time or confirmed display presentation. The GPU line identifies the selected adapter when the browser exposes it; otherwise it reports that adapter details are unavailable.
 
-For jerky panning, check the longer frame gaps and the selected GPU, not just average FPS. The page already requests WebGL's `high-performance` power preference, but [that is only a hint](https://registry.khronos.org/webgl/specs/latest/1.0/#5.2) and the browser may still select integrated graphics.
+The page lowers its internal resolution, from full to no less than half, to keep the tour at 60 frames a second, and **Stats** shows the current percentage. A GPU too slow for that stays at half, or below it if its frames there would take over 45 ms. For jerky panning, check the longer frame gaps and the selected GPU, not just average FPS. The page already requests WebGL's `high-performance` power preference, but [that is only a hint](https://registry.khronos.org/webgl/specs/latest/1.0/#5.2) and the browser may still select integrated graphics.
 
 On Windows with multiple GPUs, the following launches a local copy in a separate Edge profile using Chromium's [`--force-high-performance-gpu` switch](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/gpu/config/gpu_switches.cc). Run it from the repository root:
 

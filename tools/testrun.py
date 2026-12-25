@@ -3,9 +3,10 @@
     python -X utf8 -m tools.testrun SUITE [--gpu amd|nvidia] [--shift METRES] [-k PATTERN] [--list]
 
 Suites: assets, checks, site and tools (the tests under tools/) run on the CPU; render, smoke (the render tests tagged
-@smoke), ui and probe drive Edge and need --gpu. A browser suite holds that GPU's machine-wide lock, and every suite registers as heavy work, so it waits
+@smoke), ui, probe and motion drive Edge and need --gpu. A browser suite holds that GPU's machine-wide lock, and every suite registers as heavy work, so it waits
 while a timing run holds the quiet lock (tools.locks); a suite's page classes share one Edge (pagetest), which the run
-closes before it lets the GPU go. --shift raises the world by that many metres
+closes before it lets the GPU go. motion times frames, so it is a timing run itself: it holds the quiet lock instead,
+and always runs every class, since its verdict is on the machine too. --shift raises the world by that many metres
 (HOG_DATUM_SHIFT_M, assets only). Each run writes build/logs/<suite>[+<shift>m][~<filter>]-<gpu or cpu>-<page tag>.log,
 the unittest transcript followed by a table of every test, and a .json of the same.
 
@@ -30,6 +31,7 @@ changed input changes the key and reruns every class. A -k run neither skips nor
 """
 import argparse
 from collections import Counter
+import contextlib
 import fnmatch
 import json
 import os
@@ -55,6 +57,7 @@ SUITES = {
     "smoke": {"patterns": ("test_render_*.py",), "gpu": True, "smoke": True},
     "ui": {"modules": ("test_ui",), "gpu": True},
     "probe": {"modules": ("test_mesh_probe",), "gpu": True},
+    "motion": {"modules": ("test_motion",), "gpu": True, "quiet": True},
     "tools": {"patterns": ("test_*.py",), "dir": "tools"},
 }
 RANK = {"pass": 0, "skipped": 1, "blocked": 2, "fail": 3, "error": 4}
@@ -336,6 +339,21 @@ def set_environment(gpu, shift):
         os.environ.pop("HOG_DATUM_SHIFT_M", None)
 
 
+@contextlib.contextmanager
+def quiet(label, say):
+    """The quiet lock, its token in this process's environment for the tests that ask for it (locks.holds_quiet); a run
+    under `tools.locks quiet` has both already."""
+    if locks.holds_quiet():
+        yield
+        return
+    with locks.quiet(label, say) as token:
+        os.environ[locks.TOKEN] = token
+        try:
+            yield
+        finally:
+            del os.environ[locks.TOKEN]
+
+
 def shut_browser():
     """Close the Edge that the run's classes shared (pagetest.EDGE), so it ends before the run lets its GPU go rather
     than when the process exits."""
@@ -360,10 +378,11 @@ def run(name, gpu=None, shift=None, pattern=None):
     say = lambda message: print(message, file=sys.stderr, flush=True)
     started, head = time.time(), git_head()
     with open(log_path, "w", encoding="utf-8", newline="\n") as log, \
+            quiet(label, say) if spec.get("quiet") else \
             locks.gpu_work(gpu, label, say) if spec.get("gpu") else locks.heavy(label, say):
         stream = Tee(sys.stderr, log)
         store = None
-        if not pattern:
+        if not pattern and not spec.get("quiet"):
             try:
                 store = Store(f"{suite_tag}-{gpu or 'cpu'}", suite_key(name, gpu, shift))
             except Blocked as e:

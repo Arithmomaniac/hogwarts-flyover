@@ -431,7 +431,7 @@ MUTATIONS = [
              "  return drop <= TREE_DROP_M || steep <= TREE_SHEER * 0.5 * r;", "  return drop <= TREE_DROP_M;",
              (CLIFF + "test_the_tree_table_grows_the_trees_the_site_tests_see",)),
     Mutation("a still view draws its meshes", "template_c.html",
-             "const L = idle ? lastL : render(pos, f);",
-             "const L = idle ? (drawMeshes(pos, basis(f), Math.tan(FOV / 2), [0, 0], fw, fh, lastL.dir), lastL) : render(pos, f);",
+             "const L = idle ? lastL : adaptive ?",
+             "const L = idle ? (drawMeshes(pos, basis(f), Math.tan(FOV / 2), [0, 0], fw, fh, lastL.dir), lastL) : adaptive ?",
              ("test_ui.OverlayTests.test_converged_still_view_skips_rendering_until_scene_changes",)),
 ]

@@ -8,6 +8,7 @@ with the venv's doit (.venv\\Scripts\\doit.exe):
     doit uncached              # the payload rebuilt without the part cache equals S2's, for trunk merges
     doit -n 4 s4               # rendering and UI tests on both GPUs, one worker per suite (REBUILD.md says why)
     doit smoke:nvidia          # the smoke subset on NVIDIA, for lane milestones
+    doit motion                # the tour's frame gaps on NVIDIA, alone on the machine (it waits for the quiet lock)
     doit s5:castle             # a family's review sheet
     doit s6:amd                # frame-time probe, alone on the machine (it waits for the quiet lock)
     doit passes_candidate:amd  # GPU time per pass, landscape against integrated, alone on the machine
@@ -91,6 +92,12 @@ def task_smoke():
         yield {**run(stages.suite_stage(f"smoke:{gpu}", "smoke", gpu)), "name": gpu, "task_dep": ["s2"]}
 
 
+def task_motion():
+    """The tour in motion: frame gaps after a cold start and along the tour on NVIDIA, alone on the machine (never reused)."""
+    return {**run(stages.suite_stage("motion:nvidia", "motion", "nvidia", cached=False)), "task_dep": ["s2"],
+            "doc": task_motion.__doc__}
+
+
 def task_s5():
     """S5: labelled review sheets on NVIDIA, under build/review."""
     for family in SHEETS:
@@ -128,7 +135,7 @@ def task_ledger():
         names = ["manifest", "s0", *(f"s1:{f}" for f in stages.families()), "s2", "stale", "uncached",
                  *(f"s3:{n}" for n in ("assets", "assets+140", "assets-140", "checks", "site", "tools")),
                  *(f"s1:{stages.part_label(f, s)}" for s in (SHIFT_M, -SHIFT_M) for f in stages.families()),
-                 *(f"s4:{s}:{g}" for s in ("render", "ui") for g in GPUS), *(f"smoke:{g}" for g in GPUS),
+                 *(f"s4:{s}:{g}" for s in ("render", "ui") for g in GPUS), *(f"smoke:{g}" for g in GPUS), "motion:nvidia",
                  *(f"s5:{f}" for f in SHEETS), *(f"s6:{g}" for g in GPUS), *(f"passes:{g}" for g in GPUS),
                  *(f"passes_candidate:{g}" for g in GPUS)]
         for name, verdict, seconds, when, where in stages.summary(names):

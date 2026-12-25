@@ -9,7 +9,7 @@ from playwright.async_api import expect
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from pagetest import START_TIMEOUT_MS, EdgeTestCase, SharedEdge, check_adapter  # noqa: E402
+from pagetest import PAGE, START_TIMEOUT_MS, EdgeTestCase, SharedEdge, check_adapter  # noqa: E402
 
 INSTALL_STEPPED_CLOCK = """async () => {
   const native = window.requestAnimationFrame.bind(window);
@@ -31,15 +31,17 @@ RESTORE_NATIVE_CLOCK = """() => {
 }"""
 
 
-class OverlayTests(EdgeTestCase):
+class FlyoverTestCase(EdgeTestCase):
     """Each test opens the page in a browser context of its own, in the Edge the test process shares (pagetest.EDGE)."""
+    QUERY = "?t=60&pause=1&scale=0.35"
+    VIEWPORT = {"width": 1100, "height": 720}
 
     def setUp(self):
         self._fixture(self._launch())
 
     async def _launch(self):
         browser = await self.edge.launched()
-        self.context = await browser.new_context(viewport={"width": 1100, "height": 720}, offline=True)
+        self.context = await browser.new_context(viewport=self.VIEWPORT, offline=True)
         await self._open()
 
     async def _open(self):
@@ -47,13 +49,12 @@ class OverlayTests(EdgeTestCase):
         self.errors = []
         self.page.on("pageerror", lambda error: self.errors.append(str(error)))
         self.page.set_default_timeout(3000)
-        url = (Path(__file__).resolve().parents[1] / "hogwarts-flyover.html").as_uri()
-        await self.page.goto(url + "?t=60&pause=1&scale=0.35")
+        await self.page.goto(PAGE.as_uri() + self.QUERY)
         await self.wait_until_interactive()
         await check_adapter(self.page)
 
     async def wait_until_interactive(self):
-        # the first draws after "ready" can stall for several seconds while the driver compiles shader variants
+        # the loading screen fades out for 0.8 s once the page is ready
         await self.page.wait_for_function(
             "window.__hog && __hog.ready && __hog.frames >= 30"
             " && getComputedStyle(document.getElementById('load')).opacity === '0'",
@@ -73,6 +74,8 @@ class OverlayTests(EdgeTestCase):
         finally:
             await self.page.evaluate(RESTORE_NATIVE_CLOCK)
 
+
+class OverlayTests(FlyoverTestCase):
     async def test_dialogs_isolate_scene_keys_and_restore_focus_and_playback(self):
         page = self.page
         status = page.locator("#status")
@@ -302,6 +305,141 @@ class OverlayTests(EdgeTestCase):
             "c => { const g=c.getContext('webgl2'), e=g.getExtension('WEBGL_debug_renderer_info');"
             "return e && !/swiftshader|llvmpipe|software|warp/i.test(g.getParameter(e.UNMASKED_RENDERER_WEBGL)); }"
         ))
+
+
+# a GPU timer of the tests' own in place of the browser's (TIME_ELAPSED_EXT, 0x88BF), answering what __gpu.ns holds for
+# a query, or, when `timed` is false, none
+GPU_TIMER = """timed => {
+  const proto = WebGL2RenderingContext.prototype, TIMER = 0x88BF, gpu = window.__gpu = {asked: [], ns: new Map()};
+  const {getExtension, beginQuery, endQuery, getQueryParameter} = proto;
+  proto.getExtension = function(name) {
+    if (name !== "EXT_disjoint_timer_query_webgl2") return getExtension.call(this, name);
+    return timed ? {TIME_ELAPSED_EXT: TIMER, GPU_DISJOINT_EXT: 0x8FBB} : null;
+  };
+  proto.beginQuery = function(target, q) { target === TIMER ? gpu.asked.push(q) : beginQuery.call(this, target, q); };
+  proto.endQuery = function(target) { if (target !== TIMER) endQuery.call(this, target); };
+  proto.getQueryParameter = function(q, what) {
+    if (gpu.asked.includes(q)) return false;
+    if (!gpu.ns.has(q)) return getQueryParameter.call(this, q, what);
+    return what === this.QUERY_RESULT ? gpu.ns.get(q) : true;
+  };
+}"""
+
+# the tour for `seconds` on a GPU `slow` times as slow as the NVIDIA laptop one (a frame there took about
+# 4 + 24 scale^2 ms at 1920 x 1080), on a display of `hz`: a frame begins at the first refresh with at most one frame
+# left on the GPU. Each frame's gap (ms) and the scale it was drawn at
+PLAY = """([seconds, slow, hz]) => {
+  const clock = __testClock, refresh = 1000 / hz, end = clock.now + 1000 * seconds, frames = [];
+  for (let done = clock.now; clock.now < end;) {
+    const gap = refresh * Math.max(1, Math.ceil((done - clock.now) / refresh - 1 - 1e-6));
+    clock.step(gap);
+    const scale = __hog.probe(0, 0).res[0] / document.getElementById("c").width, ms = slow * (4 + 24 * scale * scale);
+    done = Math.max(done, clock.now) + ms;
+    for (const q of __gpu.asked.splice(0)) __gpu.ns.set(q, 1e6 * ms);
+    frames.push([gap, scale]);
+  }
+  return frames;
+}"""
+
+
+class ResolutionTestCase(FlyoverTestCase):
+    """The adaptive resolution on GPUs of any speed, their frame times the tests' own."""
+    QUERY, VIEWPORT = "?t=60", {"width": 480, "height": 280}       # whole pixels at every scale
+    TIMED = True
+
+    async def _launch(self):
+        browser = await self.edge.launched()
+        self.context = await browser.new_context(viewport=self.VIEWPORT, offline=True)
+        await self.context.add_init_script(f"({GPU_TIMER})({str(self.TIMED).lower()})")
+        await self._open()
+
+    async def play(self, seconds, slow, hz=60):
+        """(the scales the tour went through, in %; the share of its frames that came late)."""
+        frames = await self.page.evaluate(PLAY, [seconds, slow, hz])
+        scales = [round(100 * scale) for _, scale in frames]
+        return [s for i, s in enumerate(scales) if i == 0 or s != scales[i - 1]], sum(g > 25 for g, _ in frames) / len(frames)
+
+    async def assert_slow_gpus_keep_half(self):
+        await self.page.evaluate("__hog.scale(0.5)")
+        self.assertEqual((await self.play(20, 3.5))[0], [50])               # 35 ms a frame
+        self.assertEqual((await self.play(20, 6))[0], [50, 45, 40, 35])     # 60 ms, and 42 at 35%
+        self.assertEqual((await self.play(20, 3.5))[0], [35, 40, 45, 50])   # and back to 35 at half
+
+
+class ResolutionTests(ResolutionTestCase):
+    async def test_the_resolution_follows_the_room_the_gpu_has(self):
+        async with self.stepped_loop_clock():
+            await self.page.evaluate("__hog.scale(0.5)")
+            self.assertEqual(await self.play(15, 1), ([50, 55, 60], 0))     # 12.6 ms of 16.7, and up to 14.8 a step up
+            path, late = await self.play(6, 1.5)                            # a heavier view: 19 ms at 60%
+            self.assertEqual(path, [60, 50])
+            self.assertLess(late, 0.03)
+            self.assertEqual(await self.play(15, 1), ([50, 55, 60], 0))
+            self.assertEqual(await self.play(20, 0.4), (list(range(60, 101, 5)), 0))
+
+    async def test_a_gpu_too_slow_for_60_frames_a_second_keeps_half_the_resolution(self):
+        async with self.stepped_loop_clock():
+            await self.assert_slow_gpus_keep_half()
+
+    async def test_a_gpu_that_was_slow_for_a_while_gets_its_resolution_back(self):
+        async with self.stepped_loop_clock():
+            await self.page.evaluate("__hog.scale(0.4)")
+            self.assertEqual((await self.play(5, 3.5))[0], [40, 45, 50])    # 27 ms to 35
+
+    async def test_a_display_held_to_30_frames_a_second_costs_no_resolution(self):
+        async with self.stepped_loop_clock():
+            await self.page.evaluate("__hog.scale(0.5)")
+            self.assertEqual((await self.play(50, 0.4, hz=30))[0], list(range(50, 101, 5)))
+            await self.page.evaluate("__hog.scale(0.25)")
+            self.assertEqual((await self.play(5, 0.4, hz=30))[0][:6], list(range(25, 51, 5)))
+
+
+class UntimedResolutionTests(ResolutionTestCase):
+    """In a browser that has no GPU timer only late frames tell."""
+    TIMED = False
+
+    async def test_late_frames_lower_the_resolution_and_it_stays_under_the_one_that_failed(self):
+        async with self.stepped_loop_clock():
+            await self.page.evaluate("__hog.scale(0.5)")
+            path, late = await self.play(40, 1)
+            self.assertEqual(path, [50, 55, 60, 65, 70, 75, 70])            # 17.5 ms at 75%
+            self.assertLess(late, 0.01)
+
+    async def test_a_gpu_that_was_slow_for_a_while_gets_its_resolution_back(self):
+        async with self.stepped_loop_clock():
+            await self.page.evaluate("__hog.scale(0.5)")
+            self.assertEqual((await self.play(3, 3))[0], [50])              # 30 ms: every frame late, at half already
+            self.assertEqual((await self.play(28, 1))[0], [50])             # kept for RETRY_MS after the last one
+            self.assertEqual((await self.play(6, 1))[0][:3], [50, 55, 60])
+
+    async def test_a_fast_display_hides_no_late_frames(self):
+        async with self.stepped_loop_clock():
+            await self.page.evaluate("__hog.scale(0.5)")
+            path, _ = await self.play(20, 1, hz=144)                        # 15.8 ms at 70% and 17.5 at 75%: some of the
+            self.assertLessEqual(max(path), 75)                             # frames come 20.8 ms apart, none later
+
+    async def test_a_gpu_too_slow_for_60_frames_a_second_keeps_half_the_resolution(self):
+        async with self.stepped_loop_clock():
+            await self.assert_slow_gpus_keep_half()
+
+
+class OpeningTests(FlyoverTestCase):
+    async def test_the_loading_screen_stays_until_the_gpu_has_drawn_the_first_frames(self):
+        page = self.page
+        await page.add_init_script("""(() => {
+          const wait = WebGL2RenderingContext.prototype.clientWaitSync;
+          window.__gpuBusy = true;
+          WebGL2RenderingContext.prototype.clientWaitSync = function(...args) {
+            return __gpuBusy ? this.TIMEOUT_EXPIRED : wait.apply(this, args);
+          };
+        })()""")
+        await page.goto(page.url.split("?")[0] + "?t=60.9&scale=0.35")
+        await page.wait_for_function("window.__hog && __hog.frames >= 2", timeout=START_TIMEOUT_MS)
+        await page.wait_for_timeout(500)
+        self.assertEqual(await page.evaluate("[__hog.ready, __hog.frames]"), [False, 2])
+        await expect(page.locator("#load")).not_to_have_class("hide")
+        await page.evaluate("__gpuBusy = false")
+        await self.wait_until_interactive()
 
 
 class SharedBrowserTests(unittest.TestCase):

@@ -415,7 +415,7 @@ def suite_inputs(suite, gpu=None, shift=None):
     return parts
 
 
-def suite_stage(name, suite, gpu=None, shift=None):
+def suite_stage(name, suite, gpu=None, shift=None, cached=True):
     def run(key):
         args = ["-m", "tools.testrun", suite, *(["--gpu", gpu] if gpu else []), *(["--shift", shift] if shift else [])]
         log, started = log_path(name, key), time.time()
@@ -425,7 +425,7 @@ def suite_stage(name, suite, gpu=None, shift=None):
         if status not in (0, 1, 3) or found.get("started", 0) < started:
             return "error", log, {}
         return found["verdict"], Path(found["log"]), {}
-    return Stage(name, lambda: suite_inputs(suite, gpu, shift), run)
+    return Stage(name, lambda: suite_inputs(suite, gpu, shift), run, cached=cached)
 
 
 # ---------------------------------------------------------------- S5-S6: review sheets and timing

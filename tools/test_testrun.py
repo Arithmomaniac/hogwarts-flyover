@@ -334,6 +334,22 @@ class ResumeTests(unittest.TestCase):
         self.assertEqual((ran, verdict), (["E.test_one", "F.test_one"], "pass"))
         self.assertEqual(self.run_suite()[:2], ([], "pass"))
 
+    def test_a_timing_suite_holds_the_quiet_lock_and_runs_every_class_each_time(self):
+        held = []
+
+        @contextlib.contextmanager
+        def quiet(label, say):
+            held.append(label)
+            yield "a token"
+        with mock.patch.dict(testrun.SUITES["resume"], {"quiet": True}), \
+                mock.patch.object(testrun.locks, "quiet", quiet), \
+                mock.patch.object(testrun.locks, "holds_quiet", lambda: False), \
+                mock.patch.object(testrun.locks, "heavy", side_effect=AssertionError("registered as heavy work")):
+            for run in (1, 2):
+                self.assertEqual(self.run_suite()[:2], (EVERY, "pass"))
+                self.assertEqual(len(held), run)
+        self.assertNotIn(testrun.locks.TOKEN, os.environ)
+
     def test_a_filtered_run_neither_skips_recorded_classes_nor_records_its_own(self):
         self.once.write_text("stop", encoding="utf-8")
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(KeyboardInterrupt):

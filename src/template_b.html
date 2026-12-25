@@ -340,6 +340,23 @@ void main() {
     }
     return p;
   }
+  // On Windows the browser's ANGLE compiles a program as it links for one render target, and again at its first draw if
+  // the framebuffer has more. For the march's two programs, which write the G-buffer's seven, that second compile took
+  // 3 to 5 s on the browser's GPU thread and froze the page on its first frame. A triangle drawn into seven one-pixel
+  // targets gets it done here, while a worker thread still compiles the shading pass, by far the slowest program
+  function drawOnce(programs) {
+    if (!gl.getExtension("EXT_color_buffer_float")) return;
+    const fb = gl.createFramebuffer(), at = [0, 1, 2, 3, 4, 5, 6].map((k) => gl.COLOR_ATTACHMENT0 + k);
+    const tex = at.map(() => mkTex(1, 1, gl.RGBA32F, gl.RGBA, gl.FLOAT, null, gl.NEAREST));
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, 1, 1);
+    at.forEach((a, k) => gl.framebufferTexture2D(gl.FRAMEBUFFER, a, gl.TEXTURE_2D, tex[k], 0));
+    gl.drawBuffers(at);
+    for (const p of programs) {
+      setStatic(p); gl.uniform1i(gl.getUniformLocation(p, "tStars"), STAR_UNIT);   // no unit serves samplers of two types
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb); tex.forEach((t) => gl.deleteTexture(t));
+  }
   loadMsg("Compiling the raymarching shader (about 10–20 s the first time)…");
   await new Promise((r) => setTimeout(r, 30));
   const tc0 = performance.now();
@@ -350,6 +367,8 @@ void main() {
                 fragSrc.replace("#version 300 es", "#version 300 es\n#define SUN_PASS 1"),
                 fragSrc.replace("#version 300 es", "#version 300 es\n#define FAR_TILE 1\n#define SPLIT_P1 1"), clsSrc,
                 fragSrc.replace("#version 300 es", "#version 300 es\n#define SPLIT_SH 1"), fragSrc.replace("#version 300 es", "#version 300 es\n#define SPLIT_P3 1")].map((fs) => program(fs));
+    await linked(ps[8]);                             // by now a worker is at the shading pass, ps[9]
+    drawOnce([await linked(ps[0]), await linked(ps[6])]);   // the march's two
     [prog, up, taa, treeP, coneP, sunP, farP, clsP, shP, p3P] = [await linked(ps[0]), await linked(ps[1]), await linked(ps[2]), await linked(ps[3]), await linked(ps[4]),
                                                        await linked(ps[5]), await linked(ps[6]), await linked(ps[7]), await linked(ps[8]), await linked(ps[9])];
   }
@@ -679,6 +698,8 @@ void main() {
         program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_SHADOW 1"), treeShadowVs)].map(linked));
     }
     catch (e) { window.__hog = { error: String(e.message || e) }; return fail("Tree shader failed to compile:\n" + (e.message || e)); }
+    gl.vertexAttribI4ui(2, 0, 0, 0, 0);            // aAttr's constant value must be an unsigned integer, as it is
+    drawOnce([treeMeshP]);                         // the opening view has no tree near enough to draw its species
   }
   // mesh sun shadows: one depth layer per footprint (layer 0 every caster, then the payload's finer regions), cached
   // per sun direction and payload; every caster over a footprint is drawn, never only what the camera sees
