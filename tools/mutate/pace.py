@@ -31,4 +31,7 @@ MUTATIONS = [
     Mutation("the page shown while the GPU still draws its first frames", "template_c.html",
              "if (gl.clientWaitSync(opening, 0, 0) === gl.TIMEOUT_EXPIRED) {", "if (false) {",
              ("test_ui.OpeningTests.test_the_loading_screen_stays_until_the_gpu_has_drawn_the_first_frames",)),
+    Mutation("the tour set back by a first frame stamped early", "template_c.html",
+             "const frameMs = Math.max(now - last, 0);", "const frameMs = now - last;",
+             ("test_ui.OpeningTests.test_the_tour_never_starts_before_its_opening_time",)),
 ]

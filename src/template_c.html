@@ -956,7 +956,7 @@
   // waits, until the GPU has finished the second frame
   let opening = null;
   function loop(now) {
-    const frameMs = now - last; last = now;
+    const frameMs = Math.max(now - last, 0); last = now;   // a load's first frame can be stamped before the script began
     if (opening) {
       if (gl.clientWaitSync(opening, 0, 0) === gl.TIMEOUT_EXPIRED) { requestAnimationFrame(loop); return; }
       gl.deleteSync(opening); opening = null;

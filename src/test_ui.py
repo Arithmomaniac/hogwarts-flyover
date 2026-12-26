@@ -477,6 +477,24 @@ class OpeningTests(FlyoverTestCase):
         await page.evaluate("__gpuBusy = false")
         await self.wait_until_interactive()
 
+    async def test_the_tour_never_starts_before_its_opening_time(self):
+        # a frame is stamped with the time it was due, which after a long load can lie seconds before the script reached
+        # its first frame: the tour then opened that much early, on the last of the leg that closes its lap
+        page = self.page
+        await page.add_init_script("""(() => {
+          const native = window.requestAnimationFrame.bind(window);
+          let early = 2500;
+          window.requestAnimationFrame = (callback) => native((now) => {
+            if (callback.name !== "loop") return callback(now);
+            const stamp = now - early; early = 0;
+            callback(stamp);
+          });
+          WebGL2RenderingContext.prototype.clientWaitSync = function() { return this.TIMEOUT_EXPIRED; };
+        })()""")
+        await page.goto(page.url.split("?")[0] + "?t=60.9&scale=0.35")       # held by the GPU after its second frame
+        await page.wait_for_function("window.__hog && __hog.frames >= 2", timeout=START_TIMEOUT_MS)
+        await expect(page.locator("#status")).to_contain_text("flyover 60 /")
+
 
 class SharedBrowserTests(unittest.TestCase):
     """OverlayTests' harness, on a blank page rather than the flyover."""
