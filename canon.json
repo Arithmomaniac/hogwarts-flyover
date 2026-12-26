@@ -101,6 +101,83 @@
    "summary": "Rows that need what an exterior flyover of one fixed day cannot show (a view under the lake's surface, an underground or indoor space, another season or year, or a sound) move from the rows to the excluded list, each under its scene decision, and leave the scorecard. This is a scope decision, not a waiver: rows that did not hold leave the open list because the flyover cannot show them, not because their misses are accepted. Of the 21 rows proposed, 19 moved. Two stay as rows because a view from outside can settle them: ps6-opening-let-boat-continue (whether the harbour's mouth runs on as a passage shows, and can be ray-tested, from just outside it) and redo2b-evening-pitch-practice (the pitch is outdoors and the flyover renders a dark night).",
    "source": "brief:scorecard-judge-test-16dec#task-1",
    "words": "Move the 21 out-of-scope rows to the register's excluded list"
+  },
+  "puddifoots-short-run-25dec": {
+   "date": "2026-12-25",
+   "by": "user",
+   "summary": "A short run from Puddifoot's to the Three Broomsticks means a route that includes a right turn and takes at most 3 minutes at an easy run of 2.5 m a second (450 m). Both numbers are the owner's convention, not figures from the books.",
+   "source": "brief:scorecard-rulings-25dec#1",
+   "words": "accept the rest"
+  },
+  "grawp-last-walk-25dec": {
+   "date": "2026-12-25",
+   "by": "user",
+   "summary": "Only the last stretch off the path is tested: about fifteen minutes on foot when the walkers are already deep in the Forest, not the distance in from the Forest's edge. It is measured from where the walk leaves the path to Grawp's clearing, and 440 to 800 m passes. That range covers both of White Hound's figures for it, 600 yards (about 550 m) and a little under half a mile (800 m). The user chose it later the same day, before any measurement. It is the owner's convention, not a figure from the books.",
+   "source": "brief:scorecard-rulings-25dec#2",
+   "words": "accept the rest"
+  },
+  "stadium-grass-route-25dec": {
+   "date": "2026-12-25",
+   "by": "user",
+   "summary": "The grass route from the stadium stands to the Forest's edge may cross a footpath but may not follow one.",
+   "source": "brief:scorecard-rulings-25dec#3",
+   "words": "accept the rest"
+  },
+  "cabin-window-crowd-25dec": {
+   "date": "2026-12-25",
+   "by": "user",
+   "summary": "A class is 20 pupils and most of it is at least 11. Count all four cabin windows, with one rank of pupils, noses against the glass. Fix the standing pose, the width each pupil takes and the window-edge clearances independently of the resulting count, and test every width from 0.40 to 0.45 m a pupil. The row passes only if a valid arrangement of eleven exists across that whole range; otherwise it stays unsettled. Failing a simple slot count alone does not show that the scene contradicts the book. The numbers are the owner's convention, not figures from the books. The user left this one to the orchestrator and its reviewer to agree, and they agreed on this wording.",
+   "source": "brief:scorecard-rulings-25dec#5",
+   "words": "Look, if you and your rubber duck can reach agreement on numbers 4, 5, and 6 in any direction"
+  },
+  "lake-sky-clouds-25dec": {
+   "date": "2026-12-25",
+   "by": "user",
+   "summary": "The sky the lake reflects does not have to be cloudless; clouds are fine. This departs from a quoted detail: the passage calls that day's sky cloudless. The user kept the ruling knowing that, and knowing that one image judge passed the row while the other failed it over the clouds. The basis: the passage describes a June day and the flyover shows 1 September, so its weather need not match, and the row is about the water reflecting the sky.",
+   "source": "brief:scorecard-rulings-25dec#7",
+   "words": "accept the rest"
+  },
+  "first-task-ground-25dec": {
+   "date": "2026-12-25",
+   "by": "user",
+   "summary": "The first task's ground is the same clearing that redo2a-dragon-site-standing-ground uses. Trees must stand beside the way in; a distance from the clearing's centre is not enough.",
+   "source": "brief:scorecard-rulings-25dec#8",
+   "words": "accept the rest"
+  },
+  "willow-branch-length-25dec": {
+   "date": "2026-12-25",
+   "by": "user",
+   "summary": "The held branch is assumed to be 3 m long, hand to tip. Someone standing on the ground must reach the actual knot with it, with nothing in the way. No 3 m horizontal stand-off is required. The length is the owner's convention, not a figure from the books.",
+   "source": "brief:scorecard-rulings-25dec#9",
+   "words": "accept the rest"
+  },
+  "dragon-approach-clump-25dec": {
+   "date": "2026-12-25",
+   "by": "user",
+   "summary": "The dragon enclosure is the same clearing as the first task's ground, the one redo2a-dragon-site-standing-ground uses. The tree clump has to be on the way; it does not have to hide the clearing.",
+   "source": "brief:scorecard-rulings-25dec#10",
+   "words": "accept the rest"
+  },
+  "honeydukes-encounter-25dec": {
+   "date": "2026-12-25",
+   "by": "user",
+   "summary": "An immediate encounter means that someone beside the Honeydukes wall and someone just outside the inn can be within 20 m of each other with a clear view. Test positions along the wall and the street, not the shop doors. The 20 m is the owner's convention, not a figure from the books.",
+   "source": "brief:scorecard-rulings-25dec#11",
+   "words": "accept the rest"
+  },
+  "puddifoots-overshoot-25dec": {
+   "date": "2026-12-25",
+   "by": "user",
+   "summary": "A slight overshoot is at most half the intended jump, and near means landing within 30 m of Scrivenshaft's. These are two separate conditions. Both numbers are the owner's convention, not figures from the books. Open: where the jump starts was not ruled.",
+   "source": "brief:scorecard-rulings-25dec#12",
+   "words": "accept the rest"
+  },
+  "indoor-scope-rule-25dec": {
+   "date": "2026-12-25",
+   "by": "user",
+   "summary": "Rule for applying exterior-one-day-scope-16dec: exclude a requirement whose accepted assertion cannot be settled by a view or measurement from outside without assuming unmodelled indoor spaces, furnishings, layout or internal routes, whatever its recorded holds value. Explicitly accepted exterior-size, aperture or outlook readings stay, and so does anything contradicted by what is visible from outside. Mentioning an interior, window or doorway is not enough to exclude a row. Checks and old notes cannot narrow the accepted assertion. This is a scope decision, not a waiver. It settles numbers 4 and 6 of issue #25 (the two inns' bar rooms) and, applied to every row, moves 10 rows; new-lake-underwater-visibility moves with them under the underwater wording of exterior-one-day-scope-16dec. 12 borderline rows were reviewed and stay. The user left numbers 4 and 6 to the orchestrator and its reviewer to agree, then accepted the removals.",
+   "source": "brief:scorecard-rulings-25dec#4,6",
+   "words": "Look, if you and your rubber duck can reach agreement on numbers 4, 5, and 6 in any direction / accept the rest"
   }
  },
  "inventory": [
@@ -26454,355 +26531,6 @@
    ]
   },
   {
-   "id": "poa17-willow-shack-tunnel-shorter",
-   "assertion": "To the travellers the Willow tunnel feels no shorter than the Honeydukes passage; its final section climbs towards the Shack.",
-   "alternatives": [
-    {
-     "reading": "Castle-to-Honeydukes and Willow-to-Shack straight gaps are similar, while the actual Shack tunnel is shorter.",
-     "by": "wh",
-     "followed": false,
-     "why": "The proposed geometry refines the book claim but is not itself a binding requirement.",
-     "basis": [],
-     "result": "Willow to Shack is about 1.26 km in plan. Castle entrance to Honeydukes is about 1.39 km, a comparable gap. Neither actual tunnel is mapped, so their underground lengths cannot be ranked using those endpoint distances.",
-     "result_other": "Neither tunnel is built, so no actual Shack tunnel can be shorter; straight gaps are 1,255 m (Willow to Shack) and 1,468 m (castle to Honeydukes)."
-    },
-    {
-     "reading": "The Shack's castleward outdoor approach rises as its tunnel's final section does.",
-     "by": "wh",
-     "followed": false,
-     "why": "The proposed geometry refines the book claim but is not itself a binding requirement.",
-     "basis": [],
-     "result": "From the castle-facing lane, the approach climbs 7.8 m over its final 134 m toward the Shack. My 5.5 m descent was measured in reverse. The Shack floor is higher than the Willow, but that net difference cannot tell whether the tunnel's last section climbs. No terminal passage profile is built.",
-     "result_other": "The lane approach on the castle side climbs 7.8 m over its last 134 m to the Shack, but no passage is built, so the scene cannot show its last stretch rising with the approach; the Shack's height above the Willow fixes only the net climb."
-    }
-   ],
-   "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false,
-    "text": "The comparison describes perceived travel, not equality of measured tunnel lengths."
-   },
-   "quote": [
-    {
-     "page": "wh-grounds",
-     "cite": "[PoA ch. #17; p. 247]",
-     "lines": [
-      2506,
-      2511
-     ],
-     "span": [
-      0,
-      124
-     ],
-     "sha": "899eeaa60577"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "cite": "[PoA ch. #17; p. 247/248]",
-     "lines": [
-      812,
-      822
-     ],
-     "span": [
-      120,
-      126
-     ],
-     "sha": "594deb9b3cb3"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "cite": "[PoA ch. #17; p. 247]",
-     "lines": [
-      1226,
-      1234
-     ],
-     "span": [
-      163,
-      179
-     ],
-     "sha": "e8cc9e56cc1c"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "cite": "[PoA ch. #17; p. 247/248]",
-     "lines": [
-      812,
-      822
-     ],
-     "span": [
-      0,
-      10
-     ],
-     "sha": "0325dd2d2eb8"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "cite": "[DH ch. #32; p. 524]",
-     "lines": [
-      829,
-      830
-     ],
-     "span": [
-      0,
-      76
-     ],
-     "sha": "ebf599b8ceab"
-    }
-   ],
-   "wh": [
-    {
-     "page": "wh-grounds",
-     "lines": [
-      2506,
-      2511
-     ],
-     "span": [
-      0,
-      124
-     ],
-     "sha": "899eeaa60577",
-     "role": "quotes"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      812,
-      822
-     ],
-     "span": [
-      120,
-      126
-     ],
-     "sha": "594deb9b3cb3",
-     "role": "quotes"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      1226,
-      1234
-     ],
-     "span": [
-      163,
-      179
-     ],
-     "sha": "e8cc9e56cc1c",
-     "role": "quotes"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      812,
-      822
-     ],
-     "span": [
-      0,
-      10
-     ],
-     "sha": "0325dd2d2eb8",
-     "role": "quotes"
-    },
-    {
-     "page": "wh-grounds",
-     "lines": [
-      2517,
-      2517
-     ],
-     "span": [
-      0,
-      88
-     ],
-     "sha": "f63b6664f34a",
-     "role": "asserts"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      829,
-      830
-     ],
-     "span": [
-      0,
-      76
-     ],
-     "sha": "ebf599b8ceab",
-     "role": "quotes"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      1250,
-      1250
-     ],
-     "span": [
-      0,
-      161
-     ],
-     "sha": "b99149986018",
-     "role": "asserts"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      1280,
-      1280
-     ],
-     "span": [
-      0,
-      225
-     ],
-     "sha": "226cea43d82a",
-     "role": "asserts"
-    },
-    {
-     "page": "wh-grounds",
-     "lines": [
-      2706,
-      2706
-     ],
-     "span": [
-      0,
-      37
-     ],
-     "sha": "3ffb095e6bb6",
-     "role": "asserts"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      855,
-      855
-     ],
-     "span": [
-      0,
-      199
-     ],
-     "sha": "c643fcc630c3",
-     "role": "asserts"
-    }
-   ],
-   "object": {
-    "inventory": [
-     "castle/whole",
-     "village/honeydukes",
-     "village/shrieking-shack",
-     "willow/whole"
-    ],
-    "assets": [
-     "castle",
-     "honeydukes",
-     "shrieking-shack",
-     "willow"
-    ],
-    "decisions": [],
-    "places": []
-   },
-   "check": [
-    {
-     "kind": "height",
-     "anchor": "willow/whole",
-     "expect": "The Willow-to-Shack tunnel is no shorter than the Honeydukes one, and rises near the Shack end.",
-     "superseded": true
-    },
-    {
-     "kind": "distance",
-     "anchor": "willow/whole",
-     "select": "Measure both endpoint chords and ground height difference. Do not equate either chord with underground route length; compare the perceived duration and possible rise near the outlet.",
-     "expect": "The Willow passage can feel at least comparably long and can climb as it approaches the Shack.",
-     "from": "willow/whole",
-     "to": "village/shrieking-shack",
-     "also_at": [
-      "village/honeydukes",
-      "castle/whole"
-     ],
-     "tolerance": "1 m between local endpoints; one grid cell for a sampled boundary."
-    },
-    {
-     "kind": "distance",
-     "from": "willow/whole",
-     "to": "village/shrieking-shack",
-     "expect": "the Willow-to-Shack distance at least 0.75 of the Honeydukes-to-castle distance (the passage felt at least as long); the Shack's floor at least 15 m above the Willow's ground"
-    },
-    {
-     "kind": "presence",
-     "anchor": "willow/whole",
-     "select": "Castle-to-Honeydukes and Willow-to-Shack straight gaps are similar, while the actual Shack tunnel is shorter.",
-     "expect": "Measure both endpoint gaps and tunnel lengths independently; following requires comparable direct gaps and a shorter physical Shack tunnel, not merely subjective equality.",
-     "alternative": "Castle-to-Honeydukes and Willow-to-Shack straight gaps are similar, while the actual Shack tunnel is shorter.",
-     "for": "alternative"
-    },
-    {
-     "kind": "presence",
-     "anchor": "village/shrieking-shack",
-     "select": "The Shack's castleward outdoor approach rises as its tunnel's final section does.",
-     "expect": "Sample the final tunnel and separate outdoor castleward approach elevations; following requires upward change on both routes, not one substituted for the other.",
-     "alternative": "The Shack's castleward outdoor approach rises as its tunnel's final section does.",
-     "for": "alternative"
-    },
-    {
-     "kind": "still",
-     "anchor": "willow/whole",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 19.03
-     },
-     "above": "lake",
-     "bearing": 128.87,
-     "elevation": -14.14,
-     "distance": 34.84,
-     "hour": 16.0,
-     "look_for": "The Willow passage can feel at least comparably long and can climb as it approaches the Shack.",
-     "role": "close",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "willow/whole",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 19.53
-     },
-     "above": "lake",
-     "bearing": 107.67,
-     "elevation": -12.65,
-     "distance": 41.2,
-     "hour": 16.0,
-     "look_for": "The Willow passage can feel at least comparably long and can climb as it approaches the Shack.",
-     "role": "context",
-     "by": "auto-framed (tools.canon_views)"
-    }
-   ],
-   "holds": true,
-   "failure": null,
-   "note": "",
-   "waiver": null,
-   "verified_on": "720edefc4121",
-   "evidence": [
-    "opus:C078"
-   ],
-   "tests": [],
-   "status": "agreed",
-   "verdicts": {
-    "opus:C078": "consistent"
-   },
-   "contested": false,
-   "adopted_final": [
-    "quote",
-    "assertion"
-   ],
-   "judge_links": [
-    "Sg2517",
-    "P1019",
-    "Sh1250",
-    "Sh1280",
-    "Sh1512",
-    "Sg2706",
-    "Sh0855"
-   ]
-  },
-  {
    "id": "poa21-buckbeak-land-battlements-high",
    "assertion": "Buckbeak can land on battlements as high as the West Tower.",
    "alternatives": [],
@@ -31704,216 +31432,6 @@
     "P1042",
     "P0456",
     "P0459"
-   ]
-  },
-  {
-   "id": "gof13-divination-room-lies-topmost",
-   "assertion": "The Divination room lies in the topmost part of North Tower, reached by a stair below it.",
-   "alternatives": [],
-   "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
-   },
-   "quote": [
-    {
-     "page": "wh-castle",
-     "cite": "[GoF ch. #13; p. 176]",
-     "lines": [
-      652,
-      652
-     ],
-     "span": [
-      0,
-      45
-     ],
-     "sha": "0035aa413f30"
-    },
-    {
-     "page": "wh-castle",
-     "cite": "[PoA ch. #06; p. 77]",
-     "lines": [
-      633,
-      638
-     ],
-     "span": [
-      0,
-      151
-     ],
-     "sha": "e7f7f7fc396b"
-    },
-    {
-     "page": "wh-castle",
-     "cite": "[PoA ch. #06; p. 77/78]",
-     "lines": [
-      263,
-      267
-     ],
-     "span": [
-      0,
-      109
-     ],
-     "sha": "afc67e680083"
-    }
-   ],
-   "wh": [
-    {
-     "page": "wh-castle",
-     "lines": [
-      652,
-      652
-     ],
-     "span": [
-      0,
-      45
-     ],
-     "sha": "0035aa413f30",
-     "role": "quotes"
-    },
-    {
-     "page": "wh-castle",
-     "lines": [
-      640,
-      645
-     ],
-     "span": [
-      0,
-      178
-     ],
-     "sha": "55f0764254ea",
-     "role": "quotes"
-    },
-    {
-     "page": "wh-castle",
-     "lines": [
-      647,
-      647
-     ],
-     "span": [
-      0,
-      59
-     ],
-     "sha": "0fda96bd13ce",
-     "role": "quotes"
-    },
-    {
-     "page": "wh-castle",
-     "lines": [
-      654,
-      654
-     ],
-     "span": [
-      0,
-      21
-     ],
-     "sha": "09cedaf2dc18",
-     "role": "quotes"
-    },
-    {
-     "page": "wh-castle",
-     "lines": [
-      658,
-      658
-     ],
-     "span": [
-      0,
-      102
-     ],
-     "sha": "59b9a39b0c8e",
-     "role": "asserts"
-    }
-   ],
-   "object": {
-    "inventory": [
-     "castle/north-tower",
-     "castle/whole"
-    ],
-    "assets": [
-     "castle"
-    ],
-    "decisions": [
-     "north-tower-stands-clear",
-     "static-exteriors"
-    ],
-    "places": []
-   },
-   "check": [
-    {
-     "kind": "height",
-     "anchor": "tour/07-north-tower",
-     "expect": "The Divination room lies in the topmost part of North Tower, reached by a stair below it.",
-     "superseded": true
-    },
-    {
-     "kind": "presence",
-     "anchor": "castle/north-tower",
-     "select": "Inspect the narrow tower shaft and enlarged upper room; distinguish inferred interior stair from exterior roof access.",
-     "expect": "An upper enclosed room can occupy the summit of North Tower.",
-     "tolerance": "Exact component or material class; no tolerance."
-    },
-    {
-     "kind": "height",
-     "anchor": "castle/north-tower",
-     "above": "platform",
-     "sample": "the North Tower's mesh: its radius from its axis in 3 m bands of height",
-     "expect": "a narrow shaft below a wider room at the top"
-    },
-    {
-     "kind": "still",
-     "anchor": "castle/north-tower",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 66.0
-     },
-     "above": "lake",
-     "bearing": 121.51,
-     "elevation": 12.0,
-     "distance": 111.96,
-     "hour": 15.0,
-     "look_for": "An upper enclosed room can occupy the summit of North Tower.",
-     "role": "close",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "castle/north-tower",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 66.0
-     },
-     "above": "lake",
-     "bearing": 121.51,
-     "elevation": 30.0,
-     "distance": 335.89,
-     "hour": 15.0,
-     "look_for": "An upper enclosed room can occupy the summit of North Tower.",
-     "role": "context",
-     "by": "auto-framed (tools.canon_views)"
-    }
-   ],
-   "holds": true,
-   "failure": null,
-   "note": "The stair, the silver stepladder and the trapdoor are interior and not modelled (static-exteriors).",
-   "waiver": null,
-   "verified_on": "720edefc4121",
-   "evidence": [
-    "astra:castle-north-room"
-   ],
-   "tests": [],
-   "status": "agreed",
-   "verdicts": {
-    "astra:castle-north-room": "consistent"
-   },
-   "contested": false,
-   "judge_links": [
-    "P0224",
-    "P0323",
-    "P0583",
-    "P0223",
-    "Sc0658",
-    "P0222"
    ]
   },
   {
@@ -55399,11 +54917,24 @@
   {
    "id": "ootp30-further-substantial-walk-deep",
    "assertion": "There is a further substantial walk deep in the woods on the way to Grawp.",
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "The walk is measured from the Forest's edge to Grawp's clearing.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling tests only the last stretch off the path.",
+     "basis": [
+      "ruling:grawp-last-walk-25dec"
+     ]
+    }
+   ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:grawp-last-walk-25dec"
+    ],
+    "differs_from_wh": false,
+    "text": "Only the last stretch off the path counts, when the walkers are already deep in the Forest: about fifteen minutes on foot, measured from where the walk leaves the path to Grawp's clearing. It passes at 440 to 800 m, a range that covers both of White Hound's figures and was chosen before any measurement. The distance in from the Forest's edge is not part of the test. The range is the owner's convention, not the book's."
    },
    "quote": [
     {
@@ -55467,7 +54998,16 @@
      "also_at": [
       "site/forest-edge"
      ],
-     "tolerance": "1 m between local endpoints; one grid cell for a sampled boundary."
+     "tolerance": "1 m between local endpoints; one grid cell for a sampled boundary.",
+     "superseded": true
+    },
+    {
+     "kind": "distance",
+     "anchor": "site/clearing-grawps-clearing",
+     "select": "Measure the walk from where it leaves the path to Grawp's clearing; leave out the way in from the Forest's edge.",
+     "expect": "The last stretch, from where the walk leaves the path to Grawp's clearing, is 440 to 800 m long.",
+     "to": "site/clearing-grawps-clearing",
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -55482,7 +55022,7 @@
      "elevation": -2.4,
      "distance": 14.32,
      "hour": 17.0,
-     "look_for": "Grawp's site permits a substantial journey inside the wood.",
+     "look_for": "The last stretch, from where the walk leaves the path to Grawp's clearing, is 440 to 800 m long.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -55499,7 +55039,7 @@
      "elevation": 3.0,
      "distance": 28.68,
      "hour": 17.0,
-     "look_for": "Grawp's site permits a substantial journey inside the wood.",
+     "look_for": "The last stretch, from where the walk leaves the path to Grawp's clearing, is 440 to 800 m long.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -55521,7 +55061,7 @@
      "elevation": 45.0,
      "distance": 1900.0,
      "hour": 12.0,
-     "look_for": "Grawp's site permits a substantial journey inside the wood.",
+     "look_for": "The last stretch, from where the walk leaves the path to Grawp's clearing, is 440 to 800 m long.",
      "role": "suggested-aerial-route",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -55545,7 +55085,7 @@
      "elevation": 55.0,
      "distance": 300.0,
      "hour": 12.0,
-     "look_for": "Grawp's site permits a substantial journey inside the wood.",
+     "look_for": "The last stretch, from where the walk leaves the path to Grawp's clearing, is 440 to 800 m long.",
      "role": "suggested-aerial-clearing",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -55569,7 +55109,7 @@
      "elevation": 85.0,
      "distance": 2100.0,
      "hour": 12.0,
-     "look_for": "Grawp's site permits a substantial journey inside the wood.",
+     "look_for": "The last stretch, from where the walk leaves the path to Grawp's clearing, is 440 to 800 m long.",
      "role": "suggested-overhead-map",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -55578,7 +55118,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling grawp-last-walk-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -78853,197 +78393,6 @@
    ]
   },
   {
-   "id": "new-lake-underwater-visibility",
-   "assertion": "Murky lake water limits a submerged observer's visibility to about ten feet.",
-   "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
-   },
-   "alternatives": [
-    {
-     "reading": "The visibility-derived inhabited-bed limit is initially near 9 metres and at most about 18 metres.",
-     "by": "wh",
-     "followed": false,
-     "why": "The proposed geometry refines the book claim but is not itself a binding requirement.",
-     "basis": [],
-     "result": "The basin bottoms at 12 m: it allows both nine-metre water and a basin-wide ceiling below 18 m. No inhabited bed is mapped. The shader measures attenuation looking down from above; it cannot put a submerged dwelling or a swimmer at either proposed depth.",
-     "result_other": "No inhabited bed is placed."
-    }
-   ],
-   "quote": [
-    {
-     "page": "wh-grounds",
-     "cite": "[GoF ch. #26; p. 429/430]",
-     "lines": [
-      1379,
-      1380
-     ],
-     "span": [
-      0,
-      47
-     ],
-     "sha": "df023161eb13"
-    },
-    {
-     "page": "wh-grounds",
-     "cite": "[GoF ch. #26; p. 429/430]",
-     "lines": [
-      1425,
-      1425
-     ],
-     "span": [
-      0,
-      55
-     ],
-     "sha": "1dd75b033869"
-    }
-   ],
-   "wh": [
-    {
-     "page": "wh-grounds",
-     "lines": [
-      1367,
-      1367
-     ],
-     "span": [
-      0,
-      60
-     ],
-     "sha": "f470434aca2c",
-     "role": "asserts"
-    },
-    {
-     "page": "wh-grounds",
-     "lines": [
-      1369,
-      1369
-     ],
-     "span": [
-      0,
-      61
-     ],
-     "sha": "d09466084daa",
-     "role": "asserts"
-    },
-    {
-     "page": "wh-grounds",
-     "lines": [
-      1388,
-      1388
-     ],
-     "span": [
-      0,
-      95
-     ],
-     "sha": "ea6a81d3e97d",
-     "role": "asserts"
-    },
-    {
-     "page": "wh-grounds",
-     "lines": [
-      1427,
-      1427
-     ],
-     "span": [
-      0,
-      51
-     ],
-     "sha": "403da1a233be",
-     "role": "asserts"
-    },
-    {
-     "page": "wh-grounds",
-     "lines": [
-      1373,
-      1373
-     ],
-     "span": [
-      0,
-      184
-     ],
-     "sha": "ca485ea29d88",
-     "role": "asserts"
-    }
-   ],
-   "object": {
-    "inventory": [
-     "renderer/lake-water"
-    ],
-    "assets": [],
-    "decisions": [],
-    "places": []
-   },
-   "check": [
-    {
-     "kind": "los",
-     "anchor": "renderer/lake-water",
-     "select": "Verify the actual eye is underwater before comparing the contrast distance of an underwater target. Inspect the water renderer if the eye is clamped.",
-     "expect": "With no submerged view, take the water's murk from its shading: the bed should fade to 5% of its colour within 2 to 5 m of water, about ten feet.",
-     "for": "holds"
-    },
-    {
-     "kind": "presence",
-     "anchor": "renderer/lake-water",
-     "select": "The visibility-derived inhabited-bed limit is initially near 9 metres and at most about 18 metres.",
-     "expect": "Measure the inhabited bed's depth separately from viewing range; compare intermediate 9- and 18-metre limits without replacing the ten-foot visibility requirement.",
-     "alternative": "The visibility-derived inhabited-bed limit is initially near 9 metres and at most about 18 metres.",
-     "for": "alternative"
-    },
-    {
-     "kind": "still",
-     "anchor": "renderer/lake-water",
-     "target": {
-      "de": 0.0,
-      "dn": -0.0,
-      "h": 0.0
-     },
-     "above": "lake",
-     "bearing": 45.0,
-     "elevation": 3.24,
-     "distance": 70.82,
-     "hour": 18.5,
-     "look_for": "With no submerged view, take the water's murk from its shading: the bed should fade to 5% of its colour within 2 to 5 m of water, about ten feet.",
-     "role": "close",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "renderer/lake-water",
-     "target": {
-      "de": 0.0,
-      "dn": -0.0,
-      "h": 0.0
-     },
-     "above": "lake",
-     "bearing": 45.0,
-     "elevation": 30.0,
-     "distance": 335.89,
-     "hour": 18.5,
-     "look_for": "With no submerged view, take the water's murk from its shading: the bed should fade to 5% of its colour within 2 to 5 m of water, about ten feet.",
-     "role": "context",
-     "by": "auto-framed (tools.canon_views)"
-    }
-   ],
-   "holds": true,
-   "failure": null,
-   "note": "Book checks decide holds. Optional interpretations are unmeasured and assessed separately; no scene fixes are authorized. Orchestrator decision (S9): D3 by analogy: the camera cannot go below the surface, so the depicted property is the water's murk. Its extinction of 0.8 per metre leaves 5% contrast at about 3.7 m, close to the stated ten feet. Seat A dissents: no submerged view is modelled, and the shader applies the murk along vertical depth only. A future underwater view would need the murk along the sight line to keep holding.",
-   "waiver": null,
-   "verified_on": "720edefc4121",
-   "evidence": [],
-   "tests": [],
-   "status": "agreed",
-   "facts": [
-    "Both attempted underwater eyes stopped 1.50 m above water. The shader weights the bed by exp(−0.8 × vertical depth), leaving 5% at 3.74 m.",
-    "Water of constant depth gives the same bed weight regardless of a swimmer's horizontal viewing distance. The model supplies no submerged visibility measurement.",
-    "Extinction of 0.8 per metre halves contrast every 0.87 m of water, whichever way the light travels.",
-    "The camera cannot go below the surface, so the coefficient is the only measure of underwater sight."
-   ],
-   "judge_links": [
-    "Sg1373"
-   ]
-  },
-  {
    "id": "new-lake-far-end-shallows",
    "assertion": "Silty, flat-stoned shallows permit wading before the lake becomes deeper.",
    "reading": {
@@ -83010,10 +82359,12 @@
    "id": "new-puddifoots-inn-direction-distance",
    "assertion": "Leaving Puddifoot's, a right turn along the street reaches the Three Broomsticks within a short run.",
    "reading": {
-    "by": "ours",
-    "basis": [],
+    "by": "user",
+    "basis": [
+     "ruling:puddifoots-short-run-25dec"
+    ],
     "differs_from_wh": false,
-    "text": "A right turn on the return walk is sufficient. The text neither says it is at the threshold nor assigns a compass bearing."
+    "text": "The route from Puddifoot's to the Three Broomsticks includes a right turn and takes at most 3 minutes at an easy run of 2.5 m a second (450 m). The turn need not be at the teashop's door, and no compass bearing is claimed. The pace and the limit are the owner's convention, not the book's."
    },
    "alternatives": [
     {
@@ -83125,7 +82476,17 @@
      "select": "Leaving Puddifoot's, a right turn along the street reaches the Three Broomsticks within a short run.",
      "expect": "Identify a rightward turn on the connected return route and time the route at ordinary running speeds.",
      "for": "holds",
-     "result_other": "By road, Puddifoot's door to the Three Broomsticks' is 415 m (355 m straight). Leaving, one heads down the street and turns right after 21 m, then left at 238 m and right at 307 m: about two minutes at a run."
+     "result_other": "By road, Puddifoot's door to the Three Broomsticks' is 415 m (355 m straight). Leaving, one heads down the street and turns right after 21 m, then left at 238 m and right at 307 m: about two minutes at a run.",
+     "superseded": true
+    },
+    {
+     "kind": "route",
+     "anchor": "village/puddifoots",
+     "select": "Trace the connected street route from Puddifoot's to the Three Broomsticks.",
+     "expect": "The route includes a right turn and takes at most 3 minutes at 2.5 m a second, so it is at most 450 m long.",
+     "from": "village/puddifoots",
+     "to": "village/three-broomsticks",
+     "for": "holds"
     },
     {
      "kind": "route",
@@ -83159,7 +82520,7 @@
      "elevation": -3.11,
      "distance": 10.32,
      "hour": 16.0,
-     "look_for": "Identify a rightward turn on the connected return route and time the route at ordinary running speeds.",
+     "look_for": "The route includes a right turn and takes at most 3 minutes at 2.5 m a second, so it is at most 450 m long.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -83176,7 +82537,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 16.0,
-     "look_for": "Identify a rightward turn on the connected return route and time the route at ordinary running speeds.",
+     "look_for": "The route includes a right turn and takes at most 3 minutes at 2.5 m a second, so it is at most 450 m long.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -83198,7 +82559,7 @@
      "elevation": 12.0,
      "distance": 40.0,
      "hour": 12.0,
-     "look_for": "Identify a rightward turn on the connected return route and time the route at ordinary running speeds.",
+     "look_for": "The route includes a right turn and takes at most 3 minutes at 2.5 m a second, so it is at most 450 m long.",
      "role": "suggested-puddifoots-frontage-lane",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -83222,7 +82583,7 @@
      "elevation": 12.01,
      "distance": 45.0,
      "hour": 12.0,
-     "look_for": "Identify a rightward turn on the connected return route and time the route at ordinary running speeds.",
+     "look_for": "The route includes a right turn and takes at most 3 minutes at 2.5 m a second, so it is at most 450 m long.",
      "role": "suggested-three-broomsticks-approach",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -83246,7 +82607,7 @@
      "elevation": 55.0,
      "distance": 380.0,
      "hour": 12.0,
-     "look_for": "Identify a rightward turn on the connected return route and time the route at ordinary running speeds.",
+     "look_for": "The route includes a right turn and takes at most 3 minutes at 2.5 m a second, so it is at most 450 m long.",
      "role": "suggested-oblique-both-endpoints",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -83255,7 +82616,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Book checks decide holds. Optional interpretations are unmeasured and assessed separately; no scene fixes are authorized.",
+   "note": "Book checks decide holds. Optional interpretations are unmeasured and assessed separately; no scene fixes are authorized. Ruling puddifoots-short-run-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -87213,11 +86574,24 @@
    "id": "redo-stadium-lawn-forest-route",
    "assertion": "Open grass connects the stadium stands to the Forest edge.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:stadium-grass-route-25dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The walk from the stands to the Forest's edge stays on open grass. It may cross a footpath but may not follow one."
    },
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "A footpath anywhere across the way breaks the grass route.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling allows crossing a footpath; only following one is ruled out.",
+     "basis": [
+      "ruling:stadium-grass-route-25dec"
+     ]
+    }
+   ],
    "quote": [
     {
      "page": "wh-grounds",
@@ -87293,7 +86667,17 @@
      "for": "holds",
      "from": "grounds/pitch",
      "to": "site/forest-edge",
-     "result_other": "From the stands' nearest point (-325, -446) to the Forest's edge at (-395, -360) is 110 m: 93% lawn, 5% a track crossing, no tree before the edge."
+     "result_other": "From the stands' nearest point (-325, -446) to the Forest's edge at (-395, -360) is 110 m: 93% lawn, 5% a track crossing, no tree before the edge.",
+     "superseded": true
+    },
+    {
+     "kind": "route",
+     "anchor": "grounds/pitch",
+     "select": "Trace a walk out from the stands to site/forest-edge, independent of the route to the gates.",
+     "expect": "The walk stays on open grass from the stands to the Forest's edge. It may cross a footpath but may not follow one.",
+     "from": "grounds/pitch",
+     "to": "site/forest-edge",
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -87308,7 +86692,7 @@
      "elevation": 35.11,
      "distance": 151.01,
      "hour": 14.0,
-     "look_for": "Trace a walk out from the stands across continuous grass to site/forest-edge, independent of the route to the gates.",
+     "look_for": "The walk stays on open grass from the stands to the Forest's edge. It may cross a footpath but may not follow one.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -87325,7 +86709,7 @@
      "elevation": 6.1,
      "distance": 91.49,
      "hour": 14.0,
-     "look_for": "Trace a walk out from the stands across continuous grass to site/forest-edge, independent of the route to the gates.",
+     "look_for": "The walk stays on open grass from the stands to the Forest's edge. It may cross a footpath but may not follow one.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -87347,7 +86731,7 @@
      "elevation": 40.0,
      "distance": 360.0,
      "hour": 14.0,
-     "look_for": "Trace a walk out from the stands across continuous grass to site/forest-edge, independent of the route to the gates.",
+     "look_for": "The walk stays on open grass from the stands to the Forest's edge. It may cross a footpath but may not follow one.",
      "role": "suggested-aerial",
      "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
      "brief": false,
@@ -87371,7 +86755,7 @@
      "elevation": 2.0,
      "distance": 269.0,
      "hour": 14.0,
-     "look_for": "Trace a walk out from the stands across continuous grass to site/forest-edge, independent of the route to the gates.",
+     "look_for": "The walk stays on open grass from the stands to the Forest's edge. It may cross a footpath but may not follow one.",
      "role": "suggested-stands-to-forest",
      "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
      "brief": false,
@@ -87395,7 +86779,7 @@
      "elevation": 30.0,
      "distance": 400.0,
      "hour": 14.0,
-     "look_for": "Trace a walk out from the stands across continuous grass to site/forest-edge, independent of the route to the gates.",
+     "look_for": "The walk stays on open grass from the stands to the Forest's edge. It may cross a footpath but may not follow one.",
      "role": "suggested-side-oblique",
      "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
      "brief": false,
@@ -87404,7 +86788,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling stadium-grass-route-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -87596,155 +86980,6 @@
     "P0416",
     "P0416",
     "P0846"
-   ]
-  },
-  {
-   "id": "redo-defence-common-room-floor-separation",
-   "assertion": "The Defence classroom lies four storeys below the Gryffindor common room.",
-   "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
-   },
-   "alternatives": [
-    {
-     "reading": "A seventh-floor Gryffindor common room places the Defence classroom on the third floor.",
-     "by": "wh",
-     "followed": true,
-     "why": "The proposed geometry refines the book claim but is not itself a binding requirement.",
-     "basis": [],
-     "result": "The test assumes the levels. A sill at +29 m on the Gryffindor drum and one near +13.5 m on the eight-tier range fit a seventh/third-floor pair with four roughly 4 m intervals. That conditional fit does not establish the rooms' actual assignments. Orchestrator decision (redo check 1): D1, D2, and D3 for the unmodelled rooms. The reading is conditional: a seventh-floor common room puts the classroom four storeys down, on the third. Both seats find that the building fits it, with window rows at about 25-29 m on Gryffindor Tower and a third floor at about 9-13 m on the ranges, four intervals of about 4 m. The reading doesn't claim the scene assigns the rooms. That is the row's claim, which both seats agree the scene omits.",
-     "result_other": "The arithmetic fits the building: Gryffindor Tower has window rows at 25-29 m and the ranges a third floor at 9-13 m. But no room is assigned to any level, so the scene places neither the common room on the seventh nor the Defence room on the third."
-    }
-   ],
-   "quote": [
-    {
-     "page": "wh-grounds",
-     "cite": "[HBP ch. #09; p. 168]",
-     "lines": [
-      159,
-      159
-     ],
-     "span": [
-      0,
-      20
-     ],
-     "sha": "05357b1e83c2"
-    }
-   ],
-   "wh": [
-    {
-     "page": "wh-grounds",
-     "lines": [
-      167,
-      167
-     ],
-     "span": [
-      0,
-      128
-     ],
-     "sha": "a2047aae5e57",
-     "role": "asserts"
-    },
-    {
-     "page": "wh-castle",
-     "lines": [
-      891,
-      891
-     ],
-     "span": [
-      0,
-      51
-     ],
-     "sha": "9016dfe6e210",
-     "role": "asserts",
-     "alternative_basis_only": true,
-     "alternative_readings": [
-      "A seventh-floor Gryffindor common room places the Defence classroom on the third floor."
-     ]
-    }
-   ],
-   "object": {
-    "inventory": [
-     "castle/whole",
-     "castle/gryffindor-tower"
-    ],
-    "assets": [],
-    "decisions": [],
-    "places": []
-   },
-   "check": [
-    {
-     "kind": "height",
-     "anchor": "castle/whole",
-     "select": "The Defence classroom lies four storeys below the Gryffindor common room.",
-     "expect": "Identify the assigned classroom and common-room levels; count four intervening storey intervals, using lake-relative level heights rather than a fixed storey-height assumption.",
-     "for": "holds",
-     "from": "castle/whole",
-     "to": "castle/gryffindor-tower",
-     "result_other": "No room is assigned to any level. Gryffindor Tower's windows stand in 13 rows from 1 to 53 m above the castle's base, mostly 4 m apart, so the storeys exist, but neither the common room nor the Defence room is placed."
-    },
-    {
-     "kind": "presence",
-     "anchor": "castle/gryffindor-tower",
-     "select": "A seventh-floor Gryffindor common room places the Defence classroom on the third floor.",
-     "expect": "Check the assumed common-room level and classroom level against four intervening storey intervals.",
-     "alternative": "A seventh-floor Gryffindor common room places the Defence classroom on the third floor.",
-     "for": "alternative"
-    },
-    {
-     "kind": "still",
-     "anchor": "castle/whole",
-     "target": {
-      "de": 32.64,
-      "dn": 58.35,
-      "h": 66
-     },
-     "above": "lake",
-     "bearing": 145.89,
-     "elevation": 7.27,
-     "distance": 754.93,
-     "hour": 18.5,
-     "look_for": "Identify the assigned classroom and common-room levels; count four intervening storey intervals, using lake-relative level heights rather than a fixed storey-height assumption.",
-     "role": "close",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "castle/whole",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 67.53
-     },
-     "above": "lake",
-     "bearing": 145.89,
-     "elevation": 30.0,
-     "distance": 1399.52,
-     "hour": 18.5,
-     "look_for": "Identify the assigned classroom and common-room levels; count four intervening storey intervals, using lake-relative level heights rather than a fixed storey-height assumption.",
-     "role": "context",
-     "by": "auto-framed (tools.canon_views)"
-    }
-   ],
-   "holds": false,
-   "failure": "omits",
-   "note": "Only vertical accommodation within the exterior envelope is tested; this does not add interior rooms or furnishings.",
-   "waiver": null,
-   "verified_on": "720edefc4121",
-   "evidence": [],
-   "tests": [],
-   "status": "agreed",
-   "judge_links": [
-    "Sg0167",
-    "Sg0167",
-    "P0861",
-    "Sc0891"
-   ],
-   "facts": [
-    "The tower has several distinct window heights. Available vertical space does not identify which floor serves either room.",
-    "Gryffindor Tower has 13 rows of windows, mostly 4 m apart; the ranges have eight storeys.",
-    "No room in the castle is assigned to a floor."
    ]
   },
   {
@@ -90899,11 +90134,24 @@
    "id": "redo2a-lake-sky-reflection",
    "assertion": "The lake's smooth water reflects the sky.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:lake-sky-clouds-25dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The lake's smooth water reflects the sky. Clouds are fine: the passage describes a June day and the flyover shows 1 September, so its weather need not match."
    },
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "The reflected sky must be cloudless.",
+     "by": "book",
+     "followed": false,
+     "why": "The passage calls that June day's sky cloudless; the flyover shows 1 September, and the owner ruled that its weather need not match.",
+     "basis": [
+      "ruling:lake-sky-clouds-25dec"
+     ]
+    }
+   ],
    "quote": [
     {
      "page": "wh-grounds",
@@ -90936,7 +90184,15 @@
      "select": "The lake's smooth water reflects the sky.",
      "expect": "Frame the water surface from a shoreward oblique view under an open sky and inspect the reflected sky independently of shoreline-object reflections.",
      "for": "holds",
-     "result_other": "The water shader mirrors the sky (frag5.glsl L445): from an oblique shoreward view the open water shows the sky's reflection, separate from any shore objects."
+     "result_other": "The water shader mirrors the sky (frag5.glsl L445): from an oblique shoreward view the open water shows the sky's reflection, separate from any shore objects.",
+     "superseded": true
+    },
+    {
+     "kind": "material",
+     "anchor": "renderer/lake-water",
+     "select": "The lake's smooth water reflects the sky.",
+     "expect": "Frame the water from the shore at a low angle: its surface reflects the sky itself, judged apart from reflections of shoreline objects. Clouds in the sky are allowed.",
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -90951,7 +90207,7 @@
      "elevation": 3.24,
      "distance": 70.82,
      "hour": 18.5,
-     "look_for": "Frame the water surface from a shoreward oblique view under an open sky and inspect the reflected sky independently of shoreline-object reflections.",
+     "look_for": "Frame the water from the shore at a low angle: its surface reflects the sky itself, judged apart from reflections of shoreline objects. Clouds in the sky are allowed.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -90968,14 +90224,14 @@
      "elevation": 30.0,
      "distance": 335.89,
      "hour": 18.5,
-     "look_for": "Frame the water surface from a shoreward oblique view under an open sky and inspect the reflected sky independently of shoreline-object reflections.",
+     "look_for": "Frame the water from the shore at a low angle: its surface reflects the sky itself, judged apart from reflections of shoreline objects. Clouds in the sky are allowed.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     }
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling lake-sky-clouds-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -91367,11 +90623,24 @@
    "id": "redo2a-willow-branch-operated-knot",
    "assertion": "A person on the ground can press the Willow's trunk knot with a held branch.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:willow-branch-length-25dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The held branch is 3 m long, hand to tip. Someone standing on the ground must reach the knot itself with its tip, with nothing in the way. They need not stand 3 m off. The length is the owner's convention, not the book's."
    },
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "The person must stand about 3 m from the trunk.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling requires reach from the ground, with no stand-off distance.",
+     "basis": [
+      "ruling:willow-branch-length-25dec"
+     ]
+    }
+   ],
    "quote": [
     {
      "page": "wh-grounds",
@@ -91417,7 +90686,15 @@
      "select": "A person on the ground can press the Willow's trunk knot with a held branch.",
      "expect": "Locate the knot and test branch-tip reach from a standing ground-level witness using an explicitly recorded branch length, without substituting a cat-height requirement.",
      "for": "holds",
-     "result_other": "The knot is 0.4 m up the trunk (mesh_willow.py L43). Taking a 3 m branch held at waist height, someone standing about 3 m from the trunk can touch it."
+     "result_other": "The knot is 0.4 m up the trunk (mesh_willow.py L43). Taking a 3 m branch held at waist height, someone standing about 3 m from the trunk can touch it.",
+     "superseded": true
+    },
+    {
+     "kind": "distance",
+     "anchor": "willow/whole",
+     "select": "Stand a person on the ground near the Willow holding a branch 3 m long, hand to tip.",
+     "expect": "The branch's tip reaches the actual knot with nothing in the way. No 3 m horizontal stand-off is required. Do not substitute the height a cat can reach.",
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -91432,7 +90709,7 @@
      "elevation": -14.14,
      "distance": 34.84,
      "hour": 16.0,
-     "look_for": "Locate the knot and test branch-tip reach from a standing ground-level witness using an explicitly recorded branch length, without substituting a cat-height requirement.",
+     "look_for": "The branch's tip reaches the actual knot with nothing in the way. No 3 m horizontal stand-off is required. Do not substitute the height a cat can reach.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -91449,7 +90726,7 @@
      "elevation": -12.65,
      "distance": 41.2,
      "hour": 16.0,
-     "look_for": "Locate the knot and test branch-tip reach from a standing ground-level witness using an explicitly recorded branch length, without substituting a cat-height requirement.",
+     "look_for": "The branch's tip reaches the actual knot with nothing in the way. No 3 m horizontal stand-off is required. Do not substitute the height a cat can reach.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -91471,7 +90748,7 @@
      "elevation": 5.87,
      "distance": 8.01,
      "hour": 12.0,
-     "look_for": "Locate the knot and test branch-tip reach from a standing ground-level witness using an explicitly recorded branch length, without substituting a cat-height requirement.",
+     "look_for": "The branch's tip reaches the actual knot with nothing in the way. No 3 m horizontal stand-off is required. Do not substitute the height a cat can reach.",
      "role": "suggested-side-on-reach-south",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -91495,7 +90772,7 @@
      "elevation": 5.95,
      "distance": 8.01,
      "hour": 12.0,
-     "look_for": "Locate the knot and test branch-tip reach from a standing ground-level witness using an explicitly recorded branch length, without substituting a cat-height requirement.",
+     "look_for": "The branch's tip reaches the actual knot with nothing in the way. No 3 m horizontal stand-off is required. Do not substitute the height a cat can reach.",
      "role": "suggested-side-on-reach-north",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -91519,7 +90796,7 @@
      "elevation": 8.02,
      "distance": 6.52,
      "hour": 12.0,
-     "look_for": "Locate the knot and test branch-tip reach from a standing ground-level witness using an explicitly recorded branch length, without substituting a cat-height requirement.",
+     "look_for": "The branch's tip reaches the actual knot with nothing in the way. No 3 m horizontal stand-off is required. Do not substitute the height a cat can reach.",
      "role": "suggested-eye-height-east-close",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -91528,7 +90805,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling willow-branch-length-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -91869,11 +91146,24 @@
    "id": "redo2a-task-ground-adjoining-trees",
    "assertion": "Trees adjoin the ground used for the first dragon task.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:first-task-ground-25dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The first task's ground is the clearing that also gives the dragons their standing ground (row redo2a-dragon-site-standing-ground). Trees must stand beside the way in to it. A distance from the clearing's centre to the nearest trees is not enough."
    },
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "Trees within some distance of the clearing's centre are enough.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling asks for trees beside the way in.",
+     "basis": [
+      "ruling:first-task-ground-25dec"
+     ]
+    }
+   ],
    "quote": [
     {
      "page": "wh-grounds",
@@ -91905,7 +91195,15 @@
      "select": "Trees adjoin the ground used for the first dragon task.",
      "expect": "Locate persistent trees beside the task-ground access; do not require a tree-clump screen, fencing or tent from this narrower passage.",
      "for": "holds",
-     "result_other": "Woodland (density 0.7-1.0) adjoins the hidden clearing at (-500, -378) on its north-east side, 30-50 m from its centre."
+     "result_other": "Woodland (density 0.7-1.0) adjoins the hidden clearing at (-500, -378) on its north-east side, 30-50 m from its centre.",
+     "superseded": true
+    },
+    {
+     "kind": "presence",
+     "anchor": "site/forest-edge",
+     "select": "Take the clearing that redo2a-dragon-site-standing-ground uses and trace the way in to it.",
+     "expect": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -91920,7 +91218,7 @@
      "elevation": 10.0,
      "distance": 149.28,
      "hour": 15.0,
-     "look_for": "Locate persistent trees beside the task-ground access; do not require a tree-clump screen, fencing or tent from this narrower passage.",
+     "look_for": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -91937,7 +91235,7 @@
      "elevation": 30.0,
      "distance": 447.84,
      "hour": 15.0,
-     "look_for": "Locate persistent trees beside the task-ground access; do not require a tree-clump screen, fencing or tent from this narrower passage.",
+     "look_for": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -91959,7 +91257,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 13.0,
-     "look_for": "Locate persistent trees beside the task-ground access; do not require a tree-clump screen, fencing or tent from this narrower passage.",
+     "look_for": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
      "role": "suggested-above-forest-edge",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -91983,7 +91281,7 @@
      "elevation": 45.0,
      "distance": 260.0,
      "hour": 12.0,
-     "look_for": "Locate persistent trees beside the task-ground access; do not require a tree-clump screen, fencing or tent from this narrower passage.",
+     "look_for": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
      "role": "suggested-wide-aerial-context",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -92007,7 +91305,7 @@
      "elevation": 15.0,
      "distance": 70.01,
      "hour": 11.0,
-     "look_for": "Locate persistent trees beside the task-ground access; do not require a tree-clump screen, fencing or tent from this narrower passage.",
+     "look_for": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
      "role": "suggested-approach-oblique-low",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -92016,7 +91314,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling first-task-ground-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -93469,325 +92767,15 @@
    ]
   },
   {
-   "id": "redo2a-cabin-overhead-storage-envelope",
-   "assertion": "The cabin ceiling encloses usable space for suspended food stores and kitchenware.",
-   "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
-   },
-   "alternatives": [],
-   "quote": [
-    {
-     "page": "wh-grounds",
-     "cite": "[PS ch. #08; p. 104]",
-     "lines": [
-      1943,
-      1943
-     ],
-     "span": [
-      0,
-      13
-     ],
-     "sha": "88fe3b02f033"
-    },
-    {
-     "page": "wh-grounds",
-     "cite": "[GoF ch. #16; p. 232]",
-     "lines": [
-      1945,
-      1945
-     ],
-     "span": [
-      0,
-      25
-     ],
-     "sha": "08c6cd7a7220"
-    },
-    {
-     "page": "wh-grounds",
-     "cite": "[HBP ch. #22; p. 455]",
-     "lines": [
-      1947,
-      1947
-     ],
-     "span": [
-      0,
-      32
-     ],
-     "sha": "d7c375ed1b6b"
-    }
-   ],
-   "wh": [],
-   "object": {
-    "inventory": [
-     "grounds/hut-front"
-    ],
-    "assets": [],
-    "decisions": [],
-    "places": []
-   },
-   "check": [
-    {
-     "kind": "height",
-     "anchor": "grounds/hut-front",
-     "select": "The cabin ceiling encloses usable space for suspended food stores and kitchenware.",
-     "expect": "Test hanging-storage envelopes beneath the roof and above occupied floor space, recording vertical clearance without demanding detailed interior food or cookware models.",
-     "for": "holds",
-     "result_other": "The eaves are 3.05 m and the ridge 4.57 m high; above a 2.0 m walking height there are 1.0-2.6 m of roof space over the floor for hanging stores."
-    },
-    {
-     "kind": "still",
-     "anchor": "grounds/hut-front",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 26.28
-     },
-     "above": "lake",
-     "bearing": 41.6,
-     "elevation": -2.4,
-     "distance": 14.32,
-     "hour": 17.0,
-     "look_for": "Test hanging-storage envelopes beneath the roof and above occupied floor space, recording vertical clearance without demanding detailed interior food or cookware models.",
-     "role": "close",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "grounds/hut-front",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 26.18
-     },
-     "above": "lake",
-     "bearing": 65.67,
-     "elevation": 3.0,
-     "distance": 28.68,
-     "hour": 17.0,
-     "look_for": "Test hanging-storage envelopes beneath the roof and above occupied floor space, recording vertical clearance without demanding detailed interior food or cookware models.",
-     "role": "context",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "grounds/hut-front",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 26.28
-     },
-     "above": "lake",
-     "bearing": 41.6,
-     "elevation": -2.4,
-     "distance": 14.32,
-     "hour": 17.0,
-     "look_for": "Test hanging-storage envelopes beneath the roof and above occupied floor space, recording vertical clearance without demanding detailed interior food or cookware models.",
-     "role": "close",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
-    },
-    {
-     "kind": "still",
-     "anchor": "grounds/hut-front",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 26.18
-     },
-     "above": "lake",
-     "bearing": 65.67,
-     "elevation": 3.0,
-     "distance": 28.68,
-     "hour": 17.0,
-     "look_for": "Test hanging-storage envelopes beneath the roof and above occupied floor space, recording vertical clearance without demanding detailed interior food or cookware models.",
-     "role": "context",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
-    },
-    {
-     "kind": "still",
-     "anchor": "grounds/hut-front",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 23.68
-     },
-     "above": "lake",
-     "bearing": 180.0,
-     "elevation": 65.77,
-     "distance": 151.33,
-     "hour": 15.0,
-     "look_for": "Test hanging-storage envelopes beneath the roof and above occupied floor space, recording vertical clearance without demanding detailed interior food or cookware models.",
-     "role": "plan",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
-    },
-    {
-     "kind": "still",
-     "anchor": "grounds/hut-front",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 25.38
-     },
-     "above": "lake",
-     "bearing": 0.0,
-     "elevation": 0.0,
-     "distance": 2.5,
-     "hour": 15.0,
-     "look_for": "Test hanging-storage envelopes beneath the roof and above occupied floor space, recording vertical clearance without demanding detailed interior food or cookware models.",
-     "role": "profile",
-     "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
-    }
-   ],
-   "holds": true,
-   "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
-   "waiver": null,
-   "verified_on": "720edefc4121",
-   "evidence": [],
-   "tests": [],
-   "status": "agreed",
-   "facts": [
-    "This checks suspended storage capacity rather than claiming to see food, hooks or cooking utensils.",
-    "The roof leaves 1-2.6 m of space above head height."
-   ]
-  },
-  {
-   "id": "redo2a-cabin-hippogriff-hearth-envelope",
-   "assertion": "Inside the cabin, space before the hearth accommodates a reclining hippogriff.",
-   "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
-   },
-   "alternatives": [
-    {
-     "reading": "The hearth projects inward in the corner opposite the bed.",
-     "by": "wh",
-     "followed": false,
-     "why": "The proposed geometry refines the book claim but is not itself a binding requirement.",
-     "basis": [],
-     "result": "A flue penetrates the roof near the front-left corner and a bed could fit at the opposite end. The timber shell contains no identifiable projecting hearth or bed footprint. The flue position alone cannot establish that the two furnishings face each other diagonally.",
-     "result_other": "No hearth or bed is placed inside; the only chimney is the stovepipe at the front-left corner."
-    }
-   ],
-   "quote": [
-    {
-     "page": "wh-grounds",
-     "cite": "[PoA ch. #21; p. 299]",
-     "lines": [
-      2002,
-      2002
-     ],
-     "span": [
-      0,
-      18
-     ],
-     "sha": "0fbdb5e0c96f"
-    }
-   ],
-   "wh": [
-    {
-     "page": "wh-grounds",
-     "lines": [
-      1955,
-      1955
-     ],
-     "span": [
-      0,
-      79
-     ],
-     "sha": "7bb433b06f23",
-     "role": "asserts",
-     "alternative_basis_only": true,
-     "alternative_readings": [
-      "The hearth projects inward in the corner opposite the bed."
-     ]
-    }
-   ],
-   "object": {
-    "inventory": [
-     "grounds/hut-front"
-    ],
-    "assets": [],
-    "decisions": [],
-    "places": []
-   },
-   "check": [
-    {
-     "kind": "presence",
-     "anchor": "grounds/hut-front",
-     "select": "Inside the cabin, space before the hearth accommodates a reclining hippogriff.",
-     "expect": "Fit a declared hippogriff-sized reclining envelope inside the house before the hearth; report footprint assumptions without modelling the animal or interior furniture.",
-     "for": "holds",
-     "result_other": "The stove's pipe stands at the front-left corner. Taking a reclining hippogriff as 3 by 1.5 m, the 10.1 by 5.8 m floor holds it before the stove with room."
-    },
-    {
-     "kind": "presence",
-     "anchor": "grounds/hut-front",
-     "select": "The hearth projects inward in the corner opposite the bed.",
-     "expect": "Compare hearth and bed footprint positions and the hearth projection against the timber wall; retain sufficient space for a reclining hippogriff independently.",
-     "alternative": "The hearth projects inward in the corner opposite the bed.",
-     "for": "alternative"
-    },
-    {
-     "kind": "still",
-     "anchor": "grounds/hut-front",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 26.28
-     },
-     "above": "lake",
-     "bearing": 41.6,
-     "elevation": -2.4,
-     "distance": 14.32,
-     "hour": 17.0,
-     "look_for": "Fit a declared hippogriff-sized reclining envelope inside the house before the hearth; report footprint assumptions without modelling the animal or interior furniture.",
-     "role": "close",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "grounds/hut-front",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 26.18
-     },
-     "above": "lake",
-     "bearing": 65.67,
-     "elevation": 3.0,
-     "distance": 28.68,
-     "hour": 17.0,
-     "look_for": "Fit a declared hippogriff-sized reclining envelope inside the house before the hearth; report footprint assumptions without modelling the animal or interior furniture.",
-     "role": "context",
-     "by": "auto-framed (tools.canon_views)"
-    }
-   ],
-   "holds": true,
-   "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
-   "waiver": null,
-   "verified_on": "720edefc4121",
-   "evidence": [],
-   "tests": [],
-   "status": "agreed",
-   "judge_links": [
-    "Sg1955"
-   ],
-   "facts": [
-    "The fit does not require a depicted animal or establish the actual position of bed and hearth.",
-    "There is floor room for a reclining hippogriff before the stove."
-   ]
-  },
-  {
    "id": "redo2a-cabin-crowd-window-capacity",
    "assertion": "Most of the class can crowd at the cabin windows, against the glass.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:cabin-window-crowd-25dec"
+    ],
+    "differs_from_wh": true,
+    "text": "A class is 20 pupils and most of it is at least 11. They stand in one rank, noses against the glass, counted over all four cabin windows. The standing pose, each pupil's width and the window-edge clearances are fixed before anything is counted. The row passes only if a valid arrangement of eleven exists at every width from 0.40 to 0.45 m a pupil. Otherwise it stays unsettled: failing a simple slot count alone does not contradict the book. The numbers are the owner's convention, not the book's."
    },
    "alternatives": [
     {
@@ -93798,6 +92786,24 @@
      "basis": [],
      "result": "Each 1.22 m-wide glazed opening rises 2.44 m, from 0.91 to 3.35 m above the floor. Bars divide it into roughly 0.61 m squares. The two rear panes have standing access but give only 2.44 m of combined frontage, a separate limit on class capacity.",
      "result_other": "The windows are 1.22 by 2.44 m with sills at 0.91 m, divided into panes about 0.6 m high, and stand clear either side of the door."
+    },
+    {
+     "reading": "Only the two windows facing the back garden count.",
+     "by": "wh",
+     "followed": false,
+     "why": "The ruling counts all four windows. The view of the back garden is White Hound's own insertion, not the book's words.",
+     "basis": [
+      "ruling:cabin-window-crowd-25dec"
+     ]
+    },
+    {
+     "reading": "A second rank of pupils behind the first also counts.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling counts one rank, with noses against the glass.",
+     "basis": [
+      "ruling:cabin-window-crowd-25dec"
+     ]
     }
    ],
    "quote": [
@@ -93850,7 +92856,15 @@
      "select": "Count places immediately at the glazing facing the garden, using more than one declared pupil width.",
      "expect": "Compare the available positions with a majority of a plausible class; distinguish standing directly at glass from seeing through it at a distance.",
      "for": "holds",
-     "result_other": "The rear wall has two garden-facing glazed openings, each 1.22 m wide. Each admits two pupils abreast at a 0.45 m pitch, or three at 0.40 m: four or six in total. Neither number reaches eleven, the majority of an assumed class of twenty."
+     "result_other": "The rear wall has two garden-facing glazed openings, each 1.22 m wide. Each admits two pupils abreast at a 0.45 m pitch, or three at 0.40 m: four or six in total. Neither number reaches eleven, the majority of an assumed class of twenty.",
+     "superseded": true
+    },
+    {
+     "kind": "count",
+     "anchor": "grounds/hut-front",
+     "select": "Fix the standing pose, each pupil's width and the window-edge clearances first. Then place one rank of pupils, noses against the glass, at all four cabin windows.",
+     "expect": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -93873,7 +92887,7 @@
      "elevation": -2.4,
      "distance": 14.32,
      "hour": 17.0,
-     "look_for": "Compare the available positions with a majority of a plausible class; distinguish standing directly at glass from seeing through it at a distance.",
+     "look_for": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -93890,7 +92904,7 @@
      "elevation": 3.0,
      "distance": 28.68,
      "hour": 17.0,
-     "look_for": "Compare the available positions with a majority of a plausible class; distinguish standing directly at glass from seeing through it at a distance.",
+     "look_for": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -93912,7 +92926,7 @@
      "elevation": 34.21,
      "distance": 21.04,
      "hour": 21.5,
-     "look_for": "Compare the available positions with a majority of a plausible class; distinguish standing directly at glass from seeing through it at a distance.",
+     "look_for": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
      "role": "suggested-interior-diagonal-lit",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -93936,7 +92950,7 @@
      "elevation": 6.01,
      "distance": 10.5,
      "hour": 12.0,
-     "look_for": "Compare the available positions with a majority of a plausible class; distinguish standing directly at glass from seeing through it at a distance.",
+     "look_for": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
      "role": "suggested-interior-opposite-corner-midday",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -93960,7 +92974,7 @@
      "elevation": 4.01,
      "distance": 20.0,
      "hour": 12.0,
-     "look_for": "Compare the available positions with a majority of a plausible class; distinguish standing directly at glass from seeing through it at a distance.",
+     "look_for": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
      "role": "suggested-exterior-square-rear-wall",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -93969,7 +92983,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made. Orchestrator decision (redo check 2): C3 both ways. GoF 21 puts most of the class at the cabin windows with their faces to the glass and names neither a direction nor a class size. The judge's draft weakened 'most' to 'a substantial part'. Seat A's rewrite restored 'most' but limited it to garden-facing glass, which is White Hound's bracketed aside, not the book; seat O objected to both changes, and 'most' stays because the book says it. Both seats find four windows 1.22 m wide, two front and two back (seat O: 2.44 m tall, sills at 0.91 m). At seat A's closest spacing, three pupils a window at 0.40 m, the four windows put 12 pupils at the glass, a majority of the class of twenty seat A assumes; seat O counts 16 to 20 with a second rank. Seat A dissents: only the garden pair counts, 4 to 6 places, a contradiction.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Orchestrator decision (redo check 2): C3 both ways. GoF 21 puts most of the class at the cabin windows with their faces to the glass and names neither a direction nor a class size. The judge's draft weakened 'most' to 'a substantial part'. Seat A's rewrite restored 'most' but limited it to garden-facing glass, which is White Hound's bracketed aside, not the book; seat O objected to both changes, and 'most' stays because the book says it. Both seats find four windows 1.22 m wide, two front and two back (seat O: 2.44 m tall, sills at 0.91 m). At seat A's closest spacing, three pupils a window at 0.40 m, the four windows put 12 pupils at the glass, a majority of the class of twenty seat A assumes; seat O counts 16 to 20 with a second rank. Seat A dissents: only the garden pair counts, 4 to 6 places, a contradiction. Ruling cabin-window-crowd-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -94721,123 +93735,6 @@
    ]
   },
   {
-   "id": "redo2a-post-office-roost-capacity",
-   "assertion": "The post office accommodates at least three hundred owls perched above a visitor.",
-   "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
-   },
-   "alternatives": [],
-   "quote": [
-    {
-     "page": "wh-hogsmeade",
-     "cite": "[PoA ch. #14; p. 205]",
-     "lines": [
-      213,
-      213
-     ],
-     "span": [
-      0,
-      40
-     ],
-     "sha": "87903a9fb610"
-    },
-    {
-     "page": "wh-hogsmeade",
-     "cite": "[PoA ch. #14; p. 205]",
-     "lines": [
-      557,
-      557
-     ],
-     "span": [
-      0,
-      69
-     ],
-     "sha": "64c55987f799"
-    }
-   ],
-   "wh": [
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      561,
-      561
-     ],
-     "span": [
-      0,
-      97
-     ],
-     "sha": "92a3508c7ed4",
-     "role": "asserts"
-    }
-   ],
-   "object": {
-    "inventory": [
-     "village/post-office"
-    ],
-    "assets": [],
-    "decisions": [],
-    "places": []
-   },
-   "check": [
-    {
-     "kind": "presence",
-     "anchor": "village/post-office",
-     "select": "The post office accommodates at least three hundred owls perched above a visitor.",
-     "expect": "Fit at least 300 declared owl-sized roost envelopes above a standing visitor in the post-office volume, including larger and small species; do not substitute a flight opening.",
-     "for": "holds",
-     "result_other": "The post office covers 106 m2 and rises about 13 m. Taking shelves 0.4 m apart from 2.2 to 6 m up along about 42 m of wall and 0.3 m an owl, there is room for over 1,000 owls above a visitor."
-    },
-    {
-     "kind": "still",
-     "anchor": "village/post-office",
-     "target": {
-      "de": 17.15,
-      "dn": -8.99,
-      "h": 27.13
-     },
-     "above": "lake",
-     "bearing": 214.42,
-     "elevation": 26.15,
-     "distance": 41.19,
-     "hour": 12.0,
-     "look_for": "Fit at least 300 declared owl-sized roost envelopes above a standing visitor in the post-office volume, including larger and small species; do not substitute a flight opening.",
-     "role": "close",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "village/post-office",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 22.71
-     },
-     "above": "lake",
-     "bearing": 214.42,
-     "elevation": 30.0,
-     "distance": 120.0,
-     "hour": 12.0,
-     "look_for": "Fit at least 300 declared owl-sized roost envelopes above a standing visitor in the post-office volume, including larger and small species; do not substitute a flight opening.",
-     "role": "context",
-     "by": "auto-framed (tools.canon_views)"
-    }
-   ],
-   "holds": true,
-   "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
-   "waiver": null,
-   "verified_on": "720edefc4121",
-   "evidence": [],
-   "tests": [],
-   "status": "agreed",
-   "facts": [
-    "Small assumed birds of 0.25 by 0.22 by 0.30 m use the same grid. This is envelope capacity inside the named building, not a census of owls, shelves or roof-loft openings.",
-    "The post office has wall space for far more than 300 owls above head height."
-   ]
-  },
-  {
    "id": "redo2a-vegetable-low-wall-approach",
    "assertion": "On the approach to the vegetable patch from the castle, a low wall can be reached.",
    "reading": {
@@ -95145,113 +94042,6 @@
    ]
   },
   {
-   "id": "redo2a-post-office-two-hundred-report",
-   "assertion": "An early account describes about two hundred owls occupying shelves inside the post office.",
-   "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
-   },
-   "alternatives": [],
-   "quote": [
-    {
-     "page": "wh-hogsmeade",
-     "cite": "[PoA ch. #08; p. 119]",
-     "lines": [
-      555,
-      555
-     ],
-     "span": [
-      0,
-      24
-     ],
-     "sha": "d3a981220ace"
-    }
-   ],
-   "wh": [
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      561,
-      561
-     ],
-     "span": [
-      0,
-      97
-     ],
-     "sha": "92a3508c7ed4",
-     "role": "asserts"
-    }
-   ],
-   "object": {
-    "inventory": [
-     "village/post-office"
-    ],
-    "assets": [],
-    "decisions": [],
-    "places": []
-   },
-   "check": [
-    {
-     "kind": "presence",
-     "anchor": "village/post-office",
-     "select": "An early account describes about two hundred owls occupying shelves inside the post office.",
-     "expect": "Check roost volume for approximately 200 owl-sized envelopes on shelves; retain the later 300-plus operational capacity independently rather than treating this visit count as a maximum.",
-     "for": "holds",
-     "result_other": "With the same shelves (0.4 m apart, 2.2-6 m up, about 42 m of wall) the building holds well over 200 owls; that count is not a ceiling."
-    },
-    {
-     "kind": "still",
-     "anchor": "village/post-office",
-     "target": {
-      "de": 17.15,
-      "dn": -8.99,
-      "h": 27.13
-     },
-     "above": "lake",
-     "bearing": 214.42,
-     "elevation": 26.15,
-     "distance": 41.19,
-     "hour": 12.0,
-     "look_for": "Check roost volume for approximately 200 owl-sized envelopes on shelves; retain the later 300-plus operational capacity independently rather than treating this visit count as a maximum.",
-     "role": "close",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "village/post-office",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 22.71
-     },
-     "above": "lake",
-     "bearing": 214.42,
-     "elevation": 30.0,
-     "distance": 120.0,
-     "hour": 12.0,
-     "look_for": "Check roost volume for approximately 200 owl-sized envelopes on shelves; retain the later 300-plus operational capacity independently rather than treating this visit count as a maximum.",
-     "role": "context",
-     "by": "auto-framed (tools.canon_views)"
-    }
-   ],
-   "holds": true,
-   "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
-   "waiver": null,
-   "verified_on": "720edefc4121",
-   "evidence": [],
-   "tests": [],
-   "status": "agreed",
-   "judge_links": [
-    "Sh0561"
-   ],
-   "facts": [
-    "The count measures roost capacity, not whether shelving or owls are drawn, and is not an upper limit. The same footprint has room for 150 per tier on the independent later-count test.",
-    "Shelving room for about 200 owls fits easily in the post office."
-   ]
-  },
-  {
    "id": "redo2a-broomsticks-large-person-entry",
    "assertion": "The Three Broomsticks admits Hagrid and has room for him to sit.",
    "reading": {
@@ -95352,561 +94142,6 @@
    "facts": [
     "The depicted door dimensions agree across surveys. Without a stated minimum clearance one cannot prove the doorway rules Hagrid out in every posture; the required continuous passage is not modelled.",
     "The Three Broomsticks' door is 1.0 m wide, too narrow for Hagrid."
-   ]
-  },
-  {
-   "id": "redo2a-broomsticks-large-bar-volume",
-   "assertion": "The Three Broomsticks encloses a large bar room.",
-   "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
-   },
-   "alternatives": [
-    {
-     "reading": "A small inn accommodates its large bar through full-ground-floor use or a narrow frontage extending deeply rearward.",
-     "by": "wh",
-     "followed": false,
-     "why": "The proposed geometry refines the book claim but is not itself a binding requirement.",
-     "basis": [],
-     "result": "The two exterior units cover 28.5 and 19.0 square metres with frontages of 5.8 and 3.9 m. Equivalent depths are about 4.9 m in both cases. Neither a narrow deep building nor a single bar occupying nearly the whole combined floor is identifiable.",
-     "result_other": "The interior is not modelled; the inn's street part is 5.8 m wide and 4.9 m deep, with a smaller cottage part, neither narrow and deep."
-    }
-   ],
-   "quote": [
-    {
-     "page": "wh-hogsmeade",
-     "cite": "[OotP ch. #16; p. 299]",
-     "lines": [
-      602,
-      602
-     ],
-     "span": [
-      0,
-      31
-     ],
-     "sha": "ae63f02303fd"
-    }
-   ],
-   "wh": [
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      619,
-      619
-     ],
-     "span": [
-      0,
-      128
-     ],
-     "sha": "2aa480590cfa",
-     "role": "asserts",
-     "alternative_basis_only": true,
-     "alternative_readings": [
-      "A small inn accommodates its large bar through full-ground-floor use or a narrow frontage extending deeply rearward."
-     ]
-    }
-   ],
-   "object": {
-    "inventory": [
-     "village/three-broomsticks"
-    ],
-    "assets": [],
-    "decisions": [],
-    "places": []
-   },
-   "check": [
-    {
-     "kind": "presence",
-     "anchor": "village/three-broomsticks",
-     "select": "The Three Broomsticks encloses a large bar room.",
-     "expect": "Inspect the usable bar-room envelope and report footprint and headroom; distinguish its described large room from the separate small-inn outer massing requirement.",
-     "for": "holds",
-     "result_other": "The inn is a two-storey part of 28.5 m2 (5.8 by 4.9 m) and a one-storey part of 19 m2, under 48 m2 of ground floor in all; with no interior modelled, nothing marks a bar room, so the scene leaves out the large room rather than showing a small one."
-    },
-    {
-     "kind": "presence",
-     "anchor": "village/three-broomsticks",
-     "select": "A small inn accommodates its large bar through full-ground-floor use or a narrow frontage extending deeply rearward.",
-     "expect": "Measure one inn's bar footprint and outer envelope; distinguish near-whole-ground-floor use from narrow-deep massing without testing different buildings for each clause.",
-     "alternative": "A small inn accommodates its large bar through full-ground-floor use or a narrow frontage extending deeply rearward.",
-     "for": "alternative"
-    },
-    {
-     "kind": "still",
-     "anchor": "village/three-broomsticks",
-     "target": {
-      "de": 10.26,
-      "dn": -6.23,
-      "h": 21.43
-     },
-     "above": "lake",
-     "bearing": 251.47,
-     "elevation": -6.29,
-     "distance": 18.36,
-     "hour": 16.0,
-     "look_for": "Inspect the usable bar-room envelope and report footprint and headroom; distinguish its described large room from the separate small-inn outer massing requirement.",
-     "role": "close",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "village/three-broomsticks",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 21.64
-     },
-     "above": "lake",
-     "bearing": 251.47,
-     "elevation": 30.0,
-     "distance": 120.0,
-     "hour": 16.0,
-     "look_for": "Inspect the usable bar-room envelope and report footprint and headroom; distinguish its described large room from the separate small-inn outer massing requirement.",
-     "role": "context",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "village/three-broomsticks",
-     "target": {
-      "de": 10.26,
-      "dn": -6.23,
-      "h": 21.43
-     },
-     "eye_offset": {
-      "de": -7.04,
-      "dn": -12.03,
-      "h": 19.42
-     },
-     "above": "lake",
-     "bearing": 251.47,
-     "elevation": -6.29,
-     "distance": 18.36,
-     "hour": 16.0,
-     "look_for": "Inspect the usable bar-room envelope and report footprint and headroom; distinguish its described large room from the separate small-inn outer massing requirement.",
-     "role": "close",
-     "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
-     "brief": false,
-     "labelled": false
-    },
-    {
-     "kind": "still",
-     "anchor": "village/three-broomsticks",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 21.64
-     },
-     "eye_offset": {
-      "de": -98.54,
-      "dn": -33.03,
-      "h": 81.64
-     },
-     "above": "lake",
-     "bearing": 251.47,
-     "elevation": 30.0,
-     "distance": 120.0,
-     "hour": 16.0,
-     "look_for": "Inspect the usable bar-room envelope and report footprint and headroom; distinguish its described large room from the separate small-inn outer massing requirement.",
-     "role": "context",
-     "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
-     "brief": false,
-     "labelled": false
-    }
-   ],
-   "holds": false,
-   "failure": "omits",
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
-   "waiver": null,
-   "verified_on": "720edefc4121",
-   "evidence": [],
-   "tests": [],
-   "status": "agreed",
-   "judge_links": [
-    "Sh0619"
-   ],
-   "facts": [
-    "The novel contrasts two rooms without supplying a minimum area or a licensed occupancy. Neither under 50 square metres gross nor the two-storey exterior proves a positively undersized bar.",
-    "The Three Broomsticks' ground floor is under 50 m2.",
-    "No interior is modelled, so no bar room can be measured."
-   ]
-  },
-  {
-   "id": "redo2a-hogshead-small-bar-volume",
-   "assertion": "The Hog's Head bar occupies a small room.",
-   "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
-   },
-   "alternatives": [],
-   "quote": [
-    {
-     "page": "wh-hogsmeade",
-     "cite": "[OotP ch. #16; p. 299]",
-     "lines": [
-      602,
-      602
-     ],
-     "span": [
-      0,
-      31
-     ],
-     "sha": "ae63f02303fd"
-    }
-   ],
-   "wh": [
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      741,
-      741
-     ],
-     "span": [
-      0,
-      90
-     ],
-     "sha": "3f5ef8de071a",
-     "role": "asserts"
-    }
-   ],
-   "object": {
-    "inventory": [
-     "village/hogs-head"
-    ],
-    "assets": [],
-    "decisions": [],
-    "places": []
-   },
-   "check": [
-    {
-     "kind": "presence",
-     "anchor": "village/hogs-head",
-     "select": "The Hog's Head bar occupies a small room.",
-     "expect": "Inspect one compact bar-room envelope inside the inn; assess the small-room reading independently of upper-storey height or guest-room allocation.",
-     "for": "holds",
-     "result_other": "The Hog's Head's ground floor is about 80 m2 (8.1 m front) with its two bays, room for a small bar, but no interior is modelled, so no bar room is there to inspect."
-    },
-    {
-     "kind": "still",
-     "anchor": "village/hogs-head",
-     "target": {
-      "de": 5.38,
-      "dn": 0.53,
-      "h": 20.11
-     },
-     "above": "lake",
-     "bearing": 133.78,
-     "elevation": -8.55,
-     "distance": 10.08,
-     "hour": 15.0,
-     "look_for": "Inspect one compact bar-room envelope inside the inn; assess the small-room reading independently of upper-storey height or guest-room allocation.",
-     "role": "close",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "village/hogs-head",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 21.18
-     },
-     "above": "lake",
-     "bearing": 133.78,
-     "elevation": 30.0,
-     "distance": 120.0,
-     "hour": 15.0,
-     "look_for": "Inspect one compact bar-room envelope inside the inn; assess the small-room reading independently of upper-storey height or guest-room allocation.",
-     "role": "context",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "village/hogs-head",
-     "target": {
-      "de": 5.38,
-      "dn": 0.53,
-      "h": 20.11
-     },
-     "eye_offset": {
-      "de": 12.58,
-      "dn": -6.37,
-      "h": 18.61
-     },
-     "above": "lake",
-     "bearing": 133.78,
-     "elevation": -8.55,
-     "distance": 10.08,
-     "hour": 15.0,
-     "look_for": "Inspect one compact bar-room envelope inside the inn; assess the small-room reading independently of upper-storey height or guest-room allocation.",
-     "role": "close",
-     "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
-     "brief": false,
-     "labelled": false
-    },
-    {
-     "kind": "still",
-     "anchor": "village/hogs-head",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 21.18
-     },
-     "eye_offset": {
-      "de": 75.03,
-      "dn": -71.9,
-      "h": 81.18
-     },
-     "above": "lake",
-     "bearing": 133.78,
-     "elevation": 30.0,
-     "distance": 120.0,
-     "hour": 15.0,
-     "look_for": "Inspect one compact bar-room envelope inside the inn; assess the small-room reading independently of upper-storey height or guest-room allocation.",
-     "role": "context",
-     "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
-     "brief": false,
-     "labelled": false
-    },
-    {
-     "kind": "still",
-     "anchor": "village/hogs-head",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 16.7
-     },
-     "eye_offset": {
-      "de": 0.0,
-      "dn": -62.1,
-      "h": 154.7
-     },
-     "above": "lake",
-     "bearing": 180.0,
-     "elevation": 65.77,
-     "distance": 151.33,
-     "hour": 15.0,
-     "look_for": "Inspect one compact bar-room envelope inside the inn; assess the small-room reading independently of upper-storey height or guest-room allocation.",
-     "role": "plan",
-     "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
-     "brief": false,
-     "labelled": false
-    },
-    {
-     "kind": "still",
-     "anchor": "village/hogs-head",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 18.4
-     },
-     "eye_offset": {
-      "de": 0.0,
-      "dn": 1.0,
-      "h": 68.38
-     },
-     "above": "lake",
-     "bearing": 0.0,
-     "elevation": 88.85,
-     "distance": 49.99,
-     "hour": 15.0,
-     "look_for": "Inspect one compact bar-room envelope inside the inn; assess the small-room reading independently of upper-storey height or guest-room allocation.",
-     "role": "profile",
-     "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
-     "brief": false,
-     "labelled": false
-    }
-   ],
-   "holds": false,
-   "failure": "omits",
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
-   "waiver": null,
-   "verified_on": "720edefc4121",
-   "evidence": [],
-   "tests": [],
-   "status": "agreed",
-   "facts": [
-    "The exterior area is agreed. A small bar would fit, but a fit in unassigned space is not a measurement of the room the check asks to inspect.",
-    "The Hog's Head's ground floor is about 80 m2.",
-    "No interior is modelled, so no bar room can be measured."
-   ]
-  },
-  {
-   "id": "redo2a-broomsticks-bar-rear-window",
-   "assertion": "The Three Broomsticks bar has a window toward the back of the room.",
-   "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
-   },
-   "alternatives": [],
-   "quote": [
-    {
-     "page": "wh-hogsmeade",
-     "cite": "[PoA ch. #10; p. 149]",
-     "lines": [
-      590,
-      594
-     ],
-     "span": [
-      0,
-      136
-     ],
-     "sha": "3f91afb58401"
-    }
-   ],
-   "wh": [
-    {
-     "page": "wh-hogsmeade",
-     "lines": [
-      621,
-      621
-     ],
-     "span": [
-      0,
-      64
-     ],
-     "sha": "10848c90d456",
-     "role": "asserts"
-    }
-   ],
-   "object": {
-    "inventory": [
-     "village/three-broomsticks"
-    ],
-    "assets": [],
-    "decisions": [],
-    "places": []
-   },
-   "check": [
-    {
-     "kind": "presence",
-     "anchor": "village/three-broomsticks",
-     "select": "The Three Broomsticks bar has a window toward the back of the room.",
-     "expect": "Identify an actual glazed opening at the bar-room rear relative to the main customer entrance and service counter, not Rosmerta's upstairs bedroom.",
-     "for": "holds",
-     "result_other": "Opposite the customer entrances, the low rear window measures 0.90 by 1.10 m with its sill 1 m up. It is in the right exterior wall and is not upstairs glazing. No service counter or bar layout gives the second reference required by this check."
-    },
-    {
-     "kind": "still",
-     "anchor": "village/three-broomsticks",
-     "target": {
-      "de": 10.26,
-      "dn": -6.23,
-      "h": 21.43
-     },
-     "above": "lake",
-     "bearing": 251.47,
-     "elevation": -6.29,
-     "distance": 18.36,
-     "hour": 16.0,
-     "look_for": "Identify an actual glazed opening at the bar-room rear relative to the main customer entrance and service counter, not Rosmerta's upstairs bedroom.",
-     "role": "close",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "village/three-broomsticks",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 21.64
-     },
-     "above": "lake",
-     "bearing": 251.47,
-     "elevation": 30.0,
-     "distance": 120.0,
-     "hour": 16.0,
-     "look_for": "Identify an actual glazed opening at the bar-room rear relative to the main customer entrance and service counter, not Rosmerta's upstairs bedroom.",
-     "role": "context",
-     "by": "auto-framed (tools.canon_views)"
-    },
-    {
-     "kind": "still",
-     "anchor": "village/three-broomsticks",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 19.14
-     },
-     "eye_offset": {
-      "de": -15.88,
-      "dn": 25.41,
-      "h": 45.71
-     },
-     "above": "lake",
-     "bearing": 328.0,
-     "elevation": 41.56,
-     "distance": 40.05,
-     "hour": 15.5,
-     "look_for": "Identify an actual glazed opening at the bar-room rear relative to the main customer entrance and service counter, not Rosmerta's upstairs bedroom.",
-     "role": "suggested-rear-square-close",
-     "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
-     "brief": false,
-     "labelled": false
-    },
-    {
-     "kind": "still",
-     "anchor": "village/three-broomsticks",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 19.64
-     },
-     "eye_offset": {
-      "de": -21.32,
-      "dn": 4.92,
-      "h": 21.94
-     },
-     "above": "lake",
-     "bearing": 282.99,
-     "elevation": 6.0,
-     "distance": 22.0,
-     "hour": 15.0,
-     "look_for": "Identify an actual glazed opening at the bar-room rear relative to the main customer entrance and service counter, not Rosmerta's upstairs bedroom.",
-     "role": "suggested-rear-corner-oblique",
-     "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
-     "brief": false,
-     "labelled": false
-    },
-    {
-     "kind": "still",
-     "anchor": "village/three-broomsticks",
-     "target": {
-      "de": 0.0,
-      "dn": 0.0,
-      "h": 20.14
-     },
-     "eye_offset": {
-      "de": 8.47,
-      "dn": -13.56,
-      "h": 20.7
-     },
-     "above": "lake",
-     "bearing": 148.01,
-     "elevation": 2.01,
-     "distance": 16.0,
-     "hour": 15.0,
-     "look_for": "Identify an actual glazed opening at the bar-room rear relative to the main customer entrance and service counter, not Rosmerta's upstairs bedroom.",
-     "role": "suggested-front-identity",
-     "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
-     "brief": false,
-     "labelled": false
-    }
-   ],
-   "holds": true,
-   "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made. Orchestrator decision (redo check 2): D3. PoA 10 seats the three at a table by the window, at the room's rear. Both seats find one ground-floor window, about 0.9 by 1.1 m, in the inn's rear wall opposite the street door, not upstairs. The bar is an unmodelled interior, judged by the exterior that would host the room's back wall, and that wall has the window. Seat A dissents: no counter places the window relative to the bar.",
-   "waiver": null,
-   "verified_on": "720edefc4121",
-   "evidence": [],
-   "tests": [],
-   "status": "agreed",
-   "facts": [
-    "The missing fact is which room the existing rear pane serves. Its position relative to the entrance alone cannot establish its position relative to a counter.",
-    "The Three Broomsticks has a ground-floor window at the back of its bar."
    ]
   },
   {
@@ -99910,9 +98145,12 @@
    "id": "redo2b-dragon-approach-tree-clump",
    "assertion": "A tree clump lies on the Forest-margin approach to the dragon enclosure's ground.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:dragon-approach-clump-25dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The enclosure's ground is the same clearing as the first task's (row redo2a-dragon-site-standing-ground). The clump of trees must be on the way there. It does not have to hide the clearing."
    },
    "alternatives": [
     {
@@ -99920,7 +98158,9 @@
      "by": "ours",
      "followed": false,
      "why": "The first seat proposes this screen; the source gives a later visible enclosure site but no quantified earlier occlusion.",
-     "basis": [],
+     "basis": [
+      "ruling:dragon-approach-clump-25dec"
+     ],
      "result": "On two hut-to-margin walks to the same clump at (-416,-364), eight and nine of nine ground samples on the clearing were visible at metre 209, before the turn. Ten metres before it all nine showed; all remained visible beyond it. The earlier chord was not the walked approach. These trees do not first reveal this site at the turn.",
      "result_other": "On the margin walk from the hut (338 m to the clearing), six of nine ground points on the clearing show from 214 m and all nine from 237 m, before the path passes the clump at 244 m; the clump does not screen the clearing until it is passed."
     }
@@ -99971,7 +98211,15 @@
      "select": "A tree clump lies on the Forest-margin approach to the dragon enclosure's ground.",
      "expect": "Trace the margin approach past one persistent tree clump to the enclosure's ground site, omitting temporary tents, dragons and equipment.",
      "for": "holds",
-     "result_other": "Walking the Forest margin from the hut, a clump of trees stands on the way and hides the clearing at (-508, -372) until 209 m along; past the clump the walk reaches the clearing's open ground."
+     "result_other": "Walking the Forest margin from the hut, a clump of trees stands on the way and hides the clearing at (-508, -372) until 209 m along; past the clump the walk reaches the clearing's open ground.",
+     "superseded": true
+    },
+    {
+     "kind": "route",
+     "anchor": "site/forest-edge",
+     "select": "Follow the Forest margin to the enclosure's ground, the clearing that redo2a-dragon-site-standing-ground uses, leaving out temporary tents, dragons and equipment.",
+     "expect": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -99994,7 +98242,7 @@
      "elevation": 10.0,
      "distance": 149.28,
      "hour": 15.0,
-     "look_for": "Trace the margin approach past one persistent tree clump to the enclosure's ground site, omitting temporary tents, dragons and equipment.",
+     "look_for": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -100011,7 +98259,7 @@
      "elevation": 30.0,
      "distance": 447.84,
      "hour": 15.0,
-     "look_for": "Trace the margin approach past one persistent tree clump to the enclosure's ground site, omitting temporary tents, dragons and equipment.",
+     "look_for": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -100033,7 +98281,7 @@
      "elevation": 12.0,
      "distance": 88.0,
      "hour": 15.0,
-     "look_for": "Trace the margin approach past one persistent tree clump to the enclosure's ground site, omitting temporary tents, dragons and equipment.",
+     "look_for": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
      "role": "suggested-low-oblique-north",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -100057,7 +98305,7 @@
      "elevation": 12.0,
      "distance": 90.0,
      "hour": 15.0,
-     "look_for": "Trace the margin approach past one persistent tree clump to the enclosure's ground site, omitting temporary tents, dragons and equipment.",
+     "look_for": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
      "role": "suggested-low-oblique-south",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -100081,7 +98329,7 @@
      "elevation": 70.0,
      "distance": 220.0,
      "hour": 15.0,
-     "look_for": "Trace the margin approach past one persistent tree clump to the enclosure's ground site, omitting temporary tents, dragons and equipment.",
+     "look_for": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
      "role": "suggested-overhead-margin-hut",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -100090,7 +98338,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling dragon-approach-clump-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -101309,9 +99557,12 @@
    "id": "redo2b-honeydukes-broomsticks-encounter",
    "assertion": "Pedestrians emerging from the Three Broomsticks come close enough to someone beside Honeydukes for an immediate encounter.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:honeydukes-encounter-25dec"
+    ],
+    "differs_from_wh": false,
+    "text": "Someone beside the Honeydukes wall and someone just outside the inn can be within 20 m of each other with a clear view between them. Positions are taken along the wall and along the street, not at the shop doors. The 20 m is the owner's convention, not the book's."
    },
    "alternatives": [
     {
@@ -101322,6 +99573,15 @@
      "basis": [],
      "result": "No clear ray was found in 300 pairings between sweetshop-wall positions and pedestrians outside the inn. Even the nearest pair was 135 m apart; the entrance-to-entrance street walk is 167 m. That is not a close, visible encounter between these premises.",
      "result_other": "The doors are 145 m apart (139 m by the street) on opposite sides, and the street's rise near Scrivenshaft's, 3 m higher, hides a person at the inn's door from Honeydukes' door in all nine rays."
+    },
+    {
+     "reading": "The encounter is tested between the two shops' doors.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling tests positions along the wall and the street.",
+     "basis": [
+      "ruling:honeydukes-encounter-25dec"
+     ]
     }
    ],
    "quote": [
@@ -101391,7 +99651,15 @@
      "select": "An inn customer and a bystander beside Honeydukes can encounter one another immediately.",
      "expect": "From standing positions beside the sweetshop wall, test the view and local separation to people just outside the inn. Do not assume the bystander used a sweetshop exit.",
      "for": "holds",
-     "result_other": "Honeydukes' door and the inn's are 145 m apart (139 m by the street) on opposite sides; the street rises 3 m near Scrivenshaft's between them, and that rise hides a person at the inn's door from an eye at Honeydukes' door in all nine rays tried."
+     "result_other": "Honeydukes' door and the inn's are 145 m apart (139 m by the street) on opposite sides; the street rises 3 m near Scrivenshaft's between them, and that rise hides a person at the inn's door from an eye at Honeydukes' door in all nine rays tried.",
+     "superseded": true
+    },
+    {
+     "kind": "los",
+     "anchor": "village/honeydukes",
+     "select": "Stand people at positions along the Honeydukes wall and along the street just outside the Three Broomsticks, not at the shop doors.",
+     "expect": "Some pair of positions is within 20 m of each other with a clear view between them. Do not assume the bystander used a sweetshop exit.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -101414,7 +99682,7 @@
      "elevation": -14.06,
      "distance": 10.38,
      "hour": 11.0,
-     "look_for": "From standing positions beside the sweetshop wall, test the view and local separation to people just outside the inn. Do not assume the bystander used a sweetshop exit.",
+     "look_for": "Some pair of positions is within 20 m of each other with a clear view between them. Do not assume the bystander used a sweetshop exit.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -101431,7 +99699,7 @@
      "elevation": 30.0,
      "distance": 122.76,
      "hour": 11.0,
-     "look_for": "From standing positions beside the sweetshop wall, test the view and local separation to people just outside the inn. Do not assume the bystander used a sweetshop exit.",
+     "look_for": "Some pair of positions is within 20 m of each other with a clear view between them. Do not assume the bystander used a sweetshop exit.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -101453,7 +99721,7 @@
      "elevation": 10.75,
      "distance": 140.46,
      "hour": 12.0,
-     "look_for": "From standing positions beside the sweetshop wall, test the view and local separation to people just outside the inn. Do not assume the bystander used a sweetshop exit.",
+     "look_for": "Some pair of positions is within 20 m of each other with a clear view between them. Do not assume the bystander used a sweetshop exit.",
      "role": "suggested-eye-level-honeydukes-wall-to-pub",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -101477,7 +99745,7 @@
      "elevation": 4.77,
      "distance": 134.46,
      "hour": 12.0,
-     "look_for": "From standing positions beside the sweetshop wall, test the view and local separation to people just outside the inn. Do not assume the bystander used a sweetshop exit.",
+     "look_for": "Some pair of positions is within 20 m of each other with a clear view between them. Do not assume the bystander used a sweetshop exit.",
      "role": "suggested-eye-level-pub-threshold-to-honeydukes",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -101501,7 +99769,7 @@
      "elevation": 10.0,
      "distance": 262.49,
      "hour": 12.0,
-     "look_for": "From standing positions beside the sweetshop wall, test the view and local separation to people just outside the inn. Do not assume the bystander used a sweetshop exit.",
+     "look_for": "Some pair of positions is within 20 m of each other with a clear view between them. Do not assume the bystander used a sweetshop exit.",
      "role": "suggested-low-oblique-across-street-both-frontages",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -101510,7 +99778,7 @@
    ],
    "holds": false,
    "failure": "shows",
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling honeydukes-encounter-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -101529,9 +99797,12 @@
    "id": "redo2b-puddifoots-scrivenshafts-nearby",
    "assertion": "A slight Apparition overshoot beyond Puddifoot's can end near Scrivenshaft's.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:puddifoots-overshoot-25dec"
+    ],
+    "differs_from_wh": false,
+    "text": "Two separate conditions: the overshoot beyond Puddifoot's is at most half the intended jump, and the landing is within 30 m of Scrivenshaft's. Both numbers are the owner's convention, not the book's. Where the jump starts has not been ruled."
    },
    "alternatives": [
     {
@@ -101594,7 +99865,17 @@
      "select": "A slight Apparition overshoot beyond Puddifoot's can end near Scrivenshaft's.",
      "expect": "Measure the gap between the teashop's intended outside landing and nearby stationer's frontage; it must read as a small overshoot. No exact metre limit or permanent class location is supplied.",
      "for": "holds",
-     "result_other": "Puddifoot's front stands 120 m off the High Street at its school end, 264 m from Scrivenshaft's front (287 m by street); landing near the stationer's would be an overshoot of a quarter of a kilometre, not a slight one."
+     "result_other": "Puddifoot's front stands 120 m off the High Street at its school end, 264 m from Scrivenshaft's front (287 m by street); landing near the stationer's would be an overshoot of a quarter of a kilometre, not a slight one.",
+     "superseded": true
+    },
+    {
+     "kind": "distance",
+     "anchor": "village/puddifoots",
+     "select": "Measure the intended jump to outside Puddifoot's and the overshoot beyond it to the landing. Open: the ruling does not say where the jump starts, so state any class position assumed.",
+     "expect": "Two separate conditions: the overshoot is at most half the intended jump, and the landing is within 30 m of Scrivenshaft's.",
+     "from": "village/puddifoots",
+     "to": "village/scrivenshafts",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -101617,7 +99898,7 @@
      "elevation": -3.11,
      "distance": 10.32,
      "hour": 16.0,
-     "look_for": "Measure the gap between the teashop's intended outside landing and nearby stationer's frontage; it must read as a small overshoot. No exact metre limit or permanent class location is supplied.",
+     "look_for": "Two separate conditions: the overshoot is at most half the intended jump, and the landing is within 30 m of Scrivenshaft's.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -101634,7 +99915,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 16.0,
-     "look_for": "Measure the gap between the teashop's intended outside landing and nearby stationer's frontage; it must read as a small overshoot. No exact metre limit or permanent class location is supplied.",
+     "look_for": "Two separate conditions: the overshoot is at most half the intended jump, and the landing is within 30 m of Scrivenshaft's.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -101656,7 +99937,7 @@
      "elevation": 2.0,
      "distance": 417.0,
      "hour": 12.0,
-     "look_for": "Measure the gap between the teashop's intended outside landing and nearby stationer's frontage; it must read as a small overshoot. No exact metre limit or permanent class location is supplied.",
+     "look_for": "Two separate conditions: the overshoot is at most half the intended jump, and the landing is within 30 m of Scrivenshaft's.",
      "role": "suggested-street-from-puddifoots",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -101680,7 +99961,7 @@
      "elevation": 3.0,
      "distance": 277.99,
      "hour": 12.0,
-     "look_for": "Measure the gap between the teashop's intended outside landing and nearby stationer's frontage; it must read as a small overshoot. No exact metre limit or permanent class location is supplied.",
+     "look_for": "Two separate conditions: the overshoot is at most half the intended jump, and the landing is within 30 m of Scrivenshaft's.",
      "role": "suggested-reverse-street-from-scrivenshafts",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -101704,7 +99985,7 @@
      "elevation": 25.0,
      "distance": 270.0,
      "hour": 12.0,
-     "look_for": "Measure the gap between the teashop's intended outside landing and nearby stationer's frontage; it must read as a small overshoot. No exact metre limit or permanent class location is supplied.",
+     "look_for": "Two separate conditions: the overshoot is at most half the intended jump, and the landing is within 30 m of Scrivenshaft's.",
      "role": "suggested-low-oblique-across-street",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -101713,7 +99994,7 @@
    ],
    "holds": false,
    "failure": "shows",
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling puddifoots-overshoot-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -106271,6 +104552,801 @@
    ],
    "tests": [],
    "evidence": []
+  },
+  {
+   "id": "redo2a-broomsticks-large-bar-volume",
+   "disposition": "excluded:interior",
+   "decision": "static-exteriors",
+   "ruling": "indoor-scope-rule-25dec",
+   "assertion": "The Three Broomsticks encloses a large bar room.",
+   "quote": [
+    {
+     "page": "wh-hogsmeade",
+     "cite": "[OotP ch. #16; p. 299]",
+     "lines": [
+      602,
+      602
+     ],
+     "span": [
+      0,
+      31
+     ],
+     "sha": "ae63f02303fd"
+    }
+   ],
+   "wh": [
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      619,
+      619
+     ],
+     "span": [
+      0,
+      128
+     ],
+     "sha": "2aa480590cfa",
+     "role": "asserts",
+     "alternative_basis_only": true,
+     "alternative_readings": [
+      "A small inn accommodates its large bar through full-ground-floor use or a narrow frontage extending deeply rearward."
+     ]
+    }
+   ],
+   "tests": [],
+   "evidence": []
+  },
+  {
+   "id": "redo2a-hogshead-small-bar-volume",
+   "disposition": "excluded:interior",
+   "decision": "static-exteriors",
+   "ruling": "indoor-scope-rule-25dec",
+   "assertion": "The Hog's Head bar occupies a small room.",
+   "quote": [
+    {
+     "page": "wh-hogsmeade",
+     "cite": "[OotP ch. #16; p. 299]",
+     "lines": [
+      602,
+      602
+     ],
+     "span": [
+      0,
+      31
+     ],
+     "sha": "ae63f02303fd"
+    }
+   ],
+   "wh": [
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      741,
+      741
+     ],
+     "span": [
+      0,
+      90
+     ],
+     "sha": "3f5ef8de071a",
+     "role": "asserts"
+    }
+   ],
+   "tests": [],
+   "evidence": []
+  },
+  {
+   "id": "redo2a-cabin-hippogriff-hearth-envelope",
+   "disposition": "excluded:interior",
+   "decision": "static-exteriors",
+   "ruling": "indoor-scope-rule-25dec",
+   "assertion": "Inside the cabin, space before the hearth accommodates a reclining hippogriff.",
+   "quote": [
+    {
+     "page": "wh-grounds",
+     "cite": "[PoA ch. #21; p. 299]",
+     "lines": [
+      2002,
+      2002
+     ],
+     "span": [
+      0,
+      18
+     ],
+     "sha": "0fbdb5e0c96f"
+    }
+   ],
+   "wh": [
+    {
+     "page": "wh-grounds",
+     "lines": [
+      1955,
+      1955
+     ],
+     "span": [
+      0,
+      79
+     ],
+     "sha": "7bb433b06f23",
+     "role": "asserts",
+     "alternative_basis_only": true,
+     "alternative_readings": [
+      "The hearth projects inward in the corner opposite the bed."
+     ]
+    }
+   ],
+   "tests": [],
+   "evidence": []
+  },
+  {
+   "id": "redo2a-cabin-overhead-storage-envelope",
+   "disposition": "excluded:interior",
+   "decision": "static-exteriors",
+   "ruling": "indoor-scope-rule-25dec",
+   "assertion": "The cabin ceiling encloses usable space for suspended food stores and kitchenware.",
+   "quote": [
+    {
+     "page": "wh-grounds",
+     "cite": "[PS ch. #08; p. 104]",
+     "lines": [
+      1943,
+      1943
+     ],
+     "span": [
+      0,
+      13
+     ],
+     "sha": "88fe3b02f033"
+    },
+    {
+     "page": "wh-grounds",
+     "cite": "[GoF ch. #16; p. 232]",
+     "lines": [
+      1945,
+      1945
+     ],
+     "span": [
+      0,
+      25
+     ],
+     "sha": "08c6cd7a7220"
+    },
+    {
+     "page": "wh-grounds",
+     "cite": "[HBP ch. #22; p. 455]",
+     "lines": [
+      1947,
+      1947
+     ],
+     "span": [
+      0,
+      32
+     ],
+     "sha": "d7c375ed1b6b"
+    }
+   ],
+   "wh": [],
+   "tests": [],
+   "evidence": []
+  },
+  {
+   "id": "redo2a-post-office-two-hundred-report",
+   "disposition": "excluded:interior",
+   "decision": "static-exteriors",
+   "ruling": "indoor-scope-rule-25dec",
+   "assertion": "An early account describes about two hundred owls occupying shelves inside the post office.",
+   "quote": [
+    {
+     "page": "wh-hogsmeade",
+     "cite": "[PoA ch. #08; p. 119]",
+     "lines": [
+      555,
+      555
+     ],
+     "span": [
+      0,
+      24
+     ],
+     "sha": "d3a981220ace"
+    }
+   ],
+   "wh": [
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      561,
+      561
+     ],
+     "span": [
+      0,
+      97
+     ],
+     "sha": "92a3508c7ed4",
+     "role": "asserts"
+    }
+   ],
+   "tests": [],
+   "evidence": []
+  },
+  {
+   "id": "redo2a-post-office-roost-capacity",
+   "disposition": "excluded:interior",
+   "decision": "static-exteriors",
+   "ruling": "indoor-scope-rule-25dec",
+   "assertion": "The post office accommodates at least three hundred owls perched above a visitor.",
+   "quote": [
+    {
+     "page": "wh-hogsmeade",
+     "cite": "[PoA ch. #14; p. 205]",
+     "lines": [
+      213,
+      213
+     ],
+     "span": [
+      0,
+      40
+     ],
+     "sha": "87903a9fb610"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "cite": "[PoA ch. #14; p. 205]",
+     "lines": [
+      557,
+      557
+     ],
+     "span": [
+      0,
+      69
+     ],
+     "sha": "64c55987f799"
+    }
+   ],
+   "wh": [
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      561,
+      561
+     ],
+     "span": [
+      0,
+      97
+     ],
+     "sha": "92a3508c7ed4",
+     "role": "asserts"
+    }
+   ],
+   "tests": [],
+   "evidence": []
+  },
+  {
+   "id": "redo-defence-common-room-floor-separation",
+   "disposition": "excluded:interior",
+   "decision": "castle-plan-interiors-excluded",
+   "ruling": "indoor-scope-rule-25dec",
+   "assertion": "The Defence classroom lies four storeys below the Gryffindor common room.",
+   "quote": [
+    {
+     "page": "wh-grounds",
+     "cite": "[HBP ch. #09; p. 168]",
+     "lines": [
+      159,
+      159
+     ],
+     "span": [
+      0,
+      20
+     ],
+     "sha": "05357b1e83c2"
+    }
+   ],
+   "wh": [
+    {
+     "page": "wh-grounds",
+     "lines": [
+      167,
+      167
+     ],
+     "span": [
+      0,
+      128
+     ],
+     "sha": "a2047aae5e57",
+     "role": "asserts"
+    },
+    {
+     "page": "wh-castle",
+     "lines": [
+      891,
+      891
+     ],
+     "span": [
+      0,
+      51
+     ],
+     "sha": "9016dfe6e210",
+     "role": "asserts",
+     "alternative_basis_only": true,
+     "alternative_readings": [
+      "A seventh-floor Gryffindor common room places the Defence classroom on the third floor."
+     ]
+    }
+   ],
+   "tests": [],
+   "evidence": []
+  },
+  {
+   "id": "poa17-willow-shack-tunnel-shorter",
+   "disposition": "excluded:interior",
+   "decision": "static-exteriors",
+   "ruling": "indoor-scope-rule-25dec",
+   "assertion": "To the travellers the Willow tunnel feels no shorter than the Honeydukes passage; its final section climbs towards the Shack.",
+   "quote": [
+    {
+     "page": "wh-grounds",
+     "cite": "[PoA ch. #17; p. 247]",
+     "lines": [
+      2506,
+      2511
+     ],
+     "span": [
+      0,
+      124
+     ],
+     "sha": "899eeaa60577"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "cite": "[PoA ch. #17; p. 247/248]",
+     "lines": [
+      812,
+      822
+     ],
+     "span": [
+      120,
+      126
+     ],
+     "sha": "594deb9b3cb3"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "cite": "[PoA ch. #17; p. 247]",
+     "lines": [
+      1226,
+      1234
+     ],
+     "span": [
+      163,
+      179
+     ],
+     "sha": "e8cc9e56cc1c"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "cite": "[PoA ch. #17; p. 247/248]",
+     "lines": [
+      812,
+      822
+     ],
+     "span": [
+      0,
+      10
+     ],
+     "sha": "0325dd2d2eb8"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "cite": "[DH ch. #32; p. 524]",
+     "lines": [
+      829,
+      830
+     ],
+     "span": [
+      0,
+      76
+     ],
+     "sha": "ebf599b8ceab"
+    }
+   ],
+   "wh": [
+    {
+     "page": "wh-grounds",
+     "lines": [
+      2506,
+      2511
+     ],
+     "span": [
+      0,
+      124
+     ],
+     "sha": "899eeaa60577",
+     "role": "quotes"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      812,
+      822
+     ],
+     "span": [
+      120,
+      126
+     ],
+     "sha": "594deb9b3cb3",
+     "role": "quotes"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      1226,
+      1234
+     ],
+     "span": [
+      163,
+      179
+     ],
+     "sha": "e8cc9e56cc1c",
+     "role": "quotes"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      812,
+      822
+     ],
+     "span": [
+      0,
+      10
+     ],
+     "sha": "0325dd2d2eb8",
+     "role": "quotes"
+    },
+    {
+     "page": "wh-grounds",
+     "lines": [
+      2517,
+      2517
+     ],
+     "span": [
+      0,
+      88
+     ],
+     "sha": "f63b6664f34a",
+     "role": "asserts"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      829,
+      830
+     ],
+     "span": [
+      0,
+      76
+     ],
+     "sha": "ebf599b8ceab",
+     "role": "quotes"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      1250,
+      1250
+     ],
+     "span": [
+      0,
+      161
+     ],
+     "sha": "b99149986018",
+     "role": "asserts"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      1280,
+      1280
+     ],
+     "span": [
+      0,
+      225
+     ],
+     "sha": "226cea43d82a",
+     "role": "asserts"
+    },
+    {
+     "page": "wh-grounds",
+     "lines": [
+      2706,
+      2706
+     ],
+     "span": [
+      0,
+      37
+     ],
+     "sha": "3ffb095e6bb6",
+     "role": "asserts"
+    },
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      855,
+      855
+     ],
+     "span": [
+      0,
+      199
+     ],
+     "sha": "c643fcc630c3",
+     "role": "asserts"
+    }
+   ],
+   "tests": [],
+   "evidence": [
+    "opus:C078"
+   ]
+  },
+  {
+   "id": "gof13-divination-room-lies-topmost",
+   "disposition": "excluded:interior",
+   "decision": "static-exteriors",
+   "ruling": "indoor-scope-rule-25dec",
+   "assertion": "The Divination room lies in the topmost part of North Tower, reached by a stair below it.",
+   "quote": [
+    {
+     "page": "wh-castle",
+     "cite": "[GoF ch. #13; p. 176]",
+     "lines": [
+      652,
+      652
+     ],
+     "span": [
+      0,
+      45
+     ],
+     "sha": "0035aa413f30"
+    },
+    {
+     "page": "wh-castle",
+     "cite": "[PoA ch. #06; p. 77]",
+     "lines": [
+      633,
+      638
+     ],
+     "span": [
+      0,
+      151
+     ],
+     "sha": "e7f7f7fc396b"
+    },
+    {
+     "page": "wh-castle",
+     "cite": "[PoA ch. #06; p. 77/78]",
+     "lines": [
+      263,
+      267
+     ],
+     "span": [
+      0,
+      109
+     ],
+     "sha": "afc67e680083"
+    }
+   ],
+   "wh": [
+    {
+     "page": "wh-castle",
+     "lines": [
+      652,
+      652
+     ],
+     "span": [
+      0,
+      45
+     ],
+     "sha": "0035aa413f30",
+     "role": "quotes"
+    },
+    {
+     "page": "wh-castle",
+     "lines": [
+      640,
+      645
+     ],
+     "span": [
+      0,
+      178
+     ],
+     "sha": "55f0764254ea",
+     "role": "quotes"
+    },
+    {
+     "page": "wh-castle",
+     "lines": [
+      647,
+      647
+     ],
+     "span": [
+      0,
+      59
+     ],
+     "sha": "0fda96bd13ce",
+     "role": "quotes"
+    },
+    {
+     "page": "wh-castle",
+     "lines": [
+      654,
+      654
+     ],
+     "span": [
+      0,
+      21
+     ],
+     "sha": "09cedaf2dc18",
+     "role": "quotes"
+    },
+    {
+     "page": "wh-castle",
+     "lines": [
+      658,
+      658
+     ],
+     "span": [
+      0,
+      102
+     ],
+     "sha": "59b9a39b0c8e",
+     "role": "asserts"
+    }
+   ],
+   "tests": [],
+   "evidence": [
+    "astra:castle-north-room"
+   ]
+  },
+  {
+   "id": "redo2a-broomsticks-bar-rear-window",
+   "disposition": "excluded:interior",
+   "decision": "static-exteriors",
+   "ruling": "indoor-scope-rule-25dec",
+   "assertion": "The Three Broomsticks bar has a window toward the back of the room.",
+   "quote": [
+    {
+     "page": "wh-hogsmeade",
+     "cite": "[PoA ch. #10; p. 149]",
+     "lines": [
+      590,
+      594
+     ],
+     "span": [
+      0,
+      136
+     ],
+     "sha": "3f91afb58401"
+    }
+   ],
+   "wh": [
+    {
+     "page": "wh-hogsmeade",
+     "lines": [
+      621,
+      621
+     ],
+     "span": [
+      0,
+      64
+     ],
+     "sha": "10848c90d456",
+     "role": "asserts"
+    }
+   ],
+   "tests": [],
+   "evidence": []
+  },
+  {
+   "id": "new-lake-underwater-visibility",
+   "disposition": "excluded:interior",
+   "decision": "static-exteriors",
+   "ruling": "exterior-one-day-scope-16dec",
+   "assertion": "Murky lake water limits a submerged observer's visibility to about ten feet.",
+   "quote": [
+    {
+     "page": "wh-grounds",
+     "cite": "[GoF ch. #26; p. 429/430]",
+     "lines": [
+      1379,
+      1380
+     ],
+     "span": [
+      0,
+      47
+     ],
+     "sha": "df023161eb13"
+    },
+    {
+     "page": "wh-grounds",
+     "cite": "[GoF ch. #26; p. 429/430]",
+     "lines": [
+      1425,
+      1425
+     ],
+     "span": [
+      0,
+      55
+     ],
+     "sha": "1dd75b033869"
+    }
+   ],
+   "wh": [
+    {
+     "page": "wh-grounds",
+     "lines": [
+      1367,
+      1367
+     ],
+     "span": [
+      0,
+      60
+     ],
+     "sha": "f470434aca2c",
+     "role": "asserts"
+    },
+    {
+     "page": "wh-grounds",
+     "lines": [
+      1369,
+      1369
+     ],
+     "span": [
+      0,
+      61
+     ],
+     "sha": "d09466084daa",
+     "role": "asserts"
+    },
+    {
+     "page": "wh-grounds",
+     "lines": [
+      1388,
+      1388
+     ],
+     "span": [
+      0,
+      95
+     ],
+     "sha": "ea6a81d3e97d",
+     "role": "asserts"
+    },
+    {
+     "page": "wh-grounds",
+     "lines": [
+      1427,
+      1427
+     ],
+     "span": [
+      0,
+      51
+     ],
+     "sha": "403da1a233be",
+     "role": "asserts"
+    },
+    {
+     "page": "wh-grounds",
+     "lines": [
+      1373,
+      1373
+     ],
+     "span": [
+      0,
+      184
+     ],
+     "sha": "ca485ea29d88",
+     "role": "asserts"
+    }
+   ],
+   "tests": [],
+   "evidence": []
   }
  ],
  "accounted": {
@@ -107174,8 +106250,10 @@
       1,
       1
      ],
-     "disposition": "row:redo2a-cabin-overhead-storage-envelope",
-     "reason": "The roof encloses room for suspended stores."
+     "disposition": "excluded:interior",
+     "reason": "The roof encloses room for suspended stores.",
+     "converted_from": "row:redo2a-cabin-overhead-storage-envelope",
+     "note": "row redo2a-cabin-overhead-storage-envelope moved to the excluded list by ruling indoor-scope-rule-25dec"
     }
    ]
   },
@@ -111394,9 +110472,11 @@
     ],
     "sha": "afc67e680083"
    },
-   "disposition": "row:gof13-divination-room-lies-topmost",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The named tower's lengthy ascent and final spiral approach constrain its vertical envelope; intervening navigation is context, consistently with the repeated passage."
+   "reason": "The named tower's lengthy ascent and final spiral approach constrain its vertical envelope; intervening navigation is context, consistently with the repeated passage.",
+   "converted_from": "row:gof13-divination-room-lies-topmost",
+   "note": "row gof13-divination-room-lies-topmost moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0223": {
    "kind": "passage",
@@ -111430,8 +110510,10 @@
       2,
       8
      ],
-     "disposition": "row:gof13-divination-room-lies-topmost",
-     "reason": "The high North Tower teaching room is reached by an indoor climbing route."
+     "disposition": "excluded:interior",
+     "reason": "The high North Tower teaching room is reached by an indoor climbing route.",
+     "converted_from": "row:gof13-divination-room-lies-topmost",
+     "note": "row gof13-divination-room-lies-topmost moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
@@ -111458,9 +110540,11 @@
     ],
     "sha": "55f0764254ea"
    },
-   "disposition": "row:gof13-divination-room-lies-topmost",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The trapdoor classroom is reached above the tower's spiral stair."
+   "reason": "The trapdoor classroom is reached above the tower's spiral stair.",
+   "converted_from": "row:gof13-divination-room-lies-topmost",
+   "note": "row gof13-divination-room-lies-topmost moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0225": {
    "kind": "passage",
@@ -111994,9 +111078,11 @@
     ],
     "sha": "d3a981220ace"
    },
-   "disposition": "row:redo2a-post-office-two-hundred-report",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "An earlier report counts about two hundred shelved owls; it does not describe the exterior flight opening or the later three-hundred count."
+   "reason": "An earlier report counts about two hundred shelved owls; it does not describe the exterior flight opening or the later three-hundred count.",
+   "converted_from": "row:redo2a-post-office-two-hundred-report",
+   "note": "row redo2a-post-office-two-hundred-report moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0251": {
    "kind": "passage",
@@ -113254,9 +112340,11 @@
     ],
     "sha": "87903a9fb610"
    },
-   "disposition": "row:redo2a-post-office-roost-capacity",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The post office accommodates at least three hundred perched owls; that quantity does not specify their exterior flight opening."
+   "reason": "The post office accommodates at least three hundred perched owls; that quantity does not specify their exterior flight opening.",
+   "converted_from": "row:redo2a-post-office-roost-capacity",
+   "note": "row redo2a-post-office-roost-capacity moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0302": {
    "kind": "passage",
@@ -113311,9 +112399,11 @@
     ],
     "sha": "64c55987f799"
    },
-   "disposition": "row:redo2a-post-office-roost-capacity",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The post-office volume accommodates at least three hundred perched owls; this is a capacity claim, not an opening-location claim."
+   "reason": "The post-office volume accommodates at least three hundred perched owls; this is a capacity claim, not an opening-location claim.",
+   "converted_from": "row:redo2a-post-office-roost-capacity",
+   "note": "row redo2a-post-office-roost-capacity moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0305": {
    "kind": "passage",
@@ -113721,9 +112811,11 @@
     ],
     "sha": "0fda96bd13ce"
    },
-   "disposition": "row:gof13-divination-room-lies-topmost",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The trapdoor classroom is reached above the tower's spiral stair."
+   "reason": "The trapdoor classroom is reached above the tower's spiral stair.",
+   "converted_from": "row:gof13-divination-room-lies-topmost",
+   "note": "row gof13-divination-room-lies-topmost moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0324": {
    "kind": "passage",
@@ -114241,8 +113333,10 @@
     ],
     "sha": "899eeaa60577"
    },
-   "disposition": "row:poa17-willow-shack-tunnel-shorter",
-   "by": "rule"
+   "disposition": "excluded:interior",
+   "by": "rule",
+   "converted_from": "row:poa17-willow-shack-tunnel-shorter",
+   "note": "row poa17-willow-shack-tunnel-shorter moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0345": {
    "kind": "passage",
@@ -114259,8 +113353,10 @@
     ],
     "sha": "f598969a7394"
    },
-   "disposition": "row:poa17-willow-shack-tunnel-shorter",
-   "by": "rule"
+   "disposition": "excluded:interior",
+   "by": "rule",
+   "converted_from": "row:poa17-willow-shack-tunnel-shorter",
+   "note": "row poa17-willow-shack-tunnel-shorter moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0346": {
    "kind": "passage",
@@ -114296,8 +113392,10 @@
     ],
     "sha": "14bfd9975b2c"
    },
-   "disposition": "row:poa17-willow-shack-tunnel-shorter",
-   "by": "rule"
+   "disposition": "excluded:interior",
+   "by": "rule",
+   "converted_from": "row:poa17-willow-shack-tunnel-shorter",
+   "note": "row poa17-willow-shack-tunnel-shorter moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0348": {
    "kind": "passage",
@@ -115674,9 +114772,11 @@
     ],
     "sha": "0fbdb5e0c96f"
    },
-   "disposition": "row:redo2a-cabin-hippogriff-hearth-envelope",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "A hippogriff can lie inside in front of the fire, requiring an adequate enclosing footprint."
+   "reason": "A hippogriff can lie inside in front of the fire, requiring an adequate enclosing footprint.",
+   "converted_from": "row:redo2a-cabin-hippogriff-hearth-envelope",
+   "note": "row redo2a-cabin-hippogriff-hearth-envelope moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0402": {
    "kind": "passage",
@@ -116406,8 +115506,10 @@
     ],
     "sha": "0035aa413f30"
    },
-   "disposition": "row:gof13-divination-room-lies-topmost",
-   "by": "rule"
+   "disposition": "excluded:interior",
+   "by": "rule",
+   "converted_from": "row:gof13-divination-room-lies-topmost",
+   "note": "row gof13-divination-room-lies-topmost moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0435": {
    "kind": "passage",
@@ -117130,9 +116232,11 @@
     ],
     "sha": "08c6cd7a7220"
    },
-   "disposition": "row:redo2a-cabin-overhead-storage-envelope",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "Overhead stores above large furniture constrain usable enclosed space, without requiring rendered interior furnishings."
+   "reason": "Overhead stores above large furniture constrain usable enclosed space, without requiring rendered interior furnishings.",
+   "converted_from": "row:redo2a-cabin-overhead-storage-envelope",
+   "note": "row redo2a-cabin-overhead-storage-envelope moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0463#2": {
    "kind": "passage-repeat",
@@ -118926,8 +118030,10 @@
       0,
       0
      ],
-     "disposition": "row:new-lake-underwater-visibility",
-     "reason": "The water obscures the underwater landscape."
+     "disposition": "excluded:interior",
+     "reason": "The water obscures the underwater landscape.",
+     "converted_from": "row:new-lake-underwater-visibility",
+     "note": "row new-lake-underwater-visibility moved to the excluded list by ruling exterior-one-day-scope-16dec"
     },
     {
      "sentences": [
@@ -120291,9 +119397,11 @@
     ],
     "sha": "09cedaf2dc18"
    },
-   "disposition": "row:gof13-divination-room-lies-topmost",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The trapdoor classroom is reached above the tower's spiral stair."
+   "reason": "The trapdoor classroom is reached above the tower's spiral stair.",
+   "converted_from": "row:gof13-divination-room-lies-topmost",
+   "note": "row gof13-divination-room-lies-topmost moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0584": {
    "kind": "passage",
@@ -122111,16 +121219,20 @@
       0,
       0
      ],
-     "disposition": "row:redo2a-broomsticks-large-bar-volume",
-     "reason": "The inn encloses a large bar room."
+     "disposition": "excluded:interior",
+     "reason": "The inn encloses a large bar room.",
+     "converted_from": "row:redo2a-broomsticks-large-bar-volume",
+     "note": "row redo2a-broomsticks-large-bar-volume moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
       1,
       1
      ],
-     "disposition": "row:redo2a-hogshead-small-bar-volume",
-     "reason": "The other pub's bar occupies a small room; its dirt and smell add no larger shell requirement."
+     "disposition": "excluded:interior",
+     "reason": "The other pub's bar occupies a small room; its dirt and smell add no larger shell requirement.",
+     "converted_from": "row:redo2a-hogshead-small-bar-volume",
+     "note": "row redo2a-hogshead-small-bar-volume moved to the excluded list by ruling indoor-scope-rule-25dec"
     }
    ]
   },
@@ -126481,9 +125593,11 @@
     ],
     "sha": "05357b1e83c2"
    },
-   "disposition": "row:redo-defence-common-room-floor-separation",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The existing draft carries the exact four-storey separation; no new facade is inferred."
+   "reason": "The existing draft carries the exact four-storey separation; no new facade is inferred.",
+   "converted_from": "row:redo-defence-common-room-floor-separation",
+   "note": "row redo-defence-common-room-floor-separation moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0862": {
    "kind": "passage",
@@ -127216,9 +126330,11 @@
     ],
     "sha": "d7c375ed1b6b"
    },
-   "disposition": "row:redo2a-cabin-overhead-storage-envelope",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The ceiling has room for suspended kitchenware; no numerical ceiling height is supplied."
+   "reason": "The ceiling has room for suspended kitchenware; no numerical ceiling height is supplied.",
+   "converted_from": "row:redo2a-cabin-overhead-storage-envelope",
+   "note": "row redo2a-cabin-overhead-storage-envelope moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "P0898": {
    "kind": "passage",
@@ -130058,8 +129174,10 @@
       0,
       0
      ],
-     "disposition": "row:poa17-willow-shack-tunnel-shorter",
-     "reason": "The tunnel rises as it approaches the Shack."
+     "disposition": "excluded:interior",
+     "reason": "The tunnel rises as it approaches the Shack.",
+     "converted_from": "row:poa17-willow-shack-tunnel-shorter",
+     "note": "row poa17-willow-shack-tunnel-shorter moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
@@ -134076,8 +133194,10 @@
       2,
       2
      ],
-     "disposition": "row:gof13-divination-room-lies-topmost",
-     "reason": "The high spiral-stair teaching room is already covered."
+     "disposition": "excluded:interior",
+     "reason": "The high spiral-stair teaching room is already covered.",
+     "converted_from": "row:gof13-divination-room-lies-topmost",
+     "note": "row gof13-divination-room-lies-topmost moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
@@ -135570,9 +134690,11 @@
     ],
     "sha": "9016dfe6e210"
    },
-   "disposition": "row:redo-defence-common-room-floor-separation",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The existing third-floor Defence interpretation receives this specific source; the Charms comparison does not become an independently required tower height."
+   "reason": "The existing third-floor Defence interpretation receives this specific source; the Charms comparison does not become an independently required tower height.",
+   "converted_from": "row:redo-defence-common-room-floor-separation",
+   "note": "row redo-defence-common-room-floor-separation moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "Sc0893": {
    "kind": "wh-prose",
@@ -136452,8 +135574,10 @@
       1,
       1
      ],
-     "disposition": "row:redo-defence-common-room-floor-separation",
-     "reason": "The third-floor placement assumes a seventh-floor common room around the quoted four-level separation."
+     "disposition": "excluded:interior",
+     "reason": "The third-floor placement assumes a seventh-floor common room around the quoted four-level separation.",
+     "converted_from": "row:redo-defence-common-room-floor-separation",
+     "note": "row redo-defence-common-room-floor-separation moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
@@ -141894,9 +141018,11 @@
     ],
     "sha": "f470434aca2c"
    },
-   "disposition": "row:new-lake-underwater-visibility",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The account or interpretation concerns limited visibility through murky water."
+   "reason": "The account or interpretation concerns limited visibility through murky water.",
+   "converted_from": "row:new-lake-underwater-visibility",
+   "note": "row new-lake-underwater-visibility moved to the excluded list by ruling exterior-one-day-scope-16dec"
   },
   "Sg1369": {
    "kind": "wh-prose",
@@ -141912,9 +141038,11 @@
     ],
     "sha": "d09466084daa"
    },
-   "disposition": "row:new-lake-underwater-visibility",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The account or interpretation concerns limited visibility through murky water."
+   "reason": "The account or interpretation concerns limited visibility through murky water.",
+   "converted_from": "row:new-lake-underwater-visibility",
+   "note": "row new-lake-underwater-visibility moved to the excluded list by ruling exterior-one-day-scope-16dec"
   },
   "Sg1371": {
    "kind": "wh-prose",
@@ -141973,8 +141101,10 @@
       2,
       4
      ],
-     "disposition": "row:new-lake-underwater-visibility",
-     "reason": "Limited visibility is stated; inferring habitat depth from it is optional."
+     "disposition": "excluded:interior",
+     "reason": "Limited visibility is stated; inferring habitat depth from it is optional.",
+     "converted_from": "row:new-lake-underwater-visibility",
+     "note": "row new-lake-underwater-visibility moved to the excluded list by ruling exterior-one-day-scope-16dec"
     }
    ]
   },
@@ -142070,9 +141200,11 @@
     ],
     "sha": "ea6a81d3e97d"
    },
-   "disposition": "row:new-lake-underwater-visibility",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The account or interpretation concerns limited visibility through murky water."
+   "reason": "The account or interpretation concerns limited visibility through murky water.",
+   "converted_from": "row:new-lake-underwater-visibility",
+   "note": "row new-lake-underwater-visibility moved to the excluded list by ruling exterior-one-day-scope-16dec"
   },
   "Sg1390": {
    "kind": "wh-prose",
@@ -142307,8 +141439,10 @@
       0,
       0
      ],
-     "disposition": "row:new-lake-underwater-visibility",
-     "reason": "He attributes the haze to suspended mud or algae."
+     "disposition": "excluded:interior",
+     "reason": "He attributes the haze to suspended mud or algae.",
+     "converted_from": "row:new-lake-underwater-visibility",
+     "note": "row new-lake-underwater-visibility moved to the excluded list by ruling exterior-one-day-scope-16dec"
     },
     {
      "sentences": [
@@ -143953,9 +143087,11 @@
     ],
     "sha": "7bb433b06f23"
    },
-   "disposition": "row:redo2a-cabin-hippogriff-hearth-envelope",
+   "disposition": "excluded:interior",
    "by": "judge",
-   "reason": "The hearth accommodates a reclining hippogriff; exact corner placement, fire size and projecting construction remain optional."
+   "reason": "The hearth accommodates a reclining hippogriff; exact corner placement, fire size and projecting construction remain optional.",
+   "converted_from": "row:redo2a-cabin-hippogriff-hearth-envelope",
+   "note": "row redo2a-cabin-hippogriff-hearth-envelope moved to the excluded list by ruling indoor-scope-rule-25dec"
   },
   "Sg1957": {
    "kind": "wh-prose",
@@ -146106,16 +145242,20 @@
       0,
       0
      ],
-     "disposition": "row:poa17-willow-shack-tunnel-shorter",
-     "reason": "The travellers' perceived length comparison is the book-backed relation."
+     "disposition": "excluded:interior",
+     "reason": "The travellers' perceived length comparison is the book-backed relation.",
+     "converted_from": "row:poa17-willow-shack-tunnel-shorter",
+     "note": "row poa17-willow-shack-tunnel-shorter moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
       1,
       1
      ],
-     "disposition": "row:poa17-willow-shack-tunnel-shorter",
-     "reason": "Equal straight-line separations and a shorter physical tunnel remain the existing checked alternative, not corroborating support."
+     "disposition": "excluded:interior",
+     "reason": "Equal straight-line separations and a shorter physical tunnel remain the existing checked alternative, not corroborating support.",
+     "converted_from": "row:poa17-willow-shack-tunnel-shorter",
+     "note": "row poa17-willow-shack-tunnel-shorter moved to the excluded list by ruling indoor-scope-rule-25dec"
     }
    ]
   },
@@ -148184,8 +147324,10 @@
       1,
       1
      ],
-     "disposition": "row:poa17-willow-shack-tunnel-shorter",
-     "reason": "A rising final tunnel is explicit; a rising outside castleward approach is optional."
+     "disposition": "excluded:interior",
+     "reason": "A rising final tunnel is explicit; a rising outside castleward approach is optional.",
+     "converted_from": "row:poa17-willow-shack-tunnel-shorter",
+     "note": "row poa17-willow-shack-tunnel-shorter moved to the excluded list by ruling indoor-scope-rule-25dec"
     }
    ]
   },
@@ -150288,8 +149430,10 @@
       0,
       3
      ],
-     "disposition": "row:redo2a-post-office-roost-capacity",
-     "reason": "Commercial roost capacity has an exterior-volume consequence; the differing two-hundred report receives its separate existing row link."
+     "disposition": "excluded:interior",
+     "reason": "Commercial roost capacity has an exterior-volume consequence; the differing two-hundred report receives its separate existing row link.",
+     "converted_from": "row:redo2a-post-office-roost-capacity",
+     "note": "row redo2a-post-office-roost-capacity moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
@@ -150469,8 +149613,10 @@
       2,
       2
      ],
-     "disposition": "row:redo2a-broomsticks-large-bar-volume",
-     "reason": "The large room inside a small inn is explicit; whole-ground-floor or narrow-deep solutions are optional, not the recorded two-part building itself."
+     "disposition": "excluded:interior",
+     "reason": "The large room inside a small inn is explicit; whole-ground-floor or narrow-deep solutions are optional, not the recorded two-part building itself.",
+     "converted_from": "row:redo2a-broomsticks-large-bar-volume",
+     "note": "row redo2a-broomsticks-large-bar-volume moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
@@ -150505,8 +149651,10 @@
       0,
       0
      ],
-     "disposition": "row:redo2a-broomsticks-bar-rear-window",
-     "reason": "The bar room has a rear window; this is not the bedroom's street overlook."
+     "disposition": "excluded:interior",
+     "reason": "The bar room has a rear window; this is not the bedroom's street overlook.",
+     "converted_from": "row:redo2a-broomsticks-bar-rear-window",
+     "note": "row redo2a-broomsticks-bar-rear-window moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
@@ -150872,8 +150020,10 @@
       1,
       2
      ],
-     "disposition": "row:redo2a-hogshead-small-bar-volume",
-     "reason": "The small bar volume stands; surface dirt, smell and floor finish remain indoors."
+     "disposition": "excluded:interior",
+     "reason": "The small bar volume stands; surface dirt, smell and floor finish remain indoors.",
+     "converted_from": "row:redo2a-hogshead-small-bar-volume",
+     "note": "row redo2a-hogshead-small-bar-volume moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
@@ -151603,8 +150753,10 @@
       2,
       2
      ],
-     "disposition": "row:poa17-willow-shack-tunnel-shorter",
-     "reason": "The final tunnel rises."
+     "disposition": "excluded:interior",
+     "reason": "The final tunnel rises.",
+     "converted_from": "row:poa17-willow-shack-tunnel-shorter",
+     "note": "row poa17-willow-shack-tunnel-shorter moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
@@ -153687,8 +152839,10 @@
       1,
       1
      ],
-     "disposition": "row:poa17-willow-shack-tunnel-shorter",
-     "reason": "The perceived length is already registered."
+     "disposition": "excluded:interior",
+     "reason": "The perceived length is already registered.",
+     "converted_from": "row:poa17-willow-shack-tunnel-shorter",
+     "note": "row poa17-willow-shack-tunnel-shorter moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
@@ -153831,8 +152985,10 @@
       0,
       0
      ],
-     "disposition": "row:poa17-willow-shack-tunnel-shorter",
-     "reason": "The final tunnel ascent remains stated."
+     "disposition": "excluded:interior",
+     "reason": "The final tunnel ascent remains stated.",
+     "converted_from": "row:poa17-willow-shack-tunnel-shorter",
+     "note": "row poa17-willow-shack-tunnel-shorter moved to the excluded list by ruling indoor-scope-rule-25dec"
     },
     {
      "sentences": [
