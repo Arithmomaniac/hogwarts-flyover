@@ -1,33 +1,39 @@
 """Re-execute bounded canon measurements against the geometry embedded in the current page.
 
-    python -X utf8 -m tools.canon_measurements
+    python -X utf8 -m tools.canon_measurements                       # all of them, into build/canon/measurements.json
+    python -X utf8 -m tools.canon_measurements --only PROCEDURE ...  # print some; writes nothing
+    python -X utf8 -m tools.canon_measurements --fix                 # record new conditions, before measuring
 
 Each procedure measures one requirement's accepted condition (tools/canon_evidence.MEASUREMENTS has its thresholds,
-coverage and limitations). The hut check covers only the accepted exterior shell. The route check supplies partial
-ground evidence, not proof that a person can walk that route. None changes the requirement or uses a historical result
-as an observation.
+coverage and limitations), which must be on record in tools/canon_conditions.json before it runs. The procedures here and
+in the canon_measure_*.py files beside this one each return (observed values, details)
+for the decoded world, assets_testing. None changes the requirement or uses a historical result as an observation.
 """
 import argparse
 import datetime
-import functools
 import importlib.metadata
 import json
 import math
 import platform
 import sys
+import time
 from pathlib import Path
 
-from tools import canon, canon_evidence as E, locks
+import numpy as np
+
+from tools import (canon, canon_evidence as E, canon_measure_drive, canon_measure_forest, canon_measure_grounds,
+                   canon_measure_village, locks)
+from tools.canon_ground import (BANK_LOW_M, BANK_REACH_M, LAWN, OPEN_CLASSES, OPEN_TREES, SHINGLE, WALK_GRADE, _arrived,
+                                _castle_steps_foot, _local, _patch, _path_length_in, _routes, _trace, _walk, lawn_across, village)
 from tools.paths import BUILD, PAGE, ROOT, page_tag, write_atomic
 
 SHIP_REACH_M = 30.0
 ROAD_SNAP_M = 8.0                   # the road must pass this near the point just outside the gates
 ROAD_GAP_TEXELS = 2                 # a road may break for at most this many texels on each side (about 4 m)
-ARRIVE_M = 15.0                     # a walk reaches a greenhouse when it ends this near the house's centre
 SHIP_STEP_M = 0.5
 
 
-def hut_shell(world, np):
+def hut_shell(world):
     import mesh_grounds
     tris, attr, normal = world.payload_part("hut")
     _, _, _, front, right, floor = world.hut_frame(tris, attr, normal)
@@ -38,27 +44,12 @@ def hut_shell(world, np):
     return {"ridge_above_floor": float(heights[gables].max()), "eaves_above_floor": float(heights[sides].max())}, {}
 
 
-def gates_hut_rise(world, np):
-    tris, attr, normal = world.payload_part("hut")
-    centre, _, depth, front, _, _ = world.hut_frame(tris, attr, normal)
-    gate = np.mean(np.asarray(world.data()["meta"]["extras"]["gates"], dtype=float), axis=0)
-    hut = centre + front * (depth / 2 + 0.5)
-    length = float(np.linalg.norm(hut - gate))
-    line = np.linspace(gate, hut, int(np.ceil(length / 4)) + 1)
-    ground, water, _ = world.page_ground()(line[:, 0], line[:, 1])
-    observed = {"net_rise": float(ground[-1] - ground[0]), "distance": length,
-                "lowest_relative_to_gates": float(ground.min() - ground[0]),
-                "maximum_water_depth": max(0.0, float(water.max()))}
-    return observed, {"start": gate.tolist(), "end": hut.tolist(), "samples": len(line)}
-
-
-def shack_above_village(world, np):
+def shack_above_village(world):
     """Floors as the village tests take them (mesh_village.floor_level): the highest ground along a building's front."""
-    import build_meshes
     import mesh_village as mv
-    scene = build_meshes.Scene(world.data(), world.scene())
-    village = mv.Village(scene)
-    units = [u for cid in sorted(village.units) for u in village.units[cid]]
+    built = village(world)
+    scene = built.scene
+    units = [u for cid in sorted(built.units) for u in built.units[cid]]
     (shack,) = [u for u in units if u.asset == "shrieking-shack"]
     floor = {id(u): mv.floor_level(scene, u) for u in units}
     others = [floor[id(u)] for u in units if u is not shack]
@@ -70,7 +61,7 @@ def shack_above_village(world, np):
     return observed, {"buildings": len(units)}
 
 
-def ship_plank_gap(world, np):
+def ship_plank_gap(world):
     """The hull within 1 m of the lake surface against the page's ground: the nearest sample with no water over it."""
     import mesh_transport
     from scipy.spatial import cKDTree
@@ -97,151 +88,11 @@ def ship_plank_gap(world, np):
 
 KINGS_CROSS_LAT_LON = (51.5320, -0.1233)
 EARTH_RADIUS_M = 6371008.8
-LAWN, CULTIVATED, SHINGLE = 1, 4, 7     # build_final.py's surface classes
-OPEN_CLASSES = (0, 1)                   # meadow and lawn
-OPEN_TREES = 0.1                        # tree density (0-1) below which a texel stands clear of trees
-WALL_CLEAR_M = 1.42                     # texel centres this near a wall's centre line are closed, so no step crosses one
-WALK_GRADE = 0.30
-BANK_REACH_M = 4.0                      # a bank: dry lawn or shingle within this of the lake's water
-BANK_LOW_M = 1.5
 RING_M = (170.0, 196.0)
-LAWN_GRADE = 0.05
 LAWN_M2 = 1600.0
 
 
-@functools.lru_cache(maxsize=None)
-def _local(world):
-    """The page's local layer on its own texels: ground and water from page_ground, surface class, tree density, and
-    where buildings, walls and hedges stand."""
-    import numpy as np
-    import mesh_source as ms
-    data = world.data()
-    grid = ms.Grid(data["meta"]["local"])
-    ii, jj = np.mgrid[0:grid.ny, 0:grid.nx]
-    east, north = grid.to_world(ii, jj)
-    ground, water, _ = world.page_ground()(east.ravel(), north.ravel())
-    a, b = ms.decode(data["tex"]["locA"]), ms.decode(data["tex"]["locB"])
-    channel = lambda layer, name: (a if layer == "locA" else b)[..., ms.CHANNELS[layer].index(name)]
-    castle = ms.sample(ms.castle_class_sd(data).min(axis=-1), ms.Grid(data["meta"]["castle"]), east.ravel(),
-                       north.ravel()).reshape(east.shape)
-    return {"grid": grid, "E": east, "N": north, "ground": ground.reshape(east.shape),
-            "water": water.reshape(east.shape), "surface": ms.decode(data["tex"]["locN"])[..., 0],
-            "trees": channel("locA", "trees") / 255.0, "road": channel("locA", "road") / 255.0,
-            "building": ms.sd_bytes(channel("locA", "bsd")) < 1.0,
-            "barrier": ((ms.sd_bytes(channel("locB", "wall")) < WALL_CLEAR_M)
-                        | (ms.sd_bytes(channel("locA", "hedge")) < WALL_CLEAR_M) | (castle < WALL_CLEAR_M)),
-            "blocked": ((ms.sd_bytes(channel("locA", "bsd")) < 1.0) | (ms.sd_bytes(channel("locB", "wall")) < WALL_CLEAR_M)
-                        | (ms.sd_bytes(channel("locA", "hedge")) < WALL_CLEAR_M) | (castle < WALL_CLEAR_M))}
-
-
-def _path_length_in(f, path, mask, np):
-    """Metres of a texel path whose steps' midpoints fall in mask."""
-    mid = (path[1:] + path[:-1]) / 2
-    i, j = (np.rint(v).astype(int) for v in f["grid"].to_texel(mid[:, 0], mid[:, 1]))
-    return float(np.hypot(*np.diff(path, axis=0).T)[mask[i, j]].sum())
-
-
-def _castle_steps_foot(world, np):
-    """Just beyond the lowest tread of the main doors' steps (as test_assets_castle finds the doors and steps)."""
-    import mesh_castle
-    tris, attr, normal = world.payload_part("castle")
-    meta = world.data()["meta"]
-    at = min(meta["towers"], key=lambda t: math.dist(t[:2], meta["named"]["AT"]))[:2]
-    mid = tris.mean(axis=1)
-    oak = np.all(attr == (4, mesh_castle.OAK), axis=1) & (np.hypot(mid[:, 0] - at[0], mid[:, 2] - at[1]) < 30.0)
-    door = tris[oak].reshape(-1, 3)
-    out = normal[oak].mean(axis=0)
-    out /= np.linalg.norm(out)
-    centre = (door.min(axis=0) + door.max(axis=0)) / 2
-    side = np.array([-out[2], 0.0, out[0]])
-    rel = mid - centre
-    treads = (np.all(attr == (4, mesh_castle.PLAIN), axis=1) & (normal[:, 1] > 0.99) & (np.abs(rel @ side) < 2.0)
-              & (rel @ out > 0.0) & (rel @ out < 30.0))
-    corners = tris[treads].reshape(-1, 3)
-    front = corners[np.argmax((corners - centre) @ out)]
-    return front[[0, 2]] + out[[0, 2]] * 1.0
-
-
-def _patch(f, np):
-    """site/vegetable-patch: the largest plot of cultivated beds, closed over its paths as test_site reads it."""
-    from scipy import ndimage as ndi
-    lab, _ = ndi.label(ndi.binary_closing(f["surface"] == CULTIVATED, iterations=3), np.ones((3, 3), bool))
-    sizes = np.bincount(lab.ravel())
-    sizes[0] = 0
-    return lab == int(np.argmax(sizes)) if sizes.max() > 0 else np.zeros_like(lab, dtype=bool)
-
-
-def _routes(f, start, passable, np, cost=None, grade=None):
-    """Cheapest 8-connected texel paths over the local layer from the passable texel nearest `start`, stepping only
-    between passable texels (and, given a grade, only where the ground between them is no steeper): (start id,
-    distances, predecessors)."""
-    from scipy.sparse import coo_matrix
-    from scipy.sparse.csgraph import dijkstra
-    h, w = passable.shape
-    ids = np.arange(h * w).reshape(h, w)
-    step = float(f["grid"].texel_size()[0])
-    z, ok = f["ground"].ravel(), passable.ravel()
-    c = np.ones(h * w) if cost is None else cost.ravel()
-    rows, cols, weights = [], [], []
-    for di, dj in ((0, 1), (1, 0), (1, 1), (1, -1)):
-        a = ids[:h - di, max(-dj, 0):w - max(dj, 0)].ravel()
-        b = ids[di:, max(dj, 0):w - max(-dj, 0)].ravel()
-        run = math.hypot(di, dj) * step
-        keep = ok[a] & ok[b]
-        if grade is not None:
-            keep &= np.abs(z[a] - z[b]) <= grade * run
-        a, b = a[keep], b[keep]
-        wt = run * (c[a] + c[b]) / 2
-        rows += [a, b]
-        cols += [b, a]
-        weights += [wt, wt]
-    graph = coo_matrix((np.concatenate(weights), (np.concatenate(rows), np.concatenate(cols))), shape=(h * w,) * 2)
-    free = np.flatnonzero(ok)
-    source = int(free[np.argmin(np.hypot(f["E"].ravel()[free] - start[0], f["N"].ravel()[free] - start[1]))])
-    dist, pred = dijkstra(graph.tocsr(), indices=source, return_predecessors=True)
-    return source, dist, pred
-
-
-def _trace(f, source, pred, target, np):
-    path = [int(target)]
-    while path[-1] != source:
-        step = int(pred[path[-1]])
-        if step < 0:
-            raise ValueError("the target is not reachable from the source")
-        path.append(step)
-    i, j = np.unravel_index(np.array(path[::-1]), f["E"].shape)
-    return np.column_stack([f["E"][i, j], f["N"][i, j]]), (i, j)
-
-
-def _walk(f, start, end, np):
-    """The shortest walk between two points that passes through no building, castle masonry, wall or hedge, and crosses
-    water only on a road. It ends on the reachable texel nearest `end` (a greenhouse itself is a building)."""
-    passable = ~f["blocked"] & ((f["water"] <= 0.0) | (f["road"] > 0.3))
-    source, dist, pred = _routes(f, start, passable, np)
-    gap = np.where(np.isfinite(dist), np.hypot(f["E"] - end[0], f["N"] - end[1]).ravel(), np.inf)
-    path, _ = _trace(f, source, pred, int(np.argmin(gap)), np)
-    return path, float(gap.min())
-
-
-def _arrived(f, walk, end, np):
-    """Whether a walk reaches a building at `end`: it stops within ARRIVE_M of it and the straight line from its last
-    step to `end` crosses only open ground or building (no wall, hedge, castle masonry or water)."""
-    from scipy import ndimage as ndi
-    last = walk[-1]
-    if math.dist(last, end) > ARRIVE_M:
-        return False
-    t = np.linspace(0.0, 1.0, 64)
-    i, j = (np.clip(np.rint(v).astype(int), 0, n - 1) for v, n in
-            zip(f["grid"].to_texel(last[0] + (end[0] - last[0]) * t, last[1] + (end[1] - last[1]) * t), f["E"].shape))
-    lab, _ = ndi.label(f["building"])                    # 4-connected, as footprints are: corner-touching houses differ
-    own = lab[i, j][-8:]                                   # the target's own footprint: the building cells at its end
-    own = own[own > 0]
-    if not len(own):
-        return False
-    other = f["building"] & (lab != np.bincount(own).argmax())
-    return not (other | f["barrier"] | (f["water"] > 0.0))[i, j].any()
-
-def london_bearing(world, np):
+def london_bearing(world):
     """The initial great-circle course from King's Cross to the site's castle, as its northward lead over the east-west
     component (both scaled by the distance): positive exactly when the course is within 45 degrees of due north."""
     lat0, lon0 = map(math.radians, KINGS_CROSS_LAT_LON)
@@ -255,7 +106,7 @@ def london_bearing(world, np):
             {"bearing_deg": math.degrees(bearing) % 360.0})
 
 
-def vegetable_hollow(world, np):
+def vegetable_hollow(world):
     """How deep rain stands over the vegetable patch (a priority flood of the page's ground, drained by the lake and
     every watercourse), and how far the mapped walk from the castle doors to the nearest northern greenhouse runs on
     it."""
@@ -285,7 +136,7 @@ def vegetable_hollow(world, np):
                       "end_short_of_greenhouse": gap, **({"inconclusive": inconclusive} if inconclusive else {}), "patch_m2": float(patch.sum() * np.prod(f["grid"].texel_size()))}
 
 
-def greenhouse_approaches(world, np):
+def greenhouse_approaches(world):
     """The mapped walks from the castle doors and from the hut's front to the nearest greenhouse of each group, and how
     far the walk to the group it crosses most runs over the vegetable patch."""
     f = _local(world)
@@ -314,7 +165,7 @@ def greenhouse_approaches(world, np):
     return observed, extra
 
 
-def castle_descent(world, np):
+def castle_descent(world):
     """Walks from the foot of the main doors' steps over open ground (no building, wall, hedge, water or trees), no
     step between neighbouring texels steeper than WALK_GRADE, to dry lawn beside the lake: the lowest such bank
     reached, and the shortest walk to it."""
@@ -351,7 +202,7 @@ def castle_descent(world, np):
                       "lowest_reachable_bank": float(height.min())}
 
 
-def hut_open_ring(world, np):
+def hut_open_ring(world):
     """Open ground (meadow or lawn, clear of trees, buildings, walls and water) in the rings 170-196 m from the hut's
     front door, as its share of the rings carried round the 183 m mid-ring."""
     f = _local(world)
@@ -368,54 +219,20 @@ def hut_open_ring(world, np):
             {"door": door.tolist(), "texels": int(ring.sum()), "open_share": share, "mid_ring": mid})
 
 
-def flying_lawn(world, np):
-    """Connected open lawn with a local grade under LAWN_GRADE whose bearing from the castle differs from the Forest
-    body's (the largest dense stretch of the page's forest layer) by more than 90 degrees: the largest, as the side of a
-    square of its area."""
-    import mesh_source as ms
-    from scipy import ndimage as ndi
-    f = _local(world)
-    data = world.data()
-    fg = ms.Grid(data["meta"]["forest"])
-    dense = ms.decode(data["tex"]["forest"])[..., 0] > 127
-    lab, _ = ndi.label(dense, np.ones((3, 3), bool))
-    sizes = np.bincount(lab.ravel())
-    sizes[0] = 0
-    if sizes.max() == 0:
-        return {"largest_side": 0.0}, {"inconclusive": "the page has no dense forest to be opposite"}
-    fi, fj = np.nonzero(lab == int(np.argmax(sizes)))
-    forest = np.array([v.mean() for v in fg.to_world(fi, fj)])
-    castle = np.mean(np.asarray(world.payload_part("castle")[0])[:, :, [0, 2]].reshape(-1, 2), axis=0)
-    step = float(f["grid"].texel_size()[0])
-    grade = np.hypot(*np.gradient(f["ground"], step))
-    lawn = ((f["surface"] == LAWN) & (grade < LAWN_GRADE) & (f["trees"] < OPEN_TREES) & ~f["blocked"]
-            & (f["water"] <= 0.0))
-    lab, n = ndi.label(lawn, np.ones((3, 3), bool))
-    area = np.bincount(lab.ravel()) * step * step
-    ce = ndi.mean(f["E"], lab, range(1, n + 1))
-    cn = ndi.mean(f["N"], lab, range(1, n + 1))
-    away = forest - castle
-    off = np.degrees(np.abs(np.angle(np.exp(1j * (np.arctan2(ce - castle[0], cn - castle[1])
-                                                     - math.atan2(away[0], away[1]))))))
-    opposite = np.flatnonzero(off > 90.0)
-    if not len(opposite):
-        return ({"largest_side": 0.0}, {"area_m2": 0.0, "forest_centre": forest.tolist(), "castle": castle.tolist()})
-    k = opposite[np.argmax(area[1:][opposite])]
-    return ({"largest_side": float(math.sqrt(area[k + 1]))},
-            {"area_m2": float(area[k + 1]), "centre": [float(ce[k]), float(cn[k])], "off_forest_deg": float(off[k]),
-             "forest_centre": forest.tolist(), "castle": castle.tolist()})
+def flying_lawn(world):
+    """The largest open, nearly level lawn across from the Forest (canon_ground.lawn_across), as the side of a square of its
+    area."""
+    _, details = lawn_across(world)
+    return {"largest_side": math.sqrt(details.get("area_m2", 0.0))}, details
 
 
-def village_road_climb(world, np):
+def village_road_climb(world):
     """The mapped road from where it leaves the High Street (the High Street point the cheapest road-keeping path from
     the gates reaches first) to just outside the gates, its ground every 2 m; and the castle platform against the
     highest ground along the High Street."""
-    import build_meshes
     import grounds_grade
-    import mesh_village as mv
     f = _local(world)
-    village = mv.Village(build_meshes.Scene(world.data(), world.scene()))
-    high = village.streets.high
+    high = village(world).streets.high
     gates = np.mean(np.asarray(world.data()["meta"]["extras"]["gates"], dtype=float), axis=0)
     castle = np.mean(world.payload_part("castle")[0][:, :, [0, 2]].reshape(-1, 2), axis=0)
     outside = gates + (gates - castle) / np.linalg.norm(gates - castle) * 5.0
@@ -459,18 +276,54 @@ def village_road_climb(world, np):
     return observed, {"start": road[0].tolist(), "end": road[-1].tolist(), "samples": len(s),
                       "road_length": float(along[-1])}
 
-PROCEDURES = {E.HUT_MEASUREMENT: hut_shell, E.RISE_MEASUREMENT: gates_hut_rise,
-              E.SHACK_MEASUREMENT: shack_above_village, E.SHIP_MEASUREMENT: ship_plank_gap,
+
+PROCEDURES = {E.HUT_MEASUREMENT: hut_shell, E.SHACK_MEASUREMENT: shack_above_village, E.SHIP_MEASUREMENT: ship_plank_gap,
               E.LONDON_MEASUREMENT: london_bearing, E.HOLLOW_MEASUREMENT: vegetable_hollow,
               E.APPROACH_MEASUREMENT: greenhouse_approaches, E.DESCENT_MEASUREMENT: castle_descent,
-              E.RING_MEASUREMENT: hut_open_ring, E.LAWN_MEASUREMENT: flying_lawn,
-              E.ROAD_MEASUREMENT: village_road_climb}
+              E.RING_MEASUREMENT: hut_open_ring, E.LAWN_MEASUREMENT: flying_lawn, E.ROAD_MEASUREMENT: village_road_climb,
+              **canon_measure_village.PROCEDURES, **canon_measure_grounds.PROCEDURES, **canon_measure_forest.PROCEDURES,
+              **canon_measure_drive.PROCEDURES}
+CONDITIONS = ROOT / "tools" / "canon_conditions.json"
 
 
-def measure():
+def fix_conditions(refix=(), path=CONDITIONS):
+    """Record each policy's condition and the time it was fixed. A condition already on record stays as it is, and one
+    that has since changed is refused unless `refix` gives (procedure, reason), which keeps the earlier one beside it."""
+    record = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"version": 1, "procedures": {}}
+    reasons, known = dict(refix), record["procedures"]
+    if unknown := set(reasons) - set(E.MEASUREMENTS):
+        raise ValueError("no such procedure: " + ", ".join(sorted(unknown)))
+    for procedure, policy in E.MEASUREMENTS.items():
+        entry = {"condition_key": E.condition_key(policy), "fixed": utc_now(),
+                 **{k: policy[k] for k in ("row", "conditions", "uncertainty_m", "known_before") if k in policy}}
+        old = known.get(procedure)
+        if old and old["condition_key"] == entry["condition_key"]:
+            continue
+        if old:
+            if not reasons.get(procedure):
+                raise ValueError(f"{procedure}: its condition changed after it was fixed; use --refix {procedure} REASON")
+            earlier = old.pop("earlier", [])
+            entry["earlier"] = earlier + [dict(old, replaced_because=reasons[procedure])]
+        known[procedure] = entry
+    write_atomic(path, (json.dumps(record, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+    return record
+
+
+def require_fixed(procedure, path=CONDITIONS):
+    """Refuse to measure against a condition that was not fixed first."""
+    known = json.loads(path.read_text(encoding="utf-8"))["procedures"] if path.exists() else {}
+    if known.get(procedure, {}).get("condition_key") != E.condition_key(E.MEASUREMENTS[procedure]):
+        raise ValueError(f"{procedure}: fix its condition before measuring (python -X utf8 -m tools.canon_measurements --fix)")
+
+
+def utc_now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+
+
+def measure(only=()):
+    """Run every procedure (or only those named) and return the records; prints each one's time and outcome."""
     sys.path.insert(0, str(ROOT / "src"))
     import assets_testing as world
-    import numpy as np
 
     if world.SHIFT_M:
         raise ValueError("Published measurements must use the page's actual datum, not a shifted test world")
@@ -483,24 +336,32 @@ def measure():
         payload = (BUILD / f"{name}.js").read_text(encoding="utf-8").strip()
         if not payload or payload not in page:
             raise ValueError(f"build/{name}.js is not the geometry embedded in the current page; rebuild first")
+    if unknown := set(only) - set(PROCEDURES):
+        raise ValueError("no such procedure: " + ", ".join(sorted(unknown)))
     rows = {r["id"]: r for r in canon.load(canon.CANON)["rows"]}
     records = {}
     for procedure, run in PROCEDURES.items():
+        if only and procedure not in only:
+            continue
         policy = E.MEASUREMENTS[procedure]
         row = rows[policy["row"]]
         if E.measurement_key(row) != policy["requirement_key"]:
             raise ValueError(f"{row['id']}: requirement changed; review this procedure before requalifying it")
-        observed, extra = run(world, np)
+        require_fixed(procedure)
+        began = time.perf_counter()
+        observed, extra = run(world)
         record = {"version": E.MEASUREMENT_VERSION, "procedure": procedure, "row": row["id"],
                   "requirement_key": E.measurement_key(row), "page_hash": page_hash, "inputs": inputs,
-                  "observed": observed, "units": "m",
+                  "observed": observed, "units": "m", **({"other_units": policy["units"]} if policy.get("units") else {}),
                   "executed": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   "runtime": {"python": platform.python_version(),
                               "packages": {name: importlib.metadata.version(name)
                                            for name in ("numpy", "scipy", "shapely", "wasmtime")}}}
         record.update(extra)
-        E.measurement_state(row, record, page_hash, inputs)
+        state = E.measurement_state(row, record, page_hash, inputs)
         records[row["id"]] = record
+        print(f"{time.perf_counter() - began:6.1f} s  {state['outcome']:18} {procedure}  {json.dumps(observed)}"
+              + (f"  [{record['inconclusive']}]" if record.get("inconclusive") else ""), flush=True)
     if inputs != E.measurement_inputs(ROOT) or page_hash != page_tag():
         raise ValueError("Scene or procedure inputs changed during measurement; no records were published")
     return {"version": E.MEASUREMENT_VERSION, "rows": records}
@@ -509,13 +370,20 @@ def measure():
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--out", type=Path, default=BUILD / "canon" / "measurements.json")
+    parser.add_argument("--only", nargs="+", default=[], metavar="PROCEDURE", help="run these and print them; writes nothing")
+    parser.add_argument("--fix", action="store_true", help="record every new condition before anything is measured against it")
+    parser.add_argument("--refix", nargs=2, action="append", default=[], metavar=("PROCEDURE", "REASON"),
+                        help="record a changed condition, keeping the earlier one and the reason beside it")
     args = parser.parse_args(argv)
+    if args.fix or args.refix:
+        print(f"{len(fix_conditions(args.refix)['procedures'])} conditions on record in {CONDITIONS}")
+        return 0
     with locks.heavy("measuring canon residuals"):
-        result = measure()
+        result = measure(args.only)
+    if args.only:
+        return 0
     args.out.parent.mkdir(parents=True, exist_ok=True)
     write_atomic(args.out, (json.dumps(result, indent=1) + "\n").encode("utf-8"))
-    for rid, record in result["rows"].items():
-        print(rid, record["observed"])
     print(f"wrote {args.out}")
     return 0
 
