@@ -4,9 +4,11 @@ Hound's page, and the scorecard page lists every row, links each camera to the f
 scan reads White Hound's pages from the pinned cache, so those tests skip without it."""
 import asyncio
 import base64
+import contextlib
 import copy
 import fnmatch
 import html
+import io
 import json
 import math
 import pathlib
@@ -957,15 +959,17 @@ class MeasurementTests(unittest.TestCase):
         record = {"version": self.E.MEASUREMENT_VERSION, "procedure": procedure, "row": row["id"],
                   "requirement_key": self.E.measurement_key(row), "page_hash": self.page,
                   "inputs": copy.deepcopy(self.inputs), "observed": values, "units": "m"}
+        if policy.get("units"):
+            record["other_units"] = dict(policy["units"])
         return row, record, policy
 
-    @staticmethod
-    def margin(policy, values, k, only=None):
+    def margin(self, policy, values, k, only=None):
         """Put each condition's value (or only one's) k uncertainties on its passing side of the bound."""
         for c in policy["conditions"]:
             if only in (None, c["metric"]):
-                values[c["metric"]] = (c["minimum_m"] + k * policy["uncertainty_m"] if "minimum_m" in c
-                                       else c["maximum_m"] - k * policy["uncertainty_m"])
+                limit, is_minimum = self.E.bound(c)
+                slack = k * c.get("uncertainty", policy["uncertainty_m"])
+                values[c["metric"]] = limit + slack if is_minimum else limit - slack
 
     def assess(self, row, record, seats=None):
         return self.E.assess(row, seats or {}, self.page, record, self.inputs)
@@ -1068,11 +1072,41 @@ class MeasurementTests(unittest.TestCase):
         record["page_hash"] = "old"
         self.assertEqual(self.assess(row, record, seats)["route"], "images")
 
-    def test_net_rise_does_not_prove_a_walkable_route(self):
+    def test_a_retired_procedures_record_is_out_of_date_and_an_unknown_ones_an_error(self):
         row, record, _ = self.record(self.E.RISE_MEASUREMENT)
+        [retired] = self.E.RETIRED_MEASUREMENTS
+        self.assertEqual(self.assess(row, dict(record, procedure=retired))["reason"], self.E.STALE)
+        with self.assertRaises(ValueError):
+            self.assess(row, dict(record, procedure="no-such-v1"))
+
+    def test_a_measurement_with_no_rule_yet_only_reports(self):
+        row, record, policy = self.record(self.E.OVERSHOOT_MEASUREMENT)
+        self.assertEqual(policy["conditions"], [])
         result = self.assess(row, record)
-        self.assertEqual(result["outcome"], self.E.UNRESOLVED)
-        self.assertEqual(result["reason"], self.E.PARTIAL_MEASUREMENT)
+        self.assertEqual((result["outcome"], result["reason"]), (self.E.UNRESOLVED, self.E.PARTIAL_MEASUREMENT))
+
+    def test_a_searched_for_part_can_be_missed_without_failing_but_not_excuse_another(self):
+        row, record, policy = self.record(self.E.CASTLE_LAWNS_MEASUREMENT)
+        self.assertEqual(self.assess(row, record)["outcome"], self.E.PASS)
+        self.margin(policy, record["observed"], -2, only="pitch_lawn_share")
+        self.assertEqual(self.assess(row, record)["outcome"], self.E.UNRESOLVED)
+        self.margin(policy, record["observed"], -2, only="climb_from_willow")
+        self.assertEqual(self.assess(row, record)["outcome"], self.E.FAIL)
+
+    def test_each_condition_uses_its_own_uncertainty_and_unit(self):
+        row, record, policy = self.record(self.E.PUDDIFOOTS_RUN_MEASUREMENT)
+        for right_turn, outcome in ((56.0, self.E.PASS), (50.0, self.E.UNRESOLVED), (34.0, self.E.FAIL)):
+            record["observed"]["sharpest_right_turn"] = right_turn
+            self.assertEqual(self.assess(row, record)["outcome"], outcome)
+        del record["other_units"]
+        with self.assertRaises(ValueError):
+            self.assess(row, record)
+
+    def test_two_bounds_on_one_value_can_pass_it_part_of_the_way_and_fail_it_farther_on(self):
+        row, record, _ = self.record(self.E.RAVENCLAW_MEASUREMENT)
+        for west, outcome in ((10.0, self.E.PASS), (40.0, self.E.UNRESOLVED), (60.0, self.E.FAIL)):
+            record["observed"]["from_west_end"] = west
+            self.assertEqual(self.assess(row, record)["outcome"], outcome)
 
     def test_public_reader_rechecks_measurements_instead_of_trusting_the_saved_result(self):
         row, record, _ = self.record(self.E.HUT_MEASUREMENT)
@@ -1087,6 +1121,69 @@ class MeasurementTests(unittest.TestCase):
             self.assertEqual(stale["assessment"]["outcome"], self.E.UNRESOLVED)
             self.assertEqual(stale["assessment"]["reason"], self.E.STALE)
             self.assertEqual(stale["last_judged"]["outcome"], self.E.PASS)
+
+    def test_measuring_again_updates_only_the_measured_rows_and_says_which_changed(self):
+        from tools import canon_measurements
+        E, page = self.E, V.page_tag()
+        self.page = page
+        records = {}
+        for procedure in E.MEASUREMENTS:
+            row, record, policy = self.record(procedure)
+            records[row["id"]] = record
+        passes, open_row = E.MEASUREMENTS[E.HUT_MEASUREMENT]["row"], E.MEASUREMENTS[E.OVERSHOOT_MEASUREMENT]["row"]
+        before = json.loads(V.SCORECARD.read_text(encoding="utf-8"))
+        for stored in before["rows"].values():
+            stored.pop("last_judged", None)
+        doc = canon.load(canon.CANON)
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(V, "OUT", pathlib.Path(folder)), \
+                mock.patch.object(E, "measurement_inputs", return_value=self.inputs), \
+                mock.patch.object(canon_measurements, "measure") as measure:
+            out = pathlib.Path(folder, "card.json")
+            out.write_text(json.dumps(before), encoding="utf-8")
+
+            def again():
+                measure.return_value = {"version": E.MEASUREMENT_VERSION, "rows": copy.deepcopy(records)}
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    self.assertEqual(V.main(["remeasure", "--out", str(out)]), 0)
+                return json.loads(out.read_text(encoding="utf-8")), said.getvalue()
+
+            self.assertEqual(scorecard.measurements_due(doc, before, page), [r["id"] for r in doc["rows"] if r["id"] in records])
+            card, _ = again()
+            self.assertEqual(scorecard.measurements_due(doc, card, page), [])
+            self.assertEqual(len(scorecard.measurements_due(doc, card, "another-page")), len(records))
+            shown = {r["id"]: r for r in scorecard.rows_data(doc, card, page)}
+            self.assertIn("every row measured before came out the same", again()[1])
+            self.margin(E.MEASUREMENTS[E.HUT_MEASUREMENT], records[passes]["observed"], -2)
+            _, said = again()
+            self.assertIn(f"{passes}: {E.LABELS[E.PASS]} -> {E.LABELS[E.FAIL]}", said)
+        self.assertEqual({rid for rid in card["rows"] if card["rows"][rid] != before["rows"][rid]}, set(records))
+        self.assertEqual({k: v for k, v in card.items() if k != "rows"}, {k: v for k, v in before.items() if k != "rows"})
+        self.assertEqual(card["rows"][passes]["seats"], before["rows"][passes]["seats"])
+        self.assertEqual((shown[passes]["display_result"], shown[passes]["method"]), (E.PASS, "measurement"))
+        self.assertEqual(card["rows"][passes]["last_judged"]["page_hash"], page)
+        self.assertEqual(shown[open_row]["display_result"], E.UNRESOLVED)      # only reported: its last judged result stays
+        kept = card["rows"][open_row]["last_judged"]
+        self.assertEqual((kept or {}).get("assembled", before["generated"]), before["generated"])
+
+    def test_the_published_measurements_are_of_this_page_and_code(self):
+        doc = canon.load(canon.CANON)
+        card = json.loads(V.SCORECARD.read_text(encoding="utf-8"))
+        due = scorecard.measurements_due(doc, card, V.page_tag())
+        self.assertFalse(due, scorecard.due_message(due))
+
+    def test_building_the_scorecard_warns_when_measurements_are_out_of_date(self):
+        with tempfile.TemporaryDirectory() as folder:
+            page = pathlib.Path(folder, "page.html")
+            page.write_text("another page", encoding="utf-8")
+            build = lambda *args: scorecard.main(["--out", str(pathlib.Path(folder, "scorecard.html")), *args])
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                self.assertEqual(build("--page", str(page)), 0)
+            self.assertRegex(said.getvalue(), r"(?m)^::warning title=[^:]+::47 of 47 scorecard measurements are out of date")
+            self.assertIn(scorecard.REMEASURE, said.getvalue())
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                self.assertEqual(build(), 0)
+            self.assertNotIn("::warning", said.getvalue())
 
     def test_a_measurement_cannot_override_a_conflicting_supported_image_result(self):
         row, record, policy = self.record(self.E.HUT_MEASUREMENT)
@@ -1457,9 +1554,12 @@ class ScorecardTests(unittest.TestCase):
 
     def test_plain_text_covers_every_evidence_code_and_measured_value(self):
         self.assertEqual(set(scorecard.REASON_TEXT), set(V.E.REASONS))
-        self.assertEqual(set(scorecard.MEASUREMENT_TEXT), set(V.E.MEASUREMENTS))
+        self.assertLessEqual(set(scorecard.MEASUREMENT_TEXT), set(V.E.MEASUREMENTS))
         for procedure, policy in V.E.MEASUREMENTS.items():
-            self.assertEqual(set(scorecard.MEASUREMENT_TEXT[procedure]["values"]), set(policy["values"]))
+            page = {**policy, **scorecard.MEASUREMENT_TEXT.get(procedure, {})}
+            self.assertEqual(set(page["values"]), set(policy["values"]))
+            for text in (page["title"], page["scope"], page["limitations"], *page["values"].values()):
+                self.assertNotRegex(text, r"texel|decoded|payload|\b(?:redo|new|ps|cos|poa|gof|ootp|hbp|dh)\w*-\w+-")
 
     def test_a_current_coverage_inspection_is_the_images_result_not_an_earlier_review(self):
         card = self.earlier_card()

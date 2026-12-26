@@ -1,0 +1,1386 @@
+{
+ "version": 1,
+ "procedures": {
+  "hut-shell-v1": {
+   "condition_key": "3c328caa75d8964e35529ef83a8e46e0b33ec236645d3f4a6a3a291402a2a9cb",
+   "fixed": null,
+   "row": "cos14-cabin-large-enough-hagrid",
+   "conditions": [
+    {
+     "metric": "ridge_above_floor",
+     "minimum_m": 4.0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "note": "In use at 9e5a024, before this record began; when it was fixed was not recorded."
+  },
+  "gates-hut-walk-v2": {
+   "condition_key": "437a95e40c74b7bba5eaeb575c731f19300b8d7b0a89c7a06a7556c72af9637f",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "gof24-rise-gates-towards-cabin",
+   "conditions": [
+    {
+     "metric": "net_rise",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 0.25
+  },
+  "shack-above-village-v1": {
+   "condition_key": "8a53bc44f9cbefd366cbcf3d422d136a4290bf68066b87198292e20f143252ce",
+   "fixed": null,
+   "row": "poa14-shack-stands-uphill-above",
+   "conditions": [
+    {
+     "metric": "above_highest_other_building",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "above_three_broomsticks",
+     "minimum_m": 10.0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "note": "In use at 9e5a024, before this record began; when it was fixed was not recorded."
+  },
+  "ship-plank-gap-v1": {
+   "condition_key": "362a33daf6b556a8d3cd19aa1aa21e7e0fb674e2e044ad20136f716a5967ce0c",
+   "fixed": null,
+   "row": "gof15-ship-able-approach-bank",
+   "conditions": [
+    {
+     "metric": "gap_to_dry_ground",
+     "maximum_m": 10.0
+    }
+   ],
+   "uncertainty_m": 0.5,
+   "note": "In use at 9e5a024, before this record began; when it was fixed was not recorded."
+  },
+  "london-bearing-v1": {
+   "condition_key": "477c8deaedbbe650a5e28d588100c6ba32923a9274462620f8b39d1898e01c9a",
+   "fixed": null,
+   "row": "poa5-journey-london-broadly-north",
+   "conditions": [
+    {
+     "metric": "distance",
+     "minimum_m": 300000.0
+    },
+    {
+     "metric": "north_lead",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 1000.0,
+   "note": "In use at 9e5a024, before this record began; when it was fixed was not recorded."
+  },
+  "vegetable-hollow-v1": {
+   "condition_key": "207dcf39bd6d07d8d212c7db853730fea8ac840b2a1286e962a03a5d0f458f91",
+   "fixed": null,
+   "row": "ootp18-water-gather-vegetable-patch",
+   "conditions": [
+    {
+     "metric": "median_depth_over_patch",
+     "minimum_m": 0.2
+    },
+    {
+     "metric": "walk_on_patch",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "note": "In use at 9e5a024, before this record began; when it was fixed was not recorded."
+  },
+  "greenhouse-approach-beds-v1": {
+   "condition_key": "3c5ee6cf64b10728a092f11ce5d201b8abaa9c17ddc05a2a9beadead7f618047",
+   "fixed": null,
+   "row": "new-greenhouse-approach-layout",
+   "conditions": [
+    {
+     "metric": "castle_walk_on_patch",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "cabin_walk_on_patch",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 2.0,
+   "note": "In use at 9e5a024, before this record began; when it was fixed was not recorded."
+  },
+  "castle-lawn-descent-v1": {
+   "condition_key": "443404b10fec6af509f870aa5f96220691941e137a4cab33a48bb22f43e888d1",
+   "fixed": null,
+   "row": "ootp28-possible-walk-downhill-castle",
+   "conditions": [
+    {
+     "metric": "bank_above_lake",
+     "maximum_m": 1.5
+    },
+    {
+     "metric": "lawn_lead",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "net_descent",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 0.5,
+   "note": "In use at 9e5a024, before this record began; when it was fixed was not recorded."
+  },
+  "hut-open-ring-v1": {
+   "condition_key": "b23d9b181d3d4382afdec4da34bf4ac516fd55597b2571a15997a4ebef1b96eb",
+   "fixed": null,
+   "row": "gof16-open-ground-lies-about",
+   "conditions": [
+    {
+     "metric": "open_on_mid_ring",
+     "minimum_m": 459.93
+    }
+   ],
+   "uncertainty_m": 23.0,
+   "note": "In use at 9e5a024, before this record began; when it was fixed was not recorded."
+  },
+  "flying-lawn-v1": {
+   "condition_key": "8b3bea182db7f8bbf96a4eac25a2cced0f7efc99ec8232c720784f163e68f9fd",
+   "fixed": null,
+   "row": "ps9-first-flying-lesson-held",
+   "conditions": [
+    {
+     "metric": "largest_side",
+     "minimum_m": 40.0
+    }
+   ],
+   "uncertainty_m": 2.0,
+   "note": "In use at 9e5a024, before this record began; when it was fixed was not recorded."
+  },
+  "village-road-climb-v1": {
+   "condition_key": "82d8dcf3267a5a537021d9a974d305b8bed4d2c0eeeccd758bbbf98402339c26",
+   "fixed": null,
+   "row": "gof27-walking-hogsmeade-towards-hogwarts",
+   "conditions": [
+    {
+     "metric": "highest_above_junction",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "platform_above_high_street",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "note": "In use at 9e5a024, before this record began; when it was fixed was not recorded."
+  },
+  "puddifoots-inn-run-v1": {
+   "condition_key": "668741ad5543c76453227468f3e92301393bc5de191422a0446b7721d298025a",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "new-puddifoots-inn-direction-distance",
+   "conditions": [
+    {
+     "metric": "route_length",
+     "maximum_m": 450.0
+    },
+    {
+     "metric": "sharpest_right_turn",
+     "minimum": 45.0,
+     "uncertainty": 10.0
+    }
+   ],
+   "uncertainty_m": 10.0
+  },
+  "grawp-last-walk-v1": {
+   "condition_key": "ee5e6297a584f9012c2356ee680e912717ff530372491a6c60d2495cd81de18e",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "ootp30-further-substantial-walk-deep",
+   "conditions": [
+    {
+     "metric": "shortest_last_walk",
+     "maximum_m": 800.0
+    },
+    {
+     "metric": "longest_last_walk",
+     "minimum_m": 440.0
+    }
+   ],
+   "uncertainty_m": 20.0
+  },
+  "stadium-grass-walk-v1": {
+   "condition_key": "4f72c069440f7be3fa90d86c865e6843f0488b6fe83f009b494ef3a555516161",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "redo-stadium-lawn-forest-route",
+   "conditions": [
+    {
+     "metric": "along_paths",
+     "maximum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 0.0
+  },
+  "cabin-window-crowd-v1": {
+   "condition_key": "4ec4c61db68f79de593787881bbb816035f5a19b24367cbff0faa79d652860e3",
+   "fixed": "2026-12-26T17:33:20+00:00",
+   "row": "redo2a-cabin-crowd-window-capacity",
+   "conditions": [
+    {
+     "metric": "fewest_faces",
+     "minimum": 11,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.01,
+   "known_before": "This count was already measured, 12 at every width, before the ruling chose it over the upright places.",
+   "earlier": [
+    {
+     "condition_key": "563fbcd467b7e9caa0409ab563a91cc230b52c7eab6edc0e675431f25155c639",
+     "fixed": "2026-12-26T16:22:39+00:00",
+     "row": "redo2a-cabin-crowd-window-capacity",
+     "conditions": [
+      {
+       "metric": "fewest_at_glass",
+       "minimum": 11,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.01,
+     "replaced_because": "Dividing the glass by a pupil's width is a spacing count, not standing places. Each pupil's head and body are now placed clear of the window's edges, the wall and each other. The pass rule still takes whole bodies in the opening until the owner says otherwise. Changed after its first run, which was unsettled."
+    },
+    {
+     "condition_key": "0d7a8f1c7cd0f7845b55af73b4c097af703bf4eba006c015f9ae9ca0ae6b927d",
+     "fixed": "2026-12-26T17:10:08+00:00",
+     "row": "redo2a-cabin-crowd-window-capacity",
+     "conditions": [
+      {
+       "metric": "fewest_at_glass",
+       "minimum": 11,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.01,
+     "replaced_because": "The owner's ruling of 26 December (cabin-window-faces-26dec): only faces have to fit at the glass, so the places leaning in decide."
+    }
+   ]
+  },
+  "first-task-way-in-trees-v1": {
+   "condition_key": "d3cd866ab07f110d813283b07b09229e0f5428b7b4dc065676326ec53e0939a4",
+   "fixed": "2026-12-26T17:33:20+00:00",
+   "row": "redo2a-task-ground-adjoining-trees",
+   "conditions": [
+    {
+     "metric": "trees_passed",
+     "minimum": 2,
+     "uncertainty": 1
+    }
+   ],
+   "uncertainty_m": 2.0,
+   "known_before": "The nearest crown, 1.03 m from the line, and 11 trees within 15 m of it had been counted before; how many border it in this sense had not.",
+   "earlier": [
+    {
+     "condition_key": "07b5589a74f746fb6de827e11d4c9fb0a006f236aa68845bfa472370969053b9",
+     "fixed": "2026-12-26T16:22:39+00:00",
+     "row": "redo2a-task-ground-adjoining-trees",
+     "conditions": [
+      {
+       "metric": "trees_beside_way_in",
+       "minimum": 2,
+       "uncertainty": 1
+      }
+     ],
+     "uncertainty_m": 2.0,
+     "replaced_because": "The owner's ruling of 26 December (first-task-trees-26dec): two trees that border the way in and are passed before the clearing, instead of one fixed distance."
+    }
+   ]
+  },
+  "willow-knot-branch-v1": {
+   "condition_key": "b044f7188aa0ddcdbbff930fb8c96ce8e27b6c2c1b0f27c49ff6cb1ceb21e5ef",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "redo2a-willow-branch-operated-knot",
+   "conditions": [
+    {
+     "metric": "clear_stances",
+     "minimum": 1,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.05
+  },
+  "dragon-approach-clump-v1": {
+   "condition_key": "00effdf6d8dc6c3f6f89bd02f47b5612afd751ee13381b46a28cd584eafb4889",
+   "fixed": "2026-12-26T17:33:20+00:00",
+   "row": "redo2b-dragon-approach-tree-clump",
+   "conditions": [
+    {
+     "metric": "bulge_against_half_circle",
+     "minimum": 1.0,
+     "uncertainty": 0.15
+    },
+    {
+     "metric": "bulge_area",
+     "maximum": 5000.0,
+     "uncertainty": 300.0
+    },
+    {
+     "metric": "trees_in_bulge",
+     "minimum": 3,
+     "uncertainty": 1
+    },
+    {
+     "metric": "bulge_before_clearing",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 2.0,
+   "known_before": "The Forest's southern lobe was known to lie between the hut and the clearing, and the largest separate clump to have two trees; no bulge had been measured.",
+   "earlier": [
+    {
+     "condition_key": "bf58e488a6693a89e317ffb95ebc91ad7b443014975b7297003911c7c2b65688",
+     "fixed": "2026-12-26T16:22:39+00:00",
+     "row": "redo2b-dragon-approach-tree-clump",
+     "conditions": [
+      {
+       "metric": "trees_in_clump",
+       "minimum": 3,
+       "uncertainty": 1
+      },
+      {
+       "metric": "clump_before_clearing",
+       "minimum_m": 0.0
+      }
+     ],
+     "uncertainty_m": 2.0,
+     "replaced_because": "Trees joined to the Forest do not identify a clump the walk passes. A clump must now stand apart from the Forest and be passed at a recorded point. Changed after its first run, which passed on 465 trees of the Forest's own edge."
+    },
+    {
+     "condition_key": "de62f0b45c88ae2740196433e1a3765b62463aa75be559d6ef66715ee600ba34",
+     "fixed": "2026-12-26T17:10:08+00:00",
+     "row": "redo2b-dragon-approach-tree-clump",
+     "conditions": [
+      {
+       "metric": "trees_in_clump",
+       "minimum": 3,
+       "uncertainty": 1
+      },
+      {
+       "metric": "clump_before_clearing",
+       "minimum_m": 0.0
+      }
+     ],
+     "uncertainty_m": 2.0,
+     "replaced_because": "The owner's ruling of 26 December (dragon-clump-edge-26dec): a distinct local bulge of the Forest's edge can be the clump."
+    }
+   ]
+  },
+  "honeydukes-inn-encounter-v1": {
+   "condition_key": "6fefb033a6ac2ac2d9224250d5d067f0be72ebdcb8346626e70b83aa8581923b",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "redo2b-honeydukes-broomsticks-encounter",
+   "conditions": [
+    {
+     "metric": "closest_pair",
+     "maximum_m": 20.0
+    },
+    {
+     "metric": "clear_pairs",
+     "minimum": 1,
+     "uncertainty": 0,
+     "pass_only": true
+    }
+   ],
+   "uncertainty_m": 1.0
+  },
+  "puddifoots-overshoot-v1": {
+   "condition_key": "98e6ad42601b63483f51b6349c6137d0fb5c1614c8e17065a718c3c5b91b0299",
+   "fixed": "2026-12-26T16:44:32+00:00",
+   "row": "redo2b-puddifoots-scrivenshafts-nearby",
+   "conditions": [],
+   "uncertainty_m": 2.0,
+   "earlier": [
+    {
+     "condition_key": "93aa0b61d2b509a88a7f3e9b9b789aa087b338644395496703c33c0e798df29e",
+     "fixed": "2026-12-26T16:22:39+00:00",
+     "row": "redo2b-puddifoots-scrivenshafts-nearby",
+     "conditions": [],
+     "uncertainty_m": 2.0,
+     "replaced_because": "Reported values only: it now tells a landing beyond Puddifoot's from one short of it. The procedure still has no pass rule. Changed after its first run."
+    }
+   ]
+  },
+  "honeydukes-inn-way-v1": {
+   "condition_key": "e3450c656cb35804752c8259f6e9d65ffe8a5c668cd24851d91a81018a91b969",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "poa10-way-between-honeydukes-three",
+   "conditions": [
+    {
+     "metric": "opposite_sides",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "post_office_above_honeydukes",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "zonkos_above_post_office",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 2.0
+  },
+  "scrivenshafts-lane-mouth-v1": {
+   "condition_key": "6e0d8d8074010b292cfdb240187a289bc099e9077ab15e17688b405b6eca96a3",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "ootp16-scrivenshafts-lies-high-street",
+   "conditions": [
+    {
+     "metric": "from_lane_mouth",
+     "maximum_m": 60.0
+    },
+    {
+     "metric": "buildings_before_front",
+     "maximum": 0,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 5.0
+  },
+  "teashop-shopping-order-v1": {
+   "condition_key": "73bc62d79b45cd430d900862f50962128fc7bf0f74ebe33ccb61a612157836f9",
+   "fixed": "2026-12-26T17:10:08+00:00",
+   "row": "redo-village-teashop-shopping-sequence",
+   "conditions": [
+    {
+     "metric": "doubled_back",
+     "maximum_m": 10.0,
+     "uncertainty": 5.0,
+     "pass_only": true
+    },
+    {
+     "metric": "passes_scrivenshafts",
+     "maximum_m": 16.0,
+     "pass_only": true
+    },
+    {
+     "metric": "scrivenshafts_past_dervish",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "teashop_turn_past_scrivenshafts",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "teashop_off_street",
+     "minimum_m": 16.0
+    }
+   ],
+   "uncertainty_m": 2.0,
+   "earlier": [
+    {
+     "condition_key": "932a25c50ca367c124992f03329fb6a2816384be5eef894e364210a5e5063993",
+     "fixed": "2026-12-26T16:22:39+00:00",
+     "row": "redo-village-teashop-shopping-sequence",
+     "conditions": [
+      {
+       "metric": "scrivenshafts_past_school_lane",
+       "minimum_m": 0.0
+      },
+      {
+       "metric": "scrivenshafts_past_dervish",
+       "minimum_m": 0.0
+      },
+      {
+       "metric": "teashop_turn_past_scrivenshafts",
+       "minimum_m": 0.0
+      },
+      {
+       "metric": "teashop_off_street",
+       "minimum_m": 16.0
+      }
+     ],
+     "uncertainty_m": 2.0,
+     "replaced_because": "Dervish & Banges and Scrivenshaft's lie either side of where the shortest way in meets the street, so their places alone do not show one walk in the order told. It now traces that walk. Changed after its first run, which passed."
+    }
+   ]
+  },
+  "inn-school-route-v1": {
+   "condition_key": "255836e28f0013500eb1afd934f8759673bf48f67edc5748843afa6be9650402",
+   "fixed": "2026-12-26T17:10:08+00:00",
+   "row": "redo-broomsticks-school-high-street-route",
+   "conditions": [
+    {
+     "metric": "passes_inn",
+     "maximum_m": 16.0,
+     "pass_only": true
+    },
+    {
+     "metric": "street_before_inn",
+     "minimum_m": 0.0,
+     "pass_only": true
+    },
+    {
+     "metric": "buildings_before_inn",
+     "maximum": 0,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 2.0,
+   "earlier": [
+    {
+     "condition_key": "74fac60843effb1495690de00d84e34895d35d4931f38effeccf2332067d58db",
+     "fixed": "2026-12-26T16:22:39+00:00",
+     "row": "redo-broomsticks-school-high-street-route",
+     "conditions": [
+      {
+       "metric": "inn_past_school_lane",
+       "minimum_m": 0.0
+      },
+      {
+       "metric": "buildings_before_inn",
+       "maximum": 0,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 2.0,
+     "replaced_because": "The inn's place along the street does not show that the way between school and village goes past it. It now traces that way. Changed after its first run, which passed."
+    }
+   ]
+  },
+  "high-street-gates-climb-v1": {
+   "condition_key": "7f906285798c87e5fe3c07151476bec1faae800769d02cc6b13f7b060592d3d7",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "gof24-trip-high-street-castle",
+   "conditions": [
+    {
+     "metric": "gates_above_inn",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 0.25
+  },
+  "castle-hut-walk-v1": {
+   "condition_key": "51fb1e4efdcd28bf26bc652480a6c217ae7e8e5d4f46549664e31c73b8da2eb9",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "ps8-walk-castle-hagrids-hut",
+   "conditions": [
+    {
+     "metric": "walk_length",
+     "maximum_m": 450.0
+    }
+   ],
+   "uncertainty_m": 10.0
+  },
+  "drive-far-end-v1": {
+   "condition_key": "3d7df180fb22159bfa3588fedbd9a94d87630d2eb8c1f173a5a4b699ef56521e",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "hbp25-gates-drives-lower-far",
+   "conditions": [
+    {
+     "metric": "steps_above_gates",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "gates_beyond_drive",
+     "minimum_m": 0.0,
+     "uncertainty": 2.0
+    }
+   ],
+   "uncertainty_m": 0.25
+  },
+  "station-gates-lane-v1": {
+   "condition_key": "0300fc64656b91acda1940242bc3630fa3a762d4bc4201f1595f31757f5b4496",
+   "fixed": "2026-12-26T17:10:08+00:00",
+   "row": "ootp11-lane-between-station-gates",
+   "conditions": [
+    {
+     "metric": "lane_length",
+     "minimum_m": 1000.0,
+     "uncertainty": 25.0
+    },
+    {
+     "metric": "gates_above_station",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "boars_on_pillars",
+     "minimum": 2,
+     "uncertainty": 0
+    },
+    {
+     "metric": "gates_above_inn",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "earlier": [
+    {
+     "condition_key": "5f892d74dfb6fcff5652c3f7cc2d83226601d595a9efeabe14d135beef89ba78",
+     "fixed": "2026-12-26T16:22:39+00:00",
+     "row": "ootp11-lane-between-station-gates",
+     "conditions": [
+      {
+       "metric": "lane_length",
+       "minimum_m": 1000.0,
+       "uncertainty": 25.0
+      },
+      {
+       "metric": "gates_above_station",
+       "minimum_m": 0.0
+      },
+      {
+       "metric": "boars_on_pillars",
+       "minimum": 2,
+       "uncertainty": 0
+      },
+      {
+       "metric": "gates_above_village",
+       "minimum_m": 0.0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "replaced_because": "The village end was taken where a footpath by the Shrieking Shack meets the street, not where the quoted trip starts. It is now the Three Broomsticks. Changed after its first run, which passed."
+    }
+   ]
+  },
+  "lakeside-hut-slope-v1": {
+   "condition_key": "0d942fe98726da2502b2c196ce2beace0e967aef51b94de2603aa5e89ecf6c93",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "ps16-lakeside-grassy-slope-scrambled",
+   "conditions": [
+    {
+     "metric": "lawn_share",
+     "minimum": 80.0,
+     "uncertainty": 3.0
+    },
+    {
+     "metric": "climb",
+     "minimum_m": 10.0
+    }
+   ],
+   "uncertainty_m": 0.5
+  },
+  "castle-lawns-down-v1": {
+   "condition_key": "cacc11f6098361343ed22231dbea03c210d100dee6849c152fcd9efea82406d1",
+   "fixed": "2026-12-26T17:10:08+00:00",
+   "row": "ps9-lawns-run-down-pitch",
+   "conditions": [
+    {
+     "metric": "fall_to_smooth_lawn",
+     "minimum_m": 0.0,
+     "pass_only": true
+    },
+    {
+     "metric": "smooth_lawn_share",
+     "minimum": 50.0,
+     "uncertainty": 3.0,
+     "pass_only": true
+    },
+    {
+     "metric": "smooth_lawn_side",
+     "minimum_m": 40.0,
+     "uncertainty": 2.0
+    },
+    {
+     "metric": "climb_from_pitch",
+     "minimum_m": 20.0
+    },
+    {
+     "metric": "pitch_lawn_share",
+     "minimum": 80.0,
+     "uncertainty": 3.0,
+     "pass_only": true
+    },
+    {
+     "metric": "climb_from_willow",
+     "minimum_m": 10.0
+    },
+    {
+     "metric": "willow_lawn_share",
+     "minimum": 50.0,
+     "uncertainty": 3.0,
+     "pass_only": true
+    }
+   ],
+   "uncertainty_m": 0.5,
+   "earlier": [
+    {
+     "condition_key": "007d01ec49e6ec4fb669c29e0f7a07abd90f3e3a55052aa5be681745e4ee9d82",
+     "fixed": "2026-12-26T16:22:39+00:00",
+     "row": "ps9-lawns-run-down-pitch",
+     "conditions": [
+      {
+       "metric": "climb_from_pitch",
+       "minimum_m": 20.0
+      },
+      {
+       "metric": "pitch_lawn_share",
+       "minimum": 80.0,
+       "uncertainty": 3.0,
+       "pass_only": true
+      },
+      {
+       "metric": "climb_from_willow",
+       "minimum_m": 10.0
+      },
+      {
+       "metric": "willow_lawn_share",
+       "minimum": 50.0,
+       "uncertainty": 3.0,
+       "pass_only": true
+      },
+      {
+       "metric": "opposite_lawn_side",
+       "minimum_m": 40.0,
+       "uncertainty": 2.0
+      }
+     ],
+     "uncertainty_m": 0.5,
+     "replaced_because": "The walk down went to the pitch, not to the smooth lawn the words name, and no walk's steepness was limited. Changed after its first run, which passed."
+    }
+   ]
+  },
+  "forest-path-length-v1": {
+   "condition_key": "1a9d2ba28d473af34d23e8b93d7558f39b1e6597a4b7cf28893db6e7d5ff9d72",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "cos15-path-before-leaving-aragog",
+   "conditions": [
+    {
+     "metric": "farthest_along_path",
+     "minimum_m": 1000.0,
+     "pass_only": true
+    },
+    {
+     "metric": "whole_path",
+     "minimum_m": 1000.0
+    }
+   ],
+   "uncertainty_m": 25.0
+  },
+  "forest-path-fork-v1": {
+   "condition_key": "22301d90eee67570b69ba0a9714e90e4908802fc6499288866146523afcf6d7c",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "ps15-walk-forest-split-left",
+   "conditions": [
+    {
+     "metric": "forks",
+     "minimum": 1,
+     "uncertainty": 0
+    },
+    {
+     "metric": "first_fork",
+     "maximum_m": 300.0
+    }
+   ],
+   "uncertainty_m": 10.0
+  },
+  "forest-path-stream-v1": {
+   "condition_key": "9779c234a7f03ba03c0240fb58c7430aa222c33c8721b12311305b50db1e78b8",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "ps15-running-water-within-wood",
+   "conditions": [
+    {
+     "metric": "nearest_stream",
+     "maximum_m": 50.0
+    }
+   ],
+   "uncertainty_m": 3.0
+  },
+  "aragog-return-drive-v1": {
+   "condition_key": "b4d49340d2d04a606472cc3ef822c1343ebfd45fc4f7d08bb5624ad955cf5954",
+   "fixed": "2026-12-26T18:08:24+00:00",
+   "row": "cos15-return-through-trees-takes",
+   "conditions": [
+    {
+     "metric": "average_speed",
+     "minimum": 3.0,
+     "uncertainty": 0.15,
+     "pass_only": true
+    },
+    {
+     "metric": "average_speed",
+     "maximum": 30.0,
+     "uncertainty": 0.15,
+     "pass_only": true
+    },
+    {
+     "metric": "straight_distance",
+     "maximum_m": 5000.0
+    },
+    {
+     "metric": "start_inside_hollow",
+     "minimum_m": 0.0,
+     "uncertainty": 5.0
+    },
+    {
+     "metric": "climb_out",
+     "minimum_m": 0.0,
+     "uncertainty": 1.0
+    },
+    {
+     "metric": "wooded_share",
+     "minimum": 50.0,
+     "uncertainty": 5.0,
+     "pass_only": true
+    },
+    {
+     "metric": "nearest_trunk",
+     "minimum_m": 1.1,
+     "uncertainty": 0.05,
+     "pass_only": true
+    },
+    {
+     "metric": "sharpest_turn",
+     "maximum": 58.0,
+     "uncertainty": 3.0,
+     "pass_only": true
+    },
+    {
+     "metric": "deepest_water",
+     "maximum_m": 0.25,
+     "uncertainty": 0.05,
+     "pass_only": true
+    }
+   ],
+   "uncertainty_m": 25.0,
+   "known_before": "The owner ruled knowing that the hollow's gentlest side is 70% steep and that the row would probably pass. A 2,061 m way with room for the car had been traced from the rim; the way up the side had been traced without regard to the trees on it, so whether the car has room there was not known.",
+   "earlier": [
+    {
+     "condition_key": "faeac0fed890575b4cd08b751444db6b6958e34cea2ffb8a4f646b852273b4cb",
+     "fixed": "2026-12-26T16:22:39+00:00",
+     "row": "cos15-return-through-trees-takes",
+     "conditions": [
+      {
+       "metric": "distance_to_edge",
+       "minimum_m": 500.0
+      },
+      {
+       "metric": "distance_to_edge",
+       "maximum_m": 5000.0
+      },
+      {
+       "metric": "climb_out",
+       "minimum_m": 0.0,
+       "uncertainty": 1.0
+      },
+      {
+       "metric": "wooded_share",
+       "minimum": 50.0,
+       "uncertainty": 5.0,
+       "pass_only": true
+      }
+     ],
+     "uncertainty_m": 25.0,
+     "replaced_because": "A straight line is only a lower bound: it shows neither a drivable route nor a ten-minute drive. It now traces a way with room for the car. Changed after its first run, which passed."
+    },
+    {
+     "condition_key": "b8e58a9fe6122f44ba04b42651a1b7f9dbe20ff500e5a9aa7db4122804c3d7e3",
+     "fixed": "2026-12-26T17:10:08+00:00",
+     "row": "cos15-return-through-trees-takes",
+     "conditions": [
+      {
+       "metric": "route_length",
+       "minimum_m": 500.0,
+       "pass_only": true
+      },
+      {
+       "metric": "route_length",
+       "maximum_m": 5000.0,
+       "pass_only": true
+      },
+      {
+       "metric": "straight_distance",
+       "maximum_m": 5000.0
+      },
+      {
+       "metric": "climb_out",
+       "minimum_m": 0.0,
+       "uncertainty": 1.0
+      },
+      {
+       "metric": "wooded_share",
+       "minimum": 50.0,
+       "uncertainty": 5.0,
+       "pass_only": true
+      },
+      {
+       "metric": "nearest_trunk",
+       "minimum_m": 1.1,
+       "uncertainty": 0.05,
+       "pass_only": true
+      },
+      {
+       "metric": "sharpest_turn",
+       "maximum": 58.0,
+       "uncertainty": 3.0,
+       "pass_only": true
+      },
+      {
+       "metric": "steepest_climb",
+       "maximum": 33.3,
+       "uncertainty": 2.0,
+       "pass_only": true
+      },
+      {
+       "metric": "steepest_tilt",
+       "maximum": 50.0,
+       "uncertainty": 2.0,
+       "pass_only": true
+      },
+      {
+       "metric": "deepest_water",
+       "maximum_m": 0.25,
+       "uncertainty": 0.05,
+       "pass_only": true
+      }
+     ],
+     "uncertainty_m": 25.0,
+     "replaced_because": "The owner's ruling of 26 December (aragog-car-26dec): an enchanted car has no slope limit and only needs room to drive, from inside the hollow. He knew the gentlest side is 70% steep and that the row would probably pass."
+    }
+   ]
+  },
+  "aragog-way-descent-v1": {
+   "condition_key": "cd6f6defb8f1c6b9e966a9215ab54d6e431192fe4896d5e6566992251ca00822",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "cos15-least-part-off-path",
+   "conditions": [
+    {
+     "metric": "greatest_fall",
+     "minimum_m": 20.0
+    }
+   ],
+   "uncertainty_m": 1.0
+  },
+  "goal-heights-v1": {
+   "condition_key": "ba788a6a5938457becf9edb1bdda29ebcf9a2a8a6c82c34b7353a2a044642b5d",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "ps10-goals-approximately-feet-tall",
+   "conditions": [
+    {
+     "metric": "lowest_goal",
+     "minimum_m": 13.7
+    },
+    {
+     "metric": "highest_goal",
+     "maximum_m": 16.8
+    },
+    {
+     "metric": "ends_with_goals",
+     "minimum": 2,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25
+  },
+  "three-highest-towers-v1": {
+   "condition_key": "2bcac2b8caf54b3ae85e180f5ae3a716f599268606d0600bff797435566d7cbf",
+   "fixed": "2026-12-26T17:10:08+00:00",
+   "row": "dh31-three-towers-dominate-other",
+   "conditions": [
+    {
+     "metric": "lowest_named_above_others",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "earlier": [
+    {
+     "condition_key": "4da8687edb92d1a0a0b96bd6701c78d3a63eaf15a197efad29666faa98448f61",
+     "fixed": "2026-12-26T16:22:39+00:00",
+     "row": "dh31-three-towers-dominate-other",
+     "conditions": [
+      {
+       "metric": "lowest_named_above_others",
+       "minimum_m": 0.0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "replaced_because": "Only the towers the scene lists were compared; the rest of the castle now counts too, including a taller turret it does not list. Changed after its first run, which passed."
+    }
+   ]
+  },
+  "ravenclaw-west-side-v1": {
+   "condition_key": "9b3cc4845fd812d0f30d9272abfdb0d356a04a1300586e99fd02130ab9c9e3cb",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "ootp18-ravenclaw-dormitory-lies-castles",
+   "conditions": [
+    {
+     "metric": "from_west_end",
+     "maximum": 50.0,
+     "uncertainty": 2.0
+    },
+    {
+     "metric": "from_west_end",
+     "maximum": 25.0,
+     "uncertainty": 2.0,
+     "pass_only": true
+    }
+   ],
+   "uncertainty_m": 2.0
+  },
+  "lake-wading-v1": {
+   "condition_key": "eb9378c9fcd721a76d50423b455338f8820cd6a75e426fafc75d5a65f513746e",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "gof26-bather-wade-shallow-water",
+   "conditions": [
+    {
+     "metric": "wading_places",
+     "minimum": 1,
+     "uncertainty": 1
+    }
+   ],
+   "uncertainty_m": 0.25
+  },
+  "lake-stony-shallows-v1": {
+   "condition_key": "ffdb3af731749c2fdb99ad25754a9416b97479527636083c9814fb525edd8aec",
+   "fixed": "2026-12-26T16:22:39+00:00",
+   "row": "new-lake-far-end-shallows",
+   "conditions": [
+    {
+     "metric": "widest_shelf",
+     "minimum_m": 2.0
+    }
+   ],
+   "uncertainty_m": 1.0
+  },
+  "castle-high-ground-v1": {
+   "condition_key": "3c4f9c5eeddd69544d396aef90b7e0ff37818082e7632fbdea514b3246a5eac0",
+   "fixed": "2026-12-26T17:10:08+00:00",
+   "row": "poa22-departing-train-eventually-lose",
+   "conditions": [
+    {
+     "metric": "lowest_skyline_ahead",
+     "minimum": 1.0,
+     "uncertainty": 0.2
+    }
+   ],
+   "uncertainty_m": 1.0,
+   "earlier": [
+    {
+     "condition_key": "85b12c1b7126609a9d4209db69f809437b578e1d1e0ba2fc359bfe5f596dbf1f",
+     "fixed": "2026-12-26T16:22:39+00:00",
+     "row": "poa22-departing-train-eventually-lose",
+     "conditions": [
+      {
+       "metric": "hidden_bearings",
+       "minimum": 50.0,
+       "uncertainty": 3.0
+      }
+     ],
+     "uncertainty_m": 1.0,
+     "replaced_because": "High ground on most bearings does not show that the railway's own bearing is hidden. It now looks only where the modelled railway leaves, and cannot settle the row while the course beyond is not modelled. Changed after its first run, which passed."
+    }
+   ]
+  },
+  "hogs-head-lane-end-v1": {
+   "condition_key": "eb0d2a009f3a1b589972cebb7928fefe3f32b9980f90fe14bd2c19cefbea64bf",
+   "fixed": "2026-12-26T18:08:24+00:00",
+   "row": "ootp16-hogs-head-lies-side",
+   "conditions": [
+    {
+     "metric": "post_office_past_zonkos",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "side_street_past_post_office",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "fronts_beyond_inn",
+     "maximum": 0,
+     "uncertainty": 0
+    },
+    {
+     "metric": "runs_past_inn",
+     "maximum_m": 2.0,
+     "uncertainty": 1.5
+    },
+    {
+     "metric": "turnings_before_inn",
+     "maximum": 0,
+     "uncertainty": 0,
+     "pass_only": true
+    }
+   ],
+   "uncertainty_m": 2.0,
+   "known_before": "This row had been measured, and was unsettled, before the reviewer's rule. That reading, on the 2 m grid, had the house opposite run about 4 m past the inn's front; the reviewer had not seen it.",
+   "earlier": [
+    {
+     "condition_key": "b9840455748a853ebcaeff4fe64fc4a67a6d7a777f042cd4885e2470ff40c01f",
+     "fixed": "2026-12-26T17:33:20+00:00",
+     "row": "ootp16-hogs-head-lies-side",
+     "conditions": [
+      {
+       "metric": "post_office_past_zonkos",
+       "minimum_m": 0.0
+      },
+      {
+       "metric": "side_street_past_post_office",
+       "minimum_m": 0.0
+      },
+      {
+       "metric": "fronts_beyond_inn",
+       "maximum": 0,
+       "uncertainty": 0
+      },
+      {
+       "metric": "turnings_before_inn",
+       "maximum": 0,
+       "uncertainty": 0,
+       "pass_only": true
+      }
+     ],
+     "uncertainty_m": 2.0,
+     "known_before": "The three places down the High Street (272, 300 and about 330 m) had been measured; nothing beyond the inn had.",
+     "replaced_because": "A reviewer who had seen no measurement set what counts as a front between the inn and the street's end, from the text (26 December), because the first result turned on a house level with the inn's end. A convention, not the owner's number."
+    },
+    {
+     "condition_key": "9b79a0bf4e9a41525cbe7ca80494872ef58e605cfb0c25941902fef8e8ad7a72",
+     "fixed": "2026-12-26T18:00:05+00:00",
+     "row": "ootp16-hogs-head-lies-side",
+     "conditions": [
+      {
+       "metric": "post_office_past_zonkos",
+       "minimum_m": 0.0
+      },
+      {
+       "metric": "side_street_past_post_office",
+       "minimum_m": 0.0
+      },
+      {
+       "metric": "fronts_beyond_inn",
+       "maximum": 0,
+       "uncertainty": 0
+      },
+      {
+       "metric": "runs_past_inn",
+       "maximum_m": 2.0,
+       "uncertainty": 1.5
+      },
+      {
+       "metric": "turnings_before_inn",
+       "maximum": 0,
+       "uncertainty": 0,
+       "pass_only": true
+      }
+     ],
+     "uncertainty_m": 2.0,
+     "known_before": "This row had been measured, and was unsettled, before the reviewer's rule. That reading, on the 2 m grid, had the house opposite run about 4 m past the inn's front; the reviewer had not seen it.",
+     "replaced_because": "The street's direction only; the limits are unchanged. The first reading under the reviewer's rule, 9.0 m past the inn, took it partly from the loose paving at the street's end, which runs 14 degrees off the street and off every other front on it. Read before the inn it is nearer the limit, by about 3 m."
+    }
+   ]
+  },
+  "sweeping-drive-v1": {
+   "condition_key": "5cc0f937ed5780c36f8d71641cc60d531bcfb2d865394ac567938ca5ed23edad",
+   "fixed": "2026-12-26T17:38:47+00:00",
+   "row": "poa5-long-sloping-sweeping-drive",
+   "conditions": [
+    {
+     "metric": "drive_length",
+     "minimum_m": 400.0,
+     "uncertainty": 10.0
+    },
+    {
+     "metric": "steps_above_gates",
+     "minimum_m": 10.0
+    },
+    {
+     "metric": "lowest_below_gates",
+     "maximum_m": 12.0
+    },
+    {
+     "metric": "narrowest_width",
+     "minimum_m": 6.1,
+     "uncertainty": 1.0
+    },
+    {
+     "metric": "tightest_radius",
+     "minimum_m": 16.0,
+     "uncertainty": 1.5
+    },
+    {
+     "metric": "largest_turn",
+     "minimum": 45.0,
+     "uncertainty": 3.0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "Old notes gave this drive's widths, 5.4 to 15.5 m with a middle value of 7.2, and its length and climb had been measured. The drive had been seen on a map picture when the curves were defined; its radii and turns had not been measured.",
+   "earlier": [
+    {
+     "condition_key": "51f7d8a710ea3264fb61f8a3d0b0996252f6de2b5020b1b4bde6c20e66f3f7f3",
+     "fixed": "2026-12-26T17:33:20+00:00",
+     "row": "poa5-long-sloping-sweeping-drive",
+     "conditions": [
+      {
+       "metric": "drive_length",
+       "minimum_m": 400.0,
+       "uncertainty": 10.0
+      },
+      {
+       "metric": "steps_above_gates",
+       "minimum_m": 10.0
+      },
+      {
+       "metric": "lowest_below_gates",
+       "maximum_m": 12.0
+      },
+      {
+       "metric": "narrowest_width",
+       "minimum_m": 6.1,
+       "uncertainty": 0.8
+      },
+      {
+       "metric": "tightest_radius",
+       "minimum_m": 16.0,
+       "uncertainty": 1.5
+      },
+      {
+       "metric": "largest_turn",
+       "minimum": 45.0,
+       "uncertainty": 3.0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "Old notes gave this drive's widths, 5.4 to 15.5 m with a middle value of 7.2, and its length and climb had been measured. The drive had been seen on a map picture when the curves were defined; its radii and turns had not been measured.",
+     "replaced_because": "Before the drive was read: a short narrow place on a made-up road lined up with the grid read 1.0 m too wide, more than the 0.8 m first allowed."
+    }
+   ]
+  },
+  "castle-hut-lawn-v1": {
+   "condition_key": "7f1cbb3c3fcaa9c9d06133dd7ffd8108c265a48d2bea03837382c2e5fd7df631",
+   "fixed": "2026-12-26T18:00:05+00:00",
+   "row": "gof13-route-herbology-toward-hut",
+   "conditions": [
+    {
+     "metric": "fall_to_hut",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "narrowest_lawn",
+     "minimum_m": 4.0,
+     "uncertainty": 0.0
+    },
+    {
+     "metric": "longest_narrowing",
+     "maximum_m": 4.0,
+     "uncertainty": 0.0
+    },
+    {
+     "metric": "narrow_share",
+     "maximum": 10.0,
+     "uncertainty": 0
+    },
+    {
+     "metric": "forecourt",
+     "maximum_m": 15.0,
+     "uncertainty": 2.0,
+     "pass_only": true
+    },
+    {
+     "metric": "hut_yard",
+     "maximum_m": 15.0,
+     "uncertainty": 2.0,
+     "pass_only": true
+    },
+    {
+     "metric": "other_ground_at_ends",
+     "maximum": 0,
+     "uncertainty": 0,
+     "pass_only": true
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "This row had been measured, and was unsettled, before the reviewer's rule: a lawn 4 m wide reaches within 2.3 m of the hut's front and one 6 m wide stops 30 m short. The reviewer had not seen that. How long the narrow place is had not been measured.",
+   "earlier": [
+    {
+     "condition_key": "06383f6a6bb27596cc244ab2795c855552e261d45dcd2e0b6e09c818db58c5d5",
+     "fixed": "2026-12-26T17:33:20+00:00",
+     "row": "gof13-route-herbology-toward-hut",
+     "conditions": [
+      {
+       "metric": "fall_to_hut",
+       "minimum_m": 0.0
+      },
+      {
+       "metric": "forecourt",
+       "maximum_m": 15.0,
+       "uncertainty": 2.0,
+       "pass_only": true
+      },
+      {
+       "metric": "hut_yard",
+       "maximum_m": 15.0,
+       "uncertainty": 2.0,
+       "pass_only": true
+      },
+      {
+       "metric": "other_ground_in_forecourt",
+       "maximum": 0,
+       "uncertainty": 0,
+       "pass_only": true
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The hut was known to lie below the steps, and the walk between them to be under 450 m; whether the lawn is unbroken was not.",
+     "replaced_because": "A reviewer who had seen no measurement set how wide a continuous lawn must be, from the text (26 December). The 6 m all along was the measurer's own number, and easing it after the result would have fitted the rule to it. A convention, not the owner's number."
+    }
+   ]
+  },
+  "lake-swimming-depth-v1": {
+   "condition_key": "aef99181073c1b3c6392c06d4a4e1880be4f1acba85c8fc734c3fadbf01a58f6",
+   "fixed": "2026-12-26T17:33:20+00:00",
+   "row": "gof26-swimmable-depth-offshore-relative",
+   "conditions": [
+    {
+     "metric": "deepest_connected",
+     "minimum_m": 3.0
+    },
+    {
+     "metric": "ways_out",
+     "minimum": 1,
+     "uncertainty": 1,
+     "pass_only": true
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "Old notes gave the lake's greatest depth as 12 m and 7.6 m reached a middle value of 80 m out, so a pass was expected."
+  },
+  "ship-anchorage-v1": {
+   "condition_key": "fd7b0f51c86184ce56c26a024639900fd6639dccf54806d0102399cd61932db9",
+   "fixed": "2026-12-26T17:33:20+00:00",
+   "row": "gof15-ship-move-shallow-water",
+   "conditions": [
+    {
+     "metric": "least_clearance",
+     "minimum_m": 0.5
+    },
+    {
+     "metric": "deepens_again",
+     "maximum_m": 0.25,
+     "uncertainty": 0.0
+    },
+    {
+     "metric": "distance_to_bank",
+     "maximum_m": 30.0,
+     "uncertainty": 0.5,
+     "pass_only": true
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The hull was known to lie within 10 m of dry ground; the depth under it had not been measured."
+  },
+  "cabin-bed-v1": {
+   "condition_key": "693b86eb461f93a09997a4c6928506a4a8d8170b218c77723e437d11fa4127fa",
+   "fixed": "2026-12-26T17:33:20+00:00",
+   "row": "redo2a-cabin-massive-bed-envelope",
+   "conditions": [
+    {
+     "metric": "spare_along",
+     "minimum_m": 0.0
+    },
+    {
+     "metric": "spare_across",
+     "minimum_m": 0.0
+    }
+   ],
+   "uncertainty_m": 0.1,
+   "known_before": "Old notes had already fitted this bed in the 9.67 by 5.40 m floor, though not clear of the way between the doors, so a pass was expected."
+  }
+ }
+}

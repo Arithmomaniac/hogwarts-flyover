@@ -25,6 +25,7 @@ from tools import canon_evidence as E
 ROOT = Path(__file__).resolve().parents[1]
 CANON = ROOT / "canon.json"
 SCORECARD = ROOT / "canon_scorecard.json"
+REMEASURE = "python -X utf8 -m tools.canon_views remeasure"
 PAGE = ROOT / "hogwarts-flyover.html"
 RESULT_LABELS = {E.PASS: "Passes", E.FAIL: "Fails", E.UNRESOLVED: "Not settled"}
 LAST_LABELS = {E.PASS: "Passed then", E.FAIL: "Failed then", E.UNRESOLVED: "Not settled then"}
@@ -58,20 +59,13 @@ REASON_TEXT = {
     E.MEASURED: "Measured in the 3D scene.",
     E.PARTIAL_MEASUREMENT: "Measured in the 3D scene, but the measurement alone can't settle it.",
 }
+# The page's wording for a measurement, where it differs from its policy's own (canon_evidence.MEASUREMENTS).
 MEASUREMENT_TEXT = {
     E.HUT_MEASUREMENT: {
         "title": "Height of Hagrid's hut",
         "scope": "Height of the roof above the floor at the front door, for the hut's outside walls and roof.",
         "values": {"ridge_above_floor": "Roof ridge above the floor", "eaves_above_floor": "Roof edge above the floor"},
         "limitations": "The inside of the hut isn't modelled, so this says nothing about rooms or ceilings.",
-    },
-    E.RISE_MEASUREMENT: {
-        "title": "Ground rise from the school gates to Hagrid's hut",
-        "scope": "Ground height sampled every 4 m or less, in a straight line from gate to hut.",
-        "values": {"net_rise": "Rise between the gates and the hut", "distance": "Distance between the gates and the hut",
-                   "lowest_relative_to_gates": "Lowest point compared with the gates",
-                   "maximum_water_depth": "Deepest water on the way"},
-        "limitations": "A rise alone doesn't show a walkable path; trees and buildings in the way aren't checked.",
     },
     E.SHACK_MEASUREMENT: {
         "title": "How high the Shrieking Shack stands above Hogsmeade",
@@ -221,6 +215,25 @@ def image_agreement(states, seat_names):
     if all(o == E.PASS for o in outcomes):
         return BOTH_PASS
     return DIFFERENT if E.PASS in outcomes else BOTH_FAIL
+
+
+def measurements_due(canon, card, page_tag):
+    """The measured rows whose stored measurement is missing or was made on another page or with other code or wording, in
+    the register's order."""
+    stored, inputs = (card or {}).get("rows", {}), E.measurement_inputs(ROOT)
+    due = []
+    for r in canon["rows"]:
+        if r["id"] in {policy["row"] for policy in E.MEASUREMENTS.values()}:
+            record = stored.get(r["id"], {}).get("measurement")
+            if not record or E.measurement_state(r, record, page_tag, inputs)["reason"] == E.STALE:
+                due.append(r["id"])
+    return due
+
+
+def due_message(due):
+    return (f"{len(due)} of {len(E.MEASUREMENTS)} scorecard measurements are out of date: the page, the scene's sources, the "
+            f"register or the measuring code has changed since they were made. The public scorecard shows their rows as not "
+            f"settled. Run `{REMEASURE}` (about a minute) and commit canon_scorecard.json with the change.")
 
 
 def rows_data(canon, card, page_tag=None):
@@ -450,12 +463,19 @@ function measured(x) {
   if (!m) return "";
   if (x.assessment.measurement.reason === C.stale) return "";
   const p = D.measurements[m.procedure];
-  const rule = p.conditions.map((c) => `${esc(p.values[c.metric].charAt(0).toLowerCase() + p.values[c.metric].slice(1))} must be ${"minimum_m" in c ? "at least" : "at most"} ${esc(c.minimum_m ?? c.maximum_m)} m`).join("; ");
+  const unit = (k, v) => { const u = p.units?.[k] ?? "m"; return u === "%" ? `${v}%` : `${v} ${u}`; };
+  const shown = (k, v) => unit(k, p.units?.[k] ? +Number(v).toFixed(1) : Number(v).toFixed(2));
+  const rule = p.conditions.map((c) => {
+    const least = "minimum_m" in c || "minimum" in c, slack = c.uncertainty ?? p.uncertainty_m;
+    return `${esc(p.values[c.metric].charAt(0).toLowerCase() + p.values[c.metric].slice(1))} must be ${least ? "at least" : "at most"} ${esc(unit(c.metric, c.minimum_m ?? c.maximum_m ?? c.minimum ?? c.maximum))}${slack ? ` (allowing ${esc(unit(c.metric, slack))} for measuring error)` : ""}`;
+  }).join("; ");
+  const some = p.pass_only ? "Missing this" : p.conditions.some((c) => c.pass_only) ? "Missing a part that was only searched for" : "";
+  const verdict = rule ? `To pass: ${rule}.${some ? ` ${some} leaves the requirement unsettled rather than failed.` : ""}` : "No pass rule has been set yet, so this only reports what was measured.";
   if (m.inconclusive) return `<h3>What was measured</h3><p><b>${esc(p.title)}.</b> ${esc(p.scope)}</p>`
     + `<p>The measurement could not finish: ${esc(m.inconclusive)}. It settles nothing.</p>`;
   return `<h3>What was measured</h3><p><b>${esc(p.title)}.</b> ${esc(p.scope)}</p><ul>`
-    + Object.entries(m.observed).map(([k, v]) => `<li>${esc(p.values[k] || k)}: <b>${esc(Number(v).toFixed(2))} m</b></li>`).join("")
-    + `</ul><p>To pass: ${rule} (allowing ${esc(p.uncertainty_m)} m for measuring error).</p><p>${esc(p.limitations)}</p>`
+    + Object.entries(m.observed).map(([k, v]) => `<li>${esc(p.values[k] || k)}: <b>${esc(shown(k, v))}</b></li>`).join("")
+    + `</ul><p>${verdict}</p><p>${esc(p.limitations)}</p>`
     + `<p class="small muted">Measured ${esc(day(m.executed))}. This page checks that neither the scene nor the measuring code has changed since.</p>`;
 }
 function code(x, reviewed) {
@@ -575,7 +595,7 @@ def render(canon, card, page_tag, flyover="index.html"):
     shot, verified = (card or {}).get("page_hash", "-"), canon.get("page_tag", "-")
     versions = (f"Pictures taken of flyover version <code>{e(shot)}</code>; this flyover is <code>{e(page_tag)}</code>. "
                 f"The authors' verdicts were checked on <code>{e(verified)}</code>.") if card else ""
-    measurements = {k: {**policy, **MEASUREMENT_TEXT[k]} for k, policy in E.MEASUREMENTS.items()}
+    measurements = {k: {**policy, **MEASUREMENT_TEXT.get(k, {})} for k, policy in E.MEASUREMENTS.items()}
     data = {"rows": rows, "seats": seats, "flyover": flyover, "labels": RESULT_LABELS, "methods": METHOD_LABELS,
             "reasons": REASON_TEXT, "verdicts": VERDICT_LABELS, "seat_labels": SEAT_LABELS,
             "reviewer_names": REVIEWER_NAMES, "readers": READERS, "required": list(E.MODELS), "register_heading": REGISTER_HEADING,
@@ -648,6 +668,8 @@ def main(argv):
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(render(canon, card, page_hash(args.page), args.flyover), encoding="utf-8")
     print(f"wrote {args.out} ({len(canon['rows'])} rows)")
+    if card and (due := measurements_due(canon, card, page_hash(args.page))):       # an annotation on the Pages run
+        print(f"::warning title=Scorecard measurements out of date::{due_message(due)}")
     return 0
 
 

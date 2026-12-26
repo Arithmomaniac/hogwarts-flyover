@@ -400,6 +400,7 @@ def suite_inputs(suite, gpu=None, shift=None):
         parts["s0_input"] = inputs.spec("data-before-railway-x")["sha256"]
     if suite == "tools":
         parts["tools"] = tree("tools")               # its tests run tools and src scripts as subprocesses, and copy both
+        parts["canon"] = files("canon.json", "canon_scorecard.json")     # the register's checks and its measurements' age
         from tools.blender import fetch              # noqa: PLC0415
         parts["blender"] = fetch.VERSION if fetch.cached() else None    # test_blender's Blender tests skip without it
     if suite in ("render", "smoke"):

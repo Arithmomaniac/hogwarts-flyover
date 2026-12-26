@@ -6,6 +6,7 @@ scorecard page (tools.scorecard) is drawn from.
     build\\judge-venv\\Scripts\\python.exe -X utf8 -m tools.canon_views judge SEAT MODEL [--effort E] [--only ...]
         [--sample N] [--workers N] [--retries N] [--runs N] [--unsettled] [--fresh]
     python -X utf8 -m tools.canon_views assemble SEAT ... [--out canon_scorecard.json]
+    python -X utf8 -m tools.canon_views remeasure              # measure again and put the results into the scorecard
     python -X utf8 -m tools.canon_views compare SEAT ...       # each seat's agreement with the register's `holds`
 
 `shoot` gives each row the stills it lacks and writes them into canon.json as `still` checks (anchor, a target offset
@@ -44,7 +45,10 @@ logged as such and never counted as an unlabelled one. The SDK needs Python 3.11
 so `judge` runs in its own environment (requirements-judge.lock.txt). `assemble` (also `refresh`) makes no model calls:
 it merges exact-request evidence, coverage reviews and executed measurements into canon_scorecard.json. The shared
 canon_evidence policy decides supported pass, supported failure or unresolved. A row that its evidence no longer judges on
-the current page keeps its last judged result, with that page's version, as `last_judged`. Historical `measured-only` and
+the current page keeps its last judged result, with that page's version, as `last_judged`. `remeasure` needs no stored
+calls, GPU or model: it runs every measurement on the current page (tools.canon_measurements), puts the results into the
+scorecard, touching only the measured rows, whose image reviews stay as they were, and says which came out differently.
+Historical `measured-only` and
 `trustworthy` fields remain diagnostics, not proof of a measurement or canonical compliance. Nothing here changes
 a row's `holds`: the scorecard reports.
 """
@@ -1321,6 +1325,59 @@ def refresh_seat(name, model, effort, doc, views, log_dir, verdict_dir, requests
     return seat
 
 
+def assess_row(row, stored, page, inputs, seat_models, today, last):
+    """Assess a scorecard row on the current page from the evidence it stores, keeping the last judged result (`last`) unless
+    this one replaces it."""
+    stored["assessment"] = E.assess(row, stored["seats"], page, stored.get("measurement"), inputs, stored.get("image_review"))
+    if (E.has_required_model_error(stored.get("errors", []), seat_models)
+            and stored["assessment"]["outcome"] == E.UNRESOLVED):
+        stored["assessment"]["reason"] = E.ERROR
+    stored["last_judged"] = scorecard.judged_result(stored, today) if scorecard.is_judged(stored["assessment"]) else last
+
+
+def write_card(card, path):
+    rep = canon.Report()
+    canon.grams()
+    canon.scan_text(card, "scorecard", rep)
+    if rep.fails:
+        raise SystemExit("\n".join(rep.fails[:20]))
+    write_atomic(path, (json.dumps(card, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+
+
+def cmd_remeasure(args):
+    """Run every measurement on the current page and put the results into the scorecard, saying which rows changed."""
+    from tools import canon_measurements, locks                        # its NumPy is not in the judges' environment
+    doc = canon.load(canon.CANON)
+    rows = {r["id"]: r for r in doc["rows"]}
+    card = json.loads(args.out.read_text(encoding="utf-8"))
+    E.validate_version(card)
+    with locks.heavy("measuring the scorecard's rows"):
+        measurements = canon_measurements.measure()
+    OUT.mkdir(parents=True, exist_ok=True)
+    write_atomic(OUT / "measurements.json", (json.dumps(measurements, indent=1) + "\n").encode("utf-8"))
+    page, inputs, today = page_tag(), E.measurement_inputs(ROOT), datetime.date.today().isoformat()
+    seat_models = {seat["seat"]: seat["model"] for seat in card["seats"]}
+    changed, first = [], 0
+    for rid, record in measurements["rows"].items():
+        stored = card["rows"][rid]
+        last, before = scorecard.last_judged(stored, card), stored["assessment"].get("measurement", {}).get("outcome")
+        stored["measurement"] = json.loads(json.dumps(record))
+        assess_row(rows[rid], stored, page, inputs, seat_models, today, last)
+        now = stored["assessment"]["measurement"]["outcome"]
+        first += before is None
+        if before not in (None, now):
+            changed.append(f"  {rid}: {E.LABELS[before]} -> {E.LABELS[now]}")
+    write_card(card, args.out)
+    outcomes = collections.Counter(r["assessment"]["outcome"] for r in scorecard.rows_data(doc, card, page))
+    print(f"wrote {args.out}: {len(measurements['rows'])} rows measured on page {page}")
+    print("current results on the public page: " + ", ".join(f"{E.LABELS[k]} {outcomes[k]}" for k in E.LABELS))
+    if first:
+        print(f"{first} rows measured for the first time")
+    print("\n".join([f"{len(changed)} rows came out DIFFERENTLY from their stored measurement; find out why before publishing:",
+                     *changed]) if changed else "every row measured before came out the same")
+    return 0
+
+
 def cmd_assemble(args):
     doc = canon.load(canon.CANON)
     views = json.loads(VIEWS.read_text(encoding="utf-8"))
@@ -1362,24 +1419,14 @@ def cmd_assemble(args):
             r["measurement"] = measured[row["id"]]
         if row["id"] in reviews:
             r["image_review"] = reviews[row["id"]]
-        r["assessment"] = E.assess(row, mine, current_page, r.get("measurement"), inputs, r.get("image_review"))
         r["errors"] = [dict(error, seat=s["seat"]) for s in seats for error in s.get("errors", [])
                        if error["row"] == row["id"]]
-        seat_models = {seat["seat"]: seat["model"] for seat in seats}
-        if (E.has_required_model_error(r["errors"], seat_models)
-                and r["assessment"]["outcome"] == E.UNRESOLVED):
-            r["assessment"]["reason"] = E.ERROR
-        r["last_judged"] = (scorecard.judged_result(r, today) if scorecard.is_judged(r["assessment"])
-                            else scorecard.last_judged(previous.get("rows", {}).get(row["id"], {}), previous))
+        assess_row(row, r, current_page, inputs, {seat["seat"]: seat["model"] for seat in seats}, today,
+                   scorecard.last_judged(previous.get("rows", {}).get(row["id"], {}), previous))
     out = {"version": E.VERSION, "page_hash": views["page_hash"], "register_page_tag": doc["page_tag"],
            "generated": today,
            "seats": [{"seat": s["seat"], "model": s["model"]} for s in seats], "rows": rows}
-    rep = canon.Report()
-    canon.grams()
-    canon.scan_text(out, "scorecard", rep)
-    if rep.fails:
-        raise SystemExit("\n".join(rep.fails[:20]))
-    write_atomic(args.out, (json.dumps(out, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+    write_card(out, args.out)
     print(f"wrote {args.out}: " + str(dict(collections.Counter(r["agreement"] for r in rows.values()))))
     print("current evidence: " + str(dict(collections.Counter(r["assessment"]["outcome"] for r in rows.values()))))
     print("what would settle the rest: " + str(dict(collections.Counter(
@@ -1438,11 +1485,13 @@ def main(argv):
     s = sub.add_parser("assemble", aliases=["refresh"], help="refresh stored evidence without model calls")
     s.add_argument("seats", nargs="+")
     s.add_argument("--out", type=Path, default=SCORECARD)
+    s = sub.add_parser("remeasure", help="measure every measured row again and put the results into the scorecard")
+    s.add_argument("--out", type=Path, default=SCORECARD)
     s = sub.add_parser("compare")
     s.add_argument("seats", nargs="+")
     ns = p.parse_args(argv)
     return {"shoot": cmd_shoot, "judge": cmd_judge, "assemble": cmd_assemble, "refresh": cmd_assemble,
-            "compare": cmd_compare}[ns.cmd](ns)
+            "remeasure": cmd_remeasure, "compare": cmd_compare}[ns.cmd](ns)
 
 
 if __name__ == "__main__":

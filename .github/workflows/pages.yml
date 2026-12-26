@@ -10,6 +10,8 @@ on:
       - tools/scorecard.py
       - tools/canon_evidence.py
       - tools/canon_measurements.py
+      - tools/canon_ground.py
+      - tools/canon_measure_*.py
       - build/**
       - src/**
       - requirements.lock.txt

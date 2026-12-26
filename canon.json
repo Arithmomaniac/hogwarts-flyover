@@ -178,6 +178,66 @@
    "summary": "Rule for applying exterior-one-day-scope-16dec: exclude a requirement whose accepted assertion cannot be settled by a view or measurement from outside without assuming unmodelled indoor spaces, furnishings, layout or internal routes, whatever its recorded holds value. Explicitly accepted exterior-size, aperture or outlook readings stay, and so does anything contradicted by what is visible from outside. Mentioning an interior, window or doorway is not enough to exclude a row. Checks and old notes cannot narrow the accepted assertion. This is a scope decision, not a waiver. It settles numbers 4 and 6 of issue #25 (the two inns' bar rooms) and, applied to every row, moves 10 rows; new-lake-underwater-visibility moves with them under the underwater wording of exterior-one-day-scope-16dec. 12 borderline rows were reviewed and stay. The user left numbers 4 and 6 to the orchestrator and its reviewer to agree, then accepted the removals.",
    "source": "brief:scorecard-rulings-25dec#4,6",
    "words": "Look, if you and your rubber duck can reach agreement on numbers 4, 5, and 6 in any direction / accept the rest"
+  },
+  "cabin-window-faces-26dec": {
+   "date": "2026-12-26",
+   "by": "user",
+   "summary": "Only the pupils' faces have to fit at the glass, not their shoulders. Each of the eleven still needs real standing room, at every width from 0.40 to 0.45 m a pupil. This settles what cabin-window-crowd-25dec left open; its class of 20, its eleven and its widths stay, and remain the owner's convention, not figures from the books.",
+   "source": "brief:scorecard-rulings-26dec#1"
+  },
+  "first-task-trees-26dec": {
+   "date": "2026-12-26",
+   "by": "user",
+   "summary": "At least two standing trees border the way in to the first task's ground and are passed before the clearing. This replaces any single distance from the way. Two is the owner's convention, not a figure from the books.",
+   "source": "brief:scorecard-rulings-26dec#2"
+  },
+  "dragon-clump-edge-26dec": {
+   "date": "2026-12-26",
+   "by": "user",
+   "summary": "A bulge of the Forest's edge can be the clump of trees, if it is a distinct local feature that the walk passes before the clearing. It does not have to hide the clearing.",
+   "source": "brief:scorecard-rulings-26dec#3"
+  },
+  "hogs-head-lane-end-26dec": {
+   "date": "2026-12-26",
+   "by": "user",
+   "summary": "After Zonko's and the Post Office, the side street reaches the inn at its end: no other frontage stands between the inn and that end. There is no distance limit.",
+   "source": "brief:scorecard-rulings-26dec#4"
+  },
+  "sweeping-drive-26dec": {
+   "date": "2026-12-26",
+   "by": "user",
+   "summary": "The drive is at least 6.1 m wide, White Hound's 20 ft for two carriages to pass, and has broad continuous curves. There is no rule that it be some percentage longer than a straight line. The width is the owner's convention, not a figure from the books. He gave no number for the curves.",
+   "source": "brief:scorecard-rulings-26dec#5"
+  },
+  "castle-hut-lawn-26dec": {
+   "date": "2026-12-26",
+   "by": "user",
+   "summary": "Continuous lawn runs from the castle steps to the hut and ends lower, by more than the 0.25 m uncertainty of ground heights. Climbs on the way are reported and have no cap. The 0.25 m is a measuring allowance, not a figure from the books.",
+   "source": "brief:scorecard-rulings-26dec#6"
+  },
+  "swimmable-depth-26dec": {
+   "date": "2026-12-26",
+   "by": "user",
+   "summary": "Connected offshore water deepens from the bank and reaches at least 3 m. The 3 m is the owner's convention, not a figure from the books.",
+   "source": "brief:scorecard-rulings-26dec#7"
+  },
+  "ship-anchorage-26dec": {
+   "date": "2026-12-26",
+   "by": "user",
+   "summary": "The whole hull floats where the ship anchors, with a clearance under it declared before measuring, and the water beside it gets shallower towards a bank that can be reached. No upper limit is tied to the ship's draught. The ship's real position in the scene is measured, even while it is hidden by default.",
+   "source": "brief:scorecard-rulings-26dec#8"
+  },
+  "cabin-bed-size-26dec": {
+   "date": "2026-12-26",
+   "by": "user",
+   "summary": "The massive bed is 3.35 by 2.13 m, White Hound's figure, and fits in the hut's usable floor space. The space left over is reported. The size is the owner's convention, not a figure from the books.",
+   "source": "brief:scorecard-rulings-26dec#9"
+  },
+  "aragog-car-26dec": {
+   "date": "2026-12-26",
+   "by": "user",
+   "summary": "The car that drives out of Aragog's hollow is enchanted, so it has no slope limit; it only needs room to drive. He ruled knowing that the hollow's gentlest side is 70% steep and that the row would probably pass. The way still runs from inside the hollow, up its side, to the Forest's edge, with room for the car all along it and a length that fits ten rough minutes.",
+   "source": "brief:scorecard-rulings-26dec#10"
   }
  },
  "inventory": [
@@ -15666,12 +15726,24 @@
      "basis": [],
      "result": "The woodland spans 6.89 km, but that tests extent rather than the proposed obstacle. Along the northwest line a glen occupies the 1.6 km band; the other survey places wooded heights 3–4 km out. Woodland continuing northwest is not woodland wrapping a nearby mountain that the terrain lacks.",
      "result_other": "North-west of the castle the ground falls into a wooded glen (down to 118 m below the lake) from 0.5 to 2.5 km; the first heights are 3-4 km out, wooded. No mountain stands about 1.6 km away."
+    },
+    {
+     "reading": "The car climbs no slope that an ordinary car could not.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling gives an enchanted car no slope limit.",
+     "basis": [
+      "ruling:aragog-car-26dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:aragog-car-26dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The car is enchanted, so no slope stops it. It needs room to drive, between the trees, from inside the hollow, up its side, to the Forest's edge. Ten rough minutes fit a way of 0.5 to 5 km, driven at 3 to 30 km an hour. Those speeds are the register's convention, not the book's or the owner's."
    },
    "quote": [
     {
@@ -15792,14 +15864,28 @@
      "also_at": [
       "site/ground-forest-floor"
      ],
-     "tolerance": "1 m between local endpoints; one grid cell for a sampled boundary."
+     "tolerance": "1 m between local endpoints; one grid cell for a sampled boundary.",
+     "superseded": true
     },
     {
      "kind": "distance",
      "from": "clearing:aragogs-hollow",
      "to": "grounds/hut-front",
      "sample": "the straight line in plan from the hollow's centre to the hut",
-     "expect": "0.5-5 km: ten minutes at 3-30 km/h"
+     "expect": "0.5-5 km: ten minutes at 3-30 km/h",
+     "superseded": true
+    },
+    {
+     "kind": "route",
+     "anchor": "site/clearing-aragogs-hollow",
+     "select": "Trace a way a car has room to drive from the lowest ground inside the hollow to where the path by the hut enters the Forest; do not start at the rim. Report how steep it is and the speed that covers it in ten minutes.",
+     "expect": "One continuous way from the hollow's floor, up its side and through the trees, with room for the car between the trunks all along it, and a length that ten minutes at 3 to 30 km an hour would cover (0.5 to 5 km). No slope is too steep.",
+     "from": "site/clearing-aragogs-hollow",
+     "to": "grounds/hut-front",
+     "also_at": [
+      "site/ground-forest-floor"
+     ],
+     "for": "holds"
     },
     {
      "kind": "distance",
@@ -15862,7 +15948,7 @@
      "elevation": 25.0,
      "distance": 363.85,
      "hour": 15.0,
-     "look_for": "The return distance is compatible with a moving car over this interval.",
+     "look_for": "One continuous way from the hollow's floor, up its side and through the trees, with room for the car between the trunks all along it, and a length that ten minutes at 3 to 30 km an hour would cover (0.5 to 5 km). No slope is too steep.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -15879,7 +15965,7 @@
      "elevation": 30.0,
      "distance": 1091.53,
      "hour": 15.0,
-     "look_for": "The return distance is compatible with a moving car over this interval.",
+     "look_for": "One continuous way from the hollow's floor, up its side and through the trees, with room for the car between the trunks all along it, and a length that ten minutes at 3 to 30 km an hour would cover (0.5 to 5 km). No slope is too steep.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -15901,7 +15987,7 @@
      "elevation": 45.0,
      "distance": 2099.99,
      "hour": 12.0,
-     "look_for": "The return distance is compatible with a moving car over this interval.",
+     "look_for": "One continuous way from the hollow's floor, up its side and through the trees, with room for the car between the trunks all along it, and a length that ten minutes at 3 to 30 km an hour would cover (0.5 to 5 km). No slope is too steep.",
      "role": "suggested-aerial-forest",
      "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
      "brief": false,
@@ -15925,7 +16011,7 @@
      "elevation": 40.0,
      "distance": 1800.0,
      "hour": 15.0,
-     "look_for": "The return distance is compatible with a moving car over this interval.",
+     "look_for": "One continuous way from the hollow's floor, up its side and through the trees, with room for the car between the trunks all along it, and a length that ten minutes at 3 to 30 km an hour would cover (0.5 to 5 km). No slope is too steep.",
      "role": "suggested-aerial-castle",
      "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
      "brief": false,
@@ -15949,7 +16035,7 @@
      "elevation": 60.0,
      "distance": 2300.0,
      "hour": 12.0,
-     "look_for": "The return distance is compatible with a moving car over this interval.",
+     "look_for": "One continuous way from the hollow's floor, up its side and through the trees, with room for the car between the trunks all along it, and a length that ten minutes at 3 to 30 km an hour would cover (0.5 to 5 km). No slope is too steep.",
      "role": "suggested-axis-aerial",
      "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
      "brief": false,
@@ -16304,16 +16390,26 @@
      "basis": [],
      "result": "Following the drive gives 672–674 m over the ground. At 80 yards per minute that is about 9.2 minutes. It approaches ten minutes and stays below the approximately 732 m upper estimate; going all the way round the terminal island is unnecessary.",
      "result_other": "The drive is 628-767 m: 8.6-10.5 minutes at his own pace of 1.22 m/s (732 m in ten minutes), 7.5-9.1 at 1.4 m/s."
+    },
+    {
+     "reading": "The drive sweeps only if it is some percentage longer than a straight line.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling sets no such rule.",
+     "basis": [
+      "ruling:sweeping-drive-26dec"
+     ]
     }
    ],
    "reading": {
     "by": "user",
     "basis": [
+     "ruling:sweeping-drive-26dec",
      "ruling:drive-dip",
      "user:site#drive_dip"
     ],
     "differs_from_wh": false,
-    "text": "The overall approach climbs but includes a local descent beside the water."
+    "text": "The overall approach climbs but includes a local descent beside the water. The drive is at least 6.1 m wide, room for two carriages to pass, and has broad continuous curves. The width is White Hound's 20 ft, taken as the owner's convention, not the book's."
    },
    "quote": [
     {
@@ -16667,14 +16763,28 @@
      "also_at": [
       "site/drive-dip"
      ],
-     "tolerance": "0.25 m for local surface interpolation; signs outside that band."
+     "tolerance": "0.25 m for local surface interpolation; signs outside that band.",
+     "superseded": true
     },
     {
      "kind": "route",
      "from": "grounds/gates-inside",
      "to": "castle/main-doors",
      "sample": "along the drive's centreline, ground sampled every 2 m",
-     "expect": "at least 400 m long; the steps' foot at least 10 m above the gates; any dip below the gates no deeper than 12 m (ruling drive-dip)"
+     "expect": "at least 400 m long; the steps' foot at least 10 m above the gates; any dip below the gates no deeper than 12 m (ruling drive-dip)",
+     "superseded": true
+    },
+    {
+     "kind": "route",
+     "anchor": "grounds/gates-inside",
+     "select": "Follow the drive's middle line unbroken from just inside the gates to where it reaches the castle's forecourt, leaving out the turning loop.",
+     "expect": "At least 400 m long, the steps' foot at least 10 m above the gates and any dip below the gates no deeper than 12 m (ruling drive-dip); at least 6.1 m wide all along; and broad continuous curves. Our working definition of those, not the owner's: read over 10 m either side, no bend is tighter than a 16 m radius, and at least one stretch keeps turning the same way through 45 degrees or more.",
+     "from": "grounds/gates-inside",
+     "to": "castle/main-doors",
+     "also_at": [
+      "site/drive-dip"
+     ],
+     "for": "holds"
     },
     {
      "kind": "route",
@@ -16751,7 +16861,7 @@
      "elevation": 2.9,
      "distance": 17.98,
      "hour": 15.0,
-     "look_for": "Net ascent to the castle, permitting the adopted local dip.",
+     "look_for": "At least 400 m long, the steps' foot at least 10 m above the gates and any dip below the gates no deeper than 12 m (ruling drive-dip); at least 6.1 m wide all along; and broad continuous curves. Our working definition of those, not the owner's: read over 10 m either side, no bend is tighter than a 16 m radius, and at least one stretch keeps turning the same way through 45 degrees or more.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -16768,7 +16878,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 15.0,
-     "look_for": "Net ascent to the castle, permitting the adopted local dip.",
+     "look_for": "At least 400 m long, the steps' foot at least 10 m above the gates and any dip below the gates no deeper than 12 m (ruling drive-dip); at least 6.1 m wide all along; and broad continuous curves. Our working definition of those, not the owner's: read over 10 m either side, no bend is tighter than a 16 m radius, and at least one stretch keeps turning the same way through 45 degrees or more.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -16790,7 +16900,7 @@
      "elevation": 45.0,
      "distance": 750.0,
      "hour": 15.0,
-     "look_for": "Net ascent to the castle, permitting the adopted local dip.",
+     "look_for": "At least 400 m long, the steps' foot at least 10 m above the gates and any dip below the gates no deeper than 12 m (ruling drive-dip); at least 6.1 m wide all along; and broad continuous curves. Our working definition of those, not the owner's: read over 10 m either side, no bend is tighter than a 16 m radius, and at least one stretch keeps turning the same way through 45 degrees or more.",
      "role": "suggested-high-oblique-aerial",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -16814,7 +16924,7 @@
      "elevation": 6.0,
      "distance": 650.0,
      "hour": 15.0,
-     "look_for": "Net ascent to the castle, permitting the adopted local dip.",
+     "look_for": "At least 400 m long, the steps' foot at least 10 m above the gates and any dip below the gates no deeper than 12 m (ruling drive-dip); at least 6.1 m wide all along; and broad continuous curves. Our working definition of those, not the owner's: read over 10 m either side, no bend is tighter than a 16 m radius, and at least one stretch keeps turning the same way through 45 degrees or more.",
      "role": "suggested-low-side-profile",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -16838,7 +16948,7 @@
      "elevation": 25.0,
      "distance": 755.0,
      "hour": 15.0,
-     "look_for": "Net ascent to the castle, permitting the adopted local dip.",
+     "look_for": "At least 400 m long, the steps' foot at least 10 m above the gates and any dip below the gates no deeper than 12 m (ruling drive-dip); at least 6.1 m wide all along; and broad continuous curves. Our working definition of those, not the owner's: read over 10 m either side, no bend is tighter than a 16 m radius, and at least one stretch keeps turning the same way through 45 degrees or more.",
      "role": "suggested-aerial-from-gates",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -16847,7 +16957,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling sweeping-drive-26dec set this reading on 26 December 2026; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -31437,11 +31547,24 @@
   {
    "id": "gof13-route-herbology-toward-hut",
    "assertion": "Where the class parts at the castle's stone steps, a sloping lawn runs down from them to Hagrid's cabin.",
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "The way down has no rise to climb.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling sets no cap on climbs; they are reported.",
+     "basis": [
+      "ruling:castle-hut-lawn-26dec"
+     ]
+    }
+   ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:castle-hut-lawn-26dec"
+    ],
+    "differs_from_wh": false,
+    "text": "Continuous lawn runs from the castle steps to Hagrid's hut and ends lower than it starts, by more than the 0.25 m uncertainty of ground heights. It may climb on the way. The 0.25 m is a measuring allowance, not the book's."
    },
    "quote": [
     {
@@ -31510,14 +31633,28 @@
      "also_at": [
       "site/ground-lawn"
      ],
-     "tolerance": "0.25 m for local surface interpolation; signs outside that band."
+     "tolerance": "0.25 m for local surface interpolation; signs outside that band.",
+     "superseded": true
     },
     {
      "kind": "route",
      "from": "castle/main-doors",
      "to": "grounds/hut-front",
      "sample": "the ground and its surface class every 2 m on the straight line from the doors to the hut's front",
-     "expect": "the hut lower than the steps, no rise to climb on the way, lawn beyond the forecourt"
+     "expect": "the hut lower than the steps, no rise to climb on the way, lawn beyond the forecourt",
+     "superseded": true
+    },
+    {
+     "kind": "route",
+     "anchor": "castle/main-doors",
+     "select": "Trace a walk over continuous lawn from the castle steps to the hut, and report every climb on it.",
+     "expect": "The lawn is unbroken from where the steps' paving ends to the hut, and the hut's end is lower by more than 0.25 m. Our convention for unbroken, set by a blind review and not the owner's: squares of lawn joined edge to edge, at least 6 m wide across the way, narrowing to no less than 4 m for at most 4 m at a time and a tenth of the way in all.",
+     "from": "castle/main-doors",
+     "to": "grounds/hut-front",
+     "also_at": [
+      "site/ground-lawn"
+     ],
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -31532,7 +31669,7 @@
      "elevation": 20.0,
      "distance": 222.35,
      "hour": 15.0,
-     "look_for": "At least one Herbology-to-cabin route descends overall.",
+     "look_for": "The lawn is unbroken from where the steps' paving ends to the hut, and the hut's end is lower by more than 0.25 m. Our convention for unbroken, set by a blind review and not the owner's: squares of lawn joined edge to edge, at least 6 m wide across the way, narrowing to no less than 4 m for at most 4 m at a time and a tenth of the way in all.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -31549,7 +31686,7 @@
      "elevation": 30.0,
      "distance": 667.07,
      "hour": 15.0,
-     "look_for": "At least one Herbology-to-cabin route descends overall.",
+     "look_for": "The lawn is unbroken from where the steps' paving ends to the hut, and the hut's end is lower by more than 0.25 m. Our convention for unbroken, set by a blind review and not the owner's: squares of lawn joined edge to edge, at least 6 m wide across the way, narrowing to no less than 4 m for at most 4 m at a time and a tenth of the way in all.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -31571,7 +31708,7 @@
      "elevation": 18.0,
      "distance": 96.0,
      "hour": 15.0,
-     "look_for": "At least one Herbology-to-cabin route descends overall.",
+     "look_for": "The lawn is unbroken from where the steps' paving ends to the hut, and the hut's end is lower by more than 0.25 m. Our convention for unbroken, set by a blind review and not the owner's: squares of lawn joined edge to edge, at least 6 m wide across the way, narrowing to no less than 4 m for at most 4 m at a time and a tenth of the way in all.",
      "role": "suggested-above-entrance-downlawn",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -31595,7 +31732,7 @@
      "elevation": 10.0,
      "distance": 50.0,
      "hour": 15.0,
-     "look_for": "At least one Herbology-to-cabin route descends overall.",
+     "look_for": "The lawn is unbroken from where the steps' paving ends to the hut, and the hut's end is lower by more than 0.25 m. Our convention for unbroken, set by a blind review and not the owner's: squares of lawn joined edge to edge, at least 6 m wide across the way, narrowing to no less than 4 m for at most 4 m at a time and a tenth of the way in all.",
      "role": "suggested-beside-steps",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -31619,7 +31756,7 @@
      "elevation": 6.0,
      "distance": 280.0,
      "hour": 14.0,
-     "look_for": "At least one Herbology-to-cabin route descends overall.",
+     "look_for": "The lawn is unbroken from where the steps' paving ends to the hut, and the hut's end is lower by more than 0.25 m. Our convention for unbroken, set by a blind review and not the owner's: squares of lawn joined edge to edge, at least 6 m wide across the way, narrowing to no less than 4 m for at most 4 m at a time and a tenth of the way in all.",
      "role": "suggested-lakeside-broadside",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -31628,7 +31765,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Test gap: test_site.py:2307 was removed from this row; what it checks: seat A: The ground does not sink approximately a metre below cabin level on three strips towards the castle front. | seat O: On three lines from the cabin to where the drive meets the castle front, the ground never lies more than 1 m below the cabin's level.",
+   "note": "Test gap: test_site.py:2307 was removed from this row; what it checks: seat A: The ground does not sink approximately a metre below cabin level on three strips towards the castle front. | seat O: On three lines from the cabin to where the drive meets the castle front, the ground never lies more than 1 m below the cabin's level. Ruling castle-hut-lawn-26dec set this reading on 26 December 2026; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -32887,11 +33024,24 @@
   {
    "id": "gof15-ship-move-shallow-water",
    "assertion": "The ship comes to rest in shallow water close to the bank, where it can drop anchor.",
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "The water under the ship is no deeper than some multiple of its draught.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling sets no upper limit.",
+     "basis": [
+      "ruling:ship-anchorage-26dec"
+     ]
+    }
+   ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:ship-anchorage-26dec"
+    ],
+    "differs_from_wh": false,
+    "text": "Where the ship anchors, its whole hull floats clear of the bed, and the water beside it gets shallower towards a bank that can be reached. No upper limit on the depth is tied to its draught."
    },
    "quote": [
     {
@@ -32954,14 +33104,28 @@
      "also_at": [
       "site/ground-shingle"
      ],
-     "tolerance": "0.25 m for local surface interpolation; signs outside that band."
+     "tolerance": "0.25 m for local surface interpolation; signs outside that band.",
+     "superseded": true
     },
     {
      "kind": "height",
      "anchor": "transport/ship",
      "above": "lake",
      "sample": "the water depth under the ship and along the line from its hull to the nearest dry ground",
-     "expect": "water deep enough to float the hull, shoaling to the bank close by"
+     "expect": "water deep enough to float the hull, shoaling to the bank close by",
+     "superseded": true
+    },
+    {
+     "kind": "height",
+     "anchor": "transport/ship",
+     "select": "At the ship's real position, compare every part of the hull with the lake bed under it, then follow the water from its side to the nearest bank that can be reached on foot.",
+     "expect": "The whole hull floats with the declared clearance, and the water gets shallower from its side to that bank.",
+     "from": "transport/ship",
+     "to": "renderer/lake-water",
+     "also_at": [
+      "site/ground-shingle"
+     ],
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -32976,7 +33140,7 @@
      "elevation": 15.86,
      "distance": 99.12,
      "hour": 18.5,
-     "look_for": "Depth decreases from navigable water to a shallow anchoring area near a bank.",
+     "look_for": "The whole hull floats with the declared clearance, and the water gets shallower from its side to that bank.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -32993,14 +33157,14 @@
      "elevation": 30.0,
      "distance": 335.88,
      "hour": 18.5,
-     "look_for": "Depth decreases from navigable water to a shallow anchoring area near a bank.",
+     "look_for": "The whole hull floats with the declared clearance, and the water gets shallower from its side to that bank.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     }
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling ship-anchorage-26dec set this reading on 26 December 2026; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -37144,9 +37308,12 @@
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:swimmable-depth-26dec"
+    ],
+    "differs_from_wh": false,
+    "text": "Out from the bank the lake's water is connected, gets deeper, and reaches at least 3 m. The 3 m is the owner's convention, not the book's."
    },
    "quote": [
     {
@@ -37246,13 +37413,24 @@
      "expect": "Depth increases to swimming depth offshore.",
      "from": "renderer/lake-water",
      "to": "site/ground-shingle",
-     "tolerance": "0.25 m for local surface interpolation; signs outside that band."
+     "tolerance": "0.25 m for local surface interpolation; signs outside that band.",
+     "superseded": true
     },
     {
      "kind": "count",
      "anchor": "renderer/lake-water",
      "sample": "lake cells by distance from the shore: their depth",
-     "expect": "depth rising from the bank to several metres in the middle"
+     "expect": "depth rising from the bank to several metres in the middle",
+     "superseded": true
+    },
+    {
+     "kind": "height",
+     "anchor": "renderer/lake-water",
+     "select": "Follow the lake's connected water out from its banks, comparing its surface with its bed.",
+     "expect": "From a bank the water deepens outwards and reaches at least 3 m.",
+     "from": "renderer/lake-water",
+     "to": "site/ground-shingle",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -37275,7 +37453,7 @@
      "elevation": 3.24,
      "distance": 70.82,
      "hour": 18.5,
-     "look_for": "Depth increases to swimming depth offshore.",
+     "look_for": "From a bank the water deepens outwards and reaches at least 3 m.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -37292,7 +37470,7 @@
      "elevation": 30.0,
      "distance": 335.89,
      "hour": 18.5,
-     "look_for": "Depth increases to swimming depth offshore.",
+     "look_for": "From a bank the water deepens outwards and reaches at least 3 m.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -37309,7 +37487,7 @@
      "elevation": 13.1,
      "distance": 42.8,
      "hour": 12.0,
-     "look_for": "Depth increases to swimming depth offshore.",
+     "look_for": "From a bank the water deepens outwards and reaches at least 3 m.",
      "role": "suggested-underwater-bank-to-offshore",
      "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
     },
@@ -37326,7 +37504,7 @@
      "elevation": 12.45,
      "distance": 35.7,
      "hour": 12.0,
-     "look_for": "Depth increases to swimming depth offshore.",
+     "look_for": "From a bank the water deepens outwards and reaches at least 3 m.",
      "role": "suggested-underwater-across-slope",
      "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
     },
@@ -37343,14 +37521,14 @@
      "elevation": 6.51,
      "distance": 50.26,
      "hour": 12.0,
-     "look_for": "Depth increases to swimming depth offshore.",
+     "look_for": "From a bank the water deepens outwards and reaches at least 3 m.",
      "role": "suggested-underwater-offshore-toward-bank",
      "by": "judge-suggested, adopted from arm profile-brief (tools.canon_arms)"
     }
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling swimmable-depth-26dec set this reading on 26 December 2026; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -45873,12 +46051,24 @@
      "basis": [],
      "result": "Street ground falls from about 21.0 m above the lake at Dervish to 18.0 m at Gladrags, 17.5 m at the Three Broomsticks and 16.0 m at Honeydukes. No gradient beyond those shops is required.",
      "result_other": "From Dervish & Banges (305.3 m) the street falls to 301.3 m at Zonko's, rises 1.8 m by Scrivenshaft's, then drops 3.3 m to Honeydukes (299.8 m): descending overall, with one rise toward the far end."
+    },
+    {
+     "reading": "The inn must stand within a fixed distance of the side street's end.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling sets no distance limit.",
+     "basis": [
+      "ruling:hogs-head-lane-end-26dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:hogs-head-lane-end-26dec"
+    ],
+    "differs_from_wh": false,
+    "text": "Coming from the castle end, the walker passes Zonko's, then the Post Office, then turns into the side street. The inn is at that street's end when no other building fronts the street between the inn and the end. No distance is set."
    },
    "quote": [
     {
@@ -46176,14 +46366,30 @@
       "village/post-office",
       "village/lane"
      ],
-     "tolerance": "Resolve paths to within one source-grid cell; include bends and explicit waypoints."
+     "tolerance": "Resolve paths to within one source-grid cell; include bends and explicit waypoints.",
+     "superseded": true
     },
     {
      "kind": "route",
      "from": "village/high-street",
      "to": "village/hogs-head",
      "sample": "fronts of the named buildings projected on the High Street's centreline (s from its north-west end); the walk up the side lane",
-     "expect": "coming from the castle end, Zonko's, then the Post Office, then the lane's mouth; the inn at the lane's end"
+     "expect": "coming from the castle end, Zonko's, then the Post Office, then the lane's mouth; the inn at the lane's end",
+     "superseded": true
+    },
+    {
+     "kind": "route",
+     "anchor": "village/high-street",
+     "select": "Follow the High Street from its castle end past the named shops to the side street, and the side street past the inn to its end.",
+     "expect": "Zonko's, then the Post Office, then the side street's mouth; and no other building fronts the side street between the inn and its end. Our convention for that, set by a blind review and not the owner's: on both sides of the street, no other front lies wholly beyond the inn's, and none runs more than 2 m past the inn's far end.",
+     "from": "village/high-street",
+     "to": "village/hogs-head",
+     "also_at": [
+      "village/zonkos",
+      "village/post-office",
+      "village/lane"
+     ],
+     "for": "holds"
     },
     {
      "kind": "height",
@@ -46209,7 +46415,7 @@
      "elevation": 31.66,
      "distance": 140.12,
      "hour": 13.0,
-     "look_for": "Zonko's and the post office precede the turning; the pub is on the side street.",
+     "look_for": "Zonko's, then the Post Office, then the side street's mouth; and no other building fronts the side street between the inn and its end. Our convention for that, set by a blind review and not the owner's: on both sides of the street, no other front lies wholly beyond the inn's, and none runs more than 2 m past the inn's far end.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -46226,7 +46432,7 @@
      "elevation": 30.0,
      "distance": 1119.62,
      "hour": 13.0,
-     "look_for": "Zonko's and the post office precede the turning; the pub is on the side street.",
+     "look_for": "Zonko's, then the Post Office, then the side street's mouth; and no other building fronts the side street between the inn and its end. Our convention for that, set by a blind review and not the owner's: on both sides of the street, no other front lies wholly beyond the inn's, and none runs more than 2 m past the inn's far end.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -46248,7 +46454,7 @@
      "elevation": 32.0,
      "distance": 95.0,
      "hour": 12.0,
-     "look_for": "Zonko's and the post office precede the turning; the pub is on the side street.",
+     "look_for": "Zonko's, then the Post Office, then the side street's mouth; and no other building fronts the side street between the inn and its end. Our convention for that, set by a blind review and not the owner's: on both sides of the street, no other front lies wholly beyond the inn's, and none runs more than 2 m past the inn's far end.",
      "role": "suggested-castle-end-oblique",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -46272,7 +46478,7 @@
      "elevation": 4.0,
      "distance": 40.0,
      "hour": 12.0,
-     "look_for": "Zonko's and the post office precede the turning; the pub is on the side street.",
+     "look_for": "Zonko's, then the Post Office, then the side street's mouth; and no other building fronts the side street between the inn and its end. Our convention for that, set by a blind review and not the owner's: on both sides of the street, no other front lies wholly beyond the inn's, and none runs more than 2 m past the inn's far end.",
      "role": "suggested-junction-up-lane",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -46296,7 +46502,7 @@
      "elevation": 45.0,
      "distance": 115.0,
      "hour": 12.0,
-     "look_for": "Zonko's and the post office precede the turning; the pub is on the side street.",
+     "look_for": "Zonko's, then the Post Office, then the side street's mouth; and no other building fronts the side street between the inn and its end. Our convention for that, set by a blind review and not the owner's: on both sides of the street, no other front lies wholly beyond the inn's, and none runs more than 2 m past the inn's far end.",
      "role": "suggested-low-aerial-junction",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -46305,7 +46511,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling hogs-head-lane-end-26dec set this reading on 26 December 2026; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -91148,10 +91354,11 @@
    "reading": {
     "by": "user",
     "basis": [
+     "ruling:first-task-trees-26dec",
      "ruling:first-task-ground-25dec"
     ],
     "differs_from_wh": false,
-    "text": "The first task's ground is the clearing that also gives the dragons their standing ground (row redo2a-dragon-site-standing-ground). Trees must stand beside the way in to it. A distance from the clearing's centre to the nearest trees is not enough."
+    "text": "The first task's ground is the clearing that also gives the dragons their standing ground (row redo2a-dragon-site-standing-ground). At least two standing trees border the way in to it, and someone walking in passes them before reaching the clearing. No single distance decides it. Two is the owner's convention, not the book's."
    },
    "alternatives": [
     {
@@ -91161,6 +91368,15 @@
      "why": "The ruling asks for trees beside the way in.",
      "basis": [
       "ruling:first-task-ground-25dec"
+     ]
+    },
+    {
+     "reading": "A tree counts only within one fixed distance of the walked line.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling replaces a single distance with trees that border the way and are passed.",
+     "basis": [
+      "ruling:first-task-trees-26dec"
      ]
     }
    ],
@@ -91203,6 +91419,14 @@
      "anchor": "site/forest-edge",
      "select": "Take the clearing that redo2a-dragon-site-standing-ground uses and trace the way in to it.",
      "expect": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
+     "for": "holds",
+     "superseded": true
+    },
+    {
+     "kind": "presence",
+     "anchor": "site/forest-edge",
+     "select": "Take the clearing that redo2a-dragon-site-standing-ground uses and trace the way in to it.",
+     "expect": "At least two standing trees border the way in and are passed before the clearing. Do not require a tree-clump screen, fencing or a tent.",
      "for": "holds"
     },
     {
@@ -91218,7 +91442,7 @@
      "elevation": 10.0,
      "distance": 149.28,
      "hour": 15.0,
-     "look_for": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
+     "look_for": "At least two standing trees border the way in and are passed before the clearing. Do not require a tree-clump screen, fencing or a tent.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -91235,7 +91459,7 @@
      "elevation": 30.0,
      "distance": 447.84,
      "hour": 15.0,
-     "look_for": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
+     "look_for": "At least two standing trees border the way in and are passed before the clearing. Do not require a tree-clump screen, fencing or a tent.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -91257,7 +91481,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 13.0,
-     "look_for": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
+     "look_for": "At least two standing trees border the way in and are passed before the clearing. Do not require a tree-clump screen, fencing or a tent.",
      "role": "suggested-above-forest-edge",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -91281,7 +91505,7 @@
      "elevation": 45.0,
      "distance": 260.0,
      "hour": 12.0,
-     "look_for": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
+     "look_for": "At least two standing trees border the way in and are passed before the clearing. Do not require a tree-clump screen, fencing or a tent.",
      "role": "suggested-wide-aerial-context",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -91305,7 +91529,7 @@
      "elevation": 15.0,
      "distance": 70.01,
      "hour": 11.0,
-     "look_for": "Trees stand beside the way in to the first task's ground. A distance from the clearing's centre is not enough. Do not require a tree-clump screen, fencing or a tent.",
+     "look_for": "At least two standing trees border the way in and are passed before the clearing. Do not require a tree-clump screen, fencing or a tent.",
      "role": "suggested-approach-oblique-low",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -91314,7 +91538,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling first-task-ground-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling first-task-ground-25dec set this reading on 25 December 2026; holds was recorded before it. Ruling first-task-trees-26dec set this reading on 26 December 2026; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -92528,9 +92752,12 @@
    "id": "redo2a-cabin-massive-bed-envelope",
    "assertion": "The cabin's enclosed floor area accommodates a massive bed.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:cabin-bed-size-26dec"
+    ],
+    "differs_from_wh": false,
+    "text": "A bed of 3.35 by 2.13 m, White Hound's figure, fits in the hut's usable floor space. The size is the owner's convention, not the book's."
    },
    "alternatives": [
     {
@@ -92550,6 +92777,15 @@
      "basis": [],
      "result": "The 3.35 by 2.13 m bed envelope fits in a rear corner away from the entrance. Taking 0.80 m clear underneath and a 0.30 m frame gives 1.95 m above it at the 3.05 m eaves. These are declared placement assumptions; no bed or actual under-bed gap is depicted.",
      "result_other": "A 3.35 by 2.13 m bed fits a back corner away from the front door, and raised on a frame with 0.8 m clear beneath it still has about 1.9 m above it under the 3.05 m eaves; the check is a fit, so no bed need be drawn."
+    },
+    {
+     "reading": "Any plausibly oversized bed will do, with no size fixed.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling fixes the size.",
+     "basis": [
+      "ruling:cabin-bed-size-26dec"
+     ]
     }
    ],
    "quote": [
@@ -92644,7 +92880,15 @@
      "select": "The cabin's enclosed floor area accommodates a massive bed.",
      "expect": "Test a plausibly oversized bed envelope within the cabin footprint and report remaining space; keep inferred eleven-by-seven-foot dimensions separate from the unnumbered book requirement.",
      "for": "holds",
-     "result_other": "The hut is 10.67 by 6.40 m outside, about 10.1 by 5.8 m inside. Taking a massive bed as 3.35 by 2.13 m, it fits with 3.7 m to spare across the floor's width."
+     "result_other": "The hut is 10.67 by 6.40 m outside, about 10.1 by 5.8 m inside. Taking a massive bed as 3.35 by 2.13 m, it fits with 3.7 m to spare across the floor's width.",
+     "superseded": true
+    },
+    {
+     "kind": "presence",
+     "anchor": "grounds/hut-front",
+     "select": "Lay a 3.35 by 2.13 m bed on the hut's usable floor.",
+     "expect": "The bed fits inside the walls and clear of the way between the doors. Report the floor left over.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -92675,7 +92919,7 @@
      "elevation": 86.0,
      "distance": 30.0,
      "hour": 12.0,
-     "look_for": "Test a plausibly oversized bed envelope within the cabin footprint and report remaining space; keep inferred eleven-by-seven-foot dimensions separate from the unnumbered book requirement.",
+     "look_for": "The bed fits inside the walls and clear of the way between the doors. Report the floor left over.",
      "role": "suggested-overhead",
      "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
     },
@@ -92692,7 +92936,7 @@
      "elevation": 45.01,
      "distance": 28.0,
      "hour": 12.0,
-     "look_for": "Test a plausibly oversized bed envelope within the cabin footprint and report remaining space; keep inferred eleven-by-seven-foot dimensions separate from the unnumbered book requirement.",
+     "look_for": "The bed fits inside the walls and clear of the way between the doors. Report the floor left over.",
      "role": "suggested-corner-oblique",
      "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
     },
@@ -92709,7 +92953,7 @@
      "elevation": 40.01,
      "distance": 28.0,
      "hour": 12.0,
-     "look_for": "Test a plausibly oversized bed envelope within the cabin footprint and report remaining space; keep inferred eleven-by-seven-foot dimensions separate from the unnumbered book requirement.",
+     "look_for": "The bed fits inside the walls and clear of the way between the doors. Report the floor left over.",
      "role": "suggested-corner-oblique-2",
      "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
     },
@@ -92726,7 +92970,7 @@
      "elevation": -2.4,
      "distance": 14.32,
      "hour": 17.0,
-     "look_for": "Test a plausibly oversized bed envelope within the cabin footprint and report remaining space; keep inferred eleven-by-seven-foot dimensions separate from the unnumbered book requirement.",
+     "look_for": "The bed fits inside the walls and clear of the way between the doors. Report the floor left over.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -92743,14 +92987,14 @@
      "elevation": 3.0,
      "distance": 28.68,
      "hour": 17.0,
-     "look_for": "Test a plausibly oversized bed envelope within the cabin footprint and report remaining space; keep inferred eleven-by-seven-foot dimensions separate from the unnumbered book requirement.",
+     "look_for": "The bed fits inside the walls and clear of the way between the doors. Report the floor left over.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     }
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling cabin-bed-size-26dec set this reading on 26 December 2026; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -92772,10 +93016,11 @@
    "reading": {
     "by": "user",
     "basis": [
+     "ruling:cabin-window-faces-26dec",
      "ruling:cabin-window-crowd-25dec"
     ],
     "differs_from_wh": true,
-    "text": "A class is 20 pupils and most of it is at least 11. They stand in one rank, noses against the glass, counted over all four cabin windows. The standing pose, each pupil's width and the window-edge clearances are fixed before anything is counted. The row passes only if a valid arrangement of eleven exists at every width from 0.40 to 0.45 m a pupil. Otherwise it stays unsettled: failing a simple slot count alone does not contradict the book. The numbers are the owner's convention, not the book's."
+    "text": "A class is 20 pupils and most of it is at least 11. They stand in one rank, noses against the glass, counted over all four cabin windows. Only their faces have to fit at the glass; their shoulders may stand past its edges. Each pupil still has real standing room, clear of the wall and of the next one. The row passes only if eleven can stand so at every width from 0.40 to 0.45 m a pupil. Otherwise it stays unsettled: failing a simple slot count alone does not contradict the book. The numbers are the owner's convention, not the book's."
    },
    "alternatives": [
     {
@@ -92803,6 +93048,15 @@
      "why": "The ruling counts one rank, with noses against the glass.",
      "basis": [
       "ruling:cabin-window-crowd-25dec"
+     ]
+    },
+    {
+     "reading": "Each pupil's whole body, shoulders included, must stand inside the window's opening.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling asks only for faces at the glass.",
+     "basis": [
+      "ruling:cabin-window-faces-26dec"
      ]
     }
    ],
@@ -92864,6 +93118,14 @@
      "anchor": "grounds/hut-front",
      "select": "Fix the standing pose, each pupil's width and the window-edge clearances first. Then place one rank of pupils, noses against the glass, at all four cabin windows.",
      "expect": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
+     "for": "holds",
+     "superseded": true
+    },
+    {
+     "kind": "count",
+     "anchor": "grounds/hut-front",
+     "select": "Place one rank of pupils at all four cabin windows, faces at the glass and clear of its edges, bodies clear of the wall and of each other.",
+     "expect": "At least eleven pupils, most of a class of 20, have such a place at every width from 0.40 to 0.45 m a pupil. Shoulders may stand past the glass. Otherwise the row stays unsettled.",
      "for": "holds"
     },
     {
@@ -92887,7 +93149,7 @@
      "elevation": -2.4,
      "distance": 14.32,
      "hour": 17.0,
-     "look_for": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
+     "look_for": "At least eleven pupils, most of a class of 20, have such a place at every width from 0.40 to 0.45 m a pupil. Shoulders may stand past the glass. Otherwise the row stays unsettled.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -92904,7 +93166,7 @@
      "elevation": 3.0,
      "distance": 28.68,
      "hour": 17.0,
-     "look_for": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
+     "look_for": "At least eleven pupils, most of a class of 20, have such a place at every width from 0.40 to 0.45 m a pupil. Shoulders may stand past the glass. Otherwise the row stays unsettled.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -92926,7 +93188,7 @@
      "elevation": 34.21,
      "distance": 21.04,
      "hour": 21.5,
-     "look_for": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
+     "look_for": "At least eleven pupils, most of a class of 20, have such a place at every width from 0.40 to 0.45 m a pupil. Shoulders may stand past the glass. Otherwise the row stays unsettled.",
      "role": "suggested-interior-diagonal-lit",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -92950,7 +93212,7 @@
      "elevation": 6.01,
      "distance": 10.5,
      "hour": 12.0,
-     "look_for": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
+     "look_for": "At least eleven pupils, most of a class of 20, have such a place at every width from 0.40 to 0.45 m a pupil. Shoulders may stand past the glass. Otherwise the row stays unsettled.",
      "role": "suggested-interior-opposite-corner-midday",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -92974,7 +93236,7 @@
      "elevation": 4.01,
      "distance": 20.0,
      "hour": 12.0,
-     "look_for": "A valid arrangement of at least eleven pupils, most of a class of 20, exists at every width from 0.40 to 0.45 m a pupil. Otherwise the row stays unsettled; failing a slot count alone is no contradiction.",
+     "look_for": "At least eleven pupils, most of a class of 20, have such a place at every width from 0.40 to 0.45 m a pupil. Shoulders may stand past the glass. Otherwise the row stays unsettled.",
      "role": "suggested-exterior-square-rear-wall",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -92983,7 +93245,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made. Orchestrator decision (redo check 2): C3 both ways. GoF 21 puts most of the class at the cabin windows with their faces to the glass and names neither a direction nor a class size. The judge's draft weakened 'most' to 'a substantial part'. Seat A's rewrite restored 'most' but limited it to garden-facing glass, which is White Hound's bracketed aside, not the book; seat O objected to both changes, and 'most' stays because the book says it. Both seats find four windows 1.22 m wide, two front and two back (seat O: 2.44 m tall, sills at 0.91 m). At seat A's closest spacing, three pupils a window at 0.40 m, the four windows put 12 pupils at the glass, a majority of the class of twenty seat A assumes; seat O counts 16 to 20 with a second rank. Seat A dissents: only the garden pair counts, 4 to 6 places, a contradiction. Ruling cabin-window-crowd-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Orchestrator decision (redo check 2): C3 both ways. GoF 21 puts most of the class at the cabin windows with their faces to the glass and names neither a direction nor a class size. The judge's draft weakened 'most' to 'a substantial part'. Seat A's rewrite restored 'most' but limited it to garden-facing glass, which is White Hound's bracketed aside, not the book; seat O objected to both changes, and 'most' stays because the book says it. Both seats find four windows 1.22 m wide, two front and two back (seat O: 2.44 m tall, sills at 0.91 m). At seat A's closest spacing, three pupils a window at 0.40 m, the four windows put 12 pupils at the glass, a majority of the class of twenty seat A assumes; seat O counts 16 to 20 with a second rank. Seat A dissents: only the garden pair counts, 4 to 6 places, a contradiction. Ruling cabin-window-crowd-25dec set this reading on 25 December 2026; holds was recorded before it. Ruling cabin-window-faces-26dec set this reading on 26 December 2026; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -98147,10 +98409,11 @@
    "reading": {
     "by": "user",
     "basis": [
+     "ruling:dragon-clump-edge-26dec",
      "ruling:dragon-approach-clump-25dec"
     ],
     "differs_from_wh": false,
-    "text": "The enclosure's ground is the same clearing as the first task's (row redo2a-dragon-site-standing-ground). The clump of trees must be on the way there. It does not have to hide the clearing."
+    "text": "The enclosure's ground is the same clearing as the first task's (row redo2a-dragon-site-standing-ground). The clump of trees must be on the way there, passed before the clearing. A bulge of the Forest's own edge counts if it is a distinct local feature. It does not have to hide the clearing."
    },
    "alternatives": [
     {
@@ -98163,6 +98426,15 @@
      ],
      "result": "On two hut-to-margin walks to the same clump at (-416,-364), eight and nine of nine ground samples on the clearing were visible at metre 209, before the turn. Ten metres before it all nine showed; all remained visible beyond it. The earlier chord was not the walked approach. These trees do not first reveal this site at the turn.",
      "result_other": "On the margin walk from the hut (338 m to the clearing), six of nine ground points on the clearing show from 214 m and all nine from 237 m, before the path passes the clump at 244 m; the clump does not screen the clearing until it is passed."
+    },
+    {
+     "reading": "The clump must stand apart from the Forest.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling lets a distinct bulge of the Forest's edge count.",
+     "basis": [
+      "ruling:dragon-clump-edge-26dec"
+     ]
     }
    ],
    "quote": [
@@ -98219,6 +98491,14 @@
      "anchor": "site/forest-edge",
      "select": "Follow the Forest margin to the enclosure's ground, the clearing that redo2a-dragon-site-standing-ground uses, leaving out temporary tents, dragons and equipment.",
      "expect": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
+     "for": "holds",
+     "superseded": true
+    },
+    {
+     "kind": "route",
+     "anchor": "site/forest-edge",
+     "select": "Follow the Forest margin to the enclosure's ground, the clearing that redo2a-dragon-site-standing-ground uses, leaving out temporary tents, dragons and equipment.",
+     "expect": "The walk passes a clump of trees, or a distinct local bulge of the Forest's edge, before it reaches the clearing. It does not have to hide the clearing.",
      "for": "holds"
     },
     {
@@ -98242,7 +98522,7 @@
      "elevation": 10.0,
      "distance": 149.28,
      "hour": 15.0,
-     "look_for": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
+     "look_for": "The walk passes a clump of trees, or a distinct local bulge of the Forest's edge, before it reaches the clearing. It does not have to hide the clearing.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -98259,7 +98539,7 @@
      "elevation": 30.0,
      "distance": 447.84,
      "hour": 15.0,
-     "look_for": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
+     "look_for": "The walk passes a clump of trees, or a distinct local bulge of the Forest's edge, before it reaches the clearing. It does not have to hide the clearing.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -98281,7 +98561,7 @@
      "elevation": 12.0,
      "distance": 88.0,
      "hour": 15.0,
-     "look_for": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
+     "look_for": "The walk passes a clump of trees, or a distinct local bulge of the Forest's edge, before it reaches the clearing. It does not have to hide the clearing.",
      "role": "suggested-low-oblique-north",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -98305,7 +98585,7 @@
      "elevation": 12.0,
      "distance": 90.0,
      "hour": 15.0,
-     "look_for": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
+     "look_for": "The walk passes a clump of trees, or a distinct local bulge of the Forest's edge, before it reaches the clearing. It does not have to hide the clearing.",
      "role": "suggested-low-oblique-south",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -98329,7 +98609,7 @@
      "elevation": 70.0,
      "distance": 220.0,
      "hour": 15.0,
-     "look_for": "A clump of trees stands on the way to the enclosure's ground. It does not have to hide the clearing.",
+     "look_for": "The walk passes a clump of trees, or a distinct local bulge of the Forest's edge, before it reaches the clearing. It does not have to hide the clearing.",
      "role": "suggested-overhead-margin-hut",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -98338,7 +98618,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling dragon-approach-clump-25dec set this reading on 25 December 2026; holds was recorded before it and has not been measured against it.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling dragon-approach-clump-25dec set this reading on 25 December 2026; holds was recorded before it. Ruling dragon-clump-edge-26dec set this reading on 26 December 2026; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
