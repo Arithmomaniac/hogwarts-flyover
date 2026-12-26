@@ -1712,6 +1712,16 @@
       ],
       "inferred": true
     },
+    "later-books-hidden": {
+      "text": "The Durmstrang ship (Goblet of Fire) and Dumbledore's tomb (Half-Blood Prince) come after the date the page shows, 1 September 1991, so the page hides them until a visitor shows them, with the Controls dialog's box or ?later=1. Hidden, they are in none of its passes: they cast no shadow, show no lit port and have no reflection. The ship's berth stays in the shore either way, and the tomb's spot stays clear of trees. Making either of them more accurate is low priority.",
+      "basis": [
+        {"source": "user", "quote": "lets mark optional hide by default and deprioritize their accuracy"},
+        {
+          "source": "user",
+          "note": "orchestrated choice: the orchestrator proposed to the user that the berth stay either way, and had no objection"
+        }
+      ]
+    },
     "forest-extent-wh-reasoning": {
       "text": "The Forbidden Forest keeps what White Hound's reasoning from the books needs: its edge against the grounds, the near Forest along both paths out past Aragog's nest, and its overall scale. Beyond the nest, where its content is his 'for instance', it ends short of the real roads and village; only where his reasoning needs Forest over a real feature is a corridor cleared through it.",
       "basis": [
@@ -2205,6 +2215,15 @@
         {"source": "user", "note": "decided by the orchestrator under the user's delegation of look choices"}
       ]
     },
+    "tour-later-stops": {
+      "text": "While the Durmstrang ship and Dumbledore's tomb are hidden (later-books-hidden), the tour skips the stops made to show them: the ship's waypoint, and the tomb's with the two before it that look at the tomb. It flies straight over the lake from its second waypoint to Gryffindor Tower, looking at the castle, and from the Shack over the grounds south of the pitch, turning from the Shack to the castle, to the view of the castle across the lake. Every other stop stays as it was, and only the legs beside the skipped ones change. Shown, the pieces bring their stops back, and the tour goes on from the place it had reached.",
+      "basis": [
+        {
+          "source": "user",
+          "note": "orchestrated choice: the orchestrator proposed to the user that the tour skip the hidden pieces' stops and captions, and had no objection"
+        }
+      ]
+    },
     "tour-gryffindor-close": {
       "text": "The tour's Gryffindor Tower waypoint stands 105 m south-south-east of the tower, 55 m above the lake, high enough that no tree on the shore stands in front of the castle, where the castle fills about 25% of the frame. At 34 m up the shore's trees hid the tower's foot, 10% of the frame in front of the castle. The old waypoint was 170 m off.",
       "basis": [
@@ -2342,7 +2361,7 @@
       ]
     },
     "tour-length": {
-      "text": "The tour lasts about 573 s, under the ten minutes allowed for it: the camera slows when it flies low and near what it looks at, so the closer waypoints lengthen it. Its speed formula stays as it was.",
+      "text": "The tour lasts about 545 s, and about 575 s with the later books' stops (tour-later-stops), under the ten minutes allowed for it: the camera slows when it flies low and near what it looks at, so the closer waypoints lengthen it. Its speed formula stays as it was.",
       "basis": [
         {"source": "user", "note": "decided by the orchestrator under the user's delegation of look choices"}
       ]
@@ -3695,7 +3714,7 @@
       "inputs": ["meta.extras.ship"],
       "dimensions": {"mast_height_m": 54.86},
       "parts": ["hull", "deck", "masts", "yards", "rigging"],
-      "decisions": ["ship-skeletal-book"]
+      "decisions": ["ship-skeletal-book", "later-books-hidden"]
     },
     {
       "id": "hut",
@@ -4019,7 +4038,7 @@
       "dimensions": {"length_m": 3.4, "width_m": 2.0, "height_m": 1.78},
       "parts": ["two steps", "plinth", "chest", "ridged lid"],
       "materials": ["white marble"],
-      "decisions": ["tomb-chest"]
+      "decisions": ["tomb-chest", "later-books-hidden"]
     },
     {
       "id": "harbour-mouth",

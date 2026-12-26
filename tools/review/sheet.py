@@ -25,7 +25,7 @@ from tools import locks
 from tools.paths import BUILD, PAGE, ROOT, page_tag
 from mesh_probe import GPU_ARGS
 
-MESHES = "?t=60&pause=1&hud=0&scale={scale}"                      # the scene as the page shows it
+MESHES = "?t=60&pause=1&hud=0&scale={scale}&later=1"              # the scene with every mesh, those hidden at first too
 LANDSCAPE = "?t=60&pause=1&hud=0&scale={scale}&meshes=0"           # the terrain and trees alone (a diagnostic)
 W, H, THUMB = 1280, 720, (800, 450)
 SETTLE_FRAMES = 160

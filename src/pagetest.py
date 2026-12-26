@@ -8,8 +8,8 @@ in it, in setUpClass, and closes them in tearDownClass; test_ui's tests, which c
 below restore, each open a context and page of their own, in setUp, and close them in tearDown. A fixture that fails
 closes the browser too, so the next one launches a fresh browser. Before each test a PageTestCase class restores,
 through the page's __hog hooks, what tests change: the viewport, the time of day, the debug bits, meshes on with the
-embedded payload, and the opening view. A page that has died, or whose frame loop has stopped, is reopened. Test
-methods are coroutines, run on the browser's event loop.
+embedded payload, the later books' pieces hidden (shown, for a class with LATER), and the opening view. A page that has
+died, or whose frame loop has stopped, is reopened. Test methods are coroutines, run on the browser's event loop.
 
 HOG_GPU=amd|nvidia pins Edge to that adapter, as the dual-GPU timing harness does; when the page reports another adapter
 every test of the class is skipped as "blocked:", which tools.testrun reports as blocked, never as a pass.
@@ -134,8 +134,10 @@ class EdgeTestCase(unittest.TestCase):
 
 
 class PageTestCase(EdgeTestCase):
-    QUERY = "?t=60&pause=1&scale=0.35&hud=0"
-    OPENING_T, TOD, DBG = 60, 18.5, 0           # what the page opens with for QUERY (template_c.html's defaults)
+    QUERY = "?t=60&pause=1&scale=0.35&hud=0"    # t also sets the clouds and the ripples, which the tests' bounds know
+    OPENING_T = 49                              # the tour's time at the view each test starts from: Gryffindor Tower
+    TOD, DBG = 18.5, 0                          # what the page opens with (template_c.html's defaults)
+    LATER = False                               # whether QUERY shows the later books' pieces (&later=1)
     VIEWPORT = {"width": 1100, "height": 720}
     INIT_SCRIPTS = ()                           # scripts the page runs before its own
 
@@ -179,16 +181,17 @@ class PageTestCase(EdgeTestCase):
 
     async def _restore(self):
         """What tests change, as the page opened: the viewport, the time of day, the debug bits, meshes on with the
-        embedded payload, and the opening view. Times out when the page's frame loop has stopped."""
+        embedded payload, the later books' pieces, and the opening view. Times out when the page's frame loop has
+        stopped."""
         cls = type(self)
         if cls.page.viewport_size != self.VIEWPORT:
             await cls.page.set_viewport_size(self.VIEWPORT)
-        frames = await cls.page.evaluate("""async ([t, tod, dbg]) => {
-            __hog.tod(tod); __hog.dbg(dbg); __hog.meshes(true);
+        frames = await cls.page.evaluate("""async ([t, tod, dbg, later]) => {
+            __hog.tod(tod); __hog.dbg(dbg); __hog.meshes(true); __hog.later(later);
             await __hog.loadMeshes(typeof MESHES === "undefined" ? null : MESHES);
             const p = __hog.path(t);
             __hog.camera(p.pos, Math.atan2(p.fwd[0], p.fwd[2]), Math.asin(p.fwd[1]));
-            return __hog.frames; }""", [self.OPENING_T, self.TOD, self.DBG])
+            return __hog.frames; }""", [self.OPENING_T, self.TOD, self.DBG, self.LATER])
         await cls.page.wait_for_function(f"__hog.frames >= {frames + 2}", timeout=RESET_TIMEOUT_MS)
 
     async def _reset(self):

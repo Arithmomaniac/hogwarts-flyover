@@ -67,11 +67,12 @@
 
   // ---------------------------------------------------------------- flight path (castle-relative metres: E, N)
   const gtop = (x, z) => ground(x, z)[1];
-  // [camE, camN, cam height above ground, lookE, lookN, look height above ground, caption]
+  // [camE, camN, cam height above ground, lookE, lookN, look height above ground, caption], then, for a stop made to show
+  // one of the later books' pieces, that piece's asset (template_b.html LATER): the tour skips the stop while it is hidden
   const WP = [
     [1100, -1500, 300, 0, 0, 40, "Hogwarts Castle"],
     [550, -880, 110, 0, -40, 45, "The Lake"],
-    [53, -362, 20, -58, -252, 15, "Durmstrang ship"],
+    [53, -362, 20, -58, -252, 15, "Durmstrang ship", "ship"],
     [40, -262, 55, -2, -166, 30, "Gryffindor Tower"],
     [230, -260, 40, 80, -90, 30, null],
     [420, 200, 30, 330, 150, 18, "Hogsmeade station"],
@@ -92,27 +93,19 @@
     [-690, -1320, 40, -790, -1225, 8, "Hogsmeade"],
     [-805, -1215, 28, -880, -1150, 6, "Hogsmeade High Street"],
     [-815, -865, 70, -861.5, -914.7, 5, "Shrieking Shack"],
-    [-40, -1000, 50, 116.7, -653.8, 1, null],
-    [180, -790, 40, 116.7, -653.8, 1, null],
-    [128, -674, 26, 116.7, -653.8, 1, "Dumbledore's tomb"],
+    [-40, -1000, 50, 116.7, -653.8, 1, null, "tomb"],
+    [180, -790, 40, 116.7, -653.8, 1, null, "tomb"],
+    [128, -674, 26, 116.7, -653.8, 1, "Dumbledore's tomb", "tomb"],
     [210, -650, 50, 0, 0, 40, null],
     [280, -520, 110, 0, 0, 40, null],
     [450, -1300, 280, 0, 0, 60, null],
   ];
-  const K = WP.map((w) => [w[0], gtop(w[0], w[1]) + w[2], w[1], w[3], gtop(w[3], w[4]) + w[5], w[4]]);
   function ccr(P0, P1, P2, P3, t) {           // centripetal Catmull-Rom on 6-vectors, knots from camera xz
     const d = (a, b) => Math.sqrt(Math.hypot(b[0] - a[0], b[2] - a[2]) + 1e-3);
     const t0 = 0, t1 = d(P0, P1), t2 = t1 + d(P1, P2), t3 = t2 + d(P2, P3), tt = t1 + (t2 - t1) * t;
     const lp = (a, b, ta, tb) => a.map((v, i) => ((tb - tt) * v + (tt - ta) * b[i]) / (tb - ta));
     const A1 = lp(P0, P1, t0, t1), A2 = lp(P1, P2, t1, t2), A3 = lp(P2, P3, t2, t3);
     return lp(lp(A1, A2, t0, t2), lp(A2, A3, t1, t3), t1, t2);
-  }
-  const SUB = 220, NW = K.length, NP = NW * SUB;
-  const cam = [], seg = [], cap = [];
-  for (let k = 0; k < NW; k++) for (let j = 0; j < SUB; j++) {
-    const v = ccr(K[(k + NW - 1) % NW], K[k], K[(k + 1) % NW], K[(k + 2) % NW], j / SUB);
-    cam.push(v.slice(0, 3)); seg.push([k, j / SUB]);
-    cap.push(WP[j / SUB < 0.55 ? k : (k + 1) % NW][6]);
   }
   function treeDens(x, z) {                   // CPU mirror of the shader's essay-forest + local tree layers
     let d = 0;
@@ -124,43 +117,61 @@
     if (ed > 0) d = mixf(d, bil(dec.locA.a, dec.locA.w, dec.locA.h, u, v, 4, 1) / 255, sstep(0, 80, ed));
     return d;
   }
-  const floorY = cam.map((c) => {
-    const [b, t] = ground(c[0], c[2]), td = treeDens(c[0], c[2]);
-    return t + Math.max(t > b + 0.5 ? 9 : 26, td > 0.03 ? 12 + 23 * sstep(0.03, 0.4, td) : 0);
-  });
-  for (let pass = 0; pass < 2; pass++) {        // clearance: running max over a window, then smoothing
-    const need = floorY.map((_, i) => { let m = -1e9; for (let o = -25; o <= 25; o++) m = Math.max(m, floorY[(i + o + NP) % NP]); return m; });
-    const y = cam.map((c, i) => Math.max(c[1], need[i]));
-    for (let i = 0; i < NP; i++) { let s = 0; for (let o = -30; o <= 30; o++) s += y[(i + o + NP) % NP]; cam[i][1] = Math.max(s / 61, floorY[i]); }
-  }
   const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
-  // aim from the current position toward the two neighbouring waypoint targets, easing yaw/pitch between them
-  // (interpolating target points instead can sweep the target through the camera and point it at the ground)
-  const look = cam.map((c, i) => { const [k, f] = seg[i]; return f < 0.5 ? K[k].slice(3, 6) : K[(k + 1) % NW].slice(3, 6); });
   const aim = (c, T) => [Math.atan2(T[3] - c[0], T[5] - c[2]), Math.atan2(T[4] - c[1], Math.hypot(T[3] - c[0], T[5] - c[2]))];
-  const fwd0 = cam.map((c, i) => {
-    const [k, f] = seg[i], [ya, pa] = aim(c, K[k]), [yb, pb] = aim(c, K[(k + 1) % NW]);
-    let dyaw = yb - ya; dyaw -= 2 * Math.PI * Math.round(dyaw / (2 * Math.PI));
-    const s = sstep(0.12, 0.88, f), yaw = ya + dyaw * s, pit = Math.max(-1.0, mixf(pa, pb, s));
-    return [Math.sin(yaw) * Math.cos(pit), Math.sin(pit), Math.cos(yaw) * Math.cos(pit)];
-  });
-  const fwd = fwd0.map((_, i) => { const s = [0, 0, 0]; for (let o = -70; o <= 70; o++) { const f = fwd0[(i + o + NP) % NP], w = Math.exp(-(o * o) / 1800); s[0] += f[0] * w; s[1] += f[1] * w; s[2] += f[2] * w; } return norm(s); });
-  const tAt = new Float64Array(NP + 1);
-  for (let i = 0; i < NP; i++) {
-    const a = cam[i], b = cam[(i + 1) % NP], ds = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-    const agl = a[1] - gtop(a[0], a[2]), dl = Math.hypot(look[i][0] - a[0], look[i][1] - a[1], look[i][2] - a[2]);
-    const v = Math.min(Math.max(12 + 0.2 * agl, 15), 68) * Math.min(Math.max(dl / 180, 0.6), 1);
-    tAt[i + 1] = tAt[i] + ds / v;
+  // the closed path through `stops`, rows of WP: its length (s), the time it passes each stop, and the camera at a time
+  function flight(stops) {
+    const K = stops.map((w) => [w[0], gtop(w[0], w[1]) + w[2], w[1], w[3], gtop(w[3], w[4]) + w[5], w[4]]);
+    const SUB = 220, NW = K.length, NP = NW * SUB;
+    const cam = [], seg = [], cap = [];
+    for (let k = 0; k < NW; k++) for (let j = 0; j < SUB; j++) {
+      const v = ccr(K[(k + NW - 1) % NW], K[k], K[(k + 1) % NW], K[(k + 2) % NW], j / SUB);
+      cam.push(v.slice(0, 3)); seg.push([k, j / SUB]);
+      cap.push(stops[j / SUB < 0.55 ? k : (k + 1) % NW][6]);
+    }
+    const floorY = cam.map((c) => {
+      const [b, t] = ground(c[0], c[2]), td = treeDens(c[0], c[2]);
+      return t + Math.max(t > b + 0.5 ? 9 : 26, td > 0.03 ? 12 + 23 * sstep(0.03, 0.4, td) : 0);
+    });
+    for (let pass = 0; pass < 2; pass++) {        // clearance: running max over a window, then smoothing
+      const need = floorY.map((_, i) => { let m = -1e9; for (let o = -25; o <= 25; o++) m = Math.max(m, floorY[(i + o + NP) % NP]); return m; });
+      const y = cam.map((c, i) => Math.max(c[1], need[i]));
+      for (let i = 0; i < NP; i++) { let s = 0; for (let o = -30; o <= 30; o++) s += y[(i + o + NP) % NP]; cam[i][1] = Math.max(s / 61, floorY[i]); }
+    }
+    // aim from the current position toward the two neighbouring waypoint targets, easing yaw/pitch between them
+    // (interpolating target points instead can sweep the target through the camera and point it at the ground)
+    const look = cam.map((c, i) => { const [k, f] = seg[i]; return f < 0.5 ? K[k].slice(3, 6) : K[(k + 1) % NW].slice(3, 6); });
+    const fwd0 = cam.map((c, i) => {
+      const [k, f] = seg[i], [ya, pa] = aim(c, K[k]), [yb, pb] = aim(c, K[(k + 1) % NW]);
+      let dyaw = yb - ya; dyaw -= 2 * Math.PI * Math.round(dyaw / (2 * Math.PI));
+      const s = sstep(0.12, 0.88, f), yaw = ya + dyaw * s, pit = Math.max(-1.0, mixf(pa, pb, s));
+      return [Math.sin(yaw) * Math.cos(pit), Math.sin(pit), Math.cos(yaw) * Math.cos(pit)];
+    });
+    const fwd = fwd0.map((_, i) => { const s = [0, 0, 0]; for (let o = -70; o <= 70; o++) { const f = fwd0[(i + o + NP) % NP], w = Math.exp(-(o * o) / 1800); s[0] += f[0] * w; s[1] += f[1] * w; s[2] += f[2] * w; } return norm(s); });
+    const tAt = new Float64Array(NP + 1);
+    for (let i = 0; i < NP; i++) {
+      const a = cam[i], b = cam[(i + 1) % NP], ds = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+      const agl = a[1] - gtop(a[0], a[2]), dl = Math.hypot(look[i][0] - a[0], look[i][1] - a[1], look[i][2] - a[2]);
+      const v = Math.min(Math.max(12 + 0.2 * agl, 15), 68) * Math.min(Math.max(dl / 180, 0.6), 1);
+      tAt[i + 1] = tAt[i] + ds / v;
+    }
+    const total = tAt[NP];
+    function at(t) {
+      t = ((t % total) + total) % total;
+      let lo = 0, hi = NP;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (tAt[m] <= t) lo = m; else hi = m; }
+      const f = (t - tAt[lo]) / (tAt[lo + 1] - tAt[lo]), j = (lo + 1) % NP;
+      const lerp3 = (a, b) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+      return { pos: lerp3(cam[lo], cam[j]), fwd: norm(lerp3(fwd[lo], fwd[j])), cap: cap[lo] };
+    }
+    return { stops, starts: stops.map((_, k) => tAt[k * SUB]), total, at };
   }
-  const TOTAL = tAt[NP];
-  function pathAt(t) {
-    t = ((t % TOTAL) + TOTAL) % TOTAL;
-    let lo = 0, hi = NP;
-    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (tAt[m] <= t) lo = m; else hi = m; }
-    const f = (t - tAt[lo]) / (tAt[lo + 1] - tAt[lo]), j = (lo + 1) % NP;
-    const lerp3 = (a, b) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
-    return { pos: lerp3(cam[lo], cam[j]), fwd: norm(lerp3(fwd[lo], fwd[j])), cap: cap[lo] };
+  let tour, TOTAL;                            // the tour flown, and its length
+  function setTour(later) {                   // with the later books' stops, or without
+    tour = flight(WP.filter((w) => later || !w[7])); TOTAL = tour.total;
   }
+  setTour(Q.get("later") === "1");
+  function pathAt(t) { return tour.at(t); }
 
   // ---------------------------------------------------------------- HUD text
   const latlon = (e, n) => [LAT + n / 111369, LON + e / 59955];
@@ -203,6 +214,21 @@
   // exterior meshes: the scene's buildings and set pieces (?meshes=0 shows the landscape alone, a diagnostic)
   let meshOn = Q.get("meshes") !== "0", meshGen = 0, meshDrawn = 0, meshReflected = 0, mainLevels = [0, 0, 0], mirrorLevels = [0, 0, 0], lastView = { jit: [0, 0], pos: [0, 0, 0], rot: [], tanH: 0 };
   let treesShown = false;                           // mesh trees (TREES_ON): whether the last frame drew them
+  const when = (T, stop) => stop ? T.starts[T.stops.indexOf(stop)] : T.total;   // a stop's time, or the lap's end
+  // the later books' pieces shown or hidden, and the tour with them: it goes on from the place it had reached, at the same
+  // share of the way between two stops it makes either way
+  function showLater(on) {
+    if (on === laterOn) return;
+    const from = tour, lap = ((simT % TOTAL) + TOTAL) % TOTAL;
+    laterOn = laterIn.checked = on;
+    setTour(on);
+    const both = from.stops.filter((w) => tour.stops.includes(w)), k = both.findLastIndex((w) => when(from, w) <= lap);
+    const [a0, a1, b0, b1] = [from, tour].flatMap((T) => [when(T, both[k]), when(T, both[k + 1])]);
+    simT = b0 + (lap - a0) / (a1 - a0) * (b1 - b0);
+    meshChunks = shownMeshes(meshUpload); meshGen++;
+  }
+  const laterIn = $("later"); laterIn.checked = laterOn;
+  laterIn.addEventListener("change", () => showLater(laterIn.checked));
   const keys = new Set();
   const todIn = $("tod"); todIn.value = tod;
   const showTod = () => { const h = Math.floor(tod), m = Math.round((tod - h) * 60); $("todTxt").textContent = `${String(h).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
@@ -235,7 +261,7 @@
     dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
     dialog.addEventListener("keydown", (e) => {
       if (e.key !== "Tab") return;
-      const stops = dialog.querySelectorAll("button, a[href]");
+      const stops = dialog.querySelectorAll("button, a[href], input");
       const first = stops[0], last = stops[stops.length - 1];
       if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
         e.preventDefault();
@@ -984,13 +1010,19 @@
   }
   let coverP = null;                                // __hog.crownCover's program: treeVs, every fragment counted
   window.__hog = {
-    ready: false, frames: 0, total: TOTAL, defs, fLin, compileMs, pcomp: !!pcomp,
+    ready: false, frames: 0, get total() { return TOTAL; }, defs, fLin, compileMs, pcomp: !!pcomp,
     set(t) { simT = t; }, tod(h) { tod = h; todIn.value = h; showTod(); }, q(n) { qual = n; }, scale(s) { scale = s; },
     pause(p) { paused = p; showPlayback(); }, dbg(n) { dbg = n; }, path: pathAt, ground, light: lighting,
     history: () => accN,                            // frames the temporal history holds since its last restart
     meshes(on) { meshOn = !!on; meshGen++; },
-    async loadMeshes(payload) { const old = meshChunks; meshChunks = await uploadMeshes(payload); freeMeshes(old); meshGen++; return meshChunks.length; },
-    meshStats: () => ({ on: meshOn, chunks: meshChunks.length, drawn: meshDrawn, reflected: meshReflected,
+    later(on) { showLater(!!on); },                 // the later books' pieces, as ?later=1 shows them; the tour's stops at them too
+    async loadMeshes(payload) {
+      const old = meshUpload;
+      meshUpload = await uploadMeshes(payload); meshChunks = shownMeshes(meshUpload);
+      freeMeshes(old); meshGen++;
+      return meshChunks.length;
+    },
+    meshStats: () => ({ on: meshOn, later: laterOn, chunks: meshChunks.length, drawn: meshDrawn, reflected: meshReflected,
                         levels: mainLevels, mirrorLevels, casters: shCasters, near: nearDrawn, lights: lightsDrawn, lightsMirrored,
                         lightPoints: meshChunks.lights ? meshChunks.lights.count : 0 }),
     // mesh trees (the default; ?trees=raymarched turns them off): whether the last frame drew them, the instances, and

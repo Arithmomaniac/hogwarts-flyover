@@ -22,6 +22,7 @@ MATCH = 3                           # grey levels: the screenshot and the read-b
 
 class DisplayedShotTests(PageTestCase):
     QUERY = shoot.QUERY.format(scale=f"{shoot.SCALE:g}")
+    LATER = True
     VIEWPORT = {"width": shoot.W, "height": shoot.H}
 
     async def test_a_half_scale_shot_is_the_full_size_displayed_frame(self):

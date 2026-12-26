@@ -120,6 +120,42 @@ class OverlayTests(FlyoverTestCase):
         await expect(credits).to_be_visible()
         await expect(credits).to_contain_text("CC BY-NC-SA 4.0")
 
+    async def test_the_controls_box_shows_the_later_books_pieces_and_the_tour_keeps_its_place(self):
+        page = self.page
+        status = page.locator("#status")
+        look = """() => ({ pos: __hog.probe(0, 0).pos, total: Math.floor(__hog.total), later: __hog.meshStats().later,
+                          assets: __hog.groups().map((g) => g.asset) })"""
+        hidden = await page.evaluate(look)
+        await expect(status).to_contain_text(f"flyover 60 / {hidden['total']} s")
+        await page.get_by_role("button", name="Controls", exact=True).click()
+        dialog = page.get_by_role("dialog", name="Controls")
+        box, close = dialog.get_by_role("checkbox", name="Show the Durmstrang ship"), dialog.get_by_role("button", name="Close")
+        await expect(box).not_to_be_checked()
+        await expect(close).to_be_focused()
+        await page.keyboard.press("Tab")
+        await expect(box).to_be_focused()
+        await page.keyboard.press("Tab")               # the dialog keeps the focus: round to its first stop
+        await expect(close).to_be_focused()
+        await page.keyboard.press("Shift+Tab")
+        await page.keyboard.press("Space")
+        await expect(box).to_be_checked()
+        # the tour is longer by its two stops, the first behind the camera here, and the camera has not moved
+        await page.wait_for_function("(t) => Math.floor(__hog.total) > t", arg=hidden["total"])
+        shown = await page.evaluate(look)
+        self.assertTrue(shown["later"])
+        self.assertEqual(set(shown["assets"]) - set(hidden["assets"]), {"ship", "tomb"})
+        await expect(status).to_contain_text(re.compile(rf"flyover (6[1-9]|7\d) / {shown['total']} s"))
+        moved = (await page.evaluate(look))["pos"]
+        for before, after in zip(hidden["pos"], moved):
+            self.assertAlmostEqual(before, after, delta=0.5)
+        await box.click()
+        await expect(box).not_to_be_checked()
+        await expect(status).to_contain_text(f"/ {hidden['total']} s")
+        back = await page.evaluate(look)
+        self.assertEqual(back["assets"], hidden["assets"])
+        for before, after in zip(hidden["pos"], back["pos"]):
+            self.assertAlmostEqual(before, after, places=3)
+
     async def test_playback_stats_and_native_keyboard_controls(self):
         page = self.page
         status = page.locator("#status")

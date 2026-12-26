@@ -101,7 +101,7 @@ def assets(ctx):
               labels=labels(GM, "2c"), inputs=["meta.extras.tomb"], materials=["white marble"],
               dimensions={"length_m": 3.4, "width_m": 2.0, "height_m": 1.78}, parts=["two steps", "plinth", "chest",
                                                                                      "ridged lid"],
-              decisions=["tomb-chest"]),
+              decisions=["tomb-chest", "later-books-hidden"]),
         asset("harbour-mouth", "grounds", "Cliff opening to the underground harbour", [
             q(G, "a wide, ivy-curtained opening which leads into a water-filled channel which penetrates the"
                  " cliff-face")],

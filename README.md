@@ -4,7 +4,7 @@
 
 [**Fly over Hogwarts**](https://arithmomaniac.github.io/hogwarts-flyover/)
 
-A standalone, offline-capable WebGL2 page showing Hogwarts, its grounds, Hogsmeade and the Forbidden Forest, placed within real Scottish topography. The castle, greenhouses, grounds, Hogsmeade, the Whomping Willow, the train and the Durmstrang ship are detailed meshes, and so are the Forest's trees near the camera, which farther off are simpler drawn crowns; the terrain and water are raymarched. The captioned camera tour lasts about nine and a half minutes; you can also explore freely.
+A standalone, offline-capable WebGL2 page showing Hogwarts, its grounds, Hogsmeade and the Forbidden Forest, placed within real Scottish topography. The castle, greenhouses, grounds, Hogsmeade, the Whomping Willow, the train and the Durmstrang ship are detailed meshes, and so are the Forest's trees near the camera, which farther off are simpler drawn crowns; the terrain and water are raymarched. The Durmstrang ship and Dumbledore's tomb arrive in later books than the date the page shows, so they are hidden until you turn them on under **Controls**. The captioned camera tour lasts about nine minutes, half a minute more with those two; you can also explore freely.
 
 This is a visualization of **White Hound's interpretation**, not a definitive location or architectural plan. Fictional geography comes only from [*The Map of Hogwarts* and related pages](https://web.archive.org/web/20261008141630/http://members.madasafish.com/~cj_whitehound/Fanfic/map_of_Hogwarts.htm); geographic context comes from elevation, satellite imagery and OpenStreetMap data. It does not use the films' castle or theme-park layout.
 
@@ -14,7 +14,7 @@ The published renderer is the mesh upgrade of the earlier raymarched version (co
 
 Use the [live site](https://arithmomaniac.github.io/hogwarts-flyover/), or download [`hogwarts-flyover.html`](hogwarts-flyover.html) and open it locally in a browser with hardware WebGL2. It has no runtime asset downloads or server dependency. Microsoft Edge on Windows was the development browser. Initial shader compilation can take noticeable time; performance depends on your GPU and resolution.
 
-The overlay keeps the current landmark, tour progress, playback buttons and time-of-day slider visible. **About** explains the location and links to the repository/rebuild guide; **Controls** lists shortcuts; **Stats** reveals camera coordinates and rendering diagnostics; **Credits** expands the compact source attribution. Dialogs pause the tour and restore its previous playback state when closed with Close or Escape.
+The overlay keeps the current landmark, tour progress, playback buttons and time-of-day slider visible. **About** explains the location and links to the repository/rebuild guide; **Controls** lists shortcuts and shows or hides the ship and the tomb; **Stats** reveals camera coordinates and rendering diagnostics; **Credits** expands the compact source attribution. Dialogs pause the tour and restore its previous playback state when closed with Close or Escape.
 
 | Control | Action |
 | --- | --- |
@@ -26,7 +26,7 @@ The overlay keeps the current landmark, tour progress, playback buttons and time
 | **Up/Down arrows** | Change time of day |
 | **Q**, **L**, **H** | Cycle quality, toggle detail, hide/show HUD |
 
-URL parameters are `t` (tour seconds), `tod` (hour, BST; default `18.5`), `q` (quality `0` to `2`), `scale` (fixed render scale instead of adaptive resolution), `pause=1`, `detail=0`, `hud=0`, `trees=raymarched` (the earlier raymarched trees, for comparison) and `treeshadows=envelope` (every tree casting its drawn crown's solid shadow, as before the species cast their own, for comparison). For example, [pause near the castle/tree sequence](https://arithmomaniac.github.io/hogwarts-flyover/?t=60&pause=1).
+URL parameters are `t` (tour seconds), `tod` (hour, BST; default `18.5`), `q` (quality `0` to `2`), `scale` (fixed render scale instead of adaptive resolution), `pause=1`, `detail=0`, `hud=0`, `later=1` (the Durmstrang ship and Dumbledore's tomb shown, and the tour's stops at them), `trees=raymarched` (the earlier raymarched trees, for comparison) and `treeshadows=envelope` (every tree casting its drawn crown's solid shadow, as before the species cast their own, for comparison). For example, [pause near the castle/tree sequence](https://arithmomaniac.github.io/hogwarts-flyover/?t=49&pause=1).
 
 Click the scene to use keyboard shortcuts; inputs, buttons and dialogs keep their normal keyboard behavior. To run the overlay's browser checks with Python, Playwright and installed Microsoft Edge: `python -m unittest discover -s src -p test_ui.py`.
 

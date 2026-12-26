@@ -365,7 +365,7 @@ class ProgramTests(RenderTestCase):
 
 
 class TourStateTests(RenderTestCase):
-    QUERY = f"?t=60&pause=1&scale={TOUR_SCALE:g}"      # the page's overlay shown, as a visitor sees its controls
+    QUERY = f"?t=49&pause=1&scale={TOUR_SCALE:g}"      # the page's overlay shown, as a visitor sees its controls
     INIT_SCRIPTS = (RECORD_PROGRAMS,)
 
     async def tour(self):

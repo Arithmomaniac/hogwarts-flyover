@@ -8,7 +8,8 @@ cave, is held to showing that spot: in the frame, EDGE of it inside each edge, a
 not know fails, so a new waypoint says what it shows. Where a view promises the castle whole above what its caption
 names (the station's, tour-station-close), no part of the castle comes within TOP_CLEAR of the frame's top, so its
 towers are not cut off. The path's clearance follows the ground and the trees, not the meshes, so the camera is also
-kept out of every building's box."""
+kept out of every building's box. The page opens without the later books' pieces, and its tour without the stops made to
+show them (decision tour-later-stops); with them shown, those stops and the ones beside them are held to the same."""
 from pathlib import Path
 import sys
 from typing import NamedTuple
@@ -49,6 +50,7 @@ SUBJECTS = {
     "Hogsmeade High Street": tuple(id for id, _, _ in SHOPS),
     "Shrieking Shack": ("shrieking-shack",), "Dumbledore's tomb": ("tomb",),
 }
+LATER_STOPS = {"Durmstrang ship", "Dumbledore's tomb"}  # flown only while the later books' pieces are shown
 SPOTS = {"Sirius's cave"}           # points of interest (meta.extras.poi) on the ground that the scene does not model
 EDGE = 0.1                          # a spot lies at least this share of the frame inside each of its edges
 HIDDEN = 0.05                       # and the first surface along its ray within this share of its distance
@@ -123,6 +125,10 @@ def trees_ahead(frame):
 class TourFramingTests(PageTestCase):
     QUERY = "?t=0&pause=1&scale=0.35&hud=0"
     OPENING_T = 0                               # the tour's start, as the flyover shows it
+    JUDGED = SUBJECTS.keys() | SPOTS            # the captions whose frames the class judges
+
+    def waypoints(self):
+        return tour.waypoints(PAGE.read_text(encoding="utf-8", errors="replace"), later=self.LATER)
 
     async def spot(self, meta, name):
         """Where a point of interest on the ground lies in the frame, as shares of the frame's width and height (None
@@ -148,7 +154,7 @@ class TourFramingTests(PageTestCase):
         await self.page.wait_for_function(f"__hog.frames >= {frames + 12}", timeout=60000)
 
     async def test_each_captioned_object_covers_its_share_of_the_frame(self):
-        wps = tour.waypoints(PAGE.read_text(encoding="utf-8", errors="replace"))
+        wps = self.waypoints()
         _, positions = await self.page.evaluate(tour.TRACK, tour.STEP_S)
         meta = await self.page.evaluate("DATA.meta")
         for k, (w, t) in enumerate(zip(wps, tour.waypoint_times(positions, wps))):
@@ -157,6 +163,8 @@ class TourFramingTests(PageTestCase):
                 continue
             with self.subTest(waypoint=k + 1, caption=caption):
                 self.assertIn(caption, SUBJECTS.keys() | SPOTS, "say what this caption names")
+                if caption not in self.JUDGED:
+                    continue
                 await self.show(t)
                 if caption in SPOTS:
                     fx, fy, seen = await self.spot(meta, caption)
@@ -182,7 +190,7 @@ class TourFramingTests(PageTestCase):
                                                 f"ground ({100 * got:.2f} %) at {t:.0f} s")
 
     async def test_the_castle_above_the_station_shows_whole(self):
-        wps = tour.waypoints(PAGE.read_text(encoding="utf-8", errors="replace"))
+        wps = self.waypoints()
         _, positions = await self.page.evaluate(tour.TRACK, tour.STEP_S)
         corners = at.payload_part("castle")[0].reshape(-1, 3)
         lo, hi = corners.min(0) - 0.3, corners.max(0) + 0.3
@@ -200,6 +208,14 @@ class TourFramingTests(PageTestCase):
                 self.assertLessEqual(top, 1 - TOP_CLEAR, f"the castle reaches {top:.3f} of the frame's height in "
                                                          f"{w[6]}'s view at {t:.0f} s")
 
+    async def test_the_tour_captions_the_stops_it_makes(self):
+        flown = set(await self.page.evaluate("""(step) => {
+            const out = new Set();
+            for (let t = 0; t < __hog.total; t += step) out.add(__hog.path(t).cap);
+            return [...out]; }""", tour.STEP_S))
+        self.assertEqual(flown, {w[6] for w in self.waypoints()})
+        self.assertEqual(flown & LATER_STOPS, LATER_STOPS if self.LATER else set())
+
     async def test_the_camera_keeps_out_of_every_building(self):
         _, positions = await self.page.evaluate(tour.TRACK, tour.STEP_S)
         p = np.asarray(positions, float)
@@ -214,6 +230,15 @@ class TourFramingTests(PageTestCase):
                 inside = np.flatnonzero(np.all((p >= lo - CLEAR_M) & (p <= hi + CLEAR_M), axis=1)) * tour.STEP_S
                 self.assertEqual(inside.size, 0, f"the camera is inside {asset['id']}'s box"
                                  + (f" from {inside[0]:.1f} s to {inside[-1]:.1f} s" if inside.size else ""))
+
+
+class LaterTourFramingTests(TourFramingTests):
+    """The tour with the later books' pieces shown: its stops at them and the captioned ones beside those, whose legs they
+    change. Every other stop is the tour's without them."""
+    QUERY = TourFramingTests.QUERY + "&later=1"
+    LATER = True
+    JUDGED = LATER_STOPS | {"The Lake", "Gryffindor Tower", "Shrieking Shack"}
+    test_the_castle_above_the_station_shows_whole = None        # the station's frame is the same either way
 
 
 if __name__ == "__main__":

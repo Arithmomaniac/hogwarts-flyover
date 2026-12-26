@@ -33,11 +33,13 @@ PAIRS_PER_ROW, SINGLES_PER_ROW = 2, 4
 BACKGROUND = (24, 24, 28)
 
 
-def waypoints(page_text):
-    """The tour's waypoints as the page defines them: (camera E, N, height, look E, N, height, caption or None)."""
+def waypoints(page_text, later=False):
+    """The waypoints the page's tour flies, as it defines them: (camera E, N, height, look E, N, height, caption or
+    None). A stop made to show one of the later books' pieces names it after its caption; the page skips those stops
+    while the pieces are hidden, so they are left out unless `later` (the page opened with &later=1)."""
     start = page_text.index("const WP = [")
     block = page_text[start + len("const WP = "): page_text.index("];", start) + 1]
-    return ast.literal_eval(block.replace("null", "None"))
+    return [w[:7] for w in ast.literal_eval(block.replace("null", "None")) if later or not w[7:]]
 
 
 def waypoint_times(positions, wps, step=STEP_S):

@@ -91,8 +91,11 @@ START_ATTEMPTS = 20                # how many of those the probe waits through f
 # trees-60 to the heaviest that keeps it and look-pan, half a second after it as before, at least 2 s from the others.
 # Raising the Gryffindor Tower waypoint (tour-gryffindor-close) lifted the camera 14 to 20 m at the castle, trees and
 # pan windows, so those were picked again by the same rules on the new tour.
-WINDOWS = {"castle": 59.15, "lake-ship": 52.4, "station-train": 93.05, "greenhouses": 140, "hogsmeade": 436.95,
-           "trees-60": 61.15, "trees-65": 54.65, "look-pan": 61.65}
+# Hiding the later books' pieces took the ship's stop out of the tour (tour-later-stops). Every window but two moved
+# to where the shorter tour passes its place, within 7 m. The ship's window became the lake's, at the heaviest view of
+# its water (27% of the frame), and trees-65, whose place lay 26 m off the new path, was picked again by its rule.
+WINDOWS = {"castle": 48.15, "lake": 29.5, "station-train": 82.45, "greenhouses": 129.4, "hogsmeade": 426.35,
+           "trees-60": 50.3, "trees-65": 46, "look-pan": 50.85}
 PANNED = {"look-pan"}
 # name: (page, meshes, debug bits): the frozen baseline; the candidate's landscape alone (meshes off, a diagnostic); the
 # candidate as it ships, its meshes the scene's objects; and the same again, an A/A control whose ratio to the first

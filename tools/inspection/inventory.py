@@ -78,6 +78,8 @@ NOT_VISUAL = {
     "castle-plan-interiors-excluded": "rooms, corridors and statues inside the castle: nothing to see from outside",
     "static-exteriors": "that nothing animates: a still cannot show it (the motion evidence does)",
     "tour-length": "the tour's duration",
+    "later-books-hidden": "what the page leaves out until asked: the inspection asks for it, to see every object",
+    "tour-later-stops": "the stops the tour skips while their objects are hidden: the inspection shows them",
 }
 # castle-plan labels the manifest does not trace, at the pointer dots of castle_plan.gif (744 x 533 px)
 CASTLE_PLAN_PX = {"Ch": (195, 128), "NB": (178, 202), "EW": (440, 176), "WW": (284, 415), "HW": (295, 356),
@@ -192,7 +194,7 @@ class World:
         classes, sides = ground_classes(data)
         kit = [{k: v[k] for k in ("name", "conifer", "share", "crown_r", "height")}
                for v in (payload.get("kit") or {}).get("variants", ())]
-        return cls(manifest, meta, tour.waypoints(PAGE.read_text(encoding="utf-8", errors="replace")), boxes, groups,
+        return cls(manifest, meta, tour.waypoints(PAGE.read_text(encoding="utf-8", errors="replace"), later=True), boxes, groups,
                    village_units(village, scene), small_structures(village), components, pieces,
                    classes, corridor_point(data, meta), ground, sides, kit)
 

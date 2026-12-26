@@ -75,7 +75,7 @@ def assets(ctx):
             q(C, "we don't want the Durmstrang ship to go much over that"),
             note("book", "the ship's appearance is paraphrased in the ship-skeletal-book decision")],
             labels=labels(GM, "8d"), inputs=["meta.extras.ship"], dimensions={"mast_height_m": ft(180)},
-            parts=["hull", "deck", "masts", "yards", "rigging"], decisions=["ship-skeletal-book"]),
+            parts=["hull", "deck", "masts", "yards", "rigging"], decisions=["ship-skeletal-book", "later-books-hidden"]),
     ]
 
 

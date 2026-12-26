@@ -46,6 +46,8 @@
   dialog dl { display: grid; grid-template-columns: auto 1fr; gap: 12px 20px; margin: 0 0 20px; }
   dialog dt { color: #efd59c; font-weight: 600; }
   dialog dd { margin: 0; }
+  dialog label { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; cursor: pointer; }
+  dialog label input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: #e1c78d; }
   #load { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; background: #0b0d10; z-index: 5; transition: opacity .8s; }
   #load .t { font: 600 20px Georgia, serif; margin-bottom: 10px; }
   #load .m { opacity: .75; }
@@ -108,10 +110,10 @@
 
 <dialog id="about" aria-labelledby="about-title">
   <div class="dialog-head"><h2 id="about-title">About this flyover</h2><button type="button" data-close autofocus>Close</button></div>
-  <p>A journey of about nine and a half minutes through Hogwarts, its grounds, Hogsmeade and the Forbidden Forest, imagined within real Scottish mountain scenery.</p>
+  <p>A journey of about nine minutes through Hogwarts, its grounds, Hogsmeade and the Forbidden Forest, imagined within real Scottish mountain scenery.</p>
   <p>The layout follows <a href="https://web.archive.org/web/20261008141630/http://members.madasafish.com/~cj_whitehound/Fanfic/map_of_Hogwarts.htm" target="_blank" rel="noopener">White Hound's <i>The Map of Hogwarts</i></a>, not the films' castle. This is one interpretation, not a definitive architectural plan or a discovered castle location.</p>
   <p id="location-note"></p>
-  <p>The landscape combines real elevation and satellite data with modeled grounds, buildings and vegetation. The date controls the sunlight and the stars; the scene includes features from different books.</p>
+  <p>The landscape combines real elevation and satellite data with modeled grounds, buildings and vegetation. The date controls the sunlight and the stars; the scene includes features from different books. Two that arrive in later ones, the Durmstrang ship and Dumbledore's tomb, are hidden unless you turn them on under Controls.</p>
   <div class="dialog-links">
     <a href="https://github.com/Arithmomaniac/hogwarts-flyover" target="_blank" rel="noopener">Source repository</a>
     <a href="https://github.com/Arithmomaniac/hogwarts-flyover#readme" target="_blank" rel="noopener">Rebuild and reconstruction guide</a>
@@ -129,6 +131,8 @@
     <dt>L</dt><dd>Toggle full or lighter detail.</dd>
     <dt>H</dt><dd>Hide or show the overlay.</dd>
   </dl>
+  <label><input id="later" type="checkbox"> Show the Durmstrang ship and Dumbledore's tomb</label>
+  <p>Both arrive in later books than the year shown, so they are hidden until you turn them on. The tour then stops at them too.</p>
   <p>Click the scene to use its keyboard shortcuts. The time slider and playback buttons also work with touch. Stats shows camera coordinates and rendering diagnostics.</p>
   <p>Dialogs pause the tour while open. Close them or press Escape to return to the scene.</p>
 </dialog>
