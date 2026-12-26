@@ -36,7 +36,7 @@ from tools.paths import PAGE, page_tag
 from tools.review import sheet, tour
 
 W, H, SCALE = 1920, 1080, 0.5
-QUERY = "?t=0&pause=1&hud=0&scale={scale}&meshes=1"
+QUERY = "?t=0&pause=1&hud=0&scale={scale}&meshes=1&later=1"  # every object, those the page hides until asked included
 PROBE_FRAMES = 12                   # frames a candidate renders before its G-buffer is probed (as the framing test)
 SETTLE_FRAMES = sheet.SETTLE_FRAMES # frames a shot renders before it is taken: the temporal history converges
 CLEAR_M = 2.0                       # a framed camera stands at least this far above the ground under it
@@ -279,7 +279,7 @@ async def shoot_page(page_path, objects, gpu, out, scale=SCALE, detail=()):
         stills = [o for o in objects if o.kind == "tour"]
         if stills:
             _, positions = await session.page.evaluate(tour.TRACK, tour.STEP_S)
-            wps = tour.waypoints(Path(page_path).read_text(encoding="utf-8", errors="replace"))
+            wps = tour.waypoints(Path(page_path).read_text(encoding="utf-8", errors="replace"), later=True)
             times = tour.waypoint_times(positions, wps)
             for o in stills:
                 k = int(o.id.split("/")[1].split("-")[0]) - 1

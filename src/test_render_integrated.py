@@ -1939,7 +1939,7 @@ class FarTerrainTests(RenderTestCase):
 # 94 draped crowns' pixels hung over that, down to 16 m below their trees' feet, and the standing trees' lowest lie about
 # 3 m below theirs. The frame holds at least CLIFF_FACE_MIN of every second ground pixel on the face (the ground falling
 # FACE_DROP_M within FACE_REACH_M of the hit) and CLIFF_TREES_MIN tree pixels.
-CLIFF_TOUR_T, CLIFF_HOUR = 68.25, 18.5
+CLIFF_TOUR_T, CLIFF_HOUR = 57.65, 18.5
 HANG_M = 8.0
 FACE_DROP_M, FACE_REACH_M = 10.0, 5.0
 CLIFF_FACE_MIN, CLIFF_TREES_MIN = 2000, 5000

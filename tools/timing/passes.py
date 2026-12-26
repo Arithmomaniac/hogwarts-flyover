@@ -69,7 +69,7 @@ PASSES = r"""
     },
   };
 """
-PAGE_WINDOWS = ["castle", "trees-65", "lake-ship", "hogsmeade"]
+PAGE_WINDOWS = ["castle", "trees-65", "lake", "hogsmeade"]
 CANDIDATE_CONFIGS = {"landscape": (False, 0), "integrated": (True, 0)}
 
 

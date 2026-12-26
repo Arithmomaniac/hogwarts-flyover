@@ -16,6 +16,7 @@ from tools.review import tour
 WP_TEXT = """const DATA = 1;
   const WP = [
     [1100, -1500, 300, 0, 0, 40, "Hogwarts Castle"],
+    [53, -362, 20, -58, -252, 15, "Durmstrang ship", "ship"],
     [230, -70, 70, 10, 30, 45, null],
   ];
   const K = WP.map((w) => w);"""
@@ -27,9 +28,11 @@ def wp(caption, east):
 
 class TourTests(unittest.TestCase):
     def test_the_waypoints_are_read_as_the_page_defines_them(self):
-        self.assertEqual(tour.waypoints(WP_TEXT), [[1100, -1500, 300, 0, 0, 40, "Hogwarts Castle"],
-                                                   [230, -70, 70, 10, 30, 45, None]])
-        for w in tour.waypoints(PAGE.read_text(encoding="utf-8", errors="replace")):
+        castle, ship, bare = ([1100, -1500, 300, 0, 0, 40, "Hogwarts Castle"],
+                              [53, -362, 20, -58, -252, 15, "Durmstrang ship"], [230, -70, 70, 10, 30, 45, None])
+        self.assertEqual(tour.waypoints(WP_TEXT), [castle, bare])       # as the page opens: the ship hidden
+        self.assertEqual(tour.waypoints(WP_TEXT, later=True), [castle, ship, bare])
+        for w in tour.waypoints(PAGE.read_text(encoding="utf-8", errors="replace"), later=True):
             self.assertEqual(len(w), 7)
             self.assertTrue(w[6] is None or isinstance(w[6], str))
 

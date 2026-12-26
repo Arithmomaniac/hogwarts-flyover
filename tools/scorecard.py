@@ -162,8 +162,9 @@ def page_hash(path):
 
 
 def camera_query(view):
+    """The page's camera link to a view, with the later books' pieces shown, as in the stills (inspection.shoot.QUERY)."""
     f = lambda v: ",".join(f"{x:.2f}".rstrip("0").rstrip(".") for x in v)
-    return f"?pause=1&eye={f(view['eye'])}&at={f(view['at'])}&tod={view['hour']:g}"
+    return f"?pause=1&eye={f(view['eye'])}&at={f(view['at'])}&tod={view['hour']:g}&later=1"
 
 
 def is_judged(assessment):

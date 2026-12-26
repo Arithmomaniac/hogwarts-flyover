@@ -157,6 +157,15 @@ def decisions(ctx):
         "exclude-gof-set-pieces": decision(
             "The temporary Triwizard set pieces (paddocks, Beauxbatons caravan, swimming start and grandstands) are not"
             " modelled; the scene keeps its existing multi-book composite.", choice(choices["gof"])),
+        "later-books-hidden": decision(
+            "The Durmstrang ship (Goblet of Fire) and Dumbledore's tomb (Half-Blood Prince) come after the date the page"
+            " shows, 1 September 1991, so the page hides them until a visitor shows them, with the Controls dialog's box or"
+            " ?later=1. Hidden, they are in none of its passes: they cast no shadow, show no lit port and have no"
+            " reflection. The ship's berth stays in the shore either way, and the tomb's spot stays clear of trees. Making"
+            " either of them more accurate is low priority.",
+            {"source": "user", "quote": "lets mark optional hide by default and deprioritize their accuracy"},
+            note("user", "orchestrated choice: the orchestrator proposed to the user that the berth stay either way, and"
+                         " had no objection")),
         "exclude-boats": decision(
             "The first-years' boats are not modelled; they normally sit in the underground harbour, whose mouth is"
             " modelled.", choice(choices["boats"])),
@@ -405,6 +414,15 @@ def tour_decisions():
             "The tour's Durmstrang ship waypoint stands 157 m south-east of the ship, about 22 m above the lake, where"
             " the ship fills about 3.7% of the frame with the castle's cliff behind it. The old waypoint was 394 m"
             " off.", delegated),
+        "tour-later-stops": decision(
+            "While the Durmstrang ship and Dumbledore's tomb are hidden (later-books-hidden), the tour skips the stops made"
+            " to show them: the ship's waypoint, and the tomb's with the two before it that look at the tomb. It flies"
+            " straight over the lake from its second waypoint to Gryffindor Tower, looking at the castle, and from the Shack"
+            " over the grounds south of the pitch, turning from the Shack to the castle, to the view of the castle across"
+            " the lake. Every other stop stays as it was, and only the legs beside the skipped ones change. Shown, the"
+            " pieces bring their stops back, and the tour goes on from the place it had reached.",
+            note("user", "orchestrated choice: the orchestrator proposed to the user that the tour skip the hidden pieces'"
+                         " stops and captions, and had no objection")),
         "tour-gryffindor-close": decision(
             "The tour's Gryffindor Tower waypoint stands 105 m south-south-east of the tower, 55 m above the lake, high"
             " enough that no tree on the shore stands in front of the castle, where the castle fills about 25% of the"
@@ -521,8 +539,9 @@ def tour_decisions():
             " afternoon and evening, and from 56 m its frame was dark cliff, the 4.5 m opening unreadable.",
             delegated),
         "tour-length": decision(
-            "The tour lasts about 573 s, under the ten minutes allowed for it: the camera slows when it flies low and"
-            " near what it looks at, so the closer waypoints lengthen it. Its speed formula stays as it was.",
+            "The tour lasts about 545 s, and about 575 s with the later books' stops (tour-later-stops), under the ten"
+            " minutes allowed for it: the camera slows when it flies low and near what it looks at, so the closer"
+            " waypoints lengthen it. Its speed formula stays as it was.",
             delegated),
     }
 

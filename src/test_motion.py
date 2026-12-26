@@ -128,10 +128,10 @@ class MotionTests(EdgeTestCase):
         await self.smooth("castle-lake", 27)
 
     async def test_the_tour_is_smooth_from_the_willow_to_the_forest(self):
-        await self.smooth("willow-forest", 158)
+        await self.smooth("willow-forest", 147)
 
     async def test_the_tour_is_smooth_over_hogsmeade(self):
-        await self.smooth("hogsmeade", 428)
+        await self.smooth("hogsmeade", 417)
 
 
 if __name__ == "__main__":

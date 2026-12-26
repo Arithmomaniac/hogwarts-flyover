@@ -16,6 +16,10 @@
   // mesh trees (the default; ?trees=raymarched marches them instead, for comparison): the table's trees drawn by their
   // own pass rather than raymarched
   const TREES_ON = Q.get("trees") !== "raymarched";
+  // the set pieces of books later than the tour's date, by their assets: the Durmstrang ship (Goblet of Fire) and
+  // Dumbledore's tomb (Half-Blood Prince). Hidden unless ?later=1 or the Controls dialog's box shows them (shownMeshes)
+  const LATER = new Set(["ship", "tomb"]);
+  let laterOn = Q.get("later") === "1";
   const CONE_ROWS = 2048 - TREE_N;   // band below the tree table: cone start per 8x8 block (columns < CG[0].c), max-height grid beyond
   // conservative max-height grid levels for the cone pre-pass: first column in the band, origin (m), cell size (m), cells per side
   const CG = [{ c: 240, o: -5120, s: 20, n: 512 }, { c: 752, o: -36480, s: 160, n: 456 }, { c: 1208, o: -36480, s: 1280, n: 57 }];
@@ -1048,10 +1052,9 @@ void main() {
     footprint = sd;
     treePass();
   }
-  let meshUploads = 0;
   async function uploadMeshes(payload) {
     if (TREES_ON && !payload) uploadKit(null);
-    if (!payload) { setFootprint(null); return Object.assign([], { gen: ++meshUploads, shadow: [], groups: [] }); }
+    if (!payload) { setFootprint(null); return Object.assign([], { shadow: [], groups: [] }); }
     if (payload.format !== MESH_FORMAT || payload.version !== MESH_VERSION) throw new Error("unsupported mesh payload");
     // validate everything before creating GL objects, so a rejected payload leaves nothing behind
     const lv = payload.levels, groups = payload.groups;
@@ -1140,13 +1143,22 @@ void main() {
     gl.bindVertexArray(null);
     out.buffers = [...vb, ib];
     out.lights = lightPoints(payload, s, idx);
-    out.gen = ++meshUploads;
     out.towerTops = towerTops;
     out.shadow = shadow;
     out.screens = screens;
     if (TREES_ON) { uploadKit(kit); treeScreens = screens; treeClasses(); }
     setFootprint(foot);
     return out;
+  }
+  // what the passes draw of an upload: all of it, or all but the later books' pieces while they are hidden. Every pass
+  // takes its chunks, groups and light points from here, the shadow layers and the lake's mirror included, so none can
+  // draw a hidden piece; each selection has a `gen` of its own, so the shadow layers and the sun cache are drawn again.
+  // The footprint layer keeps the tomb's either way: no tree or bump grows on its spot
+  let meshGens = 0;
+  function shownMeshes(all) {
+    const shown = (c) => laterOn || !LATER.has(c.asset), { refRows, refTan, towerTops, shadow, lights } = all;
+    return Object.assign(all.filter(shown), { gen: ++meshGens, groups: all.groups.filter((g) => shown(g.levels[0][0])),
+      refRows, refTan, towerTops, shadow, lights: lights && { ...lights, count: laterOn ? lights.count : lights.early } });
   }
   function freeMeshes(chunks) {
     chunks.forEach((c) => gl.deleteVertexArray(c.vao));
@@ -1155,10 +1167,11 @@ void main() {
   }
   // the lit panes of each group's full level as light points (lightVs): a pane is its lit triangles joined through
   // shared corners where they face about the same way (a lantern's sides are panes of their own), at their
-  // area-weighted centre, facing along their outward normal, with their summed area
+  // area-weighted centre, facing along their outward normal, with their summed area. The later books' pieces' come last,
+  // after the `early` others, so a draw can stop before them
   function lightPoints(payload, s, idx) {
     const pos = new Uint16Array(s.pos.buffer, s.pos.byteOffset, s.pos.byteLength >> 1), nrm = new Int8Array(s.nrm.buffer, s.nrm.byteOffset, s.nrm.byteLength);
-    const attr = new Uint8Array(s.attr.buffer, s.attr.byteOffset, s.attr.byteLength), pts = [];
+    const attr = new Uint8Array(s.attr.buffer, s.attr.byteOffset, s.attr.byteLength), early = [], late = [];
     let v0 = 0, t0 = 0;
     for (const c of payload.chunks) {
       if (c.level === 0 && c.pass !== "glass") {
@@ -1191,6 +1204,7 @@ void main() {
           pane.a += area;
           panes.set(k, pane);
         }
+        const pts = LATER.has(c.asset) ? late : early;
         for (const pane of panes.values()) {
           const nl = Math.hypot(...pane.n);
           if (nl > 0) pts.push(...pane.c.map((v) => v / pane.a), ...pane.n.map((v) => v / nl), pane.a, pane.code >> 8, pane.code & 255);
@@ -1198,16 +1212,16 @@ void main() {
       }
       v0 += c.verts; t0 += c.tris;
     }
-    const vao = gl.createVertexArray(), buf = gl.createBuffer();
-    gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+    const vao = gl.createVertexArray(), buf = gl.createBuffer(), pts = new Float32Array(early.concat(late));
+    gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, pts, gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 36, 0);
     gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 36, 12);
     gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 36, 28);
     gl.bindVertexArray(null);
-    return { vao, buf, count: pts.length / 9 };
+    return { vao, buf, count: pts.length / 9, early: early.length / 9 };
   }
-  let meshChunks;
-  try { meshChunks = await uploadMeshes(typeof MESHES === "undefined" ? null : MESHES); }
+  let meshUpload, meshChunks;                      // the payload's meshes, and those of them the passes draw
+  try { meshUpload = await uploadMeshes(typeof MESHES === "undefined" ? null : MESHES); meshChunks = shownMeshes(meshUpload); }
   catch (e) { window.__hog = { error: String(e.message || e) }; return fail("Could not load the embedded meshes: " + (e.message || e)); }
 
   // static uniforms shared by the main program and the tree pass

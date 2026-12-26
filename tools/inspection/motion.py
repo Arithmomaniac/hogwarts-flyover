@@ -180,7 +180,7 @@ async def run(page_path, names, gpu, out):
         page = await context.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        await page.goto(copy.resolve().as_uri() + "?t=0&pause=1&hud=0&scale=0.5&meshes=1")
+        await page.goto(copy.resolve().as_uri() + "?t=0&pause=1&hud=0&scale=0.5&meshes=1&later=1")
         await page.wait_for_function("window.__hog && (__hog.error || (__hog.ready && __hog.frames >= 10))",
                                      timeout=300000)
         failure = await page.evaluate("__hog.error || null")
@@ -190,7 +190,7 @@ async def run(page_path, names, gpu, out):
         if gpu not in adapter.lower():
             raise RuntimeError(f"blocked: asked for {gpu}, but Edge renders on {adapter!r}")
         _, positions = await page.evaluate(tour.TRACK, tour.STEP_S)
-        wps = tour.waypoints(Path(page_path).read_text(encoding="utf-8", errors="replace"))
+        wps = tour.waypoints(Path(page_path).read_text(encoding="utf-8", errors="replace"), later=True)
         times = tour.waypoint_times(positions, wps)
         await page.evaluate("() => __motion.stop()")
         for name in names:

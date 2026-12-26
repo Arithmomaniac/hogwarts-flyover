@@ -2,6 +2,7 @@
 
 import math
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -178,6 +179,13 @@ class MeshSceneTests(unittest.TestCase):
             with self.subTest(image=name):
                 self.assertTrue(image["pages"])
                 self.assertLessEqual(set(image["pages"]), pages)
+
+    def test_the_page_hides_the_pieces_of_the_later_books_and_skips_their_stops(self):
+        page = {name: (ROOT / "src" / name).read_text(encoding="utf-8") for name in ("template_b.html", "template_c.html")}
+        hidden = set(re.findall(r'"([^"]+)"', re.search(r"const LATER = new Set\(\[(.*?)\]\)", page["template_b.html"])[1]))
+        self.assertEqual(hidden, {a["id"] for a in self.assets if "later-books-hidden" in a.get("decisions", [])})
+        waypoints = re.search(r"const WP = \[\n(.*?)\n  \];", page["template_c.html"], re.S)[1]
+        self.assertEqual(set(re.findall(r'(?:null|"[^"]*"), "([^"]+)"\],', waypoints)), hidden)
 
     def test_inputs_resolve(self):
         used = {name for a in self.assets for name in a.get("inputs", [])}

@@ -46,6 +46,7 @@ TREE_FAR_M = 2600.0                 # the drawn crowns' reach, and the raymarche
 P1_STEPS = 128                      # P1's record counts its march's iterations in 128s of its code; a draw's has none
 FOREST_CELL_M = 100.0               # the forest views look at the densest square of this side
 FOREST_REACH_M = 1500.0             # ... within this of the castle
+MIRROR_LEVEL_M = 0.25               # frag1.glsl's VM_REFL: water this near the lake's level is the main lake's
 MIRROR_NEAR_M = 1500.0              # trees this near the lake, and their reflections this long, lie inside the table
 FINEST_M = 600.0                    # the species' reach (their last switch) that brings both levels over the forest view
 # decisions train-screen and station-wood, from the inventory's views from the tunnel portal and from the platform
@@ -85,12 +86,12 @@ SAMPLE = """([x0, y0, w, h, step]) => {
   const out = [], rows = __hog.probeTreeRect(x0, y0, w, h);
   for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) out.push([x0 + x, y0 + y, ...rows[y * w + x]]);
   return out; }"""
-# In-page JS: as SAMPLE, rows [x, y, mat, the shading pass's report under DBG_REFLECTIONS (3)]
+# In-page JS: as SAMPLE, rows [x, y, mat, the shading pass's report under DBG_REFLECTIONS (3), a water pixel's level (m)]
 REFLECTION = """([x0, y0, w, h, step]) => {
-  const g = __hog.probeRect(x0, y0, w, h), c = __hog.probeColorRect(x0, y0, w, h), out = [];
+  const g = __hog.probeRect(x0, y0, w, h), c = __hog.probeColorRect(x0, y0, w, h), r = __hog.probeTrees(x0, y0, w, h), out = [];
   for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) {
     const i = y * w + x;
-    out.push([x0 + x, y0 + y, g[i][0], c[4 * i], c[4 * i + 1], c[4 * i + 2]]);
+    out.push([x0 + x, y0 + y, g[i][0], c[4 * i], c[4 * i + 1], c[4 * i + 2], r[4 * i + 3]]);
   }
   return out; }"""
 # In-page JS: as SAMPLE, rows [x, y, mat, t, the shading pass's sun term]
@@ -633,7 +634,10 @@ class MeshTreeTests(RenderTestCase):
         view, marched = await self.sample(DBG_REFLECTIONS | DBG_RAYMARCHED_TREES, step=1, probe=REFLECTION)
         _, drawn = await self.sample(DBG_REFLECTIONS, step=1, phase=view["jit"], probe=REFLECTION)
         self.assertGreater((await self.page.evaluate("__hog.treeStats()"))["mirrored"], 0)
-        water = marched[:, 2] == MAT_WATER
+        # the mirror serves only the main lake's water: a shore's edge that stands higher, as at the head of the ship's
+        # berth (0.3 to 0.6 m), marches its reflections, trees and all
+        level = await self.page.evaluate("DATA.meta.lake")
+        water = (marched[:, 2] == MAT_WATER) & (np.abs(marched[:, 6] - level) < MIRROR_LEVEL_M)
         trees = water & (marched[:, 5] == RMAT_TREE) & (marched[:, 4] < MIRROR_NEAR_M)
         self.assertGreater(int(trees.sum()), 200, "the lake reflects no trees from here")
         left = water & (drawn[:, 5] == RMAT_TREE) & (drawn[:, 4] < MIRROR_NEAR_M)
