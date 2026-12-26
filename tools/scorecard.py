@@ -467,15 +467,15 @@ function measured(x) {
   const shown = (k, v) => unit(k, p.units?.[k] ? +Number(v).toFixed(1) : Number(v).toFixed(2));
   const rule = p.conditions.map((c) => {
     const least = "minimum_m" in c || "minimum" in c, slack = c.uncertainty ?? p.uncertainty_m;
-    return `${esc(p.values[c.metric].charAt(0).toLowerCase() + p.values[c.metric].slice(1))} must be ${least ? "at least" : "at most"} ${esc(unit(c.metric, c.minimum_m ?? c.maximum_m ?? c.minimum ?? c.maximum))}${slack ? ` (allowing ${esc(unit(c.metric, slack))} for measuring error)` : ""}`;
-  }).join("; ");
+    return `<li>${esc(p.values[c.metric])}: ${least ? "at least" : "at most"} ${esc(unit(c.metric, c.minimum_m ?? c.maximum_m ?? c.minimum ?? c.maximum))}${slack ? ` (allowing ${esc(unit(c.metric, slack))} for measuring error)` : ""}</li>`;
+  }).join("");
   const some = p.pass_only ? "Missing this" : p.conditions.some((c) => c.pass_only) ? "Missing a part that was only searched for" : "";
-  const verdict = rule ? `To pass: ${rule}.${some ? ` ${some} leaves the requirement unsettled rather than failed.` : ""}` : "No pass rule has been set yet, so this only reports what was measured.";
+  const verdict = rule ? `<p>To pass:</p><ul>${rule}</ul>${some ? `<p>${some} leaves the requirement unsettled rather than failed.</p>` : ""}` : "<p>No pass rule has been set yet, so this only reports what was measured.</p>";
   if (m.inconclusive) return `<h3>What was measured</h3><p><b>${esc(p.title)}.</b> ${esc(p.scope)}</p>`
     + `<p>The measurement could not finish: ${esc(m.inconclusive)}. It settles nothing.</p>`;
   return `<h3>What was measured</h3><p><b>${esc(p.title)}.</b> ${esc(p.scope)}</p><ul>`
     + Object.entries(m.observed).map(([k, v]) => `<li>${esc(p.values[k] || k)}: <b>${esc(shown(k, v))}</b></li>`).join("")
-    + `</ul><p>${verdict}</p><p>${esc(p.limitations)}</p>`
+    + `</ul>${verdict}<p>${esc(p.limitations)}</p>`
     + `<p class="small muted">Measured ${esc(day(m.executed))}. This page checks that neither the scene nor the measuring code has changed since.</p>`;
 }
 function code(x, reviewed) {
