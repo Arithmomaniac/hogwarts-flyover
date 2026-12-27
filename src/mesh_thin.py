@@ -4,12 +4,18 @@ A part narrower than an internal pixel is drawn only by the jittered frames whos
 temporal filter's neighbourhood clamp then fades it out: the goals' 0.18 m poles all but vanished from 250 m. The payload
 gives each vertex of a listed part the radius of the round part it lies on, in its position's padding word, and the
 page's mesh vertex shader widens the part along its normals to at least THIN_PX pixels of radius in the view drawing
-it, so every frame covers it (template_b.html's meshVs; UNIT_M is its THIN_UNIT_M).
+it, so every frame covers it (template_b.html's meshVs; UNIT_M is its THIN_UNIT_M). Parts that stand in rows would close
+up with their neighbours from far enough off, a glasshouse's bars into a solid roof: an asset in WIDEST_M widens to that
+radius only, then narrows again to its true size by twice it. By then its bars are so close together on screen that the
+frames average them as they are.
 
 The radius comes from the surface's own normals: going round a smooth round part (a lathe's pole, a ring's tube) the
 normals turn by the chord of its cross-section, so the radius is the position chord over the normal chord at its
 tightest edge, exactly for a regular polygon. A flat face's normals do not turn and it gets none: widening flat faces
-along their normals would part them at their edges, and a square bar seen face-on would not widen at all.
+along their normals would part them at their edges, and a square bar seen face-on would not widen at all. Nor does a
+part of fewer than SIDES sides: widened to THIN_PX, its flats would still be less than a pixel across. So of the gates'
+iron the round frame and rails widen, while the bars, square and too close together to widen apart, and their
+four-sided points keep their true size.
 
 Thin casters break up the same way in the sun-shadow layers: a part narrower than a layer's texels covers their centres
 only here and there along its length, so its shadow falls as a row of dots. Every long thin part of a chunk the layers
@@ -25,8 +31,14 @@ from scipy.spatial import ConvexHull, QhullError
 from materials import code
 
 # asset -> the materials of its thin round parts. The goals' poles and hoops (PS 8: "three golden poles with hoops on
-# the end ... fifty feet high") are the pitch's only gold.
-POLICY = {"pitch": ("gold",)}
+# the end ... fifty feet high") are the pitch's only gold; the gates' frame and rails and the glasshouses' frames are
+# round bars (mesh_geometry.rod).
+POLICY = {"pitch": ("gold",), "gates": ("black-iron",), "greenhouses-north": ("building-glass",),
+          "greenhouses-5b": ("building-glass",), "court-glasshouse": ("building-glass",)}
+# asset -> the widest radius (metres) its parts are widened to, where they stand in rows; the goals widen however far off.
+# The glasshouses' rafters stand 1.2 m apart and the gates' rails 1.1 m or more: at the most, a fifth of that is iron
+WIDEST_M = {"gates": 0.12, "greenhouses-north": 0.12, "greenhouses-5b": 0.12, "court-glasshouse": 0.12}
+SIDES = 8                            # the fewest sides of a round part that 2 * THIN_PX pixels across keep a pixel wide
 UNIT_M = 1e-4                        # radii travel as u16 steps of 0.1 mm; 0 is a vertex that never widens
 MAX_M = 0.5                          # a rounder surface of a listed material keeps its true size
 CAST_M = 0.5                         # a narrow caster is at most this across (the coarsest layer's texels reach ~1.5 m)
@@ -40,28 +52,34 @@ def codes(asset):
     return [code(name) for name in POLICY.get(asset, ())]
 
 
-def curvature(mesh):
+def curvature(mesh, sides=2):
     """Per vertex of `mesh` (metres): the tightest radius its normals turn at along an edge, the edge's chord over its
-    normals' chord; inf where they never turn."""
+    normals' chord; inf where they never turn, or turn only at edges sharper than a `sides`-sided part's."""
     idx = mesh.idx.astype(np.int64)
     edges = np.concatenate([idx[:, [0, 1]], idx[:, [1, 2]], idx[:, [2, 0]]])
     turn = np.linalg.norm(mesh.nrm[edges[:, 0]] - mesh.nrm[edges[:, 1]], axis=1)
     chord = np.linalg.norm(mesh.pos[edges[:, 0]] - mesh.pos[edges[:, 1]], axis=1)
-    edges, ratio = edges[turn > 1e-9], chord[turn > 1e-9] / turn[turn > 1e-9]
+    smooth = (turn > 1e-9) & (turn < 2 * np.sin(np.pi / sides) + 1e-6)
+    edges, ratio = edges[smooth], chord[smooth] / turn[smooth]
     tightest = np.full(len(mesh.pos), np.inf)
     np.minimum.at(tightest, edges[:, 0], ratio)
     np.minimum.at(tightest, edges[:, 1], ratio)
     return tightest
 
 
+def of(mesh, listed):
+    """Which vertices of `mesh` are of a (material, aux) in `listed`."""
+    return np.isin(mesh.attr[:, 0].astype(int) * 256 + mesh.attr[:, 1], [m * 256 + a for m, a in listed])
+
+
 def radii(mesh, listed):
     """Per vertex of `mesh` (metres): the radius of the round part it lies on, where its (material, aux) is one of
-    `listed` and that radius is at most MAX_M; 0 everywhere else."""
+    `listed`, that radius is at most MAX_M and the part has SIDES sides or more; 0 everywhere else."""
     out = np.zeros(len(mesh.pos))
-    on = np.isin(mesh.attr[:, 0].astype(int) * 256 + mesh.attr[:, 1], [m * 256 + a for m, a in listed])
+    on = of(mesh, listed)
     if not on.any() or not len(mesh.idx):
         return out
-    tightest = curvature(mesh)
+    tightest = curvature(mesh, SIDES)
     keep = on & (tightest <= MAX_M)
     out[keep] = tightest[keep]
     return out

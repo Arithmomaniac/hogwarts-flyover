@@ -11,7 +11,8 @@ from shapely.ops import unary_union
 
 import railway
 from materials import code
-from mesh_geometry import bar, concat, fit_rectangle, indexed, lathe, oriented, panel, pierced, prism
+from mesh_geometry import (bar, concat, fit_rectangle, indexed, lathe, oriented, panel, pierced, prism, rod,
+                           rod_radius)
 from mesh_source import field_polygons
 
 FAMILY = "greenhouses"
@@ -25,7 +26,7 @@ THATCH, SLATE = code("building-thatch"), code("building-slate")
 POT = code("chimney-pot")                   # the village's fired clay
 DWARF_M, EAVE_M, PITCH = 0.7, 2.3, 0.62     # dwarf wall and glass eaves above the floor; roof rise per half-width
 WALL_M = 0.25                               # dwarf wall thickness
-BAY_M, BAR_M = 1.2, 0.08
+BAY_M, BAR_M = 1.2, 0.08                    # the rafters' spacing; a glazing bar, round but as heavy as one this square
 BENCH_W, BENCH_H, BENCH_TOP_M, LEG_M, LEG_GAP_M = 0.9, 0.8, 0.05, 0.05, 2.4
 PLANT_M, PLANT_ROW_M, CROWN_M = 0.45, 0.2, 0.38   # along the bench, each side of its middle; a crown's mean height
 RAIL_M = 0.8                                # the glazing rail above the dwarf wall
@@ -94,21 +95,25 @@ def greenhouse(polygons, ground, open_towards=None):
     eave, ridge, sill = y + EAVE_M, y + EAVE_M + rise, y + DWARF_M
     below = lambda top: lambda x, z: np.minimum(ground(x, z) - SINK_M, top)   # sunk, but never above its own top
     opaque = [prism(footprint.difference(inside), below(sill), sill, WALL_STONE), prism(inside, below(y), y, WALL_STONE)]   # wall ring, floor
+    # the frame is of round bars, so that they widen to stay whole from afar (mesh_thin). The long ones run on past the
+    # end frames' middle to their outer faces, where they close in half-balls; every other bar ends inside one it meets
+    out = rod_radius(BAR_M)
+    long_bar = lambda t, h: rod([at(-hl - out, t, h), at(hl + out, t, h)], BAR_M, FRAME, (True, True))
     ss = np.linspace(-hl, hl, max(2, int(round(length / BAY_M)) + 1))
     for t in (-hw, hw):
-        opaque += [bar(at(s, t, sill), at(s, t, eave), BAR_M, FRAME) for s in ss]
-        opaque += [bar(at(s, t, eave), at(s, 0.0, ridge), BAR_M, FRAME) for s in ss]
-        opaque.append(bar(at(-hl, t, eave), at(hl, t, eave), BAR_M, FRAME))
+        opaque += [rod([at(s, t, sill), at(s, t, eave)], BAR_M, FRAME) for s in ss]
+        opaque += [rod([at(s, t, eave), at(s, 0.0, ridge)], BAR_M, FRAME) for s in ss]
+        opaque.append(long_bar(t, eave))
     for s in shut:
-        opaque += [bar(at(s, t, sill), at(s, t, eave), BAR_M, FRAME) for t in np.linspace(-hw, hw, 3)]
-        opaque.append(bar(at(s, 0.0, sill), at(s, 0.0, ridge), BAR_M, FRAME))
-    opaque.append(bar(at(-hl, 0.0, ridge), at(hl + ext, 0.0, ridge), BAR_M * 1.5, FRAME))
+        opaque += [rod([at(s, t, sill), at(s, t, eave)], BAR_M, FRAME) for t in np.linspace(-hw, hw, 3)]
+        opaque.append(rod([at(s, 0.0, sill), at(s, 0.0, ridge)], BAR_M, FRAME))
+    opaque.append(rod([at(-hl - out, 0.0, ridge), at(hl + ext + out, 0.0, ridge)], BAR_M * 1.5, FRAME, (True, True)))
     if ext:
-        opaque += [bar(at(hl, t, eave), at(hl + ext, 0.0, ridge), BAR_M, FRAME) for t in (-hw, hw)]   # valley rafters
+        opaque += [rod([at(hl, t, eave), at(hl + ext, 0.0, ridge)], BAR_M, FRAME) for t in (-hw, hw)]   # valley rafters
     for t in (-hw, hw):                            # the sill plate, a glazing rail and a purlin halfway up each slope
-        opaque += [bar(at(-hl, t, sill), at(hl, t, sill), BAR_M, FRAME), bar(at(-hl, t, sill + RAIL_M), at(hl, t, sill + RAIL_M), BAR_M, FRAME),
-                   bar(at(-hl, t / 2, (eave + ridge) / 2), at(hl + ext / 2, t / 2, (eave + ridge) / 2), BAR_M, FRAME)]
-    opaque += [bar(at(s, -hw, sill + RAIL_M), at(s, hw, sill + RAIL_M), BAR_M, FRAME) for s in shut]
+        opaque += [long_bar(t, sill), rod([at(-hl, t, sill + RAIL_M), at(hl, t, sill + RAIL_M)], BAR_M, FRAME),
+                   rod([at(-hl, t / 2, (eave + ridge) / 2), at(hl + ext / 2, t / 2, (eave + ridge) / 2)], BAR_M, FRAME)]
+    opaque += [rod([at(s, -hw, sill + RAIL_M), at(s, hw, sill + RAIL_M)], BAR_M, FRAME) for s in shut]
     for t in (-1, 1):                              # benches on legs along both long walls, potted plants zigzag on each
         inner, outer = t * (hw - WALL_M - 0.05 - BENCH_W), t * (hw - WALL_M - 0.05)
         top = y + BENCH_H

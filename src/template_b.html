@@ -279,7 +279,10 @@ void main() { o = vec4(texture(tSrc, gl_FragCoord.xy / uOut).rgb + (h(gl_FragCoo
   const taaSrc = `#version 300 es
 precision highp float;
 uniform sampler2D tCur, tHist; uniform vec2 uOut, uCur, uJit; uniform vec3 uPos, uPPos; uniform mat3 uRot, uPRot;
-uniform float uTan, uAlpha; out vec4 o;
+uniform float uTan, uAlpha; uniform int uDbg; out vec4 o;
+// what the clamp cuts from the history is counted in its alpha: a cut of CUT or more adds COUNT, and the count keeps KEEP
+// of itself a frame. From EASED.x to EASED.y the clamp eases, until it cuts only a tenth
+const float CUT = 0.06, COUNT = 0.25, KEEP = 0.93, EASE = 0.9; const vec2 EASED = vec2(0.5, 0.9);
 vec3 histCR(vec2 uv) {
   vec2 sp = uv * uOut, tc = floor(sp - 0.5) + 0.5, f = sp - tc;
   vec2 w0 = f * (-0.5 + f * (1. - 0.5 * f)), w1 = 1. + f * f * (-2.5 + 1.5 * f), w2 = f * (0.5 + f * (2. - 1.5 * f)), w3 = f * f * (-0.5 + 0.5 * f);
@@ -295,20 +298,33 @@ void main() {
   vec2 d = (sp - vec2(ip) - 0.5) * k;
   vec4 c0 = texelFetch(tCur, ip, 0);
   vec3 mn = c0.rgb, mx = c0.rgb;
+  float nearest = 1e9, count = 0.;
   for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
-    vec3 c = texelFetch(tCur, clamp(ip + ivec2(x, y), ivec2(0), lim), 0).rgb; mn = min(mn, c); mx = max(mx, c);
+    vec4 c = texelFetch(tCur, clamp(ip + ivec2(x, y), ivec2(0), lim), 0); mn = min(mn, c.rgb); mx = max(mx, c.rgb);
+    if (c.a >= 0.) nearest = min(nearest, c.a);
   }
+  // the history is looked up where the nearest of the nine was, not what this one sample hit: between thin bars, or beside
+  // an edge, that is the ground behind, which moves at another speed
+  float dist = nearest < 1e9 && (uDbg & 134217728) == 0 ? nearest : c0.a;   // debug: this sample's own
   float w = exp(-1.5 * dot(d, d));
   vec3 cur = mix(texture(tCur, sp / uCur).rgb, c0.rgb, w), col = cur;
   if (uAlpha < 1.) {
     vec3 rd = normalize(uRot * vec3((2. * P - uOut) / uOut.y * uTan, 1.));
-    vec3 cp = transpose(uPRot) * (c0.a < 0. ? rd : uPos + rd * c0.a - uPPos);
+    vec3 cp = transpose(uPRot) * (dist < 0. ? rd : uPos + rd * dist - uPPos);
     if (cp.z > 1e-4) {
       vec2 hp = (cp.xy / (cp.z * uTan) * uOut.y + uOut) * 0.5 / uOut;
-      if (hp.x > 0. && hp.y > 0. && hp.x < 1. && hp.y < 1.) col = mix(clamp(histCR(hp), mn, mx), cur, uAlpha * (0.4 + 0.6 * w));
+      if (hp.x > 0. && hp.y > 0. && hp.x < 1. && hp.y < 1.) {
+        // the clamp stops trails, but bars finer than a pixel fall between one frame's samples in blotches, which it
+        // stamps on the history. It cuts a trail once or twice and such bars again and again, so there it eases
+        vec3 h = histCR(hp), held = clamp(h, mn, mx), cut = abs(h - held);
+        float n = texture(tHist, hp).a;
+        count = min(n * KEEP + COUNT * min(max(cut.r, max(cut.g, cut.b)) / CUT, 1.), 1.);
+        if ((uDbg & 268435456) == 0) held = mix(held, h, EASE * smoothstep(EASED.x, EASED.y, n));   // debug: never
+        col = mix(held, cur, uAlpha * (0.4 + 0.6 * w));
+      }
     }
   }
-  o = vec4(col, 1.);
+  o = vec4(col, count);
 }`;
   // far-tile classifier: stencil 1 where the 8x8 block's cone start t (as trace() decodes it) satisfies t - r(t) >= TREE_FAR,
   // so the FAR_TILE variant (3D-tree path compiled out) gives the same result there as the full shader
@@ -388,6 +404,7 @@ void main() {
   // a thin part (mesh_thin.py) keeps at least THIN_PX of radius in the pixels of the view drawing it; its radius comes
   // in u16 steps of THIN_UNIT_M
   const THIN_PX = 0.55, THIN_UNIT_M = 0.0001;
+  const NO_LIMIT_M = 1e6;                          // the widest radius of a thin part that widens however far off
   const depthOf = `float depthOf(float z) {   // window depth of view depth z, as the mesh projection rasterises it
   return clamp(0.5 + 0.5 * (${fl((MESH_FAR + MESH_NEAR) / (MESH_FAR - MESH_NEAR))} - ${fl(2 * MESH_FAR * MESH_NEAR / (MESH_FAR - MESH_NEAR))} / max(z, ${fl(MESH_NEAR)})), 0., 1.);
 }`;
@@ -398,16 +415,17 @@ layout(location = 0) in vec3 aPos;     // u16 within the chunk box
 layout(location = 1) in vec2 aOct;     // octahedral normal, i8
 layout(location = 2) in uvec2 aAttr;   // G-buffer material, aux
 layout(location = 3) in float aThin;   // a thin part's radius, normalized u16 (0 for every other vertex)
-uniform vec3 uLo, uHi, uCamPos; uniform mat3 uCamRot; uniform float uTanHalf, uThin; uniform vec2 uRes, uJitter;
+uniform vec3 uLo, uHi, uCamPos; uniform mat3 uCamRot; uniform float uTanHalf, uThin, uWidest; uniform vec2 uRes, uJitter;
 out vec3 vP; out vec3 vN; flat out uvec2 vAttr;
 void main() {
   vec3 n = vec3(aOct, 1. - abs(aOct.x) - abs(aOct.y));
   if (n.z < 0.) n.xy = (1. - abs(n.yx)) * vec2(n.x >= 0. ? 1. : -1., n.y >= 0. ? 1. : -1.);
   vec3 p = uLo + aPos * (uHi - uLo), e = normalize(n);
   // a thin part widens along its normals to uThin metres of radius per metre of depth (THIN_PX pixels), so every
-  // jittered frame covers it and the temporal filter's neighbourhood clamp never fades it out
-  float r = aThin * ${fl(65535 * THIN_UNIT_M)};
-  p += e * (r > 0. ? max(uThin * dot(uCamRot[2], p - uCamPos) - r, 0.) : 0.);
+  // jittered frame covers it and the temporal filter's neighbourhood clamp never fades it out. Past uWidest metres of
+  // radius it narrows again, to its true size by twice that: from there on its neighbours would close up with it
+  float r = aThin * ${fl(65535 * THIN_UNIT_M)}, wide = uThin * dot(uCamRot[2], p - uCamPos);
+  p += e * (r > 0. ? max(min(wide, 2. * uWidest - wide) - r, 0.) : 0.);
   vec3 v = transpose(uCamRot) * (p - uCamPos);
   // the raymarcher's ray through pixel centre c is (2 (c + jitter) - res) / res.y * tanHalf: project to exactly that pixel
   gl_Position = vec4(v.x * uRes.y / (uRes.x * uTanHalf) - 2. * uJitter.x / uRes.x * v.z, v.y / uTanHalf - 2. * uJitter.y / uRes.y * v.z,
@@ -1079,6 +1097,7 @@ void main() {
             && Number.isInteger(r[1]) && r[1] >= 0 && (i === 0 || r[1] > runs[i - 1][1]))
           || runs.reduce((n, r) => n + r[0], 0) > c.tris)
         throw new Error(`a ${c.asset} chunk has bad narrow runs`);
+      if (c.widest !== undefined && !(c.widest > 0)) throw new Error(`a ${c.asset} chunk has a bad widest radius`);
       nv += c.verts; nt += c.tris;
     }
     if (!full.every(Boolean)) throw new Error("a mesh level group has no full level");
@@ -1127,7 +1146,7 @@ void main() {
       // only a chunk with thin parts reads radii; every other chunk's aThin is the attribute's default, 0
       const thinParts = thin.subarray(v0, v0 + c.verts).some((r) => r > 0);
       if (thinParts) { gl.bindBuffer(gl.ARRAY_BUFFER, vb[3]); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.UNSIGNED_SHORT, true, 2, 2 * v0); }
-      out.push({ asset: c.asset, vao, lo: c.box.slice(0, 3), hi: c.box.slice(3), count: 3 * c.tris, offset: 6 * t0, glass: c.pass === "glass", thin: thinParts,
+      out.push({ asset: c.asset, vao, lo: c.box.slice(0, 3), hi: c.box.slice(3), count: 3 * c.tris, offset: 6 * t0, glass: c.pass === "glass", thin: thinParts, widest: c.widest ?? NO_LIMIT_M,
                  group: c.group, level: c.level, narrow, lines: 2 * lines });
       v0 += c.verts; t0 += c.tris;
     }
@@ -1313,7 +1332,7 @@ void main() {
   const uUpSrc = gl.getUniformLocation(up, "tSrc"), uUpOut = gl.getUniformLocation(up, "uOut");
   gl.useProgram(taa);
   const UT = {};
-  for (const n of ["tCur", "tHist", "uOut", "uCur", "uJit", "uPos", "uPPos", "uRot", "uPRot", "uTan", "uAlpha"]) UT[n] = gl.getUniformLocation(taa, n);
+  for (const n of ["tCur", "tHist", "uOut", "uCur", "uJit", "uPos", "uPPos", "uRot", "uPRot", "uTan", "uAlpha", "uDbg"]) UT[n] = gl.getUniformLocation(taa, n);
   gl.uniform1i(UT.tCur, 16); gl.uniform1i(UT.tHist, 17);
 
   // render targets: scene buffer (alpha = hit distance), full-res history ping-pong when float targets are renderable

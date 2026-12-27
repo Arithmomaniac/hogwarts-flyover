@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import assets_testing as world  # noqa: E402
-import mesh_greenhouses  # noqa: E402
-import railway  # noqa: E402
+import mesh_greenhouses, mesh_thin  # noqa: E401, E402
+import railway, shaders  # noqa: E401, E402
 from assets_testing import triangle_areas  # noqa: E402
 from mesh_source import building_components, load_georef  # noqa: E402
 
@@ -200,6 +200,32 @@ class GreenhouseTests(unittest.TestCase):
                                         & (c["pos"][:, 2] >= z0) & (c["pos"][:, 2] <= z1)]}
             with self.subTest(house=(round(x0), round(z0))):
                 self.assertLessEqual({mesh_greenhouses.FRAME, mesh_greenhouses.BENCH, mesh_greenhouses.FOLIAGE}, found)
+
+
+class FrameTests(unittest.TestCase):
+    """The glasshouses' frames, of round bars that widen to stay whole from afar (mesh_thin)."""
+
+    def test_every_bar_of_a_frame_widens_and_casts_a_shadow_of_its_own(self):
+        # squared to the world's axes, where bars that meet share the most points: joined into one part, a frame would
+        # measure as wide as its thickest bar and drop out of the near shadow layer's lines
+        page = shaders.Source()
+        rng = Polygon([(0.0, 0.0), (12.0, 0.0), (12.0, 5.0), (0.0, 5.0)])
+        wing = Polygon([(4.0, 5.0), (8.0, 5.0), (8.0, 9.0), (4.0, 9.0)])
+        for name, footprint, towards in (("range", rng, None), ("wing", wing, rng.centroid.coords[0])):
+            opaque, glass = mesh_greenhouses.greenhouse([footprint], lambda x, z: np.full(np.shape(x), world.datum()), towards)
+            frame = opaque.idx[np.all(opaque.attr[opaque.idx[:, 0]] == mesh_greenhouses.FRAME, axis=1)]
+            radii = mesh_thin.radii(opaque, mesh_thin.codes("greenhouses-5b"))
+            width = mesh_thin.widths(opaque._replace(idx=frame), np.round(opaque.pos / 1e-4))
+            bar, ridge = mesh_greenhouses.rod_radius(mesh_greenhouses.BAR_M), mesh_greenhouses.rod_radius(1.5 * mesh_greenhouses.BAR_M)
+            with self.subTest(house=name):
+                self.assertEqual(set(np.unique(radii[frame].round(6))), {round(bar, 6), round(ridge, 6)})
+                self.assertFalse(np.delete(radii, np.unique(frame)).any(), "a pot or a plant widens")
+                flats = 2 * np.cos(np.pi / mesh_thin.SIDES)
+                np.testing.assert_allclose(width, flats * radii[frame[:, 0]], rtol=1e-3)
+                self.assertLess(flats * bar, page.number("NEAR_M") / page.number("SH_RES"))
+                lo, hi = glass.pos.min(axis=0) - bar, glass.pos.max(axis=0) + bar    # no end stands proud of the end frames
+                pos = opaque.pos[frame]
+                self.assertTrue(np.all((pos[..., [0, 2]] >= lo[[0, 2]] - 1e-9) & (pos[..., [0, 2]] <= hi[[0, 2]] + 1e-9)))
 
 
 def faces(mesh):

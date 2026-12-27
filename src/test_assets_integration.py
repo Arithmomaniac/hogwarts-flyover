@@ -24,13 +24,13 @@ sys.path.insert(0, str(ROOT / "src"))
 import assets_testing as at  # noqa: E402
 import build_meshes  # noqa: E402
 import mesh_footprint  # noqa: E402
-import mesh_grounds  # noqa: E402
+import mesh_greenhouses, mesh_grounds  # noqa: E401, E402
 import mesh_levels  # noqa: E402
 import mesh_thin  # noqa: E402
 import mesh_village  # noqa: E402
 import shaders  # noqa: E402
 from materials import code  # noqa: E402
-from mesh_geometry import Mesh, bar, concat, lathe  # noqa: E402
+from mesh_geometry import Mesh, bar, concat, lathe, rod, rod_radius  # noqa: E402
 from mesh_source import (CHANNELS, Grid, building_labels, castle_piece_labels, decode, sample,  # noqa: E402
                          sd_bytes)
 
@@ -285,8 +285,8 @@ class FootprintEncodingTests(unittest.TestCase):
 
 class ThinPartTests(unittest.TestCase):
     """Thin set pieces (mesh_thin): a round part's radius comes from its own normals, exactly for its polygon; flat
-    faces, unlisted materials and rounder surfaces get none; the shipped payload gives the goals' poles and hoops theirs
-    and no other vertex any; and the page reads the radii in the encoder's unit."""
+    faces, unlisted materials and rounder surfaces get none; the shipped payload gives every listed material's round
+    parts theirs and no other vertex any; and the page reads the radii in the encoder's unit."""
     GOLD = code("gold")
     POLE_M = 0.09                    # mesh_grounds.hoops' poles: 0.18 m across
 
@@ -306,15 +306,15 @@ class ThinPartTests(unittest.TestCase):
             with self.subTest(part=name):
                 self.assertFalse(mesh_thin.radii(part, listed).any())
 
-    def test_the_shipped_payload_widens_the_goals_and_nothing_else(self):
+    def test_the_shipped_payload_widens_the_listed_parts_and_nothing_else(self):
         payload = build_meshes.decode_payload((ROOT / "build" / "meshes.js").read_text(encoding="ascii"))
         listed = {(asset, code(name)) for asset, names in mesh_thin.POLICY.items() for name in names}
-        gold = []
+        gold, carrying = [], set()
         for c in payload["chunks"]:
-            carrying = {(c["asset"], tuple(a)) for a in c["attr"][c["thin"] > 0].tolist()}
-            self.assertLessEqual(carrying, listed, f"radii outside mesh_thin.POLICY in a {c['asset']} chunk")
+            carrying |= {(c["asset"], tuple(a)) for a in c["attr"][c["thin"] > 0].tolist()}
             if c["asset"] == "pitch":
                 gold.append(c["thin"][np.all(c["attr"] == self.GOLD, axis=1)])
+        self.assertEqual(carrying, listed, "the materials that carry radii are not mesh_thin.POLICY's")
         gold = np.concatenate(gold)
         self.assertEqual(sorted(np.unique(np.round(gold, 4)).tolist()), [mesh_grounds.HOOP_TUBE_M, self.POLE_M])
 
@@ -411,11 +411,12 @@ class NarrowCasterTests(unittest.TestCase):
                 width = np.full(c["tris"], np.inf)
                 width[:sum(n for n, _ in runs)] = np.repeat([w / 1000 for _, w in runs], [n for n, _ in runs])
                 parts = list(thin_parts(c, mesh_thin.CAST_M))
+                step = float(np.ptp(c["pos"], axis=0).max()) / 65535     # of its positions, which the widths were taken before
                 for k, (tris, across, centre, axis, length) in enumerate(parts):
                     if length < LONG_THIN_M[0] or across > LONG_THIN_M[1]:
                         continue
                     if np.isfinite(width[tris]).all():
-                        self.assertLessEqual(width[tris].max(), across + 0.001)
+                        self.assertLessEqual(width[tris].max(), across + 0.001 + step)
                         found.add((c["asset"], tuple(c["attr"][c["idx"][tris[0], 0]].tolist())))
                         continue
                     alongside = []                    # a lattice: thin parts parallel alongside it, how far across
@@ -432,6 +433,73 @@ class NarrowCasterTests(unittest.TestCase):
                             ("greenhouses-north", "building-glass"), ("village-house", "black-iron"),
                             ("hogs-head", "rust-iron")):
             self.assertIn((asset, code(name)), found)
+
+
+class RodTests(unittest.TestCase):
+    """Round bars that widen (mesh_geometry.rod): one smooth tube of one radius, bends and domed ends included, as heavy
+    as the square bar it stands for, and whole in every frame once widened; and the front gates' leaves, whose frames
+    are such bars round uprights that keep their true size."""
+    IRON = code("black-iron")
+
+    def test_a_rod_has_one_radius_and_a_square_bars_weight(self):
+        arch = [(x, 0.3 * x * x, 0.0) for x in np.linspace(0.0, 1.0, 6)]
+        for name, points, domes in (("upright", [(0, 0, 0), (0, 3, 0)], (False, True)), ("arch", arch, (False, False)),
+                                    ("raking", [(0, 3, 1), (2, 0, 0)], (True, True))):
+            part, points = rod(points, 0.06, self.IRON, domes), np.array(points, float)
+            with self.subTest(rod=name):
+                np.testing.assert_allclose(mesh_thin.radii(part, [self.IRON]), rod_radius(0.06), rtol=1e-6)
+                self.assertFalse(at.turned(part.pos, part.idx, part.nrm).any(), "a face turned inside out")
+                for k, along in ((0, points[0] - points[1]), (-1, points[-1] - points[-2])):      # open or domed, it ends there
+                    along = along / np.linalg.norm(along)
+                    self.assertAlmostEqual(float(((part.pos - points[k]) @ along).max()), 0.0, places=9)
+        section = rod([(0, 0, 0), (0, 3, 0)], 0.06, self.IRON).pos
+        self.assertAlmostEqual(MultiPoint(section[:, [0, 2]]).convex_hull.area, 0.06 ** 2, places=9)
+
+    def test_a_widened_part_of_the_fewest_sides_is_a_pixel_across(self):
+        # its narrowest view is across two flats; and a part of fewer sides, which would fall short, gets no radius
+        self.assertGreaterEqual(2 * shaders.Source().number("THIN_PX") * math.cos(math.pi / mesh_thin.SIDES), 1.0)
+        for sides, widens in ((4, False), (mesh_thin.SIDES - 1, False), (mesh_thin.SIDES, True)):
+            pole = lathe(0.0, 0.0, [(0.05, 0.0), (0.05, 3.0)], self.IRON, sides, cap=False)
+            with self.subTest(sides=sides):
+                self.assertEqual(bool(mesh_thin.radii(pole, [self.IRON]).any()), widens)
+
+    def test_the_gates_frames_widen_and_their_uprights_stay_a_lattice(self):
+        # the uprights stand 0.135 m apart: widened, or drawn as lines in a shadow layer, they would close into a sheet
+        parts = mesh_grounds.gates(build_meshes.Scene(at.data(), at.scene()))
+        gates = concat([m._replace(idx=m.idx[np.all(m.attr[m.idx[:, 0]] == self.IRON, axis=1)]) for m in parts])
+        gates = build_meshes.without_degenerates(gates)
+        radii, width = mesh_thin.radii(gates, mesh_thin.codes("gates")), mesh_thin.widths(gates, np.round(gates.pos / 1e-4))
+        chunk, found = {"pos": gates.pos.round(6), "idx": gates.idx}, {"stile": 0, "bar": 0, "rail": 0}
+        for tris, across, _, axis, length in thin_parts(chunk, 1.0):
+            r = np.unique(radii[gates.idx[tris]].round(6))
+            part = "rail" if abs(axis[1]) < 0.5 else "stile" if r.any() else "bar"
+            found[part] += 1
+            with self.subTest(part=part, length=round(length, 2)):
+                self.assertEqual(len(r), 1)
+                self.assertEqual(bool(np.isfinite(width[tris]).all()), part == "rail")
+                if part == "bar":
+                    self.assertLess(across, 0.08)                           # with the spear points, 0.07 m
+        self.assertEqual(found, {"stile": 4, "bar": 2 * 2 * 19, "rail": 6})  # a bar and its point; three rails a leaf
+
+    def test_from_afar_the_gates_keep_their_iron_and_boars_and_a_glasshouse_its_plants(self):
+        # nothing may become a noticeably different object with distance, but the simplifier's usual budgets left
+        # the far gates their spear points alone and each boar 16 triangles, and a glasshouse pots without plants
+        house = mesh_greenhouses.greenhouse([shapely.box(0.0, 0.0, 20.0, 6.0)], lambda x, z: np.full(np.shape(x), at.datum()))
+        gates = mesh_grounds.gates(build_meshes.Scene(at.data(), at.scene()))
+        encoded = build_meshes.encode_assets({"gates": gates, "greenhouses-5b": list(house)})
+        self.assertEqual({c["level"] for c in encoded["greenhouses-5b"]["chunks"]}, {0})
+        (group,), chunks, start, tris = encoded["gates"]["groups"], encoded["gates"]["chunks"], 0, {}
+        self.assertEqual([c["level"] for c in chunks], [0, 1])
+        self.assertGreaterEqual(group["switch"][0], mesh_levels.GENTLE["gates"][1])
+        attr = np.frombuffer(encoded["gates"]["streams"]["attr"], np.uint8).reshape(-1, 2)
+        idx, first = np.frombuffer(encoded["gates"]["streams"]["idx"], "<u2").reshape(-1, 3).astype(int), 0
+        for c in chunks:
+            mine = attr[idx[start:start + c["tris"], 0] + first]
+            tris[c["level"]] = {n: int(np.all(mine == code(n), axis=1).sum()) for n in ("black-iron", "boar-stone")}
+            start, first = start + c["tris"], first + c["verts"]
+        self.assertEqual(tris[1]["black-iron"], tris[0]["black-iron"])
+        self.assertGreater(tris[1]["boar-stone"], 2 * 250)
+        self.assertLess(tris[1]["boar-stone"], 0.25 * tris[0]["boar-stone"])
 
 
 class LevelTests(unittest.TestCase):

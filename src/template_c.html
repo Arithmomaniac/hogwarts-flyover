@@ -353,6 +353,7 @@
   function thinPerM(tanH, rows) {                  // a thin part's least radius per metre of depth: THIN_PX of `rows` pixels
     return dbg & 4096 ? 0 : THIN_PX * 2 * tanH / rows;   // debug: thin parts keep their true size
   }
+  const widest = (c) => dbg & 67108864 ? NO_LIMIT_M : c.widest;   // debug: thin parts widen however far off
   function drawMeshDepth(pos, rot, tanH, jit, sw, sh, trees, sunDir) {   // nearest opaque mesh (or mesh tree) per pixel, before the raymarch
     const meshes = meshOn && meshChunks.length > 0, on = meshes || trees;
     if (!on && !mStale) return;                     // already "no mesh" everywhere
@@ -370,7 +371,7 @@
     const tx = tanH * sw / sh * 1.05, ty = tanH * 1.05;
     for (const c of picked("main")) {                 // exactly the chunks drawMeshes draws
       if (c.glass || !chunkVisible(c, pos, rot, tx, ty)) continue;
-      gl.uniform3fv(UD.uLo, c.lo); gl.uniform3fv(UD.uHi, c.hi);
+      gl.uniform3fv(UD.uLo, c.lo); gl.uniform3fv(UD.uHi, c.hi); gl.uniform1f(UD.uWidest, widest(c));
       gl.bindVertexArray(c.vao); gl.drawElements(gl.TRIANGLES, c.count, gl.UNSIGNED_SHORT, c.offset);
     }
     gl.bindVertexArray(null); gl.disable(gl.DEPTH_TEST);
@@ -654,7 +655,7 @@
     let drawn = 0;
     for (const c of picked("main")) {
       if (c.glass || !chunkVisible(c, pos, rot, tx, ty)) continue;
-      gl.uniform3fv(UM.uLo, c.lo); gl.uniform3fv(UM.uHi, c.hi);
+      gl.uniform3fv(UM.uLo, c.lo); gl.uniform3fv(UM.uHi, c.hi); gl.uniform1f(UM.uWidest, widest(c));
       gl.bindVertexArray(c.vao); gl.drawElements(gl.TRIANGLES, c.count, gl.UNSIGNED_SHORT, c.offset);
       drawn++;
     }
@@ -722,7 +723,7 @@
     for (const c of picked("mirror")) {
       if (c.glass || c.hi[1] < lake || !chunkVisible({ lo: [c.lo[0], 2 * lake - c.hi[1], c.lo[2]], hi: [c.hi[0], 2 * lake - c.lo[1], c.hi[2]] }, pos, rot, tx, ty)
           || !seenInLake(c, pos, lake)) continue;
-      gl.uniform3fv(UL.uLo, c.lo); gl.uniform3fv(UL.uHi, c.hi);
+      gl.uniform3fv(UL.uLo, c.lo); gl.uniform3fv(UL.uHi, c.hi); gl.uniform1f(UL.uWidest, widest(c));
       gl.bindVertexArray(c.vao); gl.drawElements(gl.TRIANGLES, c.count, gl.UNSIGNED_SHORT, c.offset);
       meshReflected++;
     }
@@ -894,7 +895,7 @@
       gl.uniform2f(UT.uOut, w, h); gl.uniform2f(UT.uCur, sw, sh); gl.uniform2fv(UT.uJit, jit);
       gl.uniform3fv(UT.uPos, pos); gl.uniform3fv(UT.uPPos, prevPos || pos);
       gl.uniformMatrix3fv(UT.uRot, false, rot); gl.uniformMatrix3fv(UT.uPRot, false, prevRot || rot);
-      gl.uniform1f(UT.uTan, tanH); gl.uniform1f(UT.uAlpha, alpha);
+      gl.uniform1f(UT.uTan, tanH); gl.uniform1f(UT.uAlpha, alpha); gl.uniform1i(UT.uDbg, dbg);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.activeTexture(gl.TEXTURE18); gl.bindTexture(gl.TEXTURE_2D, hist[hn]);
       outUnit = 18; histOk = true; hn = 1 - hn; prevSig = sig;

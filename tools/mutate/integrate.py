@@ -30,6 +30,9 @@ FOOTPRINT = "test_assets_integration.FootprintLayerTests."
 ENCODING = "test_assets_integration.FootprintEncodingTests."
 THIN = "test_assets_integration.ThinPartTests."
 NARROW = "test_assets_integration.NarrowCasterTests."
+RODS = "test_assets_integration.RodTests."
+AFAR = RODS + "test_from_afar_the_gates_keep_their_iron_and_boars_and_a_glasshouse_its_plants"
+MOVING = "test_render_moving.MovingFrameTests."
 SHIPPED_NARROW = (NARROW + "test_the_shipped_casters_hold_every_long_thin_part_in_their_narrow_runs",)
 THIN_SHADOW = "test_render_integrated.ThinShadowTests."
 BLOCK_SHADOW = (THIN_SHADOW + "test_a_goal_poles_shadow_narrower_than_a_shadow_block_has_no_gap",)
@@ -169,7 +172,7 @@ MUTATIONS = [
              "if (uSunDir.y < 0.03 || (uDbg & 1024) != 0) return 1.;", "if (uSunDir.y < 0.03) return 1.;",
              ("test_render_core.MeshOcclusionTests.test_metered_exposure_keeps_sunlit_ground_steady_through_the_day",)),
     Mutation("thin parts never widen", "template_b.html",
-             "p += e * (r > 0. ? max(uThin * dot(uCamRot[2], p - uCamPos) - r, 0.) : 0.);", "p += e * 0.;",
+             "p += e * (r > 0. ? max(min(wide, 2. * uWidest - wide) - r, 0.) : 0.);", "p += e * 0.;",
              (SCENE + "test_the_goals_poles_stay_whole_from_afar",)),
     Mutation("thin parts widen to a quarter pixel", "template_b.html",
              "const THIN_PX = 0.55, THIN_UNIT_M = 0.0001;", "const THIN_PX = 0.25, THIN_UNIT_M = 0.0001;",
@@ -187,9 +190,41 @@ MUTATIONS = [
              "const THIN_PX = 0.55, THIN_UNIT_M = 0.0001;", "const THIN_PX = 0.55, THIN_UNIT_M = 0.001;",
              (THIN + "test_the_page_reads_radii_in_the_encoders_unit",), rebuild=False),
     Mutation("the goals left off the thin parts", "mesh_thin.py",
-             'POLICY = {"pitch": ("gold",)}', "POLICY = {}",
-             (THIN + "test_the_shipped_payload_widens_the_goals_and_nothing_else",
+             'POLICY = {"pitch": ("gold",), ', "POLICY = {",
+             (THIN + "test_the_shipped_payload_widens_the_listed_parts_and_nothing_else",
               "test_assets_payload.MeshPayloadTests.test_thin_parts_carry_their_radius_through_the_payload")),
+    Mutation("the far gates lose their uprights", "build_meshes.py",
+             "keep = mesh_thin.of(m, thin)", "keep = mesh_thin.radii(m, thin) > 0", (AFAR,), rebuild=False),
+    Mutation("the far gates' boars simplified to a few triangles", "mesh_levels.py",
+             'GENTLE = {"gates": ((0.03,), DISTANCES[5]), ', 'GENTLE = {', (AFAR,), rebuild=False),
+    Mutation("the far glasshouses lose their plants", "mesh_levels.py",
+             '"greenhouses-5b": ((), 0.0), ', '', (AFAR,), rebuild=False),
+    Mutation("a chunk's widest radius left out of the payload", "build_meshes.py",
+             '**({"widest": widest} if widest else {})})', '})',
+             ("test_assets_payload.MeshPayloadTests.test_thin_parts_carry_their_radius_through_the_payload",), rebuild=False),
+    Mutation("the page reads no limit to widening", "template_b.html",
+             "widest: c.widest ?? NO_LIMIT_M", "widest: NO_LIMIT_M",
+             (MOVING + "test_bars_in_a_row_widen_close_by_and_never_close_up_from_afar",)),
+    Mutation("the clamp eased everywhere, so solid edges trail", "template_b.html",
+             "EASE * smoothstep(EASED.x, EASED.y, n)", "EASE",
+             (MOVING + "test_a_solid_edge_stays_near_its_still_and_leaves_no_trail",)),
+    Mutation("the clamp never eased, so fine bars blotch", "template_b.html",
+             "held = mix(held, h, EASE * smoothstep(EASED.x, EASED.y, n));", "held = mix(held, h, 0.);",
+             (MOVING + "test_bars_finer_than_a_pixel_show_no_blotches",)),
+    Mutation("the history looked up at each sample's own distance", "template_b.html",
+             "(uDbg & 134217728) == 0 ? nearest : c0.a;", "(uDbg & 134217728) == 0 ? c0.a : c0.a;",
+             (MOVING + "test_a_solid_edge_stays_near_its_still_and_leaves_no_trail",)),
+    Mutation("the gates' four-sided spear points widen", "mesh_thin.py",
+             "tightest = curvature(mesh, SIDES)", "tightest = curvature(mesh)",
+             (RODS + "test_the_gates_frames_widen_and_their_uprights_stay_a_lattice",
+              RODS + "test_a_widened_part_of_the_fewest_sides_is_a_pixel_across"), rebuild=False),
+    Mutation("the gates' uprights made round with their frames", "mesh_grounds.py",
+             "leaf.append(bar((x, foot(x), 0.0), (x, top(x) + 0.12, 0.0), 0.028, IRON))",
+             "leaf.append(rod([(x, foot(x), 0.0), (x, top(x) + 0.12, 0.0)], 0.028, IRON))",
+             (RODS + "test_the_gates_frames_widen_and_their_uprights_stay_a_lattice",), rebuild=False),
+    Mutation("a domed end past the point it should reach", "mesh_geometry.py",
+             "    points[-1] -= r * along[-1] * domes[1]\n", "",
+             (RODS + "test_a_rod_has_one_radius_and_a_square_bars_weight",), rebuild=False),
     Mutation("a part's radius measured at its widest edge", "mesh_thin.py",
              "np.minimum.at(tightest, edges[:, 0], ratio)\n    np.minimum.at(tightest, edges[:, 1], ratio)",
              "tightest[:] = 0.0\n    np.maximum.at(tightest, edges[:, 0], ratio)\n    np.maximum.at(tightest, edges[:, 1], ratio)",
