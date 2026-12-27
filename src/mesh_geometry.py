@@ -205,6 +205,51 @@ def bar(p0, p1, size, attr):
     return Mesh(m.pos, nrm, m.attr, idx)
 
 
+ROD_SIDES = 8
+
+
+def rod_radius(size):
+    """The radius, at its corners, of the rod with the sectional area of a square bar of side `size`: it looks 1.10 to
+    1.19 of `size` across, a bar 1 to 1.41."""
+    return size * math.sqrt(2.0 / (ROD_SIDES * math.sin(2.0 * math.pi / ROD_SIDES)))
+
+
+def rod(points, size, attr, domes=(False, False)):
+    """A round bar along the polyline `points`, as heavy as a square one of side `size` (rod_radius): one smooth tube,
+    unbroken at its bends, so mesh_thin can widen it. Its ends are open, to stand inside what they meet; an end in
+    `domes` closes in a half-ball whose tip is that end's point."""
+    points, r = np.array(points, np.float64), rod_radius(size)
+    along = np.diff(points, axis=0)
+    along /= np.linalg.norm(along, axis=1, keepdims=True)
+    tangent = np.concatenate([along[:1], along[:-1] + along[1:], along[-1:]])
+    tangent /= np.linalg.norm(tangent, axis=1, keepdims=True)
+    points[0] += r * along[0] * domes[0]
+    points[-1] -= r * along[-1] * domes[1]
+    side = np.cross(tangent, [0.0, 1.0, 0.0] if np.abs(along[:, 1]).max() < 0.9 else [1.0, 0.0, 0.0])
+    side /= np.linalg.norm(side, axis=1, keepdims=True)
+    # no corner lies on a section's axes, where rods that meet at right angles would share points and join into one part
+    a = 2.0 * np.pi * (np.arange(ROD_SIDES) + 0.5) / ROD_SIDES
+    radial = np.cos(a)[:, None] * side[:, None] + np.sin(a)[:, None] * np.cross(tangent, side)[:, None]
+    rings = list(zip(points, radial))              # each a centre and its corners' normals
+    if domes[0]:
+        rings.insert(0, (points[0], (radial[0] - along[0]) * math.sqrt(0.5)))
+    if domes[1]:
+        rings.append((points[-1], (radial[-1] + along[-1]) * math.sqrt(0.5)))
+    k = np.arange(ROD_SIDES)
+    k1, last = (k + 1) % ROD_SIDES, (len(rings) - 1) * ROD_SIDES
+    quad = np.concatenate([np.column_stack([k, k1, k1 + ROD_SIDES]), np.column_stack([k, k1 + ROD_SIDES, k + ROD_SIDES])])
+    idx = [quad + i for i in range(0, last, ROD_SIDES)]
+    if domes[0]:
+        idx.append(np.column_stack([k1, k, np.full(ROD_SIDES, len(rings) * ROD_SIDES)]))
+        rings.append((points[0], -along[:1]))
+    if domes[1]:
+        idx.append(np.column_stack([k + last, k1 + last, np.full(ROD_SIDES, last + ROD_SIDES + domes[0])]))
+        rings.append((points[-1], along[-1:]))
+    nrm = np.concatenate([n for _, n in rings])
+    pos = np.concatenate([p + r * n for p, n in rings])
+    return Mesh(pos, nrm, np.tile(np.asarray(attr, np.uint8), (len(pos), 1)), np.concatenate(idx).astype(np.uint32))
+
+
 def fit_rectangle(polygon):
     """(centre x, centre z, length, width, unit long axis) of the footprint's minimum rotated rectangle."""
     pts = np.asarray(polygon.minimum_rotated_rectangle.exterior.coords)[:4]

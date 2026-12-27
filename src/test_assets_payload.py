@@ -172,6 +172,13 @@ class MeshPayloadTests(unittest.TestCase):
         chunks = {c["asset"]: c for c in build_meshes.decode_payload(text)["chunks"]}
         np.testing.assert_allclose(chunks["pitch"]["thin"], 0.09, atol=mesh_thin.UNIT_M / 2)
         self.assertFalse(chunks["hut"]["thin"].any())
+        # the goals widen however far off; a listed asset whose parts stand in rows (mesh_thin.WIDEST_M) names its limit
+        self.assertNotIn("widest", chunks["pitch"])
+        with mock.patch.dict(mesh_thin.WIDEST_M, {"pitch": 0.2, "hut": 0.2}):
+            text = build_meshes.encode_payload({"pitch": [pole(40.0)], "hut": [self.hut(), pole(60.0)]}, self.SCENE)
+        chunks = {c["asset"]: c for c in build_meshes.decode_payload(text)["chunks"]}
+        self.assertEqual(chunks["pitch"]["widest"], 0.2)
+        self.assertNotIn("widest", chunks["hut"])                  # nothing of it widens
 
     def test_narrow_parts_lead_their_chunk_narrowest_first(self):
         # a hut with a black-iron bar 0.1 m square and a 12-sided pole 0.1 m across its corners: the chunk's triangles

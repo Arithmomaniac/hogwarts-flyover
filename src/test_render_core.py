@@ -273,6 +273,8 @@ class MeshOcclusionTests(RenderTestCase):
             chunks[0]["narrow"] = [[chunks[0]["tris"] + 1, 50]]
         def unsorted(chunks):                              # narrow runs not narrowest first
             chunks[0]["narrow"] = [[1, 50], [1, 40]]
+        def boundless(chunks):                             # a widest radius that widens nothing
+            chunks[0]["widest"] = 0
         old = {**good, "version": 1, "streams": {k: base64.b64encode(zlib.compress(v, 9)).decode("ascii")
                                                  for k, v in build_meshes.decode_streams(good).items()}}
         for name, body in (("inverted box", broken(good, inverted)), ("index past its vertices", broken(good, overrun)),
@@ -282,6 +284,7 @@ class MeshOcclusionTests(RenderTestCase):
                            ("a chunk outside every group", broken(good, strayed)),
                            ("narrow runs past its triangles", broken(good, overcounted)),
                            ("narrow runs out of order", broken(good, unsorted)),
+                           ("a widest radius of nothing", broken(good, boundless)),
                            ("switch distances for no view", {k: v for k, v in good.items() if k != "levels"}),
                            ("the version-1 format", old), ("the version-2 format", {**good, "version": 2}),
                            ("truncated position codec", recoded(good, "pos", lambda s: s[:-4])),

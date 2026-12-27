@@ -2,6 +2,7 @@
 from tools.mutate.run import Mutation
 
 SHEDS = "test_assets_greenhouses.PottingShedTests."
+FRAME = "test_assets_greenhouses.FrameTests.test_every_bar_of_a_frame_widens_and_casts_a_shadow_of_its_own"
 MUTATIONS = [
     Mutation("sheds in a building kind's painted walls", "mesh_greenhouses.py",
              'SHED_WALL, SHED_GLASS = code("shed-stone"), code("shed-glass")',
@@ -32,8 +33,15 @@ MUTATIONS = [
              ("test_assets_greenhouses.GreenhouseTests.test_a_wing_runs_towards_the_range_it_joins_and_opens_into_it",),
              rebuild=False),
     Mutation("valleys without rafters", "mesh_greenhouses.py",
-             "    if ext:\n        opaque += [bar(at(hl, t, eave)", "    if False:\n        opaque += [bar(at(hl, t, eave)",
+             "    if ext:\n        opaque += [rod([at(hl, t, eave)", "    if False:\n        opaque += [rod([at(hl, t, eave)",
              ("test_assets_greenhouses.GreenhouseTests.test_a_wing_roofs_into_the_range_in_valleys",), rebuild=False),
+    Mutation("a square rail in the round frame", "mesh_greenhouses.py",
+             "rod([at(-hl, t, sill + RAIL_M), at(hl, t, sill + RAIL_M)], BAR_M, FRAME)",
+             "bar(at(-hl, t, sill + RAIL_M), at(hl, t, sill + RAIL_M), BAR_M, FRAME)", (FRAME,), rebuild=False),
+    Mutation("the long bars standing proud of the end frames", "mesh_greenhouses.py",
+             "out = rod_radius(BAR_M)", "out = 2 * rod_radius(BAR_M)", (FRAME,), rebuild=False),
+    Mutation("bars that share corners where they meet", "mesh_geometry.py",
+             "(np.arange(ROD_SIDES) + 0.5) / ROD_SIDES", "np.arange(ROD_SIDES) / ROD_SIDES", (FRAME,), rebuild=False),
     Mutation("the court glasshouse one rectangle on its census blob", "mesh_greenhouses.py",
              "        if t is None:\n            return {asset: greenhouse(polygons, scene.ground)}",
              "        if True:\n            return {asset: greenhouse(polygons, scene.ground)}",

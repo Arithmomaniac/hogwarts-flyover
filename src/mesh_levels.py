@@ -4,7 +4,7 @@ may stand in for the full level (lod0).
 A group is what a view picks a level for. The village and the Willow build their own levels (mesh_village.levels,
 mesh_willow.levels); every other family's chunks are simplified with meshoptimizer's simplifier (meshopt.simplify),
 welded per (material, aux) with their open borders locked, so abutting pieces never part, and their normals rebuilt
-within CREASE_DEG. Thin parts (mesh_thin) and glazing are never simplified.
+within CREASE_DEG. Thin parts' materials (mesh_thin.POLICY) and glazing are never simplified.
 
 A level's switch distance is the nearest of DISTANCES from which, and from every one beyond, it passes two guards
 against lod0, on cells of one output pixel of the reference view (REF_ROWS rows, FOV_DEG):
@@ -35,6 +35,11 @@ PRECISION = 0.25                                                 # sampling spar
 DISTANCES = tuple(50.0 * 2 ** (k / 2) for k in range(17))       # 50 m to 12.8 km in steps of a square root of two
 MAX_CELLS = 4_000_000                                            # a silhouette grid this large is too near to judge
 SIMPLIFY_M = (0.15, 0.6)                                         # the simplifier's error budgets for lod1 and lod2
+# asset -> the budgets of its own simplified levels and the nearest distance (metres) one may stand in from, where the
+# guards pass a level that looks different. The usual budgets leave the gates' winged boars a few triangles each; and the
+# glasshouses' benches and plants, small and seen through a frame that hides their loss from the silhouettes, all but gone
+# at any distance, so they have no coarser level
+GENTLE = {"gates": ((0.03,), DISTANCES[5]), "greenhouses-north": ((), 0.0), "greenhouses-5b": ((), 0.0), "court-glasshouse": ((), 0.0)}
 SAVING = 0.85                                                    # a level must keep at most this share of the one before
 CREASE_DEG = 40.0
 SMALL_REACH_M = 0.5                                              # a small structure's coarser piece centres within its box
@@ -122,14 +127,14 @@ def deviation(full, level):
     return found
 
 
-def switch_distance(full, level, moved):
-    """The nearest of DISTANCES from which, and from every one beyond, `level` may stand in for `full`, its surface
-    having moved up to `moved` metres; None if none."""
+def switch_distance(full, level, moved, nearest=0.0):
+    """The nearest of DISTANCES, `nearest` metres off or more, from which, and from every one beyond, `level` may stand
+    in for `full`, its surface having moved up to `moved` metres; None if none."""
     if not len(level.idx):
         return None
     found = None
     for d in reversed(DISTANCES):
-        if moved > DEVIATION_PX * PIX_REF * d or alike(full, level, d * PIX_REF) is not True:
+        if d < nearest or moved > DEVIATION_PX * PIX_REF * d or alike(full, level, d * PIX_REF) is not True:
             break
         found = d
     return found

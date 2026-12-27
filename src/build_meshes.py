@@ -179,11 +179,12 @@ def encode_assets(meshes, units=None):
     whose full levels are the asset's pieces in `meshes`) is grouped unit by unit (unit_groups). Each lod0 chunk of every
     other asset is a group whose coarser levels the simplifier makes (generated_groups). A chunk the sun-shadow layers
     draw (an opaque full level or shadow caster) leads with its narrow parts' triangles, narrowest first, and lists their
-    runs as `narrow` (mesh_thin.narrow_first)."""
+    runs as `narrow` (mesh_thin.narrow_first); one with parts that widen to a limit names it as `widest` (mesh_thin.WIDEST_M)."""
     out = {}
     for asset in sorted(meshes):
         chunks, groups, streams, thin = [], [], {k: [] for k in RAW}, mesh_thin.codes(asset)
-        found = unit_groups(units[asset]) if units and asset in units else generated_groups(meshes[asset], thin)
+        found = unit_groups(units[asset]) if units and asset in units \
+            else generated_groups(meshes[asset], thin, *mesh_levels.GENTLE.get(asset, ()))
         for kind, levels, switch in found:
             mine, data, box = [], [], None
             for level in sorted(levels):
@@ -197,13 +198,16 @@ def encode_assets(meshes, units=None):
                     if kind == "opaque" and level in (0, 3):
                         order, runs = mesh_thin.narrow_first(mesh_thin.widths(m, q))
                         m = Mesh(m.pos, m.nrm, m.attr, m.idx[order])
+                    radii = mesh_thin.radii(m, thin)
+                    widest = mesh_thin.WIDEST_M.get(asset) if radii.any() else None
                     mine.append({"asset": asset, **({"pass": kind} if kind != "opaque" else {}),
                                  "box": [float(v) for v in (*lo, *hi)], "verts": len(m.pos), "tris": len(m.idx),
-                                 "group": len(groups), "level": level, **({"narrow": runs} if runs else {})})
+                                 "group": len(groups), "level": level, **({"narrow": runs} if runs else {}),
+                                 **({"widest": widest} if widest else {})})
                     if level == 0:
                         box = (lo, hi) if box is None else (np.minimum(box[0], lo), np.maximum(box[1], hi))
                     data.append((q.tobytes(), oct_encode(m.nrm).tobytes(), m.attr.astype(np.uint8).tobytes(),
-                                 m.idx.astype("<u2").tobytes(), mesh_thin.quantized(mesh_thin.radii(m, thin)).tobytes()))
+                                 m.idx.astype("<u2").tobytes(), mesh_thin.quantized(radii).tobytes()))
             if box is None:                              # nothing of its full level survived quantization
                 continue
             groups.append({"box": [float(v) for v in (*box[0], *box[1])], "switch": switch})
@@ -291,20 +295,21 @@ def unit_groups(units):
         yield key[0], levels, switch
 
 
-def generated_groups(pieces, thin):
+def generated_groups(pieces, thin, budgets=mesh_levels.SIMPLIFY_M, nearest=0.0):
     """(pass, {level: [meshes]}, switch distances of lod1 and lod2) per lod0 chunk of an asset whose family has no
-    levels of its own: lod1 and lod2 simplified from the chunk (mesh_levels.simplified), the parts with a thin radius
-    (mesh_thin) copied unchanged, each standing in from its switch distance; glazing keeps its full level only."""
+    levels of its own: lod1 and lod2 simplified from the chunk within `budgets` (mesh_levels.simplified), the asset's thin parts' materials
+    (mesh_thin.POLICY) copied unchanged, so the gates keep their uprights as well as their frame, each standing in from its
+    switch distance, `nearest` metres off or more; glazing keeps its full level only."""
     for kind, m in chunks_of(pieces):
         levels, switch, previous = {0: [m]}, [None, None], len(m.idx)
         if kind == "opaque":
-            keep = mesh_thin.radii(m, thin) > 0
-            for level, budget in enumerate(mesh_levels.SIMPLIFY_M, 1):
+            keep = mesh_thin.of(m, thin)
+            for level, budget in enumerate(budgets, 1):
                 coarse, moved = mesh_levels.simplified(m, budget, keep)
                 coarse = without_degenerates(coarse)                # slivers it flattened: no area, so no normal
                 if len(coarse.idx) > mesh_levels.SAVING * previous:
                     continue
-                d = mesh_levels.switch_distance(m, coarse, moved)
+                d = mesh_levels.switch_distance(m, coarse, moved, nearest)
                 if d is not None:
                     levels[level], switch[level - 1], previous = split_mesh(coarse), d, len(coarse.idx)
         yield kind, levels, switch

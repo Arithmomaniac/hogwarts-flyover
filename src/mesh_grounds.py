@@ -47,7 +47,7 @@ from shapely.ops import unary_union
 
 from materials import code
 from mesh_geometry import (Mesh, bar, box, concat, faceted, fit_rectangle, frame, gabled, lathe, lid, panel, pierced,
-                           placed, prism)
+                           placed, prism, rod)
 from mesh_source import CHANNELS, decode, field_polygons, sample, sd_bytes
 
 FAMILY = "grounds"
@@ -795,15 +795,15 @@ def gates(scene):
     for s in (-1.0, 1.0):                          # each leaf from its pillar to the middle
         x0, x1 = s * (GATE_OPEN_M / 2 - 0.03), s * 0.01
         top = lambda x: GATE_H_M + GATE_RISE_M * (1.0 - abs(x) / (GATE_OPEN_M / 2)) ** 2
-        leaf = [bar((x0, foot(x0), 0.0), (x0, top(x0) + 0.05, 0.0), 0.08, IRON),         # hanging stile
-                bar((x1, foot(x1), 0.0), (x1, top(x1) + 0.05, 0.0), 0.07, IRON),         # meeting stile
-                bar((x0, 1.1, 0.0), (x1, 1.1, 0.0), 0.05, IRON)]                          # middle rail
+        # the frame is round, so that it widens to stay whole from afar (mesh_thin); its rails end inside its stiles
         xs = np.linspace(x0, x1, 9)
-        for xa, xb in zip(xs[:-1], xs[1:]):        # the arched top rail and the raked bottom rail, in short lengths
-            leaf.append(bar((xa, top(xa), 0.0), (xb, top(xb), 0.0), 0.06, IRON))
-            leaf.append(bar((xa, foot(xa) + 0.1, 0.0), (xb, foot(xb) + 0.1, 0.0), 0.06, IRON))
+        leaf = [rod([(x0, foot(x0), 0.0), (x0, top(x0) + 0.05, 0.0)], 0.08, IRON, (False, True)),   # hanging stile
+                rod([(x1, foot(x1), 0.0), (x1, top(x1) + 0.05, 0.0)], 0.07, IRON, (False, True)),   # meeting stile
+                rod([(x0, 1.1, 0.0), (x1, 1.1, 0.0)], 0.05, IRON),                        # middle rail
+                rod([(x, top(x), 0.0) for x in xs], 0.06, IRON),                          # arched top rail
+                rod([(x, foot(x) + 0.1, 0.0) for x in xs], 0.06, IRON)]                   # raked bottom rail
         n = int(abs(x1 - x0) / BALUSTER_M)
-        for k in range(1, n):                      # the bars, each finished with a spear point above the top rail
+        for k in range(1, n):                      # the bars, square (they never widen), each finished with a spear point
             x = x0 + (x1 - x0) * k / n
             leaf.append(bar((x, foot(x), 0.0), (x, top(x) + 0.12, 0.0), 0.028, IRON))
             leaf.append(lathe(x, 0.0, [(0.035, top(x) + 0.1), (0.0, top(x) + 0.3)], IRON, 4, cap=False))
