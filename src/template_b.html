@@ -281,8 +281,9 @@ precision highp float;
 uniform sampler2D tCur, tHist; uniform vec2 uOut, uCur, uJit; uniform vec3 uPos, uPPos; uniform mat3 uRot, uPRot;
 uniform float uTan, uAlpha; uniform int uDbg; out vec4 o;
 // what the clamp cuts from the history is counted in its alpha: a cut of CUT or more adds COUNT, and the count keeps KEEP
-// of itself a frame. From EASED.x to EASED.y the clamp eases, until it cuts only a tenth
-const float CUT = 0.06, COUNT = 0.25, KEEP = 0.93, EASE = 0.9; const vec2 EASED = vec2(0.5, 0.9);
+// of itself a frame. From EASED.x to EASED.y the clamp eases, until it cuts only a tenth. Where nothing nearer than FAR_M
+// shows, each frame adds FAR_COUNT, so there it has eased after about half a second
+const float CUT = 0.06, COUNT = 0.25, KEEP = 0.93, EASE = 0.9, FAR_M = 500., FAR_COUNT = 0.06; const vec2 EASED = vec2(0.5, 0.9);
 vec3 histCR(vec2 uv) {
   vec2 sp = uv * uOut, tc = floor(sp - 0.5) + 0.5, f = sp - tc;
   vec2 w0 = f * (-0.5 + f * (1. - 0.5 * f)), w1 = 1. + f * f * (-2.5 + 1.5 * f), w2 = f * (0.5 + f * (2. - 1.5 * f)), w3 = f * f * (-0.5 + 0.5 * f);
@@ -318,7 +319,10 @@ void main() {
         // stamps on the history. It cuts a trail once or twice and such bars again and again, so there it eases
         vec3 h = histCR(hp), held = clamp(h, mn, mx), cut = abs(h - held);
         float n = texture(tHist, hp).a;
-        count = min(n * KEEP + COUNT * min(max(cut.r, max(cut.g, cut.b)) / CUT, 1.), 1.);
+        // far detail near a pixel across, such as the castle's windows, is too faint to be counted by its cuts, yet the
+        // clamp fades it. Something nearer that passes brings its own low count with it, so no trail follows it
+        float far = nearest > FAR_M && nearest < 1e9 && (uDbg & 536870912) == 0 ? FAR_COUNT : 0.;   // debug: none
+        count = min(n * KEEP + COUNT * min(max(cut.r, max(cut.g, cut.b)) / CUT, 1.) + far, 1.);
         if ((uDbg & 268435456) == 0) held = mix(held, h, EASE * smoothstep(EASED.x, EASED.y, n));   // debug: never
         col = mix(held, cur, uAlpha * (0.4 + 0.6 * w));
       }

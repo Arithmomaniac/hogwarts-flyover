@@ -38,8 +38,10 @@ SIMPLIFY_M = (0.15, 0.6)                                         # the simplifie
 # asset -> the budgets of its own simplified levels and the nearest distance (metres) one may stand in from, where the
 # guards pass a level that looks different. The usual budgets leave the gates' winged boars a few triangles each; and the
 # glasshouses' benches and plants, small and seen through a frame that hides their loss from the silhouettes, all but gone
-# at any distance, so they have no coarser level
-GENTLE = {"gates": ((0.03,), DISTANCES[5]), "greenhouses-north": ((), 0.0), "greenhouses-5b": ((), 0.0), "court-glasshouse": ((), 0.0)}
+# at any distance, so they have no coarser level. Within 0.6 m the castle loses four fifths of its window glass, so it stops
+# at the first budget; and within 0.15 m the Quidditch stands lose most of their timber, so the pitch has no coarser level
+GENTLE = {"gates": ((0.03,), DISTANCES[5]), "greenhouses-north": ((), 0.0), "greenhouses-5b": ((), 0.0), "court-glasshouse": ((), 0.0),
+          "castle": (SIMPLIFY_M[:1], 0.0), "pitch": ((), 0.0)}
 SAVING = 0.85                                                    # a level must keep at most this share of the one before
 CREASE_DEG = 40.0
 SMALL_REACH_M = 0.5                                              # a small structure's coarser piece centres within its box
