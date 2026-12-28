@@ -5787,10 +5787,10 @@
     "procedure": "castle-hut-walk-v1",
     "row": "ps8-walk-castle-hagrids-hut",
     "requirement_key": "8f8f52936ade153ef08098053e97b5e1a61efcdb7d6cfa1bcd7ee9b981ab2525",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -5827,7 +5827,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -5862,7 +5862,7 @@
     "other_units": {
      "minutes": "minutes"
     },
-    "executed": "2026-12-27T01:43:37.745975+00:00",
+    "executed": "2026-12-27T18:18:07.107491+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -5885,7 +5885,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "8f8f52936ade153ef08098053e97b5e1a61efcdb7d6cfa1bcd7ee9b981ab2525"
@@ -6452,10 +6452,10 @@
     "procedure": "flying-lawn-v1",
     "row": "ps9-first-flying-lesson-held",
     "requirement_key": "e18c413d35f346963f6d3d050e83ca3cfe920ca4f71ed7460f6af30d20b2d5d2",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -6492,7 +6492,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -6523,7 +6523,7 @@
      "largest_side": 262.4423746272819
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:27.335385+00:00",
+    "executed": "2026-12-27T18:17:54.328846+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -6570,7 +6570,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "e18c413d35f346963f6d3d050e83ca3cfe920ca4f71ed7460f6af30d20b2d5d2"
@@ -7023,10 +7023,10 @@
     "procedure": "castle-lawns-down-v1",
     "row": "ps9-lawns-run-down-pitch",
     "requirement_key": "f8faae1cd745ffe0e73f0c2f3270856ae97f8c79d98bd8635b4a950518b11bc8",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -7063,7 +7063,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -7105,7 +7105,7 @@
      "pitch_lawn_share": "%",
      "willow_lawn_share": "%"
     },
-    "executed": "2026-12-27T01:43:42.003620+00:00",
+    "executed": "2026-12-27T18:18:11.510109+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -7149,7 +7149,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "f8faae1cd745ffe0e73f0c2f3270856ae97f8c79d98bd8635b4a950518b11bc8"
@@ -7956,10 +7956,10 @@
     "procedure": "goal-heights-v1",
     "row": "ps10-goals-approximately-feet-tall",
     "requirement_key": "b40c73f76e59206524a84ce08a0b17fb1779a6068d3ae9e0d5e08fce6bb55ae8",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -7996,7 +7996,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -8034,7 +8034,7 @@
      "ends_with_goals": "ends",
      "goals": "goals"
     },
-    "executed": "2026-12-27T01:43:49.676476+00:00",
+    "executed": "2026-12-27T18:18:20.338932+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -8057,7 +8057,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "b40c73f76e59206524a84ce08a0b17fb1779a6068d3ae9e0d5e08fce6bb55ae8"
@@ -12061,10 +12061,10 @@
     "procedure": "forest-path-stream-v1",
     "row": "ps15-running-water-within-wood",
     "requirement_key": "564fd77355951f9c46549f6091f18e51f424993874cb16eef346f32a311f00bd",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -12101,7 +12101,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -12133,7 +12133,7 @@
      "along_path": 422.47518010649287
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:53.946226+00:00",
+    "executed": "2026-12-27T18:18:24.521839+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -12156,7 +12156,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "564fd77355951f9c46549f6091f18e51f424993874cb16eef346f32a311f00bd"
@@ -12580,10 +12580,10 @@
     "procedure": "forest-path-fork-v1",
     "row": "ps15-walk-forest-split-left",
     "requirement_key": "6cda8cf266d41fb229c4bf081728fb0721b3b33aa238c107e009103e5fc6e437",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -12620,7 +12620,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -12657,7 +12657,7 @@
      "forks": "forks",
      "arms_apart": "degrees"
     },
-    "executed": "2026-12-27T01:43:53.924071+00:00",
+    "executed": "2026-12-27T18:18:24.493125+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -12684,7 +12684,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "6cda8cf266d41fb229c4bf081728fb0721b3b33aa238c107e009103e5fc6e437"
@@ -13453,10 +13453,10 @@
     "procedure": "lakeside-hut-slope-v1",
     "row": "ps16-lakeside-grassy-slope-scrambled",
     "requirement_key": "c2f826d87cb483a7f23f2b9d4e633ebadee1a131dd62522eb6df93ea5845fa0d",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -13493,7 +13493,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -13529,7 +13529,7 @@
     "other_units": {
      "lawn_share": "%"
     },
-    "executed": "2026-12-27T01:43:40.322473+00:00",
+    "executed": "2026-12-27T18:18:09.876074+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -13552,7 +13552,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "c2f826d87cb483a7f23f2b9d4e633ebadee1a131dd62522eb6df93ea5845fa0d"
@@ -19935,10 +19935,10 @@
     "procedure": "hut-shell-v1",
     "row": "cos14-cabin-large-enough-hagrid",
     "requirement_key": "08f51225258f8fab08e79886f51f139387ec663f2f3a28f9fed42c43b69b9abf",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -19975,7 +19975,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -20007,7 +20007,7 @@
      "eaves_above_floor": 3.0479566033417314
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:16.800449+00:00",
+    "executed": "2026-12-27T18:17:35.987054+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -20051,7 +20051,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "08f51225258f8fab08e79886f51f139387ec663f2f3a28f9fed42c43b69b9abf"
@@ -21531,10 +21531,10 @@
     "procedure": "aragog-way-descent-v1",
     "row": "cos15-least-part-off-path",
     "requirement_key": "41d2be9ed16e1bc1b7bca88742b9a746c2e5f8d12616f0db7a7119c86761333b",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -21571,7 +21571,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -21603,7 +21603,7 @@
      "stretch": 1040.0
     },
     "units": "m",
-    "executed": "2026-12-27T01:44:02.309862+00:00",
+    "executed": "2026-12-27T18:18:34.243589+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -21623,7 +21623,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "41d2be9ed16e1bc1b7bca88742b9a746c2e5f8d12616f0db7a7119c86761333b"
@@ -22033,10 +22033,10 @@
     "procedure": "forest-path-length-v1",
     "row": "cos15-path-before-leaving-aragog",
     "requirement_key": "c00859653f464a330be4b0cf9a0ec9d9934b91649e0ff24f41e42b41dcaa1ab4",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -22073,7 +22073,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -22105,7 +22105,7 @@
      "whole_path": 1384.0
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:53.896459+00:00",
+    "executed": "2026-12-27T18:18:24.463274+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -22975,10 +22975,10 @@
     "procedure": "aragog-return-drive-v1",
     "row": "cos15-return-through-trees-takes",
     "requirement_key": "0a712002652cb221bb49709d888de0237f78acfcf34f498804538aea0ed9bc98",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -23015,7 +23015,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -23064,7 +23064,7 @@
      "steepest_tilt": "%",
      "average_speed": "km/h"
     },
-    "executed": "2026-12-27T01:44:01.753382+00:00",
+    "executed": "2026-12-27T18:18:33.549025+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -23447,7 +23447,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "0a712002652cb221bb49709d888de0237f78acfcf34f498804538aea0ed9bc98"
@@ -23966,10 +23966,10 @@
     "procedure": "london-bearing-v1",
     "row": "poa5-journey-london-broadly-north",
     "requirement_key": "1ab05a77a03e947a548c51cc5236eae12b616351eb798b50d225caad6e3126fe",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -24006,7 +24006,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -24038,7 +24038,7 @@
      "north_lead": 382718.52411080216
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:22.518049+00:00",
+    "executed": "2026-12-27T18:17:47.123199+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -24072,7 +24072,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "1ab05a77a03e947a548c51cc5236eae12b616351eb798b50d225caad6e3126fe"
@@ -24504,10 +24504,10 @@
     "procedure": "sweeping-drive-v1",
     "row": "poa5-long-sloping-sweeping-drive",
     "requirement_key": "ecd966bbe8809ab4688524be698262a745f2d84e1e7855869d95b96e89c53145",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -24544,7 +24544,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -24585,7 +24585,7 @@
     "other_units": {
      "largest_turn": "degrees"
     },
-    "executed": "2026-12-27T01:44:03.266799+00:00",
+    "executed": "2026-12-27T18:18:35.510799+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -24685,7 +24685,7 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "ecd966bbe8809ab4688524be698262a745f2d84e1e7855869d95b96e89c53145"
@@ -29673,10 +29673,10 @@
     "procedure": "honeydukes-inn-way-v1",
     "row": "poa10-way-between-honeydukes-three",
     "requirement_key": "0e6d46ff4efaaa0a1b4529dfb493974b7d18387e6e969f5044048e84eb554929",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -29713,7 +29713,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -29746,7 +29746,7 @@
      "zonkos_above_post_office": 28.33896727453225
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:31.681566+00:00",
+    "executed": "2026-12-27T18:18:00.169217+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -29773,7 +29773,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "0e6d46ff4efaaa0a1b4529dfb493974b7d18387e6e969f5044048e84eb554929"
@@ -32037,10 +32037,10 @@
     "procedure": "shack-above-village-v1",
     "row": "poa14-shack-stands-uphill-above",
     "requirement_key": "80d873441bb02b76c71863a28d0c414fe9924b9ec7b749b75a9dea9da14edd8e",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -32077,7 +32077,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -32109,7 +32109,7 @@
      "above_three_broomsticks": 26.653274847325406
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:22.270376+00:00",
+    "executed": "2026-12-27T18:17:46.704700+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -32143,7 +32143,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "80d873441bb02b76c71863a28d0c414fe9924b9ec7b749b75a9dea9da14edd8e"
@@ -41718,10 +41718,10 @@
     "procedure": "castle-high-ground-v1",
     "row": "poa22-departing-train-eventually-lose",
     "requirement_key": "26b7c29db2e5a1a01821093f39f2bf0da57e3de853827bdc596bf9be933f0e92",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -41758,7 +41758,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -41799,7 +41799,7 @@
      "railway_heads": "degrees",
      "lowest_skyline_ahead": "degrees"
     },
-    "executed": "2026-12-27T01:43:50.709155+00:00",
+    "executed": "2026-12-27T18:18:21.306360+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -44572,10 +44572,10 @@
     "procedure": "castle-hut-lawn-v1",
     "row": "gof13-route-herbology-toward-hut",
     "requirement_key": "0691ce8130be1f147a2935b26503d0fa23470e4e70571822edfea88a6369aecd",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -44612,7 +44612,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -44658,7 +44658,7 @@
      "steepest": "%",
      "other_ground_at_ends": "places"
     },
-    "executed": "2026-12-27T01:43:50.945141+00:00",
+    "executed": "2026-12-27T18:18:21.521716+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -44692,7 +44692,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "0691ce8130be1f147a2935b26503d0fa23470e4e70571822edfea88a6369aecd"
@@ -46469,10 +46469,10 @@
     "procedure": "ship-plank-gap-v1",
     "row": "gof15-ship-able-approach-bank",
     "requirement_key": "7f852cdd857ad2fde14e3250d0665ad313f09ebf24b5a76703f80619d9b6c089",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -46509,7 +46509,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -46542,7 +46542,7 @@
      "plank_length": 10.840159818683704
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:22.504532+00:00",
+    "executed": "2026-12-27T18:17:47.098206+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -46585,7 +46585,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "7f852cdd857ad2fde14e3250d0665ad313f09ebf24b5a76703f80619d9b6c089"
@@ -46973,10 +46973,10 @@
     "procedure": "ship-anchorage-v1",
     "row": "gof15-ship-move-shallow-water",
     "requirement_key": "25e6ca0f610d4801c10f49f2903a555a7a79b524371057d1458bc96fbe4c911f",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -47013,7 +47013,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -47048,7 +47048,7 @@
      "depth_beside_ship": 4.227975115148396
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:51.796511+00:00",
+    "executed": "2026-12-27T18:18:22.337959+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -47083,7 +47083,7 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "25e6ca0f610d4801c10f49f2903a555a7a79b524371057d1458bc96fbe4c911f"
@@ -48187,10 +48187,10 @@
     "procedure": "hut-open-ring-v1",
     "row": "gof16-open-ground-lies-about",
     "requirement_key": "0f6dd0970a35054d6b0cdf642abc90fc414b2c574177f19dcee3e7aed6a3fbac",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -48227,7 +48227,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -48258,7 +48258,7 @@
      "open_on_mid_ring": 671.9983881422384
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:27.227826+00:00",
+    "executed": "2026-12-27T18:17:54.190555+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -48298,7 +48298,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "0f6dd0970a35054d6b0cdf642abc90fc414b2c574177f19dcee3e7aed6a3fbac"
@@ -51101,10 +51101,10 @@
     "procedure": "gates-hut-walk-v2",
     "row": "gof24-rise-gates-towards-cabin",
     "requirement_key": "e29c0f85910e0bedf88c9d17126c07c5f74c61ab0cbf5b033b70750aa288d633",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -51141,7 +51141,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -51174,7 +51174,7 @@
      "lowest_relative_to_gates": -0.9400000000000546
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:37.208666+00:00",
+    "executed": "2026-12-27T18:18:06.563806+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -51215,7 +51215,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "e29c0f85910e0bedf88c9d17126c07c5f74c61ab0cbf5b033b70750aa288d633"
@@ -51642,10 +51642,10 @@
     "procedure": "high-street-gates-climb-v1",
     "row": "gof24-trip-high-street-castle",
     "requirement_key": "ea8b063d7252a3b1ed9f62571411323e714517df7125518a536932222cfcf5a8",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -51682,7 +51682,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -51716,7 +51716,7 @@
      "highest_above_inn": 24.11183851529819
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:36.736554+00:00",
+    "executed": "2026-12-27T18:18:06.074595+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -51739,7 +51739,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "ea8b063d7252a3b1ed9f62571411323e714517df7125518a536932222cfcf5a8"
@@ -52539,10 +52539,10 @@
     "procedure": "lake-wading-v1",
     "row": "gof26-bather-wade-shallow-water",
     "requirement_key": "742bd68e1c06419f1e73251ba4b487bc2bbd0382f26e3e934733e624c6223516",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -52579,7 +52579,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -52616,7 +52616,7 @@
      "wading_places": "places",
      "places_tried": "places"
     },
-    "executed": "2026-12-27T01:43:50.101733+00:00",
+    "executed": "2026-12-27T18:18:20.750450+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -52635,7 +52635,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "742bd68e1c06419f1e73251ba4b487bc2bbd0382f26e3e934733e624c6223516"
@@ -53780,10 +53780,10 @@
     "procedure": "lake-swimming-depth-v1",
     "row": "gof26-swimmable-depth-offshore-relative",
     "requirement_key": "2af4723cf361b7507f07cb8a3bdabcf9f5e64f98ff4dac501fd21cea39323fa1",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -53820,7 +53820,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -53858,7 +53858,7 @@
      "ways_out": "places",
      "places_tried": "places"
     },
-    "executed": "2026-12-27T01:43:51.215024+00:00",
+    "executed": "2026-12-27T18:18:21.803227+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -53877,7 +53877,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "2af4723cf361b7507f07cb8a3bdabcf9f5e64f98ff4dac501fd21cea39323fa1"
@@ -56333,10 +56333,10 @@
     "procedure": "village-road-climb-v1",
     "row": "gof27-walking-hogsmeade-towards-hogwarts",
     "requirement_key": "2010303b3a2d59ab398148bcb96f23a5145ea87ff19f4ed0f0c4754a85799d85",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -56373,7 +56373,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -56408,7 +56408,7 @@
      "platform_above_high_street": 13.113990042617331
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:27.507945+00:00",
+    "executed": "2026-12-27T18:17:54.578406+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -56451,7 +56451,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "2010303b3a2d59ab398148bcb96f23a5145ea87ff19f4ed0f0c4754a85799d85"
@@ -62087,10 +62087,10 @@
     "procedure": "station-gates-lane-v1",
     "row": "ootp11-lane-between-station-gates",
     "requirement_key": "29bbba4a38796e271fa0e8193298c971373ce9de69667c1d4af2c79088b91603",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -62127,7 +62127,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -62165,7 +62165,7 @@
     "other_units": {
      "boars_on_pillars": "statues"
     },
-    "executed": "2026-12-27T01:43:39.728117+00:00",
+    "executed": "2026-12-27T18:18:09.299097+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -62192,7 +62192,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "29bbba4a38796e271fa0e8193298c971373ce9de69667c1d4af2c79088b91603"
@@ -65563,10 +65563,10 @@
     "procedure": "hogs-head-lane-end-v1",
     "row": "ootp16-hogs-head-lies-side",
     "requirement_key": "fed5597864a090b3669ef095512d52eebb788badd3d1b007eac6536864fbfd3c",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -65603,7 +65603,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -65644,7 +65644,7 @@
      "fronts_beyond_inn": "buildings",
      "turnings_before_inn": "turnings"
     },
-    "executed": "2026-12-27T01:43:30.322130+00:00",
+    "executed": "2026-12-27T18:17:58.322720+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -65682,7 +65682,7 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "fed5597864a090b3669ef095512d52eebb788badd3d1b007eac6536864fbfd3c"
@@ -66874,10 +66874,10 @@
     "procedure": "scrivenshafts-lane-mouth-v1",
     "row": "ootp16-scrivenshafts-lies-high-street",
     "requirement_key": "541245306de0681192b8261315fc522f8090624c2c38bb8814b497161ebae48a",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -66914,7 +66914,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -66950,7 +66950,7 @@
     "other_units": {
      "buildings_before_front": "buildings"
     },
-    "executed": "2026-12-27T01:43:32.441018+00:00",
+    "executed": "2026-12-27T18:18:01.179280+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -66967,7 +66967,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "541245306de0681192b8261315fc522f8090624c2c38bb8814b497161ebae48a"
@@ -69030,10 +69030,10 @@
     "procedure": "ravenclaw-west-side-v1",
     "row": "ootp18-ravenclaw-dormitory-lies-castles",
     "requirement_key": "cf86bb77ea29b298018b4e17605e6200a4d16decaeb9d0c0475611ea604c102a",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -69070,7 +69070,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -69104,7 +69104,7 @@
     "other_units": {
      "from_west_end": "%"
     },
-    "executed": "2026-12-27T01:43:49.868125+00:00",
+    "executed": "2026-12-27T18:18:20.535006+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -69121,7 +69121,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "cf86bb77ea29b298018b4e17605e6200a4d16decaeb9d0c0475611ea604c102a"
@@ -69549,10 +69549,10 @@
     "procedure": "vegetable-hollow-v1",
     "row": "ootp18-water-gather-vegetable-patch",
     "requirement_key": "99bc0c71c164183dbbfb4a06a123dba602029f39b550819f498e55de296b6040",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -69589,7 +69589,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -69623,7 +69623,7 @@
      "walk_length": 421.44574285498425
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:24.139443+00:00",
+    "executed": "2026-12-27T18:17:50.027450+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -75916,10 +75916,10 @@
     "procedure": "castle-lawn-descent-v1",
     "row": "ootp28-possible-walk-downhill-castle",
     "requirement_key": "6a116973a324abf7d6f19db3a0545a28b1e8d79d6b9efcea6c56ce233450cd11",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -75956,7 +75956,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -75991,7 +75991,7 @@
      "greatest_climb": 1.3400000000000318
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:27.193567+00:00",
+    "executed": "2026-12-27T18:17:54.153409+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -76034,7 +76034,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "6a116973a324abf7d6f19db3a0545a28b1e8d79d6b9efcea6c56ce233450cd11"
@@ -79910,10 +79910,10 @@
     "procedure": "grawp-last-walk-v1",
     "row": "ootp30-further-substantial-walk-deep",
     "requirement_key": "44ccea3dddc60d821df7eceba8ba15a2c72a8c8b8e0f47ad59f426c775e1d0c4",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -79950,7 +79950,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -79983,7 +79983,7 @@
      "leaving_depth": 78.71467461662147
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:52.221069+00:00",
+    "executed": "2026-12-27T18:18:22.769983+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -80007,7 +80007,7 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "44ccea3dddc60d821df7eceba8ba15a2c72a8c8b8e0f47ad59f426c775e1d0c4"
@@ -92420,10 +92420,10 @@
     "procedure": "drive-far-end-v1",
     "row": "hbp25-gates-drives-lower-far",
     "requirement_key": "ab7d8298c780847b509f764eb8ff98869ac1c5aa4e8db9b89aa1cbcbe14f1278",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -92460,7 +92460,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -92494,7 +92494,7 @@
      "lowest_below_gates": 9.291447282414481
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:38.605876+00:00",
+    "executed": "2026-12-27T18:18:08.086385+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -92517,7 +92517,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "ab7d8298c780847b509f764eb8ff98869ac1c5aa4e8db9b89aa1cbcbe14f1278"
@@ -101981,10 +101981,10 @@
     "procedure": "three-highest-towers-v1",
     "row": "dh31-three-towers-dominate-other",
     "requirement_key": "4386d718d984dc6d123f5317907a4a396109ab56c79646e34010524204067fa1",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -102021,7 +102021,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -102056,7 +102056,7 @@
      "highest_other": 45.60000000000002
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:49.821723+00:00",
+    "executed": "2026-12-27T18:18:20.477069+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -102075,7 +102075,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "4386d718d984dc6d123f5317907a4a396109ab56c79646e34010524204067fa1"
@@ -112721,10 +112721,10 @@
     "procedure": "lake-stony-shallows-v1",
     "row": "new-lake-far-end-shallows",
     "requirement_key": "b42a17a9de743f763bcdd02d15d562b8c09beee46c6135088b215b056d49a89d",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -112761,7 +112761,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -112797,7 +112797,7 @@
     "other_units": {
      "stony_places": "places"
     },
-    "executed": "2026-12-27T01:43:50.318012+00:00",
+    "executed": "2026-12-27T18:18:20.958515+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -117119,10 +117119,10 @@
     "procedure": "greenhouse-approach-beds-v1",
     "row": "new-greenhouse-approach-layout",
     "requirement_key": "c6d0f8bf06597ad6fbebef92f809c6066f8f0837acb508c7816b0479fde6647b",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -117159,7 +117159,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -117191,7 +117191,7 @@
      "cabin_walk_on_patch": 50.91168824542295
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:26.663632+00:00",
+    "executed": "2026-12-27T18:17:53.485413+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -117244,7 +117244,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "c6d0f8bf06597ad6fbebef92f809c6066f8f0837acb508c7816b0479fde6647b"
@@ -120259,10 +120259,10 @@
     "procedure": "puddifoots-inn-run-v1",
     "row": "new-puddifoots-inn-direction-distance",
     "requirement_key": "9d8141dea740ba7076ee311628a70c2992e79df4b78aab01fd8d277f11e3d45b",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -120299,7 +120299,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -120335,7 +120335,7 @@
     "other_units": {
      "sharpest_right_turn": "degrees"
     },
-    "executed": "2026-12-27T01:43:31.100613+00:00",
+    "executed": "2026-12-27T18:17:59.326097+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -120412,7 +120412,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "9d8141dea740ba7076ee311628a70c2992e79df4b78aab01fd8d277f11e3d45b"
@@ -125840,10 +125840,10 @@
     "procedure": "inn-school-route-v1",
     "row": "redo-broomsticks-school-high-street-route",
     "requirement_key": "6aa84a531463e0b7966112666bb2db6a1c20a9ee63380a6bea3de8aa34495b54",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -125880,7 +125880,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -125917,7 +125917,7 @@
     "other_units": {
      "buildings_before_inn": "buildings"
     },
-    "executed": "2026-12-27T01:43:35.638834+00:00",
+    "executed": "2026-12-27T18:18:05.135233+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -126078,7 +126078,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "6aa84a531463e0b7966112666bb2db6a1c20a9ee63380a6bea3de8aa34495b54"
@@ -127891,10 +127891,10 @@
     "procedure": "teashop-shopping-order-v1",
     "row": "redo-village-teashop-shopping-sequence",
     "requirement_key": "7f63c9d6957b5dbad5620942da539f66d441d1ebe843bf0e6fa2abff04140a54",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -127931,7 +127931,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -127968,7 +127968,7 @@
      "shorter_way_doubles_back": 0.0
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:34.810813+00:00",
+    "executed": "2026-12-27T18:18:04.211656+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -128178,7 +128178,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "7f63c9d6957b5dbad5620942da539f66d441d1ebe843bf0e6fa2abff04140a54"
@@ -128778,10 +128778,10 @@
     "procedure": "stadium-grass-walk-v1",
     "row": "redo-stadium-lawn-forest-route",
     "requirement_key": "848dddac089a338fbf38b5f773a628b15689d64b1a314e72495daf610a5dc2dc",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -128818,7 +128818,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -128851,7 +128851,7 @@
      "on_paths": 2.0000000000000955
     },
     "units": "m",
-    "executed": "2026-12-27T01:43:42.830155+00:00",
+    "executed": "2026-12-27T18:18:12.295897+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -128874,7 +128874,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "848dddac089a338fbf38b5f773a628b15689d64b1a314e72495daf610a5dc2dc"
@@ -137475,10 +137475,10 @@
     "procedure": "willow-knot-branch-v1",
     "row": "redo2a-willow-branch-operated-knot",
     "requirement_key": "bb718dc68fc748982afda69e09bbcff0d2ddc4ec6447447565ad779628c38f76",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -137515,7 +137515,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -137552,7 +137552,7 @@
      "clear_stances": "stances",
      "stances_tried": "stances"
     },
-    "executed": "2026-12-27T01:43:49.651715+00:00",
+    "executed": "2026-12-27T18:18:20.309090+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -137572,7 +137572,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "bb718dc68fc748982afda69e09bbcff0d2ddc4ec6447447565ad779628c38f76"
@@ -138352,10 +138352,10 @@
     "procedure": "first-task-way-in-trees-v1",
     "row": "redo2a-task-ground-adjoining-trees",
     "requirement_key": "4c07ca2cb382a9faba7b38ae2c90c10d1986d7d7e39f6748d1e26497d65f65b9",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -138392,7 +138392,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -138433,7 +138433,7 @@
      "trees_on_left": "trees",
      "trees_on_right": "trees"
     },
-    "executed": "2026-12-27T01:43:52.983144+00:00",
+    "executed": "2026-12-27T18:18:23.449614+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -138499,7 +138499,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "4c07ca2cb382a9faba7b38ae2c90c10d1986d7d7e39f6748d1e26497d65f65b9"
@@ -141456,10 +141456,10 @@
     "procedure": "cabin-bed-v1",
     "row": "redo2a-cabin-massive-bed-envelope",
     "requirement_key": "8c807534ac500788d9913a35771979f0852f2a75dbaa1b2f9f8c9c86c73c643b",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -141496,7 +141496,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -141535,7 +141535,7 @@
     "other_units": {
      "floor_left": "m2"
     },
-    "executed": "2026-12-27T01:43:51.810769+00:00",
+    "executed": "2026-12-27T18:18:22.355622+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -141552,7 +141552,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "8c807534ac500788d9913a35771979f0852f2a75dbaa1b2f9f8c9c86c73c643b"
@@ -141924,10 +141924,10 @@
     "procedure": "cabin-window-crowd-v1",
     "row": "redo2a-cabin-crowd-window-capacity",
     "requirement_key": "db654ced72e9be83810eb1497d34700b5665989eafb6d77da5dd949bde920873",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -141964,7 +141964,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -142005,7 +142005,7 @@
      "fewest_upright": "pupils",
      "windows": "windows"
     },
-    "executed": "2026-12-27T01:43:45.659302+00:00",
+    "executed": "2026-12-27T18:18:15.302029+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -142068,7 +142068,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "db654ced72e9be83810eb1497d34700b5665989eafb6d77da5dd949bde920873"
@@ -153912,10 +153912,10 @@
     "procedure": "dragon-approach-clump-v1",
     "row": "redo2b-dragon-approach-tree-clump",
     "requirement_key": "c2cbb75b771c56c0920b711805ace25799c0ecd4b660e0df2ba2522ea1fdeec1",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -153952,7 +153952,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -153995,7 +153995,7 @@
      "trees_in_bulge": "trees",
      "trees_in_clump": "trees"
     },
-    "executed": "2026-12-27T01:43:53.741436+00:00",
+    "executed": "2026-12-27T18:18:24.279396+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -154244,7 +154244,7 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "c2cbb75b771c56c0920b711805ace25799c0ecd4b660e0df2ba2522ea1fdeec1"
@@ -157303,10 +157303,10 @@
     "procedure": "honeydukes-inn-encounter-v1",
     "row": "redo2b-honeydukes-broomsticks-encounter",
     "requirement_key": "d257987f3a1d2cb94babc53827d9ca758312c1702dee8027a5752b34b31404aa",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -157343,7 +157343,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -157378,7 +157378,7 @@
     "other_units": {
      "clear_pairs": "pairs"
     },
-    "executed": "2026-12-27T01:43:31.154244+00:00",
+    "executed": "2026-12-27T18:17:59.396118+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -157398,7 +157398,7 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "assembled": "2026-12-27",
     "judged_against": {
      "measurement_key": "d257987f3a1d2cb94babc53827d9ca758312c1702dee8027a5752b34b31404aa"
@@ -157825,10 +157825,10 @@
     "procedure": "puddifoots-overshoot-v1",
     "row": "redo2b-puddifoots-scrivenshafts-nearby",
     "requirement_key": "b79dd5137543e91a3900f9774ee2e293bc21193bde481053187c62560022bdd1",
-    "page_hash": "885d6b97e0a1",
+    "page_hash": "c1ad0de1396c",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
-     "build/meshes.js": "4a5776af5ed99aadf5e2ea49399651b645e561a70f2f57e3cee4df4aed4de1c8",
+     "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
      "tools/canon_measurements.py": "e8912035f4551453da31322bae449a75e6b92cab82c6a94d3583b4c13e19ab08",
      "tools/canon_evidence.py": "8f00eaabcdba845cbc8d6d2c7f74032408f425c53a10018aabf1fbf295140abc",
      "tools/canon_ground.py": "aedb3e39f96640e5776c75a4625a6eacad7fe2f832a2498f566d577483d59b9e",
@@ -157865,7 +157865,7 @@
      "src/mesh_geometry.py": "963656742d0ea4490548994a633aec5ccbc2348f4ce5314f4ae1f56f3a97461d",
      "src/mesh_greenhouses.py": "8746eab297497bcbae684832cfd54887044367524641d180bffc40860e536110",
      "src/mesh_grounds.py": "22b5ab8513a4c61cf040a35ea01809d2672f879d181e1a24e39c431a0cb77b7f",
-     "src/mesh_levels.py": "afbe3bc9009cb7b5e318ae1e8b553d727d454c10de65daaee35c894004a80a6d",
+     "src/mesh_levels.py": "373cd1de1e1ef3cf65c00409fc475b1aeec3c84354fb4c3210c4a35e53776025",
      "src/mesh_openings.py": "e8f337589214fede86d90cc339ab2dfe45c94e61dae379347199f858c365e19d",
      "src/mesh_probe.py": "ecd2199ce2a9c7525f9b60f9b5cf1e0465ee2bc134e2121bfad23edb8c581206",
      "src/mesh_source.py": "25b29fff4d3a63f15b7920be16d478fbda6974abf42471c96577c01ba4a68da1",
@@ -157904,7 +157904,7 @@
      "slight_enough": "%",
      "slight_and_beyond": "%"
     },
-    "executed": "2026-12-27T01:43:31.668576+00:00",
+    "executed": "2026-12-27T18:18:00.153625+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {

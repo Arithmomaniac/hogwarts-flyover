@@ -506,6 +506,7 @@ class LevelTests(unittest.TestCase):
     """Levels of detail (mesh_levels): every group keeps its full level, each coarser level costs less than the one
     before and passes its guards from its switch distance on, the village and the Willow use their lanes' own levels,
     thin parts are whole at every level and glazing has its full level only."""
+    FAR_PANES = 0.85                # of the castle's panes, in every level (0.9 as built: slivers of each arch go)
 
     @classmethod
     def setUpClass(cls):
@@ -564,6 +565,24 @@ class LevelTests(unittest.TestCase):
                     if self.family[asset] in mesh_levels.OWN_LEVELS:     # the payload's quantized levels
                         self.assertLessEqual(mesh_levels.deviation(full, coarse),
                                              QUANTIZED * mesh_levels.DEVIATION_PX * mesh_levels.PIX_REF * d)
+
+    def test_from_afar_the_castle_keeps_its_windows_and_the_stands_their_timber(self):
+        # nothing may become a noticeably different object with distance, but the simplifier's usual budgets left the far
+        # castle a fifth of its panes and a stretch of the Quidditch stands a sixth of its timber: the guards pass both
+        panes = [code(n) for n in ("castle-glass", "castle-glass-lit", "castle-glass-dim")]
+        for asset, materials, least in (("castle", panes, self.FAR_PANES), ("pitch", [code("dark-timber")], 1.0)):
+            groups = {g: levels for g, levels in self.groups.items() if levels[0][0]["asset"] == asset}
+            self.assertTrue(groups)
+            for g, levels in groups.items():
+                area = {}
+                for level, chunks in levels.items():
+                    m = self.mesh(chunks)
+                    a, b, c = (m.pos[m.idx[:, k]] for k in range(3))
+                    area[level] = np.linalg.norm(np.cross(b - a, c - a), axis=1)[mesh_thin.of(m, materials)[m.idx[:, 0]]].sum()
+                self.assertGreater(area[0], 0.0)
+                for level in area:
+                    with self.subTest(asset=asset, group=g, level=level):
+                        self.assertGreaterEqual(area[level], least * area[0] * (1 - 1e-9))
 
     def test_the_village_and_the_willow_use_their_lanes_levels(self):
         found = {f: {k: sum(c["tris"] for g in self.groups.values() for c in g.get(k, [])

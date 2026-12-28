@@ -3,7 +3,7 @@
 The filter's tests show a diagnostic payload, step the camera sideways one rendered frame at a time, read the displayed
 frame the flight ends in, and let the view settle into the still it should have looked like. One frame's error depends on
 which of the eight sub-pixel offsets it was drawn at (by up to 40% from flight to flight on one page), so each error is the
-mean over a flight ending at each. The filter's two rules for moving detail have a debug bit each that turns them off, so a
+mean over a flight ending at each. The filter's three rules for moving detail have a debug bit each that turns them off, so a
 test can measure the same flights under the plain filter."""
 import json
 import math
@@ -26,8 +26,10 @@ from render_testing import FRAME_TIMEOUT_S, JITTER_CYCLE, SCENE, SUNLIT, WALL, R
 DBG_WIDEN_ON = 67108864             # thin parts widen however far off (template_c.html widest)
 DBG_OWN_DISTANCE = 134217728        # the history is looked up at each sample's own distance (template_b.html taaSrc)
 DBG_NEVER_EASED = 268435456         # the clamp never eases
+DBG_FAR_UNHELD = 536870912          # far detail counts towards the easing only as near detail does
 PLAIN = DBG_OWN_DISTANCE | DBG_NEVER_EASED
 IRON = code("black-iron")
+SCALE = 0.5                         # the flights' internal scale, the page's floor for smoothness
 FRAMES = 3 * JITTER_CYCLE + 1       # a flight, long enough for the count's full rise; one over whole cycles, so that each
                                     # of JITTER_CYCLE flights in a row ends at the next offset
 SETTLED = 100                       # frames a still takes (template_c.html IDLE_N) and a few over
@@ -47,8 +49,15 @@ UPRIGHTS_EASED = 0.7
 # of the picture than they are from where a pixel would ask three times that of them
 ROW_BAR_M, ROW_PITCH_M, ROW_BARS, ROW_TALL_M, ROW_WIDEST_M = 0.08, 1.2, 12, 8.0, 0.12
 SKY_M = 400.0
+# a wall of dark windows as the castle's from afar, PANE_PX internal pixels across and tall and PANE_PITCH_PX apart, seen
+# square on in the sky from beyond the distance the filter holds far detail from (FAR_M in template_b.html) and from nearer
+PANE_PX, PANE_PITCH_PX, PANES, PANE_STEP_M = (0.7, 1.3), 3.0, (24, 12), 0.5
+PANE_FAR_M, PANE_NEAR_M = 700.0, 450.0
+# the share of the windows' contrast a moving frame keeps, over the share without the far rule (measured on both GPUs: 0.48
+# over 0.28 from afar), and how far the two may differ from nearer, where the rule does nothing (0.57 to 0.58)
+PANES_HELD, PANES_ALIKE = 1.5, 0.05
 
-FLY = """async ([body, eye, step, n, dbg, rect, ms]) => {
+FLY = """async ([body, eye, step, n, dbg, rect, still, ms]) => {
   const cv = document.querySelector("canvas"), [x0, y0, w, h] = rect;
   const drawn = async () => {                       // the next frame the page renders, the camera's own
     const f = __hog.frames, end = performance.now() + ms;
@@ -69,29 +78,44 @@ FLY = """async ([body, eye, step, n, dbg, rect, ms]) => {
     for (let k = n - 1; k >= 0; k--) { __hog.camera(eye.map((v, a) => v - k * step[a]), 0, 0); await drawn(); }
     moving.push(read()); offsets.push(__hog.probe(0, 0).jit.join());
   }
+  const scale = __hog.probe(0, 0).res[0] / cv.width;
+  __hog.scale(still);
   for (let k = 0; k < %d; k++) await drawn();
-  return [moving, read(), offsets]; }""" % (JITTER_CYCLE, SETTLED)
+  const settled = read();
+  __hog.scale(scale); await drawn();
+  return [moving, settled, offsets]; }""" % (JITTER_CYCLE, SETTLED)
 
 
 class MovingFrameTests(RenderTestCase):
     """A solid edge stays closer to its still than under the plain filter, without a trail, bars finer than a pixel show no
-    blotches, and bars in a row widen close by without closing up from afar."""
-    QUERY = "?t=60&pause=1&scale=0.5&hud=0"
+    blotches, a far wall's windows keep their contrast, and bars in a row widen close by without closing up from afar."""
+    QUERY = f"?t=60&pause=1&scale={SCALE}&hud=0"
 
     @staticmethod
     def body(*meshes):
         return json.loads(build_meshes.strip_js(build_meshes.encode_payload({"diagnostic": list(meshes)}, SCENE)))
 
-    async def error(self, body, eye, step, rect, dbg):
-        """The mean difference (of 255 levels) between the frames that flights end in, one at each of the camera's sub-pixel
-        offsets, and the still they settle into."""
-        moving, still, offsets = await self.page.evaluate(FLY, [body, eye, step, FRAMES, dbg, rect, FRAME_TIMEOUT_S * 1000])
+    async def flown(self, body, eye, step, rect, dbg, still=SCALE):
+        """The frames (RGB, 255 levels) that flights end in, one at each of the camera's sub-pixel offsets, and the still
+        they settle into, drawn at the internal scale `still`."""
+        moving, still, offsets = await self.page.evaluate(FLY, [body, eye, step, FRAMES, dbg, rect, still, FRAME_TIMEOUT_S * 1000])
         self.assertEqual(len(set(offsets)), JITTER_CYCLE, "the flights did not end at every offset")
         x, y, w, h = await self.internal(rect)
         shown = {p[0] for p in await self.page.evaluate("(r) => __hog.probeRect(...r)", [x, y, w, h])}
         self.assertTrue(shown & {WALL[0], IRON[0]}, "what the flight passes is not in the picture")
-        moving, still = (np.array(v, float).reshape(-1, rect[2] * rect[3], 4)[..., :3] for v in (moving, still))
+        return tuple(np.array(v, float).reshape(-1, rect[2] * rect[3], 4)[..., :3] for v in (moving, still))
+
+    async def error(self, *flight):
+        """The mean difference between the frames of `flown` and their still."""
+        moving, still = await self.flown(*flight)
         return float(np.abs(moving - still).mean())
+
+    async def kept(self, *flight):
+        """The share of the scene's contrast that the frames of `flown` keep, where it stands: against a still at full
+        resolution, since the clamp fades one at the flight's own."""
+        moving, still = await self.flown(*flight, 1.0)
+        pattern = still - still.mean(axis=1, keepdims=True)
+        return float((moving * pattern).sum() / (len(moving) * (pattern ** 2).sum()))
 
     async def internal(self, rect):
         """A rectangle of canvas pixels as the internal pixels it covers."""
@@ -129,6 +153,30 @@ class MovingFrameTests(RenderTestCase):
         for name, dbg in (("both rules", 0), ("the easing alone", DBG_OWN_DISTANCE)):
             with self.subTest(rules=name):
                 self.assertLess(await self.error(*flight, dbg), UPRIGHTS_EASED * plain)
+
+    async def test_far_windows_keep_their_contrast_as_the_camera_flies(self):
+        x, z = SUNLIT
+        eye = [x, await self.ground(x, z) + SKY_M, z]
+        view = await self.centre()
+        for name, away in (("far", PANE_FAR_M), ("near", PANE_NEAR_M)):
+            pixel = 2 * view["tanH"] / view["res"][1] * away
+            half = [(n + 1) / 2 * PANE_PITCH_PX * pixel for n in PANES]
+            wall = box(x - half[0], x + half[0], eye[1] - half[1], eye[1] + half[1], z + away, z + away + 1.0, WALL)
+            panes = [box(cx - PANE_PX[0] / 2 * pixel, cx + PANE_PX[0] / 2 * pixel, cy - PANE_PX[1] / 2 * pixel,
+                         cy + PANE_PX[1] / 2 * pixel, z + away - 0.5, z + away, IRON)
+                     for i in range(PANES[0]) for j in range(PANES[1])
+                     for cx, cy in [(x + (i - (PANES[0] - 1) / 2) * PANE_PITCH_PX * pixel,
+                                     eye[1] + (j - (PANES[1] - 1) / 2) * PANE_PITCH_PX * pixel)]]
+            canvas = await self.page.evaluate("document.querySelector('canvas').width") / view["res"][0]
+            rect = await self.rect(*(int((n - 4) * PANE_PITCH_PX * canvas) for n in PANES))
+            flight = (self.body(wall, *panes), eye, [PANE_STEP_M, 0.0, 0.0], rect)
+            held, unheld = await self.kept(*flight, 0), await self.kept(*flight, DBG_FAR_UNHELD)
+            with self.subTest(wall=name):
+                self.assertGreater(unheld, 0.0)
+                if name == "far":
+                    self.assertGreater(held, PANES_HELD * unheld)
+                else:
+                    self.assertAlmostEqual(held, unheld, delta=PANES_ALIKE)
 
     async def test_bars_in_a_row_widen_close_by_and_never_close_up_from_afar(self):
         x, z = SUNLIT

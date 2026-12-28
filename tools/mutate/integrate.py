@@ -32,6 +32,7 @@ THIN = "test_assets_integration.ThinPartTests."
 NARROW = "test_assets_integration.NarrowCasterTests."
 RODS = "test_assets_integration.RodTests."
 AFAR = RODS + "test_from_afar_the_gates_keep_their_iron_and_boars_and_a_glasshouse_its_plants"
+FAR_PARTS = "test_assets_integration.LevelTests.test_from_afar_the_castle_keeps_its_windows_and_the_stands_their_timber"
 MOVING = "test_render_moving.MovingFrameTests."
 SHIPPED_NARROW = (NARROW + "test_the_shipped_casters_hold_every_long_thin_part_in_their_narrow_runs",)
 THIN_SHADOW = "test_render_integrated.ThinShadowTests."
@@ -199,6 +200,10 @@ MUTATIONS = [
              'GENTLE = {"gates": ((0.03,), DISTANCES[5]), ', 'GENTLE = {', (AFAR,), rebuild=False),
     Mutation("the far glasshouses lose their plants", "mesh_levels.py",
              '"greenhouses-5b": ((), 0.0), ', '', (AFAR,), rebuild=False),
+    Mutation("the far castle loses its windows", "mesh_levels.py",
+             '"castle": (SIMPLIFY_M[:1], 0.0), ', '', (FAR_PARTS,)),
+    Mutation("the far Quidditch stands lose their timber", "mesh_levels.py",
+             ', "pitch": ((), 0.0)}', '}', (FAR_PARTS,)),
     Mutation("a chunk's widest radius left out of the payload", "build_meshes.py",
              '**({"widest": widest} if widest else {})})', '})',
              ("test_assets_payload.MeshPayloadTests.test_thin_parts_carry_their_radius_through_the_payload",), rebuild=False),
@@ -211,6 +216,12 @@ MUTATIONS = [
     Mutation("the clamp never eased, so fine bars blotch", "template_b.html",
              "held = mix(held, h, EASE * smoothstep(EASED.x, EASED.y, n));", "held = mix(held, h, 0.);",
              (MOVING + "test_bars_finer_than_a_pixel_show_no_blotches",)),
+    Mutation("far detail never held, so far windows fade", "template_b.html",
+             "(uDbg & 536870912) == 0 ? FAR_COUNT : 0.;", "(uDbg & 536870912) == 0 ? 0. : 0.;",
+             (MOVING + "test_far_windows_keep_their_contrast_as_the_camera_flies",)),
+    Mutation("near detail held as far detail is, so solid edges trail", "template_b.html",
+             "FAR_M = 500.,", "FAR_M = 0.,",
+             (MOVING + "test_a_solid_edge_stays_near_its_still_and_leaves_no_trail",)),
     Mutation("the history looked up at each sample's own distance", "template_b.html",
              "(uDbg & 134217728) == 0 ? nearest : c0.a;", "(uDbg & 134217728) == 0 ? c0.a : c0.a;",
              (MOVING + "test_a_solid_edge_stays_near_its_still_and_leaves_no_trail",)),
