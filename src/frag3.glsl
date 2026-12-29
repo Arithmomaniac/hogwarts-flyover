@@ -128,7 +128,7 @@ bool steepCell(GS g) {                               // the local layer's 2 x 2 
   return max(max(h.x, h.y), max(h.z, h.w)) - min(min(h.x, h.y), min(h.z, h.w)) > ROCK_CELL_M;
 }
 #endif
-#if defined(SPLIT_P1) || defined(TREE_DRAW) || defined(TREE_MESH)
+#if defined(SPLIT_P1) || defined(TREE_RECORD) || defined(TREE_MESH)
 float sunCache(vec2 xz) {
   vec2 x = xz / 7. + TREE_G0 - 0.5, i = floor(x), f = x - i;
   ivec2 a = clamp(ivec2(i), ivec2(0), ivec2(TREE_N - 1)), b = clamp(ivec2(i) + 1, ivec2(0), ivec2(TREE_N - 1));

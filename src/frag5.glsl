@@ -505,11 +505,12 @@ void main() {
 }
 #elif defined(TREE_DRAW)
 // mesh trees, stage A: each instance's crown and trunk, in the shapes treeSD gives them, ray cast within a screen quad
-// round it (template_b.html treeVs). The depth pre-pass (the radial distance, at location 0) and the G-buffer pass (the
-// record trace() writes for a 3D tree) run this one program, so their depths agree bit for bit
+// round it (template_b.html treeVs), for the depth pre-pass: the radial distance and, below 0, which instance the pixel
+// shows and whether its crown or its trunk. TREE_RECORD writes the pixel's record from those
 flat in vec4 vA;    // centre x, z, crown radius r, height H
 flat in vec4 vB;    // base height, the ground's slope (x, z), hue (+2: conifer)
 flat in float vF;   // the share of the tree this draws where it hands over to its mesh (TREE_MESH), by a dither; 1: all
+flat in int vI;     // the instance
 //__TREE_DEPTH__
 // the ray o + d s against a tree in its sheared frame (base at the origin, the ground's slope taken out): the nearest
 // s > smin on its crown or trunk, with its part (1 crown, 2 trunk; 0 none), the shapes treeSD's distances bound
@@ -574,9 +575,8 @@ void main() {
   vec2 hit = treeHit(o + d * tc, d, vA.z, H, con, 0.05 - tc);
   float t = tc + hit.x;
   if (hit.y == 0. || ((uDbg & 2097152) == 0 && t >= TREE_FAR)) discard;   // the march's sheet from TREE_FAR on (debug: the table's edge)
-  vec3 hp = cam + rd * t;
-  vec2 dd = hp.xz - vA.xy;
 #ifdef TREE_REFL
+  vec3 hp = cam + rd * t;
   // lit as reflFs lights the mirrored meshes, in shade()'s tree colours; the path length is the mirrored point's
   if (hp.y < LAKE - 0.05) discard;                   // under the water: not reflected
   vec3 q = o + d * t, n;                             // the hit in the tree's sheared frame
@@ -589,19 +589,39 @@ void main() {
                                                          : mix(vec3(0.034, 0.058, 0.016), vec3(0.06, 0.074, 0.02), hue));
   outColor = vec4(alb * (0.3 + 0.7 * hf) * (uSunCol * max(dot(n, uSunDir), 0.) + uSkyCol * (0.55 + 0.45 * n.y)), t);
 #else
+  outColor = vec4(t, float(-2 * vI) - hit.y, 0., 0.);
+#endif
+  gl_FragDepth = depthOf(t / length(vec3(uv * uTanHalf, 1.)));
+}
+#elif defined(TREE_RECORD)
+// the drawn crowns' G-buffer records, each pixel's once however many crowns overlap there: the record trace() writes for a
+// 3D tree, from the distance and the instance the pre-pass left. The stencil keeps out the pixels where the march's hit
+// is nearer (template_c.html drawMeshes)
+uniform sampler2D tTrees;   // the instances (template_b.html treeInstances): treeVs's aA, aB and aC side by side
+void main() {
+  vec2 front = texelFetch(tMeshT, ivec2(gl_FragCoord.xy), 0).xy;
+  if (front.y >= 0.) discard;                         // no drawn crown in front
+  int k = int(0.5 - front.y) - 1, i = k >> 1, w = textureSize(tTrees, 0).x / 3;
+  ivec2 at = ivec2(3 * (i % w), i / w);
+  float t = front.x, part = float((k & 1) + 1);
+  vec4 vA = texelFetch(tTrees, at, 0), aB = texelFetch(tTrees, at + ivec2(1, 0), 0), aC = texelFetch(tTrees, at + ivec2(2, 0), 0);
+  float d = distance(uCamPos, vec3(vA.x, aB.x, vA.y)), f = 1. - smoothstep(2200., 3200., d);   // its ground, as treeVs has it
+  vec4 vB = vec4(aB.x + (aB.y + (d < 700. ? aB.z : 0.)) * f, aC.xy + aC.zw * f, aB.w);
+  float H = vA.w;
+  bool con = vB.w >= 2.;
+  vec3 rd = normalize(uCamRot * vec3((2. * (gl_FragCoord.xy + uJitter) - uRes) / uRes.y * uTanHalf, 1.)), hp = uCamPos + rd * t;
+  vec2 dd = hp.xz - vA.xy;
   bool shf = uSunDir.y > -0.03 && (uDbg & 1) == 0;   // trace()'s ST_SHINIT for a tree hit
   float sh = uSunDir.y < -0.03 ? 0. : 1.;
   if (shf && t >= SUN_NEAR && max(abs(hp.x), abs(hp.z)) < 5040.) { sh = sunCache(hp.xz); shf = false; }
   gOut0 = vec4(t, float(3 + (shf ? 64 : 0)), con ? 1. : 0., 0.);
   gOut1 = vec4(0., 1., 0., vB.x + dot(vB.yz, dd));   // the sheared ground under the hit, as treeSD's gy
   gOut2 = vA;
-  gOut3 = vec4(con ? 1. : 0., con ? 0. : 0.36 * H, vB.w - (con ? 2. : 0.), hit.y);
+  gOut3 = vec4(con ? 1. : 0., con ? 0. : 0.36 * H, vB.w - (con ? 2. : 0.), part);
   gOut4 = vec4(rd, 0.);
   gOut5 = vec4(0., 1., 0., 0.);
   gOut6 = shf ? vec4(hp + normalize(vec3(dd.x, max(length(dd), 0.5) * 0.6, dd.y)) + uSunDir * 0.05, 0.12 + t * 0.0015)
               : vec4(sh, 0., 0., -1.);
-#endif
-  gl_FragDepth = depthOf(t / length(vec3(uv * uTanHalf, 1.)));
 }
 #elif defined(TREE_MESH) || defined(TREE_SHADOW)
 // mesh trees, stage B: the payload kit's species, a variant fitted to each tree near the camera (template_b.html

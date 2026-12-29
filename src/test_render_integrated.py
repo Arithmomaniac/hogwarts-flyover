@@ -42,10 +42,10 @@ DBG_NO_CONE = 512                           # the primary march starts at the ca
 # the building codes and the boundary walls) left every raymarching program when the meshes replaced them, the surface
 # class moved into locB's third channel, read with texelFetch, and the mesh casters' shadow layers moved from the shadow
 # pass to the shading pass. The night sky's star map (tStars) is read by the primary march's two programs, not shading.
-# The mesh trees' five programs (the default page's; none with ?trees=raymarched): the drawn crowns, the instances,
-# the species meshes, their shadow layer and the mirror's crowns; and the shadow pass's table of trees apart (tApart)
+# The mesh trees' six programs (the default page's; none with ?trees=raymarched): the drawn crowns, their records, the
+# instances, the species meshes, their shadow layer and the mirror's crowns; and the shadow pass's table of trees apart (tApart)
 SAMPLERS = {"p1": 11, "far": 11, "shadow": 12, "shade": 15, "cone": 9, "sun": 10, "classify": 1, "mesh": 1, "resolve": 1,
-            "trees": 1, "treeInstances": 6, "treeMeshes": 1, "treeShadow": 0, "treeMirror": 0}
+            "trees": 0, "treeRecord": 3, "treeInstances": 6, "treeMeshes": 1, "treeShadow": 0, "treeMirror": 0}
 GRID = """(step) => {
     const v = __hog.probe(0, 0), [w, h] = v.res, out = [];
     for (let y = 1; y < h; y += step) for (let x = 1; x < w; x += step) { const p = __hog.probe(x, y); out.push([p.mat, p.t]); }

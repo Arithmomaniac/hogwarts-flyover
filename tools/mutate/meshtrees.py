@@ -6,7 +6,8 @@ payload's kit: a species mesh not fitted to its tree, two levels keeping each ot
 fading in the wrong way across the hand-over band, a tree that stands apart keeping the forest's reach (its drawn
 crown's or its species'), the sparse dial always on, off as the page opens, or its drawn crowns' reach kept with the
 dial off, its count of neighbours missing a row of cells, the lake's reflections keeping the trees the mirror draws, or
-the mirror drawing none. And the drawn crowns' reach: the crowns drawn past it, the march's canopy sheet left out within
+the mirror drawing none. And a pixel's record taken from another tree, or written
+over nearer ground. And the drawn crowns' reach: the crowns drawn past it, the march's canopy sheet left out within
 the table, or the lake's reflections marching the sheet within the crowns' reach. And the crowns' quads covering the
 whole view when a box comes within 1 m of the camera (the clip's loss), which changes no pixel, only the time:
 __hog.crownCover counts a quad's pixels. And the screens' trees (decisions train-screen and station-wood) taking their
@@ -29,6 +30,7 @@ HAND_OVER = (TREES + "test_the_kit_draws_the_near_trees_and_hands_them_over_to_t
 FIT = (TREES + "test_species_meshes_stand_within_their_trees",)
 APART = (TREES + "test_trees_that_stand_apart_keep_their_species_to_their_own_reach",)
 MIRROR = (TREES + "test_the_mirror_draws_the_trees_the_lake_reflections_leave_out",)
+HIDDEN = (TREES + "test_a_drawn_crown_behind_the_ground_stays_hidden",)
 EDGE = (TREES + "test_the_march_finds_no_tree_at_the_table_edge",)
 CUT = (TREES + "test_the_drawn_crowns_give_way_to_the_canopy_sheet_at_their_reach",)
 CLIP = (TREES + "test_a_tree_beside_the_camera_puts_no_fragment_in_the_crown_pass",)
@@ -58,10 +60,12 @@ MUTATIONS = [
     Mutation("every mesh tree recorded as a broadleaf", "frag5.glsl",
              "  gOut3 = vec4(con ? 1. : 0., con ? 0. : 0.36 * H,", "  gOut3 = vec4(0., 0.36 * H,", SHAPES),
     Mutation("the trees left out of the depth pre-pass", "template_c.html",
-             "    if (trees) drawTrees(pos, rot, tanH, jit, sw, sh, sunDir);\n", "", MARCH),
+             "    if (trees) drawTrees(pos, rot, tanH, jit, sw, sh);\n", "", MARCH),
     Mutation("the trees left out of the G-buffer pass", "template_c.html",
-             "    if (trees) drawTrees(pos, rot, tanH, jit, sw, sh, sunDir);   // the same program", "    // the same program",
-             SHAPES),
+             "    if (trees) recordTrees(pos, rot, tanH, jit, sw, sh, sunDir);\n", "", SHAPES),
+    Mutation("a pixel's record from the next tree", "frag5.glsl", "i = k >> 1, w =", "i = (k >> 1) + 1, w =", SHAPES),
+    Mutation("the draws' first instances lost", "template_c.html", "      if (first) gl.uniform1i(first, run[0]);\n", "", SHAPES),
+    Mutation("a tree's record over nearer ground", "template_c.html", "gl.stencilFunc(gl.EQUAL, 0, 2);", "gl.stencilFunc(gl.ALWAYS, 0, 2);", HIDDEN),
     Mutation("the table's edge taken for a tree", "frag3.glsl", "{ s.vd = max(tOut - td, 1.); return s; }",
              "{ s.vd = te; return s; }", EDGE),
     Mutation("species meshes at their own size", "template_b.html",
