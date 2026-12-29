@@ -4,7 +4,7 @@ precision highp int;
 precision highp sampler2D;
 //__DEFINES__
 #define SDIV 4
-#if defined(SPLIT_P1) || (defined(TREE_DRAW) && !defined(TREE_REFL)) || defined(TREE_MESH)
+#if defined(SPLIT_P1) || defined(TREE_RECORD) || defined(TREE_MESH)
 layout(location = 0) out vec4 gOut0;
 layout(location = 1) out vec4 gOut1;
 layout(location = 2) out vec4 gOut2;
@@ -19,8 +19,11 @@ layout(location = 2) out vec4 iOut2;
 #else
 out vec4 outColor;
 #endif
-#ifdef SPLIT_P1
+#if defined(SPLIT_P1) || defined(TREE_RECORD)
 uniform sampler2D tMeshT;  // the mesh depth pre-pass: radial distance to the nearest opaque mesh along this pixel's ray (1e30: none)
+                           // and, where that is a drawn crown, which tree's (TREE_DRAW)
+#endif
+#ifdef SPLIT_P1
 uniform highp usampler2D tStars;   // the night sky's star map (template_b.html skyMap): its cell table, then its star list
 uniform mat3 uStarRot;     // world -> the star map's J2000 frame at this hour (template_c.html starFrame)
 uniform float uStarLim;    // the faintest magnitude the eye sees at the zenith, from the sun's depression (starLimit)

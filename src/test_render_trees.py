@@ -1,8 +1,9 @@
 """Mesh trees (the default; ?trees=raymarched marches the raymarched trees instead, for comparison): the tree table's
 trees drawn by their own pass in place of the primary march's 3D trees, each ray cast within a screen quad round it
 (frag5.glsl TREE_DRAW). The march marches none of them inside the table (vegetation mode 3) and ends at their depth, as
-it ends at a mesh's; they stand where the raymarched trees stood, in the same shapes, and write the record those wrote,
-so the shading pass shades them alike. Debug bit 1048576 brings the raymarched trees back within the same page, the
+it ends at a mesh's; they stand where the raymarched trees stood, in the same shapes. The pass keeps which tree each pixel
+shows, and one more writes that pixel's record from it, once (TREE_RECORD): the record the raymarched trees wrote, so the
+shading pass shades them alike. Debug bit 1048576 brings the raymarched trees back within the same page, the
 other arm of the within-page A/B.
 
 With a payload that carries a tree kit, the trees near the camera are its species meshes instead (TREE_MESH), each
@@ -261,7 +262,7 @@ class MeshTreeTests(RenderTestCase):
         # the sampler audit lists the mesh trees' programs only while they are on, and test_render_core's
         # test_every_program_fits_the_sampler_limit checks every program it lists
         audit = await self.page.evaluate("__hog.samplers()")
-        self.assertLessEqual({"trees", "treeInstances", "treeMeshes", "treeShadow", "treeMirror"}, set(audit["counts"]))
+        self.assertLessEqual({"trees", "treeRecord", "treeInstances", "treeMeshes", "treeShadow", "treeMirror"}, set(audit["counts"]))
 
     async def test_mesh_trees_are_the_raymarched_trees(self):
         # one rule: every raymarched tree a forest view shows is an instance, its centre, size, kind and hue the same;
@@ -310,6 +311,25 @@ class MeshTreeTests(RenderTestCase):
         beyond = (p1_mat != MAT_SKY) & (p1_t > tree_t * 1.001 + 0.05)
         self.assertLessEqual(int(beyond.sum()), max(3, int(0.001 * trees.sum())), f"P1 marched past {int(beyond.sum())} mesh-tree pixels")
         self.assertGreater((p1_mat == MAT_SKY).mean(), 0.95)
+
+    async def test_a_drawn_crown_behind_the_ground_stays_hidden(self):
+        # the depth pre-pass keeps the crown in front among the trees, before the march: where the march then meets ground
+        # nearer than it, the ground's record stands. From 3 m over the lawn, looking west, rises hide many of the trees
+        await self.show([], at=LAWN, yaw=WEST, pitch=0.0, height=3.0)
+        view, own = await self.sample(DBG_P1_RECORD, step=1)
+        _, drawn = await self.sample(0, step=1, phase=view["jit"])
+        w, h = view["res"]
+        t = own[:, 3].reshape(h, w)
+        hidden = 0
+        for tree in await self.page.evaluate("([x, z]) => __hog.treeList(x - 2500, z - 1500, x, z + 1500)", list(LAWN)):
+            to = np.array([tree["x"], tree["bed"] + tree["relief"] + 0.6 * tree["H"], tree["z"]]) - view["pos"]
+            x, y, z = np.array(view["rot"]).reshape(3, 3) @ to
+            px, py = ((v / (z * view["tanH"]) * h + n) / 2 for v, n in ((x, w), (y, h))) if z > 1.0 else (-1, -1)
+            hidden += 0 <= px < w and 0 <= py < h and t[int(py), int(px)] < np.linalg.norm(to) - 2 * tree["H"]
+        self.assertGreater(hidden, 200, "the ground hides too few trees from here")
+        met = (own[:, 2].astype(int) & 7) == MAT_GROUND
+        beyond = met & (drawn[:, 3] > own[:, 3] * 1.001 + 0.05)
+        self.assertEqual(int(beyond.sum()), 0, f"{int(beyond.sum())} pixels show a tree behind the ground they meet")
 
     async def test_the_march_finds_no_tree_at_the_table_edge(self):
         # With the drawn crowns to the table's edge (by default this view reaches TREE_FAR first), the distance along
@@ -635,9 +655,10 @@ class MeshTreeTests(RenderTestCase):
         _, drawn = await self.sample(DBG_REFLECTIONS, step=1, phase=view["jit"], probe=REFLECTION)
         self.assertGreater((await self.page.evaluate("__hog.treeStats()"))["mirrored"], 0)
         # the mirror serves only the main lake's water: a shore's edge that stands higher, as at the head of the ship's
-        # berth (0.3 to 0.6 m), marches its reflections, trees and all
+        # berth (0.3 to 0.6 m), marches its reflections, trees and all. The two frames' hits on such a shore lie a few
+        # millimetres apart, so one pixel can fall on either side of that limit: it must lie within it in both
         level = await self.page.evaluate("DATA.meta.lake")
-        water = (marched[:, 2] == MAT_WATER) & (np.abs(marched[:, 6] - level) < MIRROR_LEVEL_M)
+        water = np.logical_and.reduce([(c[:, 2] == MAT_WATER) & (np.abs(c[:, 6] - level) < MIRROR_LEVEL_M) for c in (marched, drawn)])
         trees = water & (marched[:, 5] == RMAT_TREE) & (marched[:, 4] < MIRROR_NEAR_M)
         self.assertGreater(int(trees.sum()), 200, "the lake reflects no trees from here")
         left = water & (drawn[:, 5] == RMAT_TREE) & (drawn[:, 4] < MIRROR_NEAR_M)

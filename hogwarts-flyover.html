@@ -153,7 +153,7 @@ precision highp int;
 precision highp sampler2D;
 //__DEFINES__
 #define SDIV 4
-#if defined(SPLIT_P1) || (defined(TREE_DRAW) && !defined(TREE_REFL)) || defined(TREE_MESH)
+#if defined(SPLIT_P1) || defined(TREE_RECORD) || defined(TREE_MESH)
 layout(location = 0) out vec4 gOut0;
 layout(location = 1) out vec4 gOut1;
 layout(location = 2) out vec4 gOut2;
@@ -168,8 +168,11 @@ layout(location = 2) out vec4 iOut2;
 #else
 out vec4 outColor;
 #endif
-#ifdef SPLIT_P1
+#if defined(SPLIT_P1) || defined(TREE_RECORD)
 uniform sampler2D tMeshT;  // the mesh depth pre-pass: radial distance to the nearest opaque mesh along this pixel's ray (1e30: none)
+                           // and, where that is a drawn crown, which tree's (TREE_DRAW)
+#endif
+#ifdef SPLIT_P1
 uniform highp usampler2D tStars;   // the night sky's star map (template_b.html skyMap): its cell table, then its star list
 uniform mat3 uStarRot;     // world -> the star map's J2000 frame at this hour (template_c.html starFrame)
 uniform float uStarLim;    // the faintest magnitude the eye sees at the zenith, from the sun's depression (starLimit)
@@ -615,7 +618,7 @@ bool steepCell(GS g) {                               // the local layer's 2 x 2 
   return max(max(h.x, h.y), max(h.z, h.w)) - min(min(h.x, h.y), min(h.z, h.w)) > ROCK_CELL_M;
 }
 #endif
-#if defined(SPLIT_P1) || defined(TREE_DRAW) || defined(TREE_MESH)
+#if defined(SPLIT_P1) || defined(TREE_RECORD) || defined(TREE_MESH)
 float sunCache(vec2 xz) {
   vec2 x = xz / 7. + TREE_G0 - 0.5, i = floor(x), f = x - i;
   ivec2 a = clamp(ivec2(i), ivec2(0), ivec2(TREE_N - 1)), b = clamp(ivec2(i) + 1, ivec2(0), ivec2(TREE_N - 1));
@@ -1775,11 +1778,12 @@ void main() {
 }
 #elif defined(TREE_DRAW)
 // mesh trees, stage A: each instance's crown and trunk, in the shapes treeSD gives them, ray cast within a screen quad
-// round it (template_b.html treeVs). The depth pre-pass (the radial distance, at location 0) and the G-buffer pass (the
-// record trace() writes for a 3D tree) run this one program, so their depths agree bit for bit
+// round it (template_b.html treeVs), for the depth pre-pass: the radial distance and, below 0, which instance the pixel
+// shows and whether its crown or its trunk. TREE_RECORD writes the pixel's record from those
 flat in vec4 vA;    // centre x, z, crown radius r, height H
 flat in vec4 vB;    // base height, the ground's slope (x, z), hue (+2: conifer)
 flat in float vF;   // the share of the tree this draws where it hands over to its mesh (TREE_MESH), by a dither; 1: all
+flat in int vI;     // the instance
 //__TREE_DEPTH__
 // the ray o + d s against a tree in its sheared frame (base at the origin, the ground's slope taken out): the nearest
 // s > smin on its crown or trunk, with its part (1 crown, 2 trunk; 0 none), the shapes treeSD's distances bound
@@ -1844,9 +1848,8 @@ void main() {
   vec2 hit = treeHit(o + d * tc, d, vA.z, H, con, 0.05 - tc);
   float t = tc + hit.x;
   if (hit.y == 0. || ((uDbg & 2097152) == 0 && t >= TREE_FAR)) discard;   // the march's sheet from TREE_FAR on (debug: the table's edge)
-  vec3 hp = cam + rd * t;
-  vec2 dd = hp.xz - vA.xy;
 #ifdef TREE_REFL
+  vec3 hp = cam + rd * t;
   // lit as reflFs lights the mirrored meshes, in shade()'s tree colours; the path length is the mirrored point's
   if (hp.y < LAKE - 0.05) discard;                   // under the water: not reflected
   vec3 q = o + d * t, n;                             // the hit in the tree's sheared frame
@@ -1859,19 +1862,39 @@ void main() {
                                                          : mix(vec3(0.034, 0.058, 0.016), vec3(0.06, 0.074, 0.02), hue));
   outColor = vec4(alb * (0.3 + 0.7 * hf) * (uSunCol * max(dot(n, uSunDir), 0.) + uSkyCol * (0.55 + 0.45 * n.y)), t);
 #else
+  outColor = vec4(t, float(-2 * vI) - hit.y, 0., 0.);
+#endif
+  gl_FragDepth = depthOf(t / length(vec3(uv * uTanHalf, 1.)));
+}
+#elif defined(TREE_RECORD)
+// the drawn crowns' G-buffer records, each pixel's once however many crowns overlap there: the record trace() writes for a
+// 3D tree, from the distance and the instance the pre-pass left. The stencil keeps out the pixels where the march's hit
+// is nearer (template_c.html drawMeshes)
+uniform sampler2D tTrees;   // the instances (template_b.html treeInstances): treeVs's aA, aB and aC side by side
+void main() {
+  vec2 front = texelFetch(tMeshT, ivec2(gl_FragCoord.xy), 0).xy;
+  if (front.y >= 0.) discard;                         // no drawn crown in front
+  int k = int(0.5 - front.y) - 1, i = k >> 1, w = textureSize(tTrees, 0).x / 3;
+  ivec2 at = ivec2(3 * (i % w), i / w);
+  float t = front.x, part = float((k & 1) + 1);
+  vec4 vA = texelFetch(tTrees, at, 0), aB = texelFetch(tTrees, at + ivec2(1, 0), 0), aC = texelFetch(tTrees, at + ivec2(2, 0), 0);
+  float d = distance(uCamPos, vec3(vA.x, aB.x, vA.y)), f = 1. - smoothstep(2200., 3200., d);   // its ground, as treeVs has it
+  vec4 vB = vec4(aB.x + (aB.y + (d < 700. ? aB.z : 0.)) * f, aC.xy + aC.zw * f, aB.w);
+  float H = vA.w;
+  bool con = vB.w >= 2.;
+  vec3 rd = normalize(uCamRot * vec3((2. * (gl_FragCoord.xy + uJitter) - uRes) / uRes.y * uTanHalf, 1.)), hp = uCamPos + rd * t;
+  vec2 dd = hp.xz - vA.xy;
   bool shf = uSunDir.y > -0.03 && (uDbg & 1) == 0;   // trace()'s ST_SHINIT for a tree hit
   float sh = uSunDir.y < -0.03 ? 0. : 1.;
   if (shf && t >= SUN_NEAR && max(abs(hp.x), abs(hp.z)) < 5040.) { sh = sunCache(hp.xz); shf = false; }
   gOut0 = vec4(t, float(3 + (shf ? 64 : 0)), con ? 1. : 0., 0.);
   gOut1 = vec4(0., 1., 0., vB.x + dot(vB.yz, dd));   // the sheared ground under the hit, as treeSD's gy
   gOut2 = vA;
-  gOut3 = vec4(con ? 1. : 0., con ? 0. : 0.36 * H, vB.w - (con ? 2. : 0.), hit.y);
+  gOut3 = vec4(con ? 1. : 0., con ? 0. : 0.36 * H, vB.w - (con ? 2. : 0.), part);
   gOut4 = vec4(rd, 0.);
   gOut5 = vec4(0., 1., 0., 0.);
   gOut6 = shf ? vec4(hp + normalize(vec3(dd.x, max(length(dd), 0.5) * 0.6, dd.y)) + uSunDir * 0.05, 0.12 + t * 0.0015)
               : vec4(sh, 0., 0., -1.);
-#endif
-  gl_FragDepth = depthOf(t / length(vec3(uv * uTanHalf, 1.)));
 }
 #elif defined(TREE_MESH) || defined(TREE_SHADOW)
 // mesh trees, stage B: the payload kit's species, a variant fitted to each tree near the camera (template_b.html
@@ -2967,8 +2990,9 @@ void main() {
   }
   catch (e) { window.__hog = { error: String(e.message || e) }; return fail("Mesh shader failed to compile:\n" + (e.message || e)); }
   // mesh trees (TREES_ON): each tree an instanced screen quad, the screen box of its sheared bounding box, within which
-  // frag5.glsl's TREE_DRAW ray casts the crown and trunk treeSD would march. It draws into the depth pre-pass and the
-  // G-buffer pass as the meshes do. The instances are the instance pass's (TINST_PASS), read back after each tree pass;
+  // frag5.glsl's TREE_DRAW ray casts the crown and trunk treeSD would march. The depth pre-pass alone draws them, and
+  // keeps which instance each pixel shows, from which TREE_RECORD writes the pixel's G-buffer record. The instances are
+  // the instance pass's (TINST_PASS), read back after each tree pass;
   // the ground under each is placed as the march sees it from the camera (frag1.glsl detailH: its fade, its near octave).
   // Where the payload's kit stands its meshes in (uMeshBand: from x in, dithered out to y; y 0: nowhere; uSparseBand for
   // a tree that stands apart, aS), a quad draws only its share of the tree, the rest its mesh's (TREE_MESH)
@@ -2979,8 +3003,10 @@ layout(location = 1) in vec4 aB;      // bed, the relief from 700 m out, its nea
 layout(location = 2) in vec4 aC;      // the bed's slope (x, z), the relief's slope (x, z)
 layout(location = 3) in float aS;     // 1: the tree stands apart (treesApart)
 uniform vec3 uCamPos; uniform mat3 uCamRot; uniform float uTanHalf; uniform vec2 uRes, uJitter, uMeshBand, uSparseBand; uniform int uDbg;
-flat out vec4 vA; flat out vec4 vB; flat out float vF;
+uniform int uFirst;                   // the draw's first instance
+flat out vec4 vA; flat out vec4 vB; flat out float vF; flat out int vI;
 void main() {
+  vI = uFirst + gl_InstanceID;
   float t = distance(uCamPos, vec3(aA.x, aB.x, aA.y)), f = 1. - smoothstep(2200., 3200., t);
   float base = aB.x + (aB.y + (t < 700. ? aB.z : 0.)) * f;
   vec2 g = aC.xy + aC.zw * f;
@@ -3057,22 +3083,23 @@ void main() {
 }`;
   // the tree layer's casters (template_c.html treeShadow): treeMeshVs's trees, into the layer's light space
   const treeShadowVs = treeMeshVs.replace("uniform vec4 uFit;", "uniform vec4 uFit; uniform mat4 uLightM;").replace("  gl_Position = vec4(", "  gl_Position = uLightM * vec4(p, 1.);\n  vec4 view = vec4(");
-  let tinstP = null, treeDrawP = null, treeMeshP = null, treeReflP = null, treeShP = null;
+  let tinstP = null, treeDrawP = null, treeMeshP = null, treeReflP = null, treeShP = null, treeRecP = null;
   if (TREES_ON) {
     try {
-      [tinstP, treeDrawP, treeMeshP, treeReflP, treeShP] = await Promise.all([program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TINST_PASS 1")),
+      [tinstP, treeDrawP, treeMeshP, treeReflP, treeShP, treeRecP] = await Promise.all([program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TINST_PASS 1")),
         program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_DRAW 1").replace("//__TREE_DEPTH__", depthOf), treeVs),
         program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_MESH 1"), treeMeshVs),
         program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_DRAW 1\n#define TREE_REFL 1").replace("//__TREE_DEPTH__", depthOf), treeReflVs),
-        program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_SHADOW 1"), treeShadowVs)].map(linked));
+        program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_SHADOW 1"), treeShadowVs),
+        program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_RECORD 1"))].map(linked));
     }
     catch (e) { window.__hog = { error: String(e.message || e) }; return fail("Tree shader failed to compile:\n" + (e.message || e)); }
     gl.vertexAttribI4ui(2, 0, 0, 0, 0);            // aAttr's constant value must be an unsigned integer, as it is
-    drawOnce([treeMeshP]);                         // the opening view has no tree near enough to draw its species
+    drawOnce([treeMeshP, treeRecP]);               // the opening view has no tree near enough to draw its species, and another start may show no tree at all
   }
   // mesh sun shadows: one depth layer per footprint (layer 0 every caster, then the payload's finer regions), cached
   // per sun direction and payload; every caster over a footprint is drawn, never only what the camera sees
-  const SH_RES = 2048, SH_LAYERS = +defs.MESH_SH_LAYERS, SH_UNIT = 30, MESH_T_UNIT = 19, APART_UNIT = 14;
+  const SH_RES = 2048, SH_LAYERS = +defs.MESH_SH_LAYERS, SH_UNIT = 30, MESH_T_UNIT = 19, APART_UNIT = 14, TREES_UNIT = 15;
   if (gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS) <= SH_UNIT + 1) return fail("Too few texture units for the mesh passes.");
   const shTexM = gl.createTexture(), shFbo = gl.createFramebuffer();
   gl.activeTexture(gl.TEXTURE0 + SH_UNIT); gl.bindTexture(gl.TEXTURE_2D_ARRAY, shTexM);
@@ -3209,7 +3236,7 @@ void main() {
   // wherever the vertex shader puts them: the relief at any distance, and the ground's slope across the crown. A tree
   // with TREE_SPARSE_N or fewer others within TREE_SPARSE_R m stands apart, as a lawn's or a glade's trees do (the
   // forest's have 31, the median): its species reach farther with the sparse dial on (template_c.html TREE_LOD_SPARSE)
-  const TREE_TILE = 120, TREE_STRIP = 240, TREE_NT = Math.ceil(TREE_N / TREE_TILE), TREE_SPARSE_R = 25, TREE_SPARSE_N = 12;
+  const TREE_TILE = 120, TREE_STRIP = 240, TREE_NT = Math.ceil(TREE_N / TREE_TILE), TREE_SPARSE_R = 25, TREE_SPARSE_N = 12, TREE_COLS = 1024;
   let treeInst = null;
   if (TREES_ON) setStatic(tinstP);
   function treeInstances() {
@@ -3256,6 +3283,12 @@ void main() {
     for (let k = 0; k < NT; k++) {
       if (at[k] > first[k]) tiles.push({ first: first[k], count: at[k] - first[k], lo: Array.from(lo.subarray(3 * k, 3 * k + 3)), hi: Array.from(hi.subarray(3 * k, 3 * k + 3)) });
     }
+    // the same instances for the record pass, which finds a pixel's by its index: three texels each, TREE_COLS to a row
+    const full = new Float32Array(12 * TREE_COLS * Math.max(Math.ceil(n / TREE_COLS), 1));
+    full.set(data);
+    if (treeInst) gl.deleteTexture(treeInst.tex);
+    const instTex = mkTex(3 * TREE_COLS, full.length / (12 * TREE_COLS), gl.RGBA32F, gl.RGBA, gl.FLOAT, full, gl.NEAREST);
+    gl.activeTexture(gl.TEXTURE0 + TREES_UNIT); gl.bindTexture(gl.TEXTURE_2D, instTex);
     if (treeInst) { gl.deleteBuffer(treeInst.buf); gl.deleteBuffer(treeInst.sbuf); gl.deleteVertexArray(treeInst.vao); gl.deleteTexture(treeInst.apartTex); }
     const sparse = treesApart(data, n), buf = gl.createBuffer(), sbuf = gl.createBuffer(), vao = gl.createVertexArray();
     gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
@@ -3263,7 +3296,7 @@ void main() {
     gl.bindBuffer(gl.ARRAY_BUFFER, sbuf); gl.bufferData(gl.ARRAY_BUFFER, sparse, gl.STATIC_DRAW);
     gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 4, 0); gl.vertexAttribDivisor(3, 1);
     gl.bindVertexArray(null);
-    treeInst = { vao, buf, sbuf, n, data, sparse, apart: sparse.reduce((s, v) => s + v, 0), tiles, gen: treeGen, ms: performance.now() - t0 };
+    treeInst = { vao, buf, sbuf, tex: instTex, n, data, sparse, apart: sparse.reduce((s, v) => s + v, 0), tiles, gen: treeGen, ms: performance.now() - t0 };
     treeClasses();
   }
   // the trees the payload's screens hold (build_meshes.screen_lines; decisions train-screen and station-wood): within a
@@ -3639,9 +3672,10 @@ void main() {
   const UK = uniforms(clsP);
   setStatic(meshP);
   const UM = uniforms(meshP), UD = uniforms(meshDP);
-  if (TREES_ON) [treeDrawP, treeMeshP, treeReflP].forEach(setStatic);
+  if (TREES_ON) [treeDrawP, treeMeshP, treeReflP, treeRecP].forEach(setStatic);
   const UTr = TREES_ON ? uniforms(treeDrawP) : null, UTm = TREES_ON ? uniforms(treeMeshP) : null, UTrR = TREES_ON ? uniforms(treeReflP) : null;
-  const UTs = TREES_ON ? uniforms(treeShP) : null;
+  const UTs = TREES_ON ? uniforms(treeShP) : null, UTc = TREES_ON ? uniforms(treeRecP) : null;
+  if (TREES_ON) { gl.useProgram(treeRecP); gl.uniform1i(UTc.tMeshT, MESH_T_UNIT); gl.uniform1i(UTc.tTrees, TREES_UNIT); }
   gl.useProgram(resP);
   const UR = uniforms(resP);
   gl.uniform1i(UR.tG0, 22);
@@ -3688,7 +3722,7 @@ void main() {
   let fTex = null, fw = 0, fh = 0, hw = 0, hh = 0, histOk = false;
   const gFbo = gl.createFramebuffer(), sFbo = gl.createFramebuffer(), dFbo = gl.createFramebuffer(), SDIV = 4;
   const rFbo = gl.createFramebuffer(), rRb = gl.createRenderbuffer();   // mirrored mesh pass at half the internal size
-  const mFbo = gl.createFramebuffer();                                  // mesh depth pre-pass: distance + the shared depth
+  const mFbo = gl.createFramebuffer();                                  // mesh depth pre-pass: distance, a drawn crown's instance, the shared depth
   let gTex = [], shTex = null, rTex = null, mTex = null, mStale = true;
   function attach(fb, tex) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
@@ -3719,7 +3753,7 @@ void main() {
       gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
       if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("DEPTH_RESOLVE_INCOMPLETE");
       if (mTex) gl.deleteTexture(mTex);
-      mTex = mkTex(sw, sh, gl.R32F, gl.RED, gl.FLOAT, null, gl.NEAREST); mStale = true;
+      mTex = mkTex(sw, sh, gl.RG32F, gl.RG, gl.FLOAT, null, gl.NEAREST); mStale = true;
       gl.bindFramebuffer(gl.FRAMEBUFFER, mFbo);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, mTex, 0);
       gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_STENCIL_ATTACHMENT, gl.RENDERBUFFER, fRb);
@@ -4113,7 +4147,8 @@ void main() {
     if (!on) return;
     gl.depthMask(true); gl.clearBufferfi(gl.DEPTH_STENCIL, 0, 1, 0);
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS);
-    if (trees) drawTrees(pos, rot, tanH, jit, sw, sh, sunDir);
+    if (trees) drawTrees(pos, rot, tanH, jit, sw, sh);
+    if (trees && treeMesh) drawTreeMeshes(pos, rot, tanH, jit, sw, sh, sunDir);
     if (!meshes) { gl.disable(gl.DEPTH_TEST); return; }
     gl.useProgram(meshDP);
     gl.uniform2f(UD.uRes, sw, sh); gl.uniform2fv(UD.uJitter, jit); gl.uniform3fv(UD.uCamPos, pos);
@@ -4126,11 +4161,8 @@ void main() {
     }
     gl.bindVertexArray(null); gl.disable(gl.DEPTH_TEST);
   }
-  // mesh trees: the instances of the tiles the view can see, in runs of consecutive tiles, into the bound target, and
-  // the kit's species for the trees near enough (treeMeshFrame). The pre-pass and the G-buffer pass both call this with
-  // the same view, so both draw exactly the same trees
   let treeDrawn = { tiles: 0, draws: 0, instances: 0 };
-  function treeRuns(keep) {                        // the instances of the tiles `keep` passes, in runs of consecutive tiles
+  function treeRuns(keep, first = null) {          // the instances of the tiles `keep` passes, in runs of consecutive tiles, each run's first to the uniform `first`
     const seen = { tiles: 0, draws: 0, instances: 0 };
     let run = null;
     const flush = () => {
@@ -4138,6 +4170,7 @@ void main() {
       gl.bindBuffer(gl.ARRAY_BUFFER, treeInst.buf);
       for (let k = 0; k < 3; k++) gl.vertexAttribPointer(k, 4, gl.FLOAT, false, 48, 48 * run[0] + 16 * k);
       gl.bindBuffer(gl.ARRAY_BUFFER, treeInst.sbuf); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 4, 4 * run[0]);
+      if (first) gl.uniform1i(first, run[0]);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, run[1]);
       seen.draws++; seen.instances += run[1]; run = null;
     };
@@ -4150,17 +4183,31 @@ void main() {
     flush();
     return seen;
   }
-  function drawTrees(pos, rot, tanH, jit, sw, sh, sunDir) {
+  // mesh trees: the drawn crowns of the tiles the view can see, into the depth pre-pass, which keeps the instance in front.
+  // Of two at one depth the last drawn stays, as the G-buffer pass keeps the last of any other two draws
+  function drawTrees(pos, rot, tanH, jit, sw, sh) {
+    gl.depthFunc(gl.LEQUAL);
     gl.useProgram(treeDrawP);
     gl.uniform2f(UTr.uRes, sw, sh); gl.uniform2fv(UTr.uJitter, jit); gl.uniform3fv(UTr.uCamPos, pos);
     gl.uniformMatrix3fv(UTr.uCamRot, false, rot); gl.uniform1f(UTr.uTanHalf, tanH);
-    gl.uniform3fv(UTr.uSunDir, sunDir); gl.uniform1i(UTr.uDbg, dbg); gl.uniform2fv(UTr.uMeshBand, treeMesh ? treeMesh.band : [0, 0]);
+    gl.uniform1i(UTr.uDbg, dbg); gl.uniform2fv(UTr.uMeshBand, treeMesh ? treeMesh.band : [0, 0]);
     gl.uniform2fv(UTr.uSparseBand, treeMesh ? treeMesh.sparseBand : [0, 0]);
     gl.bindVertexArray(treeInst.vao); gl.bindBuffer(gl.ARRAY_BUFFER, treeInst.buf);
     const tx = tanH * sw / sh * 1.05, ty = tanH * 1.05;
-    treeDrawn = treeRuns((c) => chunkVisible(c, pos, rot, tx, ty));
-    gl.bindVertexArray(null);
-    if (treeMesh) drawTreeMeshes(pos, rot, tanH, jit, sw, sh, sunDir);
+    treeDrawn = treeRuns((c) => chunkVisible(c, pos, rot, tx, ty), UTr.uFirst);
+    gl.bindVertexArray(null); gl.depthFunc(gl.LESS);
+  }
+  // the drawn crowns' records into the G-buffer, each pixel's from the instance the pre-pass kept, where the march found
+  // nothing nearer (stencil bit 2, drawMeshes)
+  function recordTrees(pos, rot, tanH, jit, sw, sh, sunDir) {
+    if (!treeDrawn.instances) return;
+    gl.disable(gl.DEPTH_TEST); gl.stencilFunc(gl.EQUAL, 0, 2);
+    gl.useProgram(treeRecP);
+    gl.uniform2f(UTc.uRes, sw, sh); gl.uniform2fv(UTc.uJitter, jit); gl.uniform3fv(UTc.uCamPos, pos);
+    gl.uniformMatrix3fv(UTc.uCamRot, false, rot); gl.uniform1f(UTc.uTanHalf, tanH);
+    gl.uniform3fv(UTc.uSunDir, sunDir); gl.uniform1i(UTc.uDbg, dbg);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.DEPTH_TEST);
   }
   // the kit's species (a payload with a kit, template_b.html uploadKit): each tree within reach a variant of its class,
   // nearest its crown's proportions and then by the variants' shares, turned about its axis, at the level its distance
@@ -4388,13 +4435,17 @@ void main() {
   function drawMeshes(pos, rot, tanH, jit, sw, sh, sunDir, trees) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, dFbo);
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LESS);   // the raymarched hit where it beats the pre-pass
+    gl.enable(gl.STENCIL_TEST); gl.stencilMask(2); gl.stencilFunc(gl.ALWAYS, 2, 2); gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);   // and stencil bit 2 there
     gl.useProgram(resP);
     gl.uniform2f(UR.uRes, sw, sh); gl.uniform2fv(UR.uJitter, jit); gl.uniform1f(UR.uTanHalf, tanH);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (dbg & 256) { gl.disable(gl.DEPTH_TEST); return 0; }   // debug: leave P1's own record (sky where it gave way to a mesh)
+    gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP); gl.stencilMask(0xff);
+    if (dbg & 256) { gl.disable(gl.STENCIL_TEST); gl.disable(gl.DEPTH_TEST); return 0; }   // debug: leave P1's own record (sky where it gave way to a mesh)
     // only each pixel's front fragment passes: the pre-pass wrote its depth with the same invariant position
     gl.bindFramebuffer(gl.FRAMEBUFFER, gFbo); gl.depthFunc(gl.LEQUAL); gl.depthMask(false);
-    if (trees) drawTrees(pos, rot, tanH, jit, sw, sh, sunDir);   // the same program as the pre-pass: its depths, bit for bit
+    if (trees) recordTrees(pos, rot, tanH, jit, sw, sh, sunDir);
+    gl.disable(gl.STENCIL_TEST);
+    if (trees && treeMesh) drawTreeMeshes(pos, rot, tanH, jit, sw, sh, sunDir);
     if (!(meshOn && meshChunks.length)) { gl.disable(gl.DEPTH_TEST); gl.depthMask(true); return 0; }
     gl.useProgram(meshP);
     gl.uniform2f(UM.uRes, sw, sh); gl.uniform2fv(UM.uJitter, jit); gl.uniform3fv(UM.uCamPos, pos);
@@ -4866,7 +4917,7 @@ void main() {
         return n;
       };
       const programs = { p1: prog, far: farP, shadow: shP, shade: p3P, cone: coneP, sun: sunP, classify: clsP, mesh: meshP, resolve: resP,
-                         ...(TREES_ON ? { trees: treeDrawP, treeInstances: tinstP, treeMeshes: treeMeshP, treeShadow: treeShP, treeMirror: treeReflP } : {}) };
+                         ...(TREES_ON ? { trees: treeDrawP, treeRecord: treeRecP, treeInstances: tinstP, treeMeshes: treeMeshP, treeShadow: treeShP, treeMirror: treeReflP } : {}) };
       return { limit: gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS), counts: Object.fromEntries(Object.entries(programs).map(([k, p]) => [k, count(p)])) };
     },
     camera(pos, yaw, pitch) { free = true; fp = pos.slice(); fyaw = yaw; fpitch = pitch; },

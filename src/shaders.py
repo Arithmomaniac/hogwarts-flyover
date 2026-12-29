@@ -2,7 +2,7 @@
 
 The page builds its programs in JavaScript (template_b.html): the raymarcher's fragment source with the #defines and the
 lamp glow put in, ten programs from it chosen by a #define line or written out, the mesh passes' template literals and,
-with mesh trees (MESH_TREES among the #defines: the default, which ?trees=raymarched turns off), the mesh trees' four
+with mesh trees (MESH_TREES among the #defines: the default, which ?trees=raymarched turns off), the mesh trees' six
 programs. This module reads that script through assemble.py and takes the same steps. A step it does not recognise raises
 ValueError, so a change in the page's shader plumbing stops the check rather than leaving it checking something else.
 test_render_core.py compares the result with the sources the page hands to WebGL.

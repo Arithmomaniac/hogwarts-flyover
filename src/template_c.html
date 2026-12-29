@@ -363,7 +363,8 @@
     if (!on) return;
     gl.depthMask(true); gl.clearBufferfi(gl.DEPTH_STENCIL, 0, 1, 0);
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS);
-    if (trees) drawTrees(pos, rot, tanH, jit, sw, sh, sunDir);
+    if (trees) drawTrees(pos, rot, tanH, jit, sw, sh);
+    if (trees && treeMesh) drawTreeMeshes(pos, rot, tanH, jit, sw, sh, sunDir);
     if (!meshes) { gl.disable(gl.DEPTH_TEST); return; }
     gl.useProgram(meshDP);
     gl.uniform2f(UD.uRes, sw, sh); gl.uniform2fv(UD.uJitter, jit); gl.uniform3fv(UD.uCamPos, pos);
@@ -376,11 +377,8 @@
     }
     gl.bindVertexArray(null); gl.disable(gl.DEPTH_TEST);
   }
-  // mesh trees: the instances of the tiles the view can see, in runs of consecutive tiles, into the bound target, and
-  // the kit's species for the trees near enough (treeMeshFrame). The pre-pass and the G-buffer pass both call this with
-  // the same view, so both draw exactly the same trees
   let treeDrawn = { tiles: 0, draws: 0, instances: 0 };
-  function treeRuns(keep) {                        // the instances of the tiles `keep` passes, in runs of consecutive tiles
+  function treeRuns(keep, first = null) {          // the instances of the tiles `keep` passes, in runs of consecutive tiles, each run's first to the uniform `first`
     const seen = { tiles: 0, draws: 0, instances: 0 };
     let run = null;
     const flush = () => {
@@ -388,6 +386,7 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, treeInst.buf);
       for (let k = 0; k < 3; k++) gl.vertexAttribPointer(k, 4, gl.FLOAT, false, 48, 48 * run[0] + 16 * k);
       gl.bindBuffer(gl.ARRAY_BUFFER, treeInst.sbuf); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 4, 4 * run[0]);
+      if (first) gl.uniform1i(first, run[0]);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, run[1]);
       seen.draws++; seen.instances += run[1]; run = null;
     };
@@ -400,17 +399,31 @@
     flush();
     return seen;
   }
-  function drawTrees(pos, rot, tanH, jit, sw, sh, sunDir) {
+  // mesh trees: the drawn crowns of the tiles the view can see, into the depth pre-pass, which keeps the instance in front.
+  // Of two at one depth the last drawn stays, as the G-buffer pass keeps the last of any other two draws
+  function drawTrees(pos, rot, tanH, jit, sw, sh) {
+    gl.depthFunc(gl.LEQUAL);
     gl.useProgram(treeDrawP);
     gl.uniform2f(UTr.uRes, sw, sh); gl.uniform2fv(UTr.uJitter, jit); gl.uniform3fv(UTr.uCamPos, pos);
     gl.uniformMatrix3fv(UTr.uCamRot, false, rot); gl.uniform1f(UTr.uTanHalf, tanH);
-    gl.uniform3fv(UTr.uSunDir, sunDir); gl.uniform1i(UTr.uDbg, dbg); gl.uniform2fv(UTr.uMeshBand, treeMesh ? treeMesh.band : [0, 0]);
+    gl.uniform1i(UTr.uDbg, dbg); gl.uniform2fv(UTr.uMeshBand, treeMesh ? treeMesh.band : [0, 0]);
     gl.uniform2fv(UTr.uSparseBand, treeMesh ? treeMesh.sparseBand : [0, 0]);
     gl.bindVertexArray(treeInst.vao); gl.bindBuffer(gl.ARRAY_BUFFER, treeInst.buf);
     const tx = tanH * sw / sh * 1.05, ty = tanH * 1.05;
-    treeDrawn = treeRuns((c) => chunkVisible(c, pos, rot, tx, ty));
-    gl.bindVertexArray(null);
-    if (treeMesh) drawTreeMeshes(pos, rot, tanH, jit, sw, sh, sunDir);
+    treeDrawn = treeRuns((c) => chunkVisible(c, pos, rot, tx, ty), UTr.uFirst);
+    gl.bindVertexArray(null); gl.depthFunc(gl.LESS);
+  }
+  // the drawn crowns' records into the G-buffer, each pixel's from the instance the pre-pass kept, where the march found
+  // nothing nearer (stencil bit 2, drawMeshes)
+  function recordTrees(pos, rot, tanH, jit, sw, sh, sunDir) {
+    if (!treeDrawn.instances) return;
+    gl.disable(gl.DEPTH_TEST); gl.stencilFunc(gl.EQUAL, 0, 2);
+    gl.useProgram(treeRecP);
+    gl.uniform2f(UTc.uRes, sw, sh); gl.uniform2fv(UTc.uJitter, jit); gl.uniform3fv(UTc.uCamPos, pos);
+    gl.uniformMatrix3fv(UTc.uCamRot, false, rot); gl.uniform1f(UTc.uTanHalf, tanH);
+    gl.uniform3fv(UTc.uSunDir, sunDir); gl.uniform1i(UTc.uDbg, dbg);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.DEPTH_TEST);
   }
   // the kit's species (a payload with a kit, template_b.html uploadKit): each tree within reach a variant of its class,
   // nearest its crown's proportions and then by the variants' shares, turned about its axis, at the level its distance
@@ -638,13 +651,17 @@
   function drawMeshes(pos, rot, tanH, jit, sw, sh, sunDir, trees) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, dFbo);
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LESS);   // the raymarched hit where it beats the pre-pass
+    gl.enable(gl.STENCIL_TEST); gl.stencilMask(2); gl.stencilFunc(gl.ALWAYS, 2, 2); gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);   // and stencil bit 2 there
     gl.useProgram(resP);
     gl.uniform2f(UR.uRes, sw, sh); gl.uniform2fv(UR.uJitter, jit); gl.uniform1f(UR.uTanHalf, tanH);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (dbg & 256) { gl.disable(gl.DEPTH_TEST); return 0; }   // debug: leave P1's own record (sky where it gave way to a mesh)
+    gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP); gl.stencilMask(0xff);
+    if (dbg & 256) { gl.disable(gl.STENCIL_TEST); gl.disable(gl.DEPTH_TEST); return 0; }   // debug: leave P1's own record (sky where it gave way to a mesh)
     // only each pixel's front fragment passes: the pre-pass wrote its depth with the same invariant position
     gl.bindFramebuffer(gl.FRAMEBUFFER, gFbo); gl.depthFunc(gl.LEQUAL); gl.depthMask(false);
-    if (trees) drawTrees(pos, rot, tanH, jit, sw, sh, sunDir);   // the same program as the pre-pass: its depths, bit for bit
+    if (trees) recordTrees(pos, rot, tanH, jit, sw, sh, sunDir);
+    gl.disable(gl.STENCIL_TEST);
+    if (trees && treeMesh) drawTreeMeshes(pos, rot, tanH, jit, sw, sh, sunDir);
     if (!(meshOn && meshChunks.length)) { gl.disable(gl.DEPTH_TEST); gl.depthMask(true); return 0; }
     gl.useProgram(meshP);
     gl.uniform2f(UM.uRes, sw, sh); gl.uniform2fv(UM.uJitter, jit); gl.uniform3fv(UM.uCamPos, pos);
@@ -1116,7 +1133,7 @@
         return n;
       };
       const programs = { p1: prog, far: farP, shadow: shP, shade: p3P, cone: coneP, sun: sunP, classify: clsP, mesh: meshP, resolve: resP,
-                         ...(TREES_ON ? { trees: treeDrawP, treeInstances: tinstP, treeMeshes: treeMeshP, treeShadow: treeShP, treeMirror: treeReflP } : {}) };
+                         ...(TREES_ON ? { trees: treeDrawP, treeRecord: treeRecP, treeInstances: tinstP, treeMeshes: treeMeshP, treeShadow: treeShP, treeMirror: treeReflP } : {}) };
       return { limit: gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS), counts: Object.fromEntries(Object.entries(programs).map(([k, p]) => [k, count(p)])) };
     },
     camera(pos, yaw, pitch) { free = true; fp = pos.slice(); fyaw = yaw; fpitch = pitch; },
