@@ -29,10 +29,16 @@ from render_testing import (EDGE_MARGIN_M, FRAME_TIMEOUT_S, JITTER_CYCLE, LAWN, 
 DBG_NO_CLOUD_SHADOWS = 1024                 # the ground lit as under a clear sky
 METERING_SPREAD = 1.03                      # metered exposure keeps level sunlit ground this steady through the day
 
-# records each shader source the page hands to WebGL, before the page's own script runs
+# records each shader source the page hands to WebGL, before the page's own script runs, and how many programs it had
+# linked when it first uploaded a texture
 RECORD_SHADERS = """(() => {
-  const sources = window.__shaderSources = [], native = WebGL2RenderingContext.prototype.shaderSource;
-  WebGL2RenderingContext.prototype.shaderSource = function (shader, source) { sources.push(source); return native.call(this, shader, source); };
+  const proto = WebGL2RenderingContext.prototype, sources = window.__shaderSources = [];
+  const { shaderSource, linkProgram, texImage2D } = proto;
+  let linked = 0;
+  window.__linkedBeforeData = null;
+  proto.shaderSource = function (shader, source) { sources.push(source); return shaderSource.call(this, shader, source); };
+  proto.linkProgram = function (program) { linked++; return linkProgram.call(this, program); };
+  proto.texImage2D = function (...args) { window.__linkedBeforeData ??= linked; return texImage2D.apply(this, args); };
 })();"""
 
 
@@ -153,6 +159,8 @@ class MeshOcclusionTests(RenderTestCase):
         sampled = set(shaders.GROUND_KEYS)
         self.assertEqual({k: v for k, v in cpu.items() if k not in sampled}, {k: v for k, v in defs.items() if k not in sampled})
         self.assertEqual(list(cpu), list(defs))
+        # the browser compiles them all while the page unpacks its data, so every one is handed over first
+        self.assertEqual(await self.page.evaluate("window.__linkedBeforeData"), len(expected) // 2)
 
     @smoke
     async def test_off_screen_caster_shades_visible_ground_until_removed(self):

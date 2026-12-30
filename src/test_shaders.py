@@ -2,7 +2,8 @@
 variants (MANUAL_BILERP, for GPUs without OES_texture_float_linear) and with mesh trees (the default) as well as without
 (?trees=raymarched): a CPU check that runs before any browser. shaders.py assembles the sources as the page does;
 test_render_core checks that the page compiles exactly those, and test_render_trees that the raymarched dial's page
-does. The shading pass's program must also stay within a size that bounds its compile time in Edge (REBUILD.md)."""
+does. The shading pass's two programs must also each stay within a size that bounds their compile time in Edge
+(REBUILD.md)."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import re
@@ -21,7 +22,8 @@ from mesh_source import load_data  # noqa: E402
 from tools import glslang  # noqa: E402
 from tools.inputs import Blocked  # noqa: E402
 
-MAX_P3_TOKENS = 61_000      # the shading pass's inlined size (inlined_size), a compile-time budget: REBUILD.md
+# the inlined size (inlined_size) of each of the shading pass's programs, a compile-time budget: REBUILD.md
+MAX_P3_TOKENS = {"builtP": 34_800, "landP": 28_900}
 
 
 def complaints(programs, exe):
@@ -171,9 +173,11 @@ class ShaderTests(unittest.TestCase):
         broken = good._replace(fragment=good.fragment + "\nfloat typo() { return undeclared; }\n")
         self.assertIn(good.name, complaints([broken], self.exe))
 
-    def test_the_shading_pass_inlines_to_no_more_than_its_bound(self):
-        p3 = next(p for p in shaders.programs(shaders.cpu_defs(self.data)) if p.name == "p3P")
-        self.assertLessEqual(inlined_size(p3.fragment, self.exe), MAX_P3_TOKENS)
+    def test_the_shading_passs_programs_inline_to_no_more_than_their_bounds(self):
+        programs = {p.name: p.fragment for p in shaders.programs(shaders.cpu_defs(self.data))}
+        for name, bound in MAX_P3_TOKENS.items():
+            with self.subTest(program=name):
+                self.assertLessEqual(inlined_size(programs[name], self.exe), bound)
 
 
 def step_rule(block, t, k, vd):
