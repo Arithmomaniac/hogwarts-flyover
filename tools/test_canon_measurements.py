@@ -795,6 +795,17 @@ class ConditionTests(unittest.TestCase):
         mock.patch.stopall()
         self.assertEqual(set(M.PROCEDURES), set(E.MEASUREMENTS))
 
+    def test_a_procedures_details_cannot_overwrite_the_record(self):
+        mock.patch.stopall()
+        with mock.patch.dict(M.PROCEDURES, {E.GOALS_MEASUREMENT: lambda world: ({}, {"row": "another"})}), \
+                contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, "overwrite the record's own row"):
+            M.measure([E.GOALS_MEASUREMENT])
+
+    def test_numpys_numbers_are_recorded_as_plain_ones(self):
+        got = M.plain({"a": np.float32(0.5), "b": [np.int64(3), np.bool_(True)], "c": (1.5, None)})
+        self.assertEqual(got, {"a": 0.5, "b": [3, True], "c": [1.5, None]})
+        self.assertEqual([type(v) for v in (got["a"], *got["b"])], [float, int, bool])
+
     def test_a_run_on_the_page_gives_current_records_and_refuses_an_unknown_procedure(self):
         mock.patch.stopall()
         wanted = (E.GOALS_MEASUREMENT, E.FOREST_FORK_MEASUREMENT, E.INN_ROUTE_MEASUREMENT)

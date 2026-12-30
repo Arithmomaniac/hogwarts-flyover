@@ -1179,7 +1179,8 @@ class MeasurementTests(unittest.TestCase):
             build = lambda *args: scorecard.main(["--out", str(pathlib.Path(folder, "scorecard.html")), *args])
             with contextlib.redirect_stdout(io.StringIO()) as said:
                 self.assertEqual(build("--page", str(page)), 0)
-            self.assertRegex(said.getvalue(), r"(?m)^::warning title=[^:]+::47 of 47 scorecard measurements are out of date")
+            n = len(scorecard.E.MEASUREMENTS)
+            self.assertRegex(said.getvalue(), rf"(?m)^::warning title=[^:]+::{n} of {n} scorecard measurements are out of date")
             self.assertIn(scorecard.REMEASURE, said.getvalue())
             with contextlib.redirect_stdout(io.StringIO()) as said:
                 self.assertEqual(build(), 0)

@@ -621,6 +621,7 @@ class Trees(NamedTuple):
     at: np.ndarray              # (n, 2) feet
     height: np.ndarray
     crown: np.ndarray           # crown radii
+    conifer: np.ndarray = None  # whether each is a conifer
 
     @property
     def trunk(self):
@@ -683,7 +684,7 @@ def standing_trees(world, lo, hi):
     mid, edge = (bed(at[:, None, :] + k * crown[:, None, None] * ring) for k in (0.5, 1.0))
     steep = np.maximum(np.abs(mid - foot), np.abs(edge - mid)).max(axis=1)
     level = (np.abs(edge - foot).max(axis=1) <= TREE_DROP_M) | (steep <= TREE_SHEER * 0.5 * crown)
-    return Trees(at[level], height[level], crown[level])
+    return Trees(at[level], height[level], crown[level], conifer[keep][level])
 
 
 # ---------------------------------------------------------------- the lake's shore

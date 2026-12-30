@@ -233,7 +233,7 @@ def measurements_due(canon, card, page_tag):
 def due_message(due):
     return (f"{len(due)} of {len(E.MEASUREMENTS)} scorecard measurements are out of date: the page, the scene's sources, the "
             f"register or the measuring code has changed since they were made. The public scorecard shows their rows as not "
-            f"settled. Run `{REMEASURE}` (about a minute) and commit canon_scorecard.json with the change.")
+            f"settled. Run `{REMEASURE}` (under three minutes) and commit canon_scorecard.json with the change.")
 
 
 def rows_data(canon, card, page_tag=None):
@@ -467,7 +467,7 @@ function measured(x) {
   const shown = (k, v) => unit(k, p.units?.[k] ? +Number(v).toFixed(1) : Number(v).toFixed(2));
   const rule = p.conditions.map((c) => {
     const least = "minimum_m" in c || "minimum" in c, slack = c.uncertainty ?? p.uncertainty_m;
-    return `<li>${esc(p.values[c.metric])}: ${least ? "at least" : "at most"} ${esc(unit(c.metric, c.minimum_m ?? c.maximum_m ?? c.minimum ?? c.maximum))}${slack ? ` (allowing ${esc(unit(c.metric, slack))} for measuring error)` : ""}</li>`;
+    return `<li>${esc(p.values[c.metric])}: ${least ? "at least" : "at most"} ${esc(unit(c.metric, c.minimum_m ?? c.maximum_m ?? c.minimum ?? c.maximum))}${slack ? ` (allowing ${esc(unit(c.metric, slack))} for measuring error)` : ""}${c.accepted ? `. ${esc(c.accepted)}` : ""}</li>`;
   }).join("");
   const some = p.pass_only ? "Missing this" : p.conditions.some((c) => c.pass_only) ? "Missing a part that was only searched for" : "";
   const verdict = rule ? `<p>To pass:</p><ul>${rule}</ul>${some ? `<p>${some} leaves the requirement unsettled rather than failed.</p>` : ""}` : "<p>No pass rule has been set yet, so this only reports what was measured.</p>";

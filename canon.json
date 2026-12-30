@@ -238,6 +238,54 @@
    "by": "user",
    "summary": "The car that drives out of Aragog's hollow is enchanted, so it has no slope limit; it only needs room to drive. He ruled knowing that the hollow's gentlest side is 70% steep and that the row would probably pass. The way still runs from inside the hollow, up its side, to the Forest's edge, with room for the car all along it and a length that fits ten rough minutes.",
    "source": "brief:scorecard-rulings-26dec#10"
+  },
+  "hall-window-29dec": {
+   "date": "2026-12-29",
+   "by": "user",
+   "summary": "The row on the window the boys look through into the Great Hall fails. For this row this replaces reading-questions-26nov, which let the lit window by the front steps be that window. That rested on a wrong distance: the window was thought to stand 1.5 m in front of the Hall, and it stands 14.6 m to the side of it. He ruled after seeing the measurement.",
+   "source": "brief:scorecard-rulings-29dec#1"
+  },
+  "forest-oak-cover-29dec": {
+   "date": "2026-12-29",
+   "by": "user",
+   "summary": "The row on the oak that hides a man fails: the thickest trunk of the tall oaks at the Forest's edge is 0.41 m at chest height, too thin even for a man standing side-on. He ruled after seeing the measurement. The 0.6 m and 0.45 m it was measured against are a blind reviewer's figures and ours, not his.",
+   "source": "brief:scorecard-rulings-29dec#2"
+  },
+  "tower-doors-view-29dec": {
+   "date": "2026-12-29",
+   "by": "user",
+   "summary": "Looking down on the castle's front doors means that the doors themselves show. The doorway's threshold is not enough, so the row fails while the arch hides them. He ruled after seeing the measurement.",
+   "source": "brief:scorecard-rulings-29dec#3"
+  },
+  "astronomy-foot-29dec": {
+   "date": "2026-12-29",
+   "by": "user",
+   "summary": "The Astronomy Tower's foot counts as standing on the grounds as the scene has it, inside a corner of the entrance block, with the grass 2.3 m from its stem beyond that block's wall. He ruled after seeing the measurement. Our first limit was 2 m, with no wall between.",
+   "source": "brief:scorecard-rulings-29dec#4"
+  },
+  "first-years-path-29dec": {
+   "date": "2026-12-29",
+   "by": "user",
+   "summary": "The first-years' way to the lake counts for the rows on the station's exits and on the ways into the grounds. Its path stops at a hedge 32 m from the water, and the walk of 88 m round the hedge is acceptable. Opening the blocked path is a separate change to the scene, for later. He ruled after seeing the measurement.",
+   "source": "brief:scorecard-rulings-29dec#5"
+  },
+  "lake-pines-29dec": {
+   "date": "2026-12-29",
+   "by": "user",
+   "summary": "The first-years' way runs between pines as the scene has it: trees on both sides for 70% of the wooded stretch, and pines 80% of them on one side and 72% on the other. He ruled after seeing the measurement. A blind reviewer had asked for 75% of each.",
+   "source": "brief:scorecard-rulings-29dec#6"
+  },
+  "grawp-pine-29dec": {
+   "date": "2026-12-29",
+   "by": "user",
+   "summary": "The tallest pine beside Grawp's bare ground, 18.7 m, towers. He ruled after seeing the measurement. A blind reviewer had asked for 20 m.",
+   "source": "brief:scorecard-rulings-29dec#7"
+  },
+  "forest-yews-29dec": {
+   "date": "2026-12-29",
+   "by": "user",
+   "summary": "The two old yews that stand closest, 5.6 m apart, stand together. He ruled after seeing the measurement. A blind reviewer had asked for 5 m.",
+   "source": "brief:scorecard-rulings-29dec#8"
   }
  },
  "inventory": [
@@ -10588,12 +10636,12 @@
    "id": "cos5-base-entrance-steps-ron",
    "assertion": "From the base of the entrance steps Ron can cross to a brightly lit window and look into the Great Hall.",
    "reading": {
-    "by": "ours",
+    "by": "user",
     "basis": [
-     "ruling:reading-questions-26nov"
+     "ruling:hall-window-29dec"
     ],
     "differs_from_wh": false,
-    "text": "The lit front-range window beside the Hall, sill 1 m up, can be the window the boys look through into the Hall."
+    "text": "The window the boys look through opens on the Great Hall. The lit window by the front steps is not it: it stands to the side of the Hall, 14.6 m from it. No other lit, low window near the steps opens on the Hall, so the row fails. The limits are the register's: a sill at most 1.5 m up, at most 30 m on foot from the steps, and at most 2 m from the Hall."
    },
    "alternatives": [
     {
@@ -10622,6 +10670,16 @@
      "basis": [],
      "result": "The Hall masonry measures 71.3 m along its long axis, compared with the proposed 60 m. The roughly 11 m excess is not accounted for by measuring obliquely across the building.",
      "result_other": "The Hall's footprint is 73 by 36 m (1,941 m2), 22% longer than his 60 m."
+    },
+    {
+     "reading": "The lit front-range window beside the Hall, sill 1 m up, can be the window the boys look through into the Hall.",
+     "by": "ours",
+     "followed": false,
+     "why": "It stands 14.6 m to the side of the Hall, not the 1.5 m in front of it that this reading rested on.",
+     "basis": [
+      "ruling:hall-window-29dec",
+      "ruling:reading-questions-26nov"
+     ]
     }
    ],
    "facts": [
@@ -10630,7 +10688,8 @@
     "Every Great Hall window has its sill 9.0 m above the castle's base; ten stand on the Hall block's outer walls, the nearest 32.5 m from the door in a straight line, but only one of them can be reached on foot.",
     "Every Great Hall window has its sill 9.0 m above the castle's base; ten stand on the outer walls, the nearest 32.5 m from the door.",
     "The only Great Hall pane reachable on foot from the steps' foot is the east-north-east one, 332 m round the castle; from the steps the front range hides the nearest.",
-    "No accepted passage adds a requirement; the row's measured result stands."
+    "No accepted passage adds a requirement; the row's measured result stands.",
+    "Correction, 29 December 2026: the lit window by the front steps does not stand 1.5 m in front of the Hall. It is 14.6 m from the Hall's outline on the castle's plan, and 14.3 m from the Hall's own walls in the page's geometry, to the side of it. The nearest lit window to the Hall with a low sill and within 30 m of the steps is 7.4 m from it."
    ],
    "quote": [
     {
@@ -10800,7 +10859,8 @@
       "hall_sill_m_above_platform": 9,
       "low_pane_sill_m_above_platform": 1,
       "hall_footprint_gap_m": 1.5
-     }
+     },
+     "superseded": true
     },
     {
      "kind": "height",
@@ -10808,13 +10868,22 @@
      "h": 2.0,
      "above": "ground",
      "sample": "every Great Hall pane's sill against the ground outside it; the walk raster (exact footprints) from the steps' foot to each pane",
-     "expect": "reading 1 holds if some Hall pane, reached on foot within about 50 m of the steps' foot, has its sill no more than 2 m above the ground outside"
+     "expect": "reading 1 holds if some Hall pane, reached on foot within about 50 m of the steps' foot, has its sill no more than 2 m above the ground outside",
+     "superseded": true
     },
     {
      "kind": "presence",
      "anchor": "castle/main-doors",
      "select": "lit windows with sills no more than 1.5 m above the ground, within a 30 m walk of the steps' foot, whose pane lies within 2 m of the Hall's footprint",
-     "expect": "reading 2 holds if at least one exists"
+     "expect": "reading 2 holds if at least one exists",
+     "superseded": true
+    },
+    {
+     "kind": "presence",
+     "anchor": "castle/main-doors",
+     "select": "Every castle window that lights up brightly at dusk, with its sill's height, the walk to it from the steps' foot and its distance from the Great Hall's outline.",
+     "expect": "A lit window with its sill at most 1.5 m above the ground outside, at most 30 m on foot from the steps' foot, and at most 2 m from the Great Hall's own outline. The lit window by the front steps, to the side of the Hall, does not count.",
+     "for": "holds"
     },
     {
      "kind": "bearing",
@@ -10849,7 +10918,7 @@
      "elevation": 18.63,
      "distance": 20.38,
      "hour": 21.5,
-     "look_for": "Compare an accessible Hall-specific opening with an accessible adjacent pane; room assignment is not recoverable from exterior geometry.",
+     "look_for": "A lit window with its sill at most 1.5 m above the ground outside, at most 30 m on foot from the steps' foot, and at most 2 m from the Great Hall's own outline. The lit window by the front steps, to the side of the Hall, does not count.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -10866,7 +10935,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 21.5,
-     "look_for": "Compare an accessible Hall-specific opening with an accessible adjacent pane; room assignment is not recoverable from exterior geometry.",
+     "look_for": "A lit window with its sill at most 1.5 m above the ground outside, at most 30 m on foot from the steps' foot, and at most 2 m from the Great Hall's own outline. The lit window by the front steps, to the side of the Hall, does not count.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -10883,7 +10952,7 @@
      "elevation": 18.63,
      "distance": 20.38,
      "hour": 17.0,
-     "look_for": "Compare an accessible Hall-specific opening with an accessible adjacent pane; room assignment is not recoverable from exterior geometry.",
+     "look_for": "A lit window with its sill at most 1.5 m above the ground outside, at most 30 m on foot from the steps' foot, and at most 2 m from the Great Hall's own outline. The lit window by the front steps, to the side of the Hall, does not count.",
      "role": "close-day",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -10905,7 +10974,7 @@
      "elevation": 18.63,
      "distance": 20.38,
      "hour": 21.5,
-     "look_for": "Compare an accessible Hall-specific opening with an accessible adjacent pane; room assignment is not recoverable from exterior geometry.",
+     "look_for": "A lit window with its sill at most 1.5 m above the ground outside, at most 30 m on foot from the steps' foot, and at most 2 m from the Great Hall's own outline. The lit window by the front steps, to the side of the Hall, does not count.",
      "role": "close",
      "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
      "brief": false,
@@ -10929,7 +10998,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 21.5,
-     "look_for": "Compare an accessible Hall-specific opening with an accessible adjacent pane; room assignment is not recoverable from exterior geometry.",
+     "look_for": "A lit window with its sill at most 1.5 m above the ground outside, at most 30 m on foot from the steps' foot, and at most 2 m from the Great Hall's own outline. The lit window by the front steps, to the side of the Hall, does not count.",
      "role": "context",
      "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
      "brief": false,
@@ -10953,7 +11022,7 @@
      "elevation": 18.63,
      "distance": 20.38,
      "hour": 17.0,
-     "look_for": "Compare an accessible Hall-specific opening with an accessible adjacent pane; room assignment is not recoverable from exterior geometry.",
+     "look_for": "A lit window with its sill at most 1.5 m above the ground outside, at most 30 m on foot from the steps' foot, and at most 2 m from the Great Hall's own outline. The lit window by the front steps, to the side of the Hall, does not count.",
      "role": "close-day",
      "by": "judge-suggested, adopted from arm r3 (tools.canon_arms)",
      "brief": false,
@@ -10962,7 +11031,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Reading question: both audits accept these facts. Astra judged it strained; Opus judged it contradicted.",
+   "note": "Reading question: both audits accept these facts. Astra judged it strained; Opus judged it contradicted. Ruling hall-window-29dec set this reading on 29 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -42643,12 +42712,24 @@
      "basis": [],
      "result": "The 267 m station descent has 159 mapped pines within 20 m of its course. Its midpoint lies northeast of the castle stairs, bearing 58.7 degrees; the main woodland boundary's mean position is northwest, bearing 330.5 degrees. They flank the campus to east and west, not on diametrically opposite bearings.",
      "result_other": "The station's trees, 98% conifer, stand about 380 m east-north-east of the castle; the main Forest begins about 330 m west-south-west of it, beyond the hut: opposite sides of the grounds."
+    },
+    {
+     "reading": "Trees line both sides for three quarters of the wooded stretch, and three quarters of them on each side are pines.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts the scene's shares.",
+     "basis": [
+      "ruling:lake-pines-29dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:lake-pines-29dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The way runs between pines as the scene has it: trees on both sides for 70% of its wooded stretch, 80% of them pines on one side and 72% on the other. The owner accepted those shares after seeing them measured; a blind reviewer had asked for 75% of each."
    },
    "quote": [
     {
@@ -42776,13 +42857,22 @@
      "also_at": [
       "renderer/lake-water"
      ],
-     "tolerance": "Exact component or material class; no tolerance."
+     "tolerance": "Exact component or material class; no tolerance.",
+     "superseded": true
     },
     {
      "kind": "presence",
      "anchor": "transport/station-building",
      "sample": "tree density 3 and 5 m either side of the first-years' path where it falls from the station terrace",
-     "expect": "trees beside the path along most of its descent, pines among them"
+     "expect": "trees beside the path along most of its descent, pines among them",
+     "superseded": true
+    },
+    {
+     "kind": "presence",
+     "anchor": "site/station-wood",
+     "select": "Every tree the page stands along the first-years' path, by species, on each side of it.",
+     "expect": "Trees within 5 m of the first-years' path on both sides along at least the 70% of its wooded stretch that the owner accepted, most of them pines: at least 75% on the left and the 72% he accepted on the right.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -42821,7 +42911,7 @@
      "elevation": -9.53,
      "distance": 335.84,
      "hour": 15.0,
-     "look_for": "Pines flank the path.",
+     "look_for": "Trees within 5 m of the first-years' path on both sides along at least the 70% of its wooded stretch that the owner accepted, most of them pines: at least 75% on the left and the 72% he accepted on the right.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -42838,7 +42928,7 @@
      "elevation": 30.0,
      "distance": 1679.42,
      "hour": 15.0,
-     "look_for": "Pines flank the path.",
+     "look_for": "Trees within 5 m of the first-years' path on both sides along at least the 70% of its wooded stretch that the owner accepted, most of them pines: at least 75% on the left and the 72% he accepted on the right.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -42860,7 +42950,7 @@
      "elevation": 3.0,
      "distance": 40.0,
      "hour": 12.0,
-     "look_for": "Pines flank the path.",
+     "look_for": "Trees within 5 m of the first-years' path on both sides along at least the 70% of its wooded stretch that the owner accepted, most of them pines: at least 75% on the left and the 72% he accepted on the right.",
      "role": "suggested-platform-exit-downhill",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -42884,7 +42974,7 @@
      "elevation": 4.0,
      "distance": 79.0,
      "hour": 12.0,
-     "look_for": "Pines flank the path.",
+     "look_for": "Trees within 5 m of the first-years' path on both sides along at least the 70% of its wooded stretch that the owner accepted, most of them pines: at least 75% on the left and the 72% he accepted on the right.",
      "role": "suggested-mid-wood-along-trail",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -42908,7 +42998,7 @@
      "elevation": -3.0,
      "distance": 91.0,
      "hour": 12.0,
-     "look_for": "Pines flank the path.",
+     "look_for": "Trees within 5 m of the first-years' path on both sides along at least the 70% of its wooded stretch that the owner accepted, most of them pines: at least 75% on the left and the 72% he accepted on the right.",
      "role": "suggested-shore-uphill-low",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -42917,7 +43007,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling lake-pines-29dec set this reading on 29 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -42937,6 +43027,9 @@
     "Sg1495",
     "Sg2618",
     "Sg2449"
+   ],
+   "facts": [
+    "Measured 29 December 2026: trees stand on both sides along 70% of the 248 m wooded stretch, and on one side or the other along all but 1 m of it. Pines are 80% of those on the left and 72% of those on the right."
    ]
   },
   {
@@ -49863,11 +49956,24 @@
   {
    "id": "ootp21-mature-yews-stand-together",
    "assertion": "About ten minutes into the Forest, two gnarled yews stand together.",
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "Yews stand together only if their trunks are at most 5 m apart.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts 5.6 m.",
+     "basis": [
+      "ruling:forest-yews-29dec"
+     ]
+    }
+   ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:forest-yews-29dec"
+    ],
+    "differs_from_wh": false,
+    "text": "Two old yews 5.6 m apart stand together. The owner accepted that distance after seeing it measured; a blind reviewer had asked for 5 m between their trunks. Old means a trunk at least 0.6 m thick at chest height, the reviewer's figure."
    },
    "quote": [
     {
@@ -49930,13 +50036,25 @@
      "also_at": [
       "site/ground-forest-floor"
      ],
-     "tolerance": "Exact component or material class; no tolerance."
+     "tolerance": "Exact component or material class; no tolerance.",
+     "superseded": true
     },
     {
      "kind": "count",
      "anchor": "trees/yew",
      "sample": "the species the page picks for each tree 600-900 m into the Forest from its edge by the hut",
-     "expect": "two yews standing together"
+     "expect": "two yews standing together",
+     "superseded": true
+    },
+    {
+     "kind": "count",
+     "anchor": "trees/yew",
+     "select": "Every yew the page stands 600 to 900 m into the Forest from its edge by the hut, with its trunk's thickness at chest height.",
+     "expect": "About ten minutes into the Forest, two yews with trunks at least 0.6 m thick, no farther apart than the 5.6 m the owner accepted.",
+     "also_at": [
+      "site/ground-forest-floor"
+     ],
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -49951,7 +50069,7 @@
      "elevation": 10.02,
      "distance": 31.91,
      "hour": 15.0,
-     "look_for": "Yews occur together in a plausible stand.",
+     "look_for": "About ten minutes into the Forest, two yews with trunks at least 0.6 m thick, no farther apart than the 5.6 m the owner accepted.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -49968,7 +50086,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 15.0,
-     "look_for": "Yews occur together in a plausible stand.",
+     "look_for": "About ten minutes into the Forest, two yews with trunks at least 0.6 m thick, no farther apart than the 5.6 m the owner accepted.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -49990,7 +50108,7 @@
      "elevation": 4.97,
      "distance": 12.0,
      "hour": 12.0,
-     "look_for": "Yews occur together in a plausible stand.",
+     "look_for": "About ten minutes into the Forest, two yews with trunks at least 0.6 m thick, no farther apart than the 5.6 m the owner accepted.",
      "role": "suggested-deep-forest-trunks",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -50014,7 +50132,7 @@
      "elevation": 47.76,
      "distance": 83.58,
      "hour": 15.0,
-     "look_for": "Yews occur together in a plausible stand.",
+     "look_for": "About ten minutes into the Forest, two yews with trunks at least 0.6 m thick, no farther apart than the 5.6 m the owner accepted.",
      "role": "suggested-path-flanking-trees",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -50038,7 +50156,7 @@
      "elevation": 5.99,
      "distance": 14.0,
      "hour": 12.0,
-     "look_for": "Yews occur together in a plausible stand.",
+     "look_for": "About ten minutes into the Forest, two yews with trunks at least 0.6 m thick, no farther apart than the 5.6 m the owner accepted.",
      "role": "suggested-yew-forest-side",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -50047,7 +50165,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling forest-yews-29dec set this reading on 29 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -50058,7 +50176,10 @@
    "verdicts": {
     "astra:forest-yew": "consistent"
    },
-   "contested": false
+   "contested": false,
+   "facts": [
+    "Measured 29 December 2026: 155 yews stand there. The closest two with trunks at least 0.6 m thick are 5.6 m apart."
+   ]
   },
   {
    "id": "ootp21-thestral-clearing-lies-about",
@@ -55356,13 +55477,24 @@
      "basis": [],
      "result": "Grawp is 1.64 km from the hut; a dry 1.76 km return exists. The hut track forks about 81 m inside the trees, but there is no identified yew glade and no paired departure and return junctions. Neither the nearer rejoin at about 366 m nor the further 549 m path leg can be traced.",
      "result_other": "The hut track forks 81 m inside the trees and ends far short of Grawp's place, 1.64 km from the cabin; a dry 1.76 km return exists, but with no path network out there, no rejoin about 366 m from the margin or later 549 m leg can be measured."
+    },
+    {
+     "reading": "A towering pine is at least 20 m tall.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts the 18.7 m pine.",
+     "basis": [
+      "ruling:grawp-pine-29dec"
+     ]
     }
    ],
    "reading": {
-    "by": "ours",
-    "basis": [],
+    "by": "user",
+    "basis": [
+     "ruling:grawp-pine-29dec"
+    ],
     "differs_from_wh": false,
-    "text": "The marked patch is the site deeper in the wood. The prior lesson site is not marked, and the timber enclosure has its own failing row."
+    "text": "The marked patch is the site deeper in the wood. The prior lesson site is not marked, and the timber enclosure has its own failing row. The 18.7 m pine beside the bare ground towers: the owner accepted that height after seeing it measured, and a blind reviewer had asked for 20 m."
    },
    "quote": [
     {
@@ -55630,19 +55762,35 @@
       "trees/scots-pine-mature",
       "grounds/pitch"
      ],
-     "tolerance": "Resolve paths to within one source-grid cell; include bends and explicit waypoints."
+     "tolerance": "Resolve paths to within one source-grid cell; include bends and explicit waypoints.",
+     "superseded": true
     },
     {
      "kind": "distance",
      "from": "grounds/hut-front",
      "to": "clearing:grawps-clearing",
-     "expect": "at least 1 km from the hut, in dry Forest (no wet cells within 40 m)"
+     "expect": "at least 1 km from the hut, in dry Forest (no wet cells within 40 m)",
+     "superseded": true
     },
     {
      "kind": "count",
      "anchor": "clearing:grawps-clearing",
      "sample": "trees within 30 m of the clearing's centre, by species",
-     "expect": "the patch itself bare; at least one pine among the trees round it"
+     "expect": "the patch itself bare; at least one pine among the trees round it",
+     "superseded": true
+    },
+    {
+     "kind": "presence",
+     "anchor": "site/clearing-grawps-clearing",
+     "select": "The clearing's recorded outline, the bare ground inside it, and every pine within 3 m of that ground.",
+     "expect": "The clearing is at least 1 km from the hut, clear of the path and dry for 40 m round. It has bare ground at least 5 m across, and a pine beside that ground at least as tall as the 18.7 m the owner accepted.",
+     "from": "site/clearing-grawps-clearing",
+     "to": "grounds/hut-front",
+     "also_at": [
+      "site/ground-forest-floor",
+      "trees/scots-pine-mature"
+     ],
+     "for": "holds"
     },
     {
      "kind": "route",
@@ -55676,7 +55824,7 @@
      "elevation": 25.0,
      "distance": 168.0,
      "hour": 15.0,
-     "look_for": "The site is deep inside woodland and has a living pine nearby. Returnees can see the stadium as cover thins.",
+     "look_for": "The clearing is at least 1 km from the hut, clear of the path and dry for 40 m round. It has bare ground at least 5 m across, and a pine beside that ground at least as tall as the 18.7 m the owner accepted.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -55693,7 +55841,7 @@
      "elevation": 30.0,
      "distance": 504.0,
      "hour": 15.0,
-     "look_for": "The site is deep inside woodland and has a living pine nearby. Returnees can see the stadium as cover thins.",
+     "look_for": "The clearing is at least 1 km from the hut, clear of the path and dry for 40 m round. It has bare ground at least 5 m across, and a pine beside that ground at least as tall as the 18.7 m the owner accepted.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -55715,7 +55863,7 @@
      "elevation": 35.0,
      "distance": 1400.0,
      "hour": 12.0,
-     "look_for": "The site is deep inside woodland and has a living pine nearby. Returnees can see the stadium as cover thins.",
+     "look_for": "The clearing is at least 1 km from the hut, clear of the path and dry for 40 m round. It has bare ground at least 5 m across, and a pine beside that ground at least as tall as the 18.7 m the owner accepted.",
      "role": "suggested-oblique-hut-to-grawp",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -55739,7 +55887,7 @@
      "elevation": -14.99,
      "distance": 45.0,
      "hour": 12.0,
-     "look_for": "The site is deep inside woodland and has a living pine nearby. Returnees can see the stadium as cover thins.",
+     "look_for": "The clearing is at least 1 km from the hut, clear of the path and dry for 40 m round. It has bare ground at least 5 m across, and a pine beside that ground at least as tall as the 18.7 m the owner accepted.",
      "role": "suggested-ground-pine-up",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -55763,7 +55911,7 @@
      "elevation": 30.0,
      "distance": 700.0,
      "hour": 12.0,
-     "look_for": "The site is deep inside woodland and has a living pine nearby. Returnees can see the stadium as cover thins.",
+     "look_for": "The clearing is at least 1 km from the hut, clear of the path and dry for 40 m round. It has bare ground at least 5 m across, and a pine beside that ground at least as tall as the 18.7 m the owner accepted.",
      "role": "suggested-oblique-reverse",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -55772,7 +55920,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling grawp-pine-29dec set this reading on 29 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -55798,7 +55946,8 @@
     "Sf0479"
    ],
    "facts": [
-    "No accepted passage adds a requirement; the row's measured result stands."
+    "No accepted passage adds a requirement; the row's measured result stands.",
+    "Measured 29 December 2026: 1,612 m from the hut, no wet ground within 40 m, 36 m of ground free of trunks, and 15 pines beside it, the tallest 18.7 m."
    ]
   },
   {
@@ -57215,15 +57364,26 @@
      "basis": [],
      "result": "The Astronomy Tower centre is 14.7 m from the threshold, with a 14 m rightward projection for an observer outside facing in. Its masonry begins about 1.5 m below the local platform. From its parapet the door lies 8–10 degrees off straight down. This is the Astronomy Tower, not Gryffindor.",
      "result_other": "The Astronomy Tower stands on the castle's ground 14.7 m due south of the doors; for someone facing the entrance that is on the right."
+    },
+    {
+     "reading": "The doorway's threshold in view is enough.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling asks for the doors themselves.",
+     "basis": [
+      "ruling:tower-doors-view-29dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
+    "by": "user",
     "basis": [
+     "ruling:tower-doors-view-29dec",
      "ruling:astronomy-doors-keep",
      "decision:astronomy-beside-doors"
     ],
-    "differs_from_wh": false
+    "differs_from_wh": false,
+    "text": "Someone at the parapet sees the front doors themselves, the steps and the lawn just beyond, almost straight below. The doorway or its threshold is not enough. The scene's doors are set back under an arch that hides them from the tower, so the row fails."
    },
    "quote": [
     {
@@ -57324,14 +57484,28 @@
      "also_at": [
       "site/ground-lawn"
      ],
-     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given."
+     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given.",
+     "superseded": true
     },
     {
      "kind": "los",
      "from": "castle/astronomy-tower",
      "to": "castle/main-doors",
      "sample": "an eye leaning over the parapet on the doors' side, the parapet walk 63.4 m above the platform; targets the door sill and the ground 3-20 m out from the steps' foot along the doors' axis",
-     "expect": "the sill within 15 deg of vertical below the eye, and every target in view"
+     "expect": "the sill within 15 deg of vertical below the eye, and every target in view",
+     "superseded": true
+    },
+    {
+     "kind": "los",
+     "anchor": "castle/astronomy-tower",
+     "select": "An eye leaning a little over the parapet, tried all the way round it. Aim at the doors' leaves, their threshold, each step and the lawn just beyond the steps.",
+     "expect": "From one place at the parapet: the doors' sill within 15 degrees of straight below the eye, the steps and the lawn just beyond all in view, and some of the doors' own leaves in view, not only the threshold.",
+     "from": "castle/astronomy-tower",
+     "to": "castle/main-doors",
+     "also_at": [
+      "site/ground-lawn"
+     ],
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -57354,7 +57528,7 @@
      "elevation": 52.25,
      "distance": 22.14,
      "hour": 18.5,
-     "look_for": "The door and nearby lawn lie below a usable observing position.",
+     "look_for": "From one place at the parapet: the doors' sill within 15 degrees of straight below the eye, the steps and the lawn just beyond all in view, and some of the doors' own leaves in view, not only the threshold.",
      "role": "sightline",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -57371,7 +57545,7 @@
      "elevation": 0.86,
      "distance": 205.02,
      "hour": 18.5,
-     "look_for": "The door and nearby lawn lie below a usable observing position.",
+     "look_for": "From one place at the parapet: the doors' sill within 15 degrees of straight below the eye, the steps and the lawn just beyond all in view, and some of the doors' own leaves in view, not only the threshold.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -57388,7 +57562,7 @@
      "elevation": 30.0,
      "distance": 391.86,
      "hour": 18.5,
-     "look_for": "The door and nearby lawn lie below a usable observing position.",
+     "look_for": "From one place at the parapet: the doors' sill within 15 degrees of straight below the eye, the steps and the lawn just beyond all in view, and some of the doors' own leaves in view, not only the threshold.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -57410,7 +57584,7 @@
      "elevation": 55.0,
      "distance": 73.5,
      "hour": 12.0,
-     "look_for": "The door and nearby lawn lie below a usable observing position.",
+     "look_for": "From one place at the parapet: the doors' sill within 15 degrees of straight below the eye, the steps and the lawn just beyond all in view, and some of the doors' own leaves in view, not only the threshold.",
      "role": "suggested-parapet-down-beyond-doors",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -57434,7 +57608,7 @@
      "elevation": 8.0,
      "distance": 45.0,
      "hour": 12.0,
-     "look_for": "The door and nearby lawn lie below a usable observing position.",
+     "look_for": "From one place at the parapet: the doors' sill within 15 degrees of straight below the eye, the steps and the lawn just beyond all in view, and some of the doors' own leaves in view, not only the threshold.",
      "role": "suggested-lawn-look-up",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -57458,7 +57632,7 @@
      "elevation": 25.0,
      "distance": 90.0,
      "hour": 12.0,
-     "look_for": "The door and nearby lawn lie below a usable observing position.",
+     "look_for": "From one place at the parapet: the doors' sill within 15 degrees of straight below the eye, the steps and the lawn just beyond all in view, and some of the doors' own leaves in view, not only the threshold.",
      "role": "suggested-side-oblique",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -57467,7 +57641,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "In the episode the doors' light would cross the steps' foot, earth track for 0-10 m, and reach the lawn about 12 m out; the page casts no light from the doors (the door light is an excluded event).",
+   "note": "In the episode the doors' light would cross the steps' foot, earth track for 0-10 m, and reach the lawn about 12 m out; the page casts no light from the doors (the door light is an excluded event). Ruling tower-doors-view-29dec set this reading on 29 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -57488,6 +57662,9 @@
    "judge_links": [
     "P0783",
     "Sg2187"
+   ],
+   "facts": [
+    "Measured 29 December 2026: from the best place the steps, the lawn and the threshold's outer edge are all in view, 8.4 degrees off straight down. None of the doors' leaves is, from there or from anywhere round the parapet: they stand 1.2 m behind the wall's face."
    ]
   },
   {
@@ -74560,9 +74737,12 @@
    "id": "new-castle-grounded-towers",
    "assertion": "The Astronomy Tower has a foot on the grassy grounds below its upper levels.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:astronomy-foot-29dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The Astronomy Tower stands on the ground beside the castle's grass. It counts although its stem rises inside a corner of the entrance block, whose wall stands between it and the grass 2.3 m away. The owner accepted that distance after seeing it measured; our first limit was 2 m."
    },
    "alternatives": [
     {
@@ -74573,6 +74753,15 @@
      "basis": [],
      "result": "The five named drums were sampled separately. Each foundation extends roughly 1.5 m below adjacent terrain, including the North Tower's narrow shaft beneath its overhanging top. The four others are Astronomy, Gryffindor, Ravenclaw and West.",
      "result_other": "Every tower drum is built up from the ground, while the small corbelled turrets hang from the tops of blocks."
+    },
+    {
+     "reading": "Grass comes to within 2 m of the tower's stem, with no wall between them.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts the foot as the scene has it.",
+     "basis": [
+      "ruling:astronomy-foot-29dec"
+     ]
     }
    ],
    "quote": [
@@ -74660,7 +74849,15 @@
      "select": "Measure the lawn at the foot of this tower, not the centre of the castle.",
      "expect": "Inspect castle/astronomy-tower from ground level; verify a tower base adjoins grass.",
      "for": "holds",
-     "result_other": "The Astronomy Tower's column stands on the castle platform (ground 320.0 m, masonry sunk to 318.2 m). From bearing 225 round to 0 degrees, open sky begins 5.0 to 9.0 m from its axis, over lawn at platform level."
+     "result_other": "The Astronomy Tower's column stands on the castle platform (ground 320.0 m, masonry sunk to 318.2 m). From bearing 225 round to 0 degrees, open sky begins 5.0 to 9.0 m from its axis, over lawn at platform level.",
+     "superseded": true
+    },
+    {
+     "kind": "presence",
+     "anchor": "castle/astronomy-tower",
+     "select": "The tower's lowest stone against the ground at its foot, and the nearest grass outside the castle's walls.",
+     "expect": "The Astronomy Tower's stone reaches the ground, and grass lies by its foot: no farther from its stem than the 2.3 m the owner accepted, though the entrance block's wall stands between them.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -74684,7 +74881,7 @@
      "elevation": 0.86,
      "distance": 205.02,
      "hour": 18.5,
-     "look_for": "Inspect castle/astronomy-tower from ground level; verify a tower base adjoins grass.",
+     "look_for": "The Astronomy Tower's stone reaches the ground, and grass lies by its foot: no farther from its stem than the 2.3 m the owner accepted, though the entrance block's wall stands between them.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -74701,7 +74898,7 @@
      "elevation": 30.0,
      "distance": 391.86,
      "hour": 18.5,
-     "look_for": "Inspect castle/astronomy-tower from ground level; verify a tower base adjoins grass.",
+     "look_for": "The Astronomy Tower's stone reaches the ground, and grass lies by its foot: no farther from its stem than the 2.3 m the owner accepted, though the entrance block's wall stands between them.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -74723,7 +74920,7 @@
      "elevation": -10.0,
      "distance": 80.0,
      "hour": 12.0,
-     "look_for": "Inspect castle/astronomy-tower from ground level; verify a tower base adjoins grass.",
+     "look_for": "The Astronomy Tower's stone reaches the ground, and grass lies by its foot: no farther from its stem than the 2.3 m the owner accepted, though the entrance block's wall stands between them.",
      "role": "suggested-lawn-sw-upward",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -74747,7 +74944,7 @@
      "elevation": -8.0,
      "distance": 85.0,
      "hour": 12.0,
-     "look_for": "Inspect castle/astronomy-tower from ground level; verify a tower base adjoins grass.",
+     "look_for": "The Astronomy Tower's stone reaches the ground, and grass lies by its foot: no farther from its stem than the 2.3 m the owner accepted, though the entrance block's wall stands between them.",
      "role": "suggested-lawn-west-upward",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -74771,7 +74968,7 @@
      "elevation": 30.0,
      "distance": 150.01,
      "hour": 12.0,
-     "look_for": "Inspect castle/astronomy-tower from ground level; verify a tower base adjoins grass.",
+     "look_for": "The Astronomy Tower's stone reaches the ground, and grass lies by its foot: no farther from its stem than the 2.3 m the owner accepted, though the entrance block's wall stands between them.",
      "role": "suggested-se-high-oblique",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -74780,7 +74977,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Book checks decide holds. Optional interpretations are unmeasured and assessed separately; no scene fixes are authorized.",
+   "note": "Book checks decide holds. Optional interpretations are unmeasured and assessed separately; no scene fixes are authorized. Ruling astronomy-foot-29dec set this reading on 29 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -74790,7 +74987,8 @@
     "The two objects measured are the Astronomy masonry and adjacent walkable turf. Their separation is under 0.5 m.",
     "The castle asset owns the tower but adds no separate test target. The lawn inventory entry identifies the other surface.",
     "The tower's foot is lawn on its west and north-west sides, facing the grounds; elsewhere it adjoins the castle.",
-    "The column meets the ground at 320.0 m, the same level as the main doors' landing below the sill."
+    "The column meets the ground at 320.0 m, the same level as the main doors' landing below the sill.",
+    "Measured 29 December 2026: the tower's stone goes 1.5 m into the ground, and the nearest grass outside the walls is 2.3 m from its stem, give or take a metre, beyond the entrance block's wall."
    ]
   },
   {
@@ -76777,9 +76975,12 @@
    "id": "new-station-separated-exits",
    "assertion": "First-years gather at one end of the platform for the lake; other pupils can reach the carriage road.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:first-years-path-29dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The first-years leave from one end of the platform and reach the lake by the path and then over open ground. The path stops at a hedge 32 m from the water, and the walk of 88 m round it is acceptable; opening the path there is a separate change to the scene. The other pupils reach the carriage road through the station."
    },
    "alternatives": [
     {
@@ -76826,6 +77027,15 @@
      "basis": [],
      "result": "Join the station platform to the village's school-road junction. This 1.73 km chord passes within 82 m of the castle steps and crosses 573 m of dry campus ground, including 558 m of turf. The grounds intervene spatially; passengers need not walk along this chord.",
      "result_other": "The school's grounds lie between them: the straight line from the platform to the High Street's middle, 1,768 m, passes 92 m from the castle's centre, crosses the boundary wall 29 m from the platform, then about 1,050 m of lawn, lake and pitch before meadow runs on to the village."
+    },
+    {
+     "reading": "The first-years' path leads straight on to the water, with no hedge across it.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts the walk round.",
+     "basis": [
+      "ruling:first-years-path-29dec"
+     ]
     }
    ],
    "quote": [
@@ -76959,7 +77169,15 @@
      "select": "First-year lake access and older pupils' road access leave different parts of the station platform.",
      "expect": "Find the first-year assembly end and the connection to the road. Do not require one-way circulation or mutually exclusive exits.",
      "for": "holds",
-     "result_other": "The platform is 155.8 m long. The lake path leaves through a 6 m gap in its back wall at the north-west end; the building's narrow road door stands 133 m along, near the south-east end."
+     "result_other": "The platform is 155.8 m long. The lake path leaves through a 6 m gap in its back wall at the north-west end; the building's narrow road door stands 133 m along, near the south-east end.",
+     "superseded": true
+    },
+    {
+     "kind": "route",
+     "anchor": "transport/station-platform",
+     "select": "Follow the first-years' path from the platform to its end, walk on over open ground to the lake's bank, and walk from the station's road door to the carriage road.",
+     "expect": "The way to the lake leaves within the last quarter of the platform and reaches the lake's bank, by its path and then by a walk over open ground no longer than the 88 m the owner accepted. A door of the station opens near the carriage road.",
+     "for": "holds"
     },
     {
      "kind": "route",
@@ -77015,7 +77233,7 @@
      "elevation": 0.27,
      "distance": 125.05,
      "hour": 16.0,
-     "look_for": "Find the first-year assembly end and the connection to the road. Do not require one-way circulation or mutually exclusive exits.",
+     "look_for": "The way to the lake leaves within the last quarter of the platform and reaches the lake's bank, by its path and then by a walk over open ground no longer than the 88 m the owner accepted. A door of the station opens near the carriage road.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -77032,7 +77250,7 @@
      "elevation": 30.0,
      "distance": 335.88,
      "hour": 16.0,
-     "look_for": "Find the first-year assembly end and the connection to the road. Do not require one-way circulation or mutually exclusive exits.",
+     "look_for": "The way to the lake leaves within the last quarter of the platform and reaches the lake's bank, by its path and then by a walk over open ground no longer than the 88 m the owner accepted. A door of the station opens near the carriage road.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -77054,7 +77272,7 @@
      "elevation": 30.0,
      "distance": 230.0,
      "hour": 12.0,
-     "look_for": "Find the first-year assembly end and the connection to the road. Do not require one-way circulation or mutually exclusive exits.",
+     "look_for": "The way to the lake leaves within the last quarter of the platform and reaches the lake's bank, by its path and then by a walk over open ground no longer than the 88 m the owner accepted. A door of the station opens near the carriage road.",
      "role": "suggested-low-oblique-nw-end-to-shore",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -77078,7 +77296,7 @@
      "elevation": 3.01,
      "distance": 45.0,
      "hour": 12.0,
-     "look_for": "Find the first-year assembly end and the connection to the road. Do not require one-way circulation or mutually exclusive exits.",
+     "look_for": "The way to the lake leaves within the last quarter of the platform and reaches the lake's bank, by its path and then by a walk over open ground no longer than the 88 m the owner accepted. A door of the station opens near the carriage road.",
      "role": "suggested-ground-through-wall-gap",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -77102,7 +77320,7 @@
      "elevation": 65.0,
      "distance": 330.0,
      "hour": 12.0,
-     "look_for": "Find the first-year assembly end and the connection to the road. Do not require one-way circulation or mutually exclusive exits.",
+     "look_for": "The way to the lake leaves within the last quarter of the platform and reaches the lake's bank, by its path and then by a walk over open ground no longer than the 88 m the owner accepted. A door of the station opens near the carriage road.",
      "role": "suggested-steep-aerial-platform-road-shore",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -77111,7 +77329,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Book checks decide holds. Optional interpretations are unmeasured and assessed separately; no scene fixes are authorized.",
+   "note": "Book checks decide holds. Optional interpretations are unmeasured and assessed separately; no scene fixes are authorized. Ruling first-years-path-29dec set this reading on 29 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -77120,7 +77338,8 @@
    "facts": [
     "The 155.43 m platform connects to the 266 m lake walk at its northwest end. The separate station frontage opens onto the road yard, where 443 of 556 nearby road samples are earth.",
     "Lake-path gap: the first 6 m from the platform's north-west end, onto a path 7.6 m from the end.",
-    "Road exit: through the building, 133 m from that end."
+    "Road exit: through the building, 133 m from that end.",
+    "Measured 29 December 2026: the path leaves from the platform's very end and stops behind a hedge 32 m from the water; the walk on from there to the bank is 88 m. The station's road door is 6 m from the road."
    ],
    "judge_links": [
     "Sg0813",
@@ -98244,11 +98463,24 @@
    "id": "redo2b-crouch-tall-oak-cover",
    "assertion": "A tall oak conceals a man before he emerges into view near the wooded meeting area.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:forest-oak-cover-29dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The oak's own trunk has to hide the man. None of the tall oaks at the Forest's edge is thick enough, so the row fails. A blind reviewer asked for a trunk of 0.6 m at chest height, and 0.45 m would hide a man standing side-on; neither figure is the owner's or the book's."
    },
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "The plain trunk the page draws from farther off, about 0.8 m thick, is the one that hides him.",
+     "by": "ours",
+     "followed": false,
+     "why": "The row was ruled on the detailed trunk, which is what someone near the tree sees.",
+     "basis": [
+      "ruling:forest-oak-cover-29dec"
+     ]
+    }
+   ],
    "quote": [
     {
      "page": "wh-grounds",
@@ -98281,7 +98513,15 @@
      "select": "A tall oak conceals a man before he emerges into view near the wooded meeting area.",
      "expect": "At one tall oak near the relevant meeting area place an adult proxy behind its trunk and trace the approaching observers' view; do not add a cabin-front sightline.",
      "for": "holds",
-     "result_other": "Of 98 oaks at the margin within 300 m of the hut, the tallest are 12.4 m with trunks 0.71 m across (nearby trees average 14.6 m). A 0.5 m-wide man 0.3 m behind such a trunk is fully hidden from observers 15-40 m away."
+     "result_other": "Of 98 oaks at the margin within 300 m of the hut, the tallest are 12.4 m with trunks 0.71 m across (nearby trees average 14.6 m). A 0.5 m-wide man 0.3 m behind such a trunk is fully hidden from observers 15-40 m away.",
+     "superseded": true
+    },
+    {
+     "kind": "presence",
+     "anchor": "site/forest-edge",
+     "select": "The oaks at least 10 m tall within 10 m of the Forest's edge, near the walk round it from the hut, with their trunks' thickness at chest height as the page draws them close up.",
+     "expect": "At the Forest's edge near the hut, an oak at least 10 m tall whose trunk is thick enough at chest height to hide a man who stands behind it.",
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -98296,7 +98536,7 @@
      "elevation": 10.0,
      "distance": 149.28,
      "hour": 15.0,
-     "look_for": "At one tall oak near the relevant meeting area place an adult proxy behind its trunk and trace the approaching observers' view; do not add a cabin-front sightline.",
+     "look_for": "At the Forest's edge near the hut, an oak at least 10 m tall whose trunk is thick enough at chest height to hide a man who stands behind it.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -98313,7 +98553,7 @@
      "elevation": 30.0,
      "distance": 447.84,
      "hour": 15.0,
-     "look_for": "At one tall oak near the relevant meeting area place an adult proxy behind its trunk and trace the approaching observers' view; do not add a cabin-front sightline.",
+     "look_for": "At the Forest's edge near the hut, an oak at least 10 m tall whose trunk is thick enough at chest height to hide a man who stands behind it.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -98335,7 +98575,7 @@
      "elevation": 3.0,
      "distance": 51.0,
      "hour": 12.0,
-     "look_for": "At one tall oak near the relevant meeting area place an adult proxy behind its trunk and trace the approaching observers' view; do not add a cabin-front sightline.",
+     "look_for": "At the Forest's edge near the hut, an oak at least 10 m tall whose trunk is thick enough at chest height to hide a man who stands behind it.",
      "role": "suggested-side-on-oak-with-fence",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -98359,7 +98599,7 @@
      "elevation": 0.0,
      "distance": 12.0,
      "hour": 12.0,
-     "look_for": "At one tall oak near the relevant meeting area place an adult proxy behind its trunk and trace the approaching observers' view; do not add a cabin-front sightline.",
+     "look_for": "At the Forest's edge near the hut, an oak at least 10 m tall whose trunk is thick enough at chest height to hide a man who stands behind it.",
      "role": "suggested-path-entrance-eye-height",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -98383,7 +98623,7 @@
      "elevation": 9.99,
      "distance": 14.01,
      "hour": 12.0,
-     "look_for": "At one tall oak near the relevant meeting area place an adult proxy behind its trunk and trace the approaching observers' view; do not add a cabin-front sightline.",
+     "look_for": "At the Forest's edge near the hut, an oak at least 10 m tall whose trunk is thick enough at chest height to hide a man who stands behind it.",
      "role": "suggested-close-side-on-fence-scale",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -98392,7 +98632,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling forest-oak-cover-29dec set this reading on 29 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -98400,7 +98640,9 @@
    "status": "agreed",
    "facts": [
     "The occluding material is the oak's actual bark. A cabin sightline or darkness beneath the canopy is unnecessary.",
-    "Oaks up to 12.4 m tall with trunks about 0.7 m thick stand at the Forest edge near the hut."
+    "Oaks up to 12.4 m tall with trunks about 0.7 m thick stand at the Forest edge near the hut.",
+    "Measured 29 December 2026 on the 14 tall oaks at the Forest's edge, 10.2 to 12.4 m tall. The page draws each of them two ways. Close up, its detailed trunk is at most 0.56 m thick at the ground and 0.41 m at chest height (1.3 m). From farther off (about 50 to 70 m in the Forest, up to 200 m for a tree on its own), it has a plain trunk 0.74 to 0.80 m thick at every height.",
+    "The 0.7 m above matches neither. It is what the detailed oak's thickness at the ground gives for a 12.4 m tree when scaled by the tree's height (0.71 m); the page scales a trunk's thickness by the width of the crown."
    ]
   },
   {
@@ -101792,11 +102034,24 @@
    "id": "redo2c2-grounds-access-entrances",
    "assertion": "The school grounds have identifiable entrances through which arrivals can be intercepted.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:first-years-path-29dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The gates are one entrance. The first-years' way, by path, over open ground to the lake and on by water to the harbour, is another. Its path stops at a hedge 32 m from the water, and the walk of 88 m round it is acceptable; opening the path there is a separate change to the scene."
    },
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "A way counts only if no hedge or wall stands across it.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts the walk round.",
+     "basis": [
+      "ruling:first-years-path-29dec"
+     ]
+    }
+   ],
    "quote": [
     {
      "page": "wh-grounds",
@@ -101857,7 +102112,15 @@
      "select": "The school grounds have identifiable entrances through which arrivals can be intercepted.",
      "expect": "Identify the main gateway and the other declared ground-access entrances and trace their usable inward approaches. Report the entry set and any absent representation; no exact count, solid gate, position or fully impassable perimeter is prescribed.",
      "for": "holds",
-     "result_other": "Entries found: the main gateway, paired iron gates between stone pillars on the station road, with the drive 579 m on to the doors; the boat route from the landing below the station path, 127 m of water to the harbour under the castle; and open woodland boundary away from the 370 m of wall, such as near (-1420, 980). No third gate or marked Forest entrance is built."
+     "result_other": "Entries found: the main gateway, paired iron gates between stone pillars on the station road, with the drive 579 m on to the doors; the boat route from the landing below the station path, 127 m of water to the harbour under the castle; and open woodland boundary away from the 370 m of wall, such as near (-1420, 980). No third gate or marked Forest entrance is built.",
+     "superseded": true
+    },
+    {
+     "kind": "route",
+     "anchor": "grounds/gates-outside",
+     "select": "Walk from outside the gates to the main steps. Follow the first-years' path and walk on to the lake's bank, then the water from there to the harbour's mouth.",
+     "expect": "Two or more separate ways into the grounds that an arrival can follow without a break: the gates, by road; and the first-years' way by path, by a walk over open ground no longer than the 88 m the owner accepted, and by water to the harbour.",
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -101872,7 +102135,7 @@
      "elevation": 2.9,
      "distance": 17.98,
      "hour": 15.0,
-     "look_for": "Identify the main gateway and the other declared ground-access entrances and trace their usable inward approaches. Report the entry set and any absent representation; no exact count, solid gate, position or fully impassable perimeter is prescribed.",
+     "look_for": "Two or more separate ways into the grounds that an arrival can follow without a break: the gates, by road; and the first-years' way by path, by a walk over open ground no longer than the 88 m the owner accepted, and by water to the harbour.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -101889,7 +102152,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 15.0,
-     "look_for": "Identify the main gateway and the other declared ground-access entrances and trace their usable inward approaches. Report the entry set and any absent representation; no exact count, solid gate, position or fully impassable perimeter is prescribed.",
+     "look_for": "Two or more separate ways into the grounds that an arrival can follow without a break: the gates, by road; and the first-years' way by path, by a walk over open ground no longer than the 88 m the owner accepted, and by water to the harbour.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -101911,7 +102174,7 @@
      "elevation": 85.0,
      "distance": 1100.0,
      "hour": 15.0,
-     "look_for": "Identify the main gateway and the other declared ground-access entrances and trace their usable inward approaches. Report the entry set and any absent representation; no exact count, solid gate, position or fully impassable perimeter is prescribed.",
+     "look_for": "Two or more separate ways into the grounds that an arrival can follow without a break: the gates, by road; and the first-years' way by path, by a walk over open ground no longer than the 88 m the owner accepted, and by water to the harbour.",
      "role": "suggested-aerial-perimeter",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -101935,7 +102198,7 @@
      "elevation": 45.0,
      "distance": 220.0,
      "hour": 15.0,
-     "look_for": "Identify the main gateway and the other declared ground-access entrances and trace their usable inward approaches. Report the entry set and any absent representation; no exact count, solid gate, position or fully impassable perimeter is prescribed.",
+     "look_for": "Two or more separate ways into the grounds that an arrival can follow without a break: the gates, by road; and the first-years' way by path, by a walk over open ground no longer than the 88 m the owner accepted, and by water to the harbour.",
      "role": "suggested-station-approach",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -101959,7 +102222,7 @@
      "elevation": 40.0,
      "distance": 500.01,
      "hour": 15.0,
-     "look_for": "Identify the main gateway and the other declared ground-access entrances and trace their usable inward approaches. Report the entry set and any absent representation; no exact count, solid gate, position or fully impassable perimeter is prescribed.",
+     "look_for": "Two or more separate ways into the grounds that an arrival can follow without a break: the gates, by road; and the first-years' way by path, by a walk over open ground no longer than the 88 m the owner accepted, and by water to the harbour.",
      "role": "suggested-oblique-boundary",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -101968,7 +102231,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Only the lasting access points are checked; guards and invisible wards are temporary. The universal wording supplies no specific count or entrance design.",
+   "note": "Only the lasting access points are checked; guards and invisible wards are temporary. The universal wording supplies no specific count or entrance design. Ruling first-years-path-29dec set this reading on 29 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -101979,7 +102242,8 @@
    ],
    "facts": [
     "The second entrance is the crossing into the grounds on the shore path, not an interior harbour exit. Neither a third gate nor a permanent guard is required.",
-    "The grounds are entered by the main gates, by boat from the station side and through open woodland on the far margin."
+    "The grounds are entered by the main gates, by boat from the station side and through open woodland on the far margin.",
+    "Measured 29 December 2026: the road in through the gates reaches the main steps after 625 m; the first-years' way is 354 m to the lake's bank, the last 88 m of it round a hedge, with water at least 2 m deep at the harbour's mouth."
    ]
   },
   {

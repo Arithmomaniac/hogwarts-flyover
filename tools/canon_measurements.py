@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from tools import (canon, canon_evidence as E, canon_measure_drive, canon_measure_forest, canon_measure_grounds,
-                   canon_measure_village, locks)
+                   canon_measure_parts, canon_measure_views, canon_measure_village, locks)
 from tools.canon_ground import (BANK_LOW_M, BANK_REACH_M, LAWN, OPEN_CLASSES, OPEN_TREES, SHINGLE, WALK_GRADE, _arrived,
                                 _castle_steps_foot, _local, _patch, _path_length_in, _routes, _trace, _walk, lawn_across, village)
 from tools.paths import BUILD, PAGE, ROOT, page_tag, write_atomic
@@ -282,7 +282,7 @@ PROCEDURES = {E.HUT_MEASUREMENT: hut_shell, E.SHACK_MEASUREMENT: shack_above_vil
               E.APPROACH_MEASUREMENT: greenhouse_approaches, E.DESCENT_MEASUREMENT: castle_descent,
               E.RING_MEASUREMENT: hut_open_ring, E.LAWN_MEASUREMENT: flying_lawn, E.ROAD_MEASUREMENT: village_road_climb,
               **canon_measure_village.PROCEDURES, **canon_measure_grounds.PROCEDURES, **canon_measure_forest.PROCEDURES,
-              **canon_measure_drive.PROCEDURES}
+              **canon_measure_drive.PROCEDURES, **canon_measure_views.PROCEDURES, **canon_measure_parts.PROCEDURES}
 CONDITIONS = ROOT / "tools" / "canon_conditions.json"
 
 
@@ -320,6 +320,15 @@ def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
 
+def plain(value):
+    """A procedure's values as JSON keeps them: numpy's own numbers as Python's."""
+    if isinstance(value, dict):
+        return {k: plain(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [plain(v) for v in value]
+    return value.item() if isinstance(value, np.generic) else value
+
+
 def measure(only=()):
     """Run every procedure (or only those named) and return the records; prints each one's time and outcome."""
     sys.path.insert(0, str(ROOT / "src"))
@@ -349,7 +358,7 @@ def measure(only=()):
             raise ValueError(f"{row['id']}: requirement changed; review this procedure before requalifying it")
         require_fixed(procedure)
         began = time.perf_counter()
-        observed, extra = run(world)
+        observed, extra = map(plain, run(world))
         record = {"version": E.MEASUREMENT_VERSION, "procedure": procedure, "row": row["id"],
                   "requirement_key": E.measurement_key(row), "page_hash": page_hash, "inputs": inputs,
                   "observed": observed, "units": "m", **({"other_units": policy["units"]} if policy.get("units") else {}),
@@ -357,6 +366,8 @@ def measure(only=()):
                   "runtime": {"python": platform.python_version(),
                               "packages": {name: importlib.metadata.version(name)
                                            for name in ("numpy", "scipy", "shapely", "wasmtime")}}}
+        if clash := set(extra) & set(record):
+            raise ValueError(f"{procedure}: its details would overwrite the record's own {', '.join(sorted(clash))}")
         record.update(extra)
         state = E.measurement_state(row, record, page_hash, inputs)
         records[row["id"]] = record

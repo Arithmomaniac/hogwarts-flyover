@@ -4,6 +4,8 @@ import json
 import math
 from pathlib import Path
 
+from tools import canon_part_policies
+
 VERSION = 4
 EVALUATION_VERSION = 1
 MIN_SAMPLES = 3
@@ -1005,6 +1007,7 @@ MEASUREMENTS = {
     },
 }
 
+MEASUREMENTS.update(canon_part_policies.POLICIES)           # those that need the scene's parts by name
 REASONS = {
     MISSING: "No current evidence for a required reviewer.",
     LEGACY: "Earlier judgments did not assess evidence coverage under this protocol.",
@@ -1181,7 +1184,8 @@ def measurement_inputs(root):
     paths = [root / "build" / f"{name}.js" for name in ("data", "meshes")]
     paths += [root / "tools" / f"{name}.py" for name in ("canon_measurements", "canon_evidence", "canon_ground",
                                                      "canon_measure_village", "canon_measure_grounds", "canon_measure_forest",
-                                                     "canon_measure_drive")]
+                                                     "canon_measure_drive", "canon_part_policies", "canon_parts", "canon_sight",
+                                                     "canon_measure_views", "canon_measure_parts")]
     paths += [root / "requirements.lock.txt", root / "georef.json"]
     paths += sorted(p for p in (root / "src").glob("*.py") if not p.name.startswith("test_"))
     paths += sorted((root / "src").glob("*.json"))

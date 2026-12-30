@@ -12,6 +12,8 @@ on:
       - tools/canon_measurements.py
       - tools/canon_ground.py
       - tools/canon_measure_*.py
+      - tools/canon_part*.py
+      - tools/canon_sight.py
       - build/**
       - src/**
       - requirements.lock.txt
