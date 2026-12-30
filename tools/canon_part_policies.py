@@ -60,14 +60,14 @@ def most(metric, n, uncertainty=0):
     return {"metric": metric, "maximum": n, "uncertainty": uncertainty}
 
 
-def ruled(condition, said):
+def ruled(condition, said, day=29):
     """A condition as the owner set it by accepting what had been measured, with the limit it was first measured against."""
-    return dict(condition, accepted=f"The owner accepted this on 29 December 2026, after seeing the measurement. {said}")
+    return dict(condition, accepted=f"The owner accepted this on {day} December 2026, after seeing the measurement. {said}")
 
 
-def limit(procedure, metric):
+def limit(procedure, metric, policies=None):
     """The limit a procedure's policy puts on one of its values."""
-    [c] = [c for c in POLICIES[procedure]["conditions"] if c["metric"] == metric]
+    [c] = [c for c in (policies or POLICIES)[procedure]["conditions"] if c["metric"] == metric]
     return next(c[k] for k in ("minimum", "maximum", "minimum_m", "maximum_m") if k in c)
 
 

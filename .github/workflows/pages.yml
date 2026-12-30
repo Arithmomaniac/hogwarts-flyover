@@ -14,6 +14,8 @@ on:
       - tools/canon_measure_*.py
       - tools/canon_part*.py
       - tools/canon_sight.py
+      - tools/canon_trees.py
+      - tools/canon_open_policies.py
       - build/**
       - src/**
       - requirements.lock.txt

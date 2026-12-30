@@ -163,6 +163,14 @@ def open_run(clear, middle):
     return hi - lo + 1
 
 
+def gap_out(world):
+    """The way the gap in the Willow's roots faces, in plan, as the build turns it."""
+    import mesh_willow
+
+    turn = mesh_willow.gap_bearing(world.data()["meta"])
+    return np.array([math.cos(turn), math.sin(turn)])
+
+
 def willow_gap(world, step=0.05):
     import materials
 
@@ -171,7 +179,7 @@ def willow_gap(world, step=0.05):
     wood, within = S.Solid(tris[~dark & ~leaves], 1.0), S.Solid(tris[dark], 1.0)
     [hole] = P.PARTS["willow/roots/hole"].find(world)
     axis = np.array(world.data()["meta"]["extras"]["willow"][:2], float)
-    out = (hole.plan - axis) / math.dist(hole.plan, axis)
+    out = gap_out(world)
     side = np.array([out[1], -out[0]])
     end = float((hole.plan - axis) @ out)
 
@@ -483,11 +491,16 @@ def yew_pair(world):
     )
 
 
-def _shore_distance(world, at):
+@functools.lru_cache(maxsize=None)
+def _lake_squares(world):
     from scipy.spatial import cKDTree
 
     f, wet = G._local(world), G.lake_water(world)
-    return np.maximum(cKDTree(np.column_stack([f["E"][wet], f["N"][wet]])).query(at)[0] - _texel(f) / 2, 0.0)
+    return cKDTree(np.column_stack([f["E"][wet], f["N"][wet]]))
+
+
+def _shore_distance(world, at):
+    return np.maximum(_lake_squares(world).query(at)[0] - _texel(G._local(world)) / 2, 0.0)
 
 
 def lake_edge_beech(world):

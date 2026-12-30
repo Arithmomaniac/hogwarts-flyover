@@ -2701,6 +2701,1912 @@
      "replaced_because": "The owner ruled on this row on 29 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling forest-oak-cover-29dec: fail. The limit is unchanged; the trunk's thickness at the ground and from farther off is now reported too."
     }
    ]
+  },
+  "train-wild-country-v1": {
+   "condition_key": "c975a45af3dca1f413e237110ce183cdc1ea971d74656f38b630d87f6fc74852",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "ps6-approaches-rail-run-through",
+   "conditions": [
+    {
+     "metric": "wooded",
+     "minimum": 25,
+     "uncertainty": 2
+    },
+    {
+     "metric": "mountains",
+     "minimum": 50,
+     "uncertainty": 2
+    },
+    {
+     "metric": "line",
+     "minimum_m": 3000
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say the scene's line is a loop of about 435 by 425 m with a portal 180 m up the main line. The owner ruled on it on 30 December 2026, after seeing: the scene lays 1.1 km of line, with woods beside 60% of it and mountains on both sides all along it.",
+   "earlier": [
+    {
+     "condition_key": "6a5c9e31202efcaeaa9808f73cc3b06762c8e30d142067c418f475da381859e6",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "ps6-approaches-rail-run-through",
+     "conditions": [
+      {
+       "metric": "wooded",
+       "minimum": 25,
+       "uncertainty": 2
+      },
+      {
+       "metric": "mountains",
+       "minimum": 50,
+       "uncertainty": 2
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say the scene's line is a loop of about 435 by 425 m with a portal 180 m up the main line.",
+     "replaced_because": "After an independent review: the register asks for the last 3 km of line and the scene lays 1.1 km, so a pass had measured less than the check. Stricter."
+    },
+    {
+     "condition_key": "e46c317ec1819f3f203453ecca44cc1077b9aab74f7f00a5db22891ab7a559c1",
+     "fixed": "2026-12-30T11:11:03+00:00",
+     "row": "ps6-approaches-rail-run-through",
+     "conditions": [
+      {
+       "metric": "wooded",
+       "minimum": 25,
+       "uncertainty": 2
+      },
+      {
+       "metric": "mountains",
+       "minimum": 50,
+       "uncertainty": 2
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say the scene's line is a loop of about 435 by 425 m with a portal 180 m up the main line.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling railway-country-30dec: fail. The scene lays 1.1 km of line and the ruling finds that too short, so the register's 3 km is now a condition instead of a reason to leave the row open."
+    }
+   ]
+  },
+  "castle-first-sight-v1": {
+   "condition_key": "6daf177deabb4a78463352a0eb9e23f46e1c7f1f2a0346e7fd199cd8189d8787",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "ps6-castle-opens-view-first",
+   "conditions": [
+    {
+     "metric": "seen_before",
+     "maximum": 11.35,
+     "uncertainty": 0,
+     "accepted": "The owner accepted this on 30 December 2026, after seeing the measurement. The register's check had asked for at most 5%."
+    },
+    {
+     "metric": "seen_at_end",
+     "minimum": 30,
+     "uncertainty": 3
+    },
+    {
+     "metric": "first_sight_from_end",
+     "maximum_m": 20
+    },
+    {
+     "metric": "bend",
+     "minimum": 30,
+     "uncertainty": 3
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the castle's top shows from 16 of 121 places on the line. The owner ruled on it on 30 December 2026, after seeing: up to 11.3% showed from the arriving train, and pictures taken from that window. He called it borderline.",
+   "earlier": [
+    {
+     "condition_key": "fe3c8a6337d617df0e784536c21107fd8a81f3bcff06d858dc9d48f33cdfd9b0",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "ps6-castle-opens-view-first",
+     "conditions": [
+      {
+       "metric": "seen_before",
+       "maximum": 5,
+       "uncertainty": 1
+      },
+      {
+       "metric": "seen_at_end",
+       "minimum": 30,
+       "uncertainty": 3
+      },
+      {
+       "metric": "first_sight_from_end",
+       "maximum_m": 20
+      },
+      {
+       "metric": "bend",
+       "minimum": 30,
+       "uncertainty": 3
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the castle's top shows from 16 of 121 places on the line.",
+     "replaced_because": "After a first run: the sample counted walls that the castle itself hides, against the standing convention of half of what a building would show from there. This makes both the glimpses and the last view larger."
+    },
+    {
+     "condition_key": "b4e980bbd2d39ae7a5670fb046643e2c5bc050f9e4193ae85460f2e0ecef422e",
+     "fixed": "2026-12-30T09:44:27+00:00",
+     "row": "ps6-castle-opens-view-first",
+     "conditions": [
+      {
+       "metric": "seen_before",
+       "maximum": 5,
+       "uncertainty": 1
+      },
+      {
+       "metric": "seen_at_end",
+       "minimum": 30,
+       "uncertainty": 3
+      },
+      {
+       "metric": "first_sight_from_end",
+       "maximum_m": 20
+      },
+      {
+       "metric": "bend",
+       "minimum": 30,
+       "uncertainty": 3
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the castle's top shows from 16 of 121 places on the line.",
+     "replaced_because": "After an independent review: the page keeps plain, solid crowns on the trees that screen the station, which the first runs had drawn open, and the check is about the train coming in, so the loop beyond where the train stops is reported and no longer counted. The limits are unchanged."
+    },
+    {
+     "condition_key": "b94916e582f3216444fb33ef621a51cf2d08de8ec895d556d80639a48d446264",
+     "fixed": "2026-12-30T11:15:18+00:00",
+     "row": "ps6-castle-opens-view-first",
+     "conditions": [
+      {
+       "metric": "seen_before",
+       "maximum": 5,
+       "uncertainty": 1
+      },
+      {
+       "metric": "seen_at_end",
+       "minimum": 30,
+       "uncertainty": 3
+      },
+      {
+       "metric": "first_sight_from_end",
+       "maximum_m": 20
+      },
+      {
+       "metric": "bend",
+       "minimum": 30,
+       "uncertainty": 3
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the castle's top shows from 16 of 121 places on the line.",
+     "replaced_because": "After an independent review: the check names the castle points of the site's own arrival test, which count what ground, trees and other buildings hide but not what the castle hides of itself. Mine were different points counted differently. The page also keeps plain, solid crowns on the trees that screen the station, which the first runs had drawn open, and the check is about passengers coming in, so the line past the first coach is no longer counted. The limits are unchanged."
+    },
+    {
+     "condition_key": "3d2ace4ab52b0cb97309ee39dd7b85955c7f4408c7841aaa021b6775adb6e0e0",
+     "fixed": "2026-12-30T11:19:33+00:00",
+     "row": "ps6-castle-opens-view-first",
+     "conditions": [
+      {
+       "metric": "seen_before",
+       "maximum": 5,
+       "uncertainty": 1
+      },
+      {
+       "metric": "seen_at_end",
+       "minimum": 30,
+       "uncertainty": 3
+      },
+      {
+       "metric": "first_sight_from_end",
+       "maximum_m": 20
+      },
+      {
+       "metric": "bend",
+       "minimum": 30,
+       "uncertainty": 3
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the castle's top shows from 16 of 121 places on the line.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling castle-glimpse-30dec: pass. It accepts 11.3% of the castle from the arriving train as a glimpse. The register's check had asked for at most 5%. The line is now tried every metre instead of every 10 m, which raised the most seen from 9.3% to 11.3% before he ruled."
+    }
+   ]
+  },
+  "first-years-downhill-v1": {
+   "condition_key": "0ce6bb0e819a6e509722c99ec3d20b9819c866969546a47568b2a6032d30a143",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "ps6-downhill-walk-station-first",
+   "conditions": [
+    {
+     "metric": "fall",
+     "minimum_m": 5
+    },
+    {
+     "metric": "steepest",
+     "minimum": 15,
+     "uncertainty": 2
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say the walk is 266.7 m long and loses 7.6 m."
+  },
+  "first-view-castle-v1": {
+   "condition_key": "ad9c675bf88444ad722dbf6ecb49de128423ac6d54461bdb7dfb17770dd1f258",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "ps6-first-view-across-lake",
+   "conditions": [
+    {
+     "metric": "seen_at_end",
+     "minimum": 33.333333333333336,
+     "uncertainty": 3
+    },
+    {
+     "metric": "seen_farther_back",
+     "maximum": 3.3333333333333335,
+     "uncertainty": 0
+    },
+    {
+     "metric": "towers_in_view",
+     "minimum": 5,
+     "uncertainty": 0
+    },
+    {
+     "metric": "turrets_in_view",
+     "minimum": 2,
+     "uncertainty": 0
+    },
+    {
+     "metric": "towers_in_all",
+     "minimum": 10,
+     "uncertainty": 0
+    },
+    {
+     "metric": "castle_long",
+     "minimum_m": 250
+    },
+    {
+     "metric": "looks_wide",
+     "minimum": 10,
+     "uncertainty": 0.5
+    },
+    {
+     "metric": "base_above_water",
+     "minimum_m": 20
+    },
+    {
+     "metric": "over_water",
+     "minimum": 50,
+     "uncertainty": 5
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the platform rises 7.3 degrees from there and the castle's top 20.7. The owner ruled on it on 30 December 2026, after seeing: the view is there from the walk's end, but 13% of the castle showed from 16 m back and 9% from 28 m.",
+   "earlier": [
+    {
+     "condition_key": "257931cf62fead83fc81b088124b3e8fef0e6e9486aa3dd6df20c7cc6e5487d8",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "ps6-first-view-across-lake",
+     "conditions": [
+      {
+       "metric": "towers_in_view",
+       "minimum": 5,
+       "uncertainty": 0
+      },
+      {
+       "metric": "turrets_in_view",
+       "minimum": 2,
+       "uncertainty": 0
+      },
+      {
+       "metric": "towers_in_all",
+       "minimum": 10,
+       "uncertainty": 0
+      },
+      {
+       "metric": "castle_long",
+       "minimum_m": 250
+      },
+      {
+       "metric": "looks_wide",
+       "minimum": 10,
+       "uncertainty": 0.5
+      },
+      {
+       "metric": "base_above_water",
+       "minimum_m": 20
+      },
+      {
+       "metric": "over_water",
+       "minimum": 50,
+       "uncertainty": 5
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the platform rises 7.3 degrees from there and the castle's top 20.7.",
+     "replaced_because": "After a first run: as for the first sight, a tower's share now leaves out what the castle itself hides, as the standing convention has it."
+    },
+    {
+     "condition_key": "e8a30a521ee15ec25bb21831a6ab531f86a2c57c0b83905ef8420a4445d9d6d3",
+     "fixed": "2026-12-30T09:44:27+00:00",
+     "row": "ps6-first-view-across-lake",
+     "conditions": [
+      {
+       "metric": "towers_in_view",
+       "minimum": 5,
+       "uncertainty": 0
+      },
+      {
+       "metric": "turrets_in_view",
+       "minimum": 2,
+       "uncertainty": 0
+      },
+      {
+       "metric": "towers_in_all",
+       "minimum": 10,
+       "uncertainty": 0
+      },
+      {
+       "metric": "castle_long",
+       "minimum_m": 250
+      },
+      {
+       "metric": "looks_wide",
+       "minimum": 10,
+       "uncertainty": 0.5
+      },
+      {
+       "metric": "base_above_water",
+       "minimum_m": 20
+      },
+      {
+       "metric": "over_water",
+       "minimum": 50,
+       "uncertainty": 5
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the platform rises 7.3 degrees from there and the castle's top 20.7.",
+     "replaced_because": "After an independent review: the register's check also asks that almost nothing of the castle shows from 16 m back or more, which I had left to another row. Stricter."
+    },
+    {
+     "condition_key": "80df44e3ad84c905c34d30fc01f31f1fdfc66c483366a7ace411126c32da6048",
+     "fixed": "2026-12-30T11:11:03+00:00",
+     "row": "ps6-first-view-across-lake",
+     "conditions": [
+      {
+       "metric": "seen_farther_back",
+       "maximum": 3.3333333333333335,
+       "uncertainty": 0
+      },
+      {
+       "metric": "towers_in_view",
+       "minimum": 5,
+       "uncertainty": 0
+      },
+      {
+       "metric": "turrets_in_view",
+       "minimum": 2,
+       "uncertainty": 0
+      },
+      {
+       "metric": "towers_in_all",
+       "minimum": 10,
+       "uncertainty": 0
+      },
+      {
+       "metric": "castle_long",
+       "minimum_m": 250
+      },
+      {
+       "metric": "looks_wide",
+       "minimum": 10,
+       "uncertainty": 0.5
+      },
+      {
+       "metric": "base_above_water",
+       "minimum_m": 20
+      },
+      {
+       "metric": "over_water",
+       "minimum": 50,
+       "uncertainty": 5
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the platform rises 7.3 degrees from there and the castle's top 20.7.",
+     "replaced_because": "After an independent review: the register's check also asks for a sudden view, on the same castle points as the first sight: a third of them from the walk's end and at most 2 in 60 from 16 m back or more. Stricter."
+    },
+    {
+     "condition_key": "cfb82cd6db9a2307eca37b1b6e3fee7d7a1dd5518fccaebe91472fd850cdfbaf",
+     "fixed": "2026-12-30T11:19:33+00:00",
+     "row": "ps6-first-view-across-lake",
+     "conditions": [
+      {
+       "metric": "seen_at_end",
+       "minimum": 33.333333333333336,
+       "uncertainty": 3
+      },
+      {
+       "metric": "seen_farther_back",
+       "maximum": 3.3333333333333335,
+       "uncertainty": 0
+      },
+      {
+       "metric": "towers_in_view",
+       "minimum": 5,
+       "uncertainty": 0
+      },
+      {
+       "metric": "turrets_in_view",
+       "minimum": 2,
+       "uncertainty": 0
+      },
+      {
+       "metric": "towers_in_all",
+       "minimum": 10,
+       "uncertainty": 0
+      },
+      {
+       "metric": "castle_long",
+       "minimum_m": 250
+      },
+      {
+       "metric": "looks_wide",
+       "minimum": 10,
+       "uncertainty": 0.5
+      },
+      {
+       "metric": "base_above_water",
+       "minimum_m": 20
+      },
+      {
+       "metric": "over_water",
+       "minimum": 50,
+       "uncertainty": 5
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the platform rises 7.3 degrees from there and the castle's top 20.7.",
+     "replaced_because": "After an independent review: the register's check also asks for a sudden view, on the same castle points as the first sight: a third of them from the walk's end and at most 2 in 60 from 16 m back or more. Stricter. The two arrival checks disagree on where the view may start to open, 16 m or 40 m from the end, so a view that opens between them is the owner's to rule on."
+    },
+    {
+     "condition_key": "2b7c468e52a83031a68b97a10cdd8dc38b93149663b10ad5d266be77e808cb55",
+     "fixed": "2026-12-30T11:20:44+00:00",
+     "row": "ps6-first-view-across-lake",
+     "conditions": [
+      {
+       "metric": "seen_at_end",
+       "minimum": 33.333333333333336,
+       "uncertainty": 3
+      },
+      {
+       "metric": "seen_farther_back",
+       "maximum": 3.3333333333333335,
+       "uncertainty": 0
+      },
+      {
+       "metric": "towers_in_view",
+       "minimum": 5,
+       "uncertainty": 0
+      },
+      {
+       "metric": "turrets_in_view",
+       "minimum": 2,
+       "uncertainty": 0
+      },
+      {
+       "metric": "towers_in_all",
+       "minimum": 10,
+       "uncertainty": 0
+      },
+      {
+       "metric": "castle_long",
+       "minimum_m": 250
+      },
+      {
+       "metric": "looks_wide",
+       "minimum": 10,
+       "uncertainty": 0.5
+      },
+      {
+       "metric": "base_above_water",
+       "minimum_m": 20
+      },
+      {
+       "metric": "over_water",
+       "minimum": 50,
+       "uncertainty": 5
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the platform rises 7.3 degrees from there and the castle's top 20.7.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling sudden-view-30dec: fail. The limits are unchanged; a view that builds up over the last 28 m no longer leaves the row open."
+    }
+   ]
+  },
+  "ivy-opening-v1": {
+   "condition_key": "a543dcf46484ab3db4ed79531465ae388d3728d3cbf264906c4bc71dc180ca87",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "ps6-low-opening-cliff-screened",
+   "conditions": [
+    {
+     "metric": "opening_wide",
+     "minimum_m": 3
+    },
+    {
+     "metric": "hidden",
+     "minimum": 95,
+     "uncertainty": 3
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say the arch is 4.5 m wide. The build's own notes on how far the ivy spreads were read too."
+  },
+  "harbour-passage-v1": {
+   "condition_key": "e1f49907f61018949eeb592720c67b68cf283d85db2dc824d653f76385b7c314",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "ps6-opening-let-boat-continue",
+   "conditions": [
+    {
+     "metric": "rays_past_10m",
+     "minimum": 50,
+     "uncertainty": 5
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits had found that a stone wall closes the channel 10 m in, and that the row does not hold."
+  },
+  "shaded-shallows-v1": {
+   "condition_key": "a87f91f20613a5d6cc09cc19467af3e9880da6f09a1dda16f62cf337b5b6546d",
+   "fixed": "2026-12-30T11:11:03+00:00",
+   "row": "ps16-lake-warm-shallows-wade",
+   "conditions": [
+    {
+     "metric": "wading_banks",
+     "minimum": 20,
+     "uncertainty": 0
+    },
+    {
+     "metric": "shaded_banks",
+     "minimum": 1,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They count 742 grassy banks.",
+   "earlier": [
+    {
+     "condition_key": "96824413d57c5902e9d6c1aed03ec9e4e097856d40113d1cb70378c3c6123bc6",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "ps16-lake-warm-shallows-wade",
+     "conditions": [
+      {
+       "metric": "wading_banks",
+       "minimum": 20,
+       "uncertainty": 0
+      },
+      {
+       "metric": "shaded_banks",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They count 742 grassy banks.",
+     "replaced_because": "After a first run: the shore has a strip of shingle 2 to 4 m wide, and the project's own definition of a bank already reaches 4 m from the water, so the 2 m was a mistake. Only 28 places have grass right at the water."
+    },
+    {
+     "condition_key": "98c581f6e9e7ff235834df98185c12c935e67b56435030f5e3507fdf8332396b",
+     "fixed": "2026-12-30T09:44:27+00:00",
+     "row": "ps16-lake-warm-shallows-wade",
+     "conditions": [
+      {
+       "metric": "wading_banks",
+       "minimum": 20,
+       "uncertainty": 0
+      },
+      {
+       "metric": "shaded_banks",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They count 742 grassy banks.",
+     "replaced_because": "After an independent review: the banks counted towards the twenty had not been asked to be within reach on foot, as the text says they are. Stricter."
+    }
+   ]
+  },
+  "far-bank-figure-v1": {
+   "condition_key": "c117c34488bb7af0a4add2ebc4b3fa5ab8a320a9d69ac3a61fdb938375b5cef7",
+   "fixed": "2026-12-30T11:51:24+00:00",
+   "row": "ps20-figure-lakes-far-bank",
+   "conditions": [
+    {
+     "metric": "places",
+     "minimum": 5,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give one such pair, 66 m apart with 97% of the line over water. An earlier form of this measurement had been run and found many pairs elsewhere on the lake.",
+   "earlier": [
+    {
+     "condition_key": "2fc76b0d6d4c819db514c1e9dc09ad78c1eefe2ac769927e1aea909821a0884c",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "ps20-figure-lakes-far-bank",
+     "conditions": [
+      {
+       "metric": "places",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give one such pair, 66 m apart with 97% of the line over water.",
+     "replaced_because": "After an independent review: the register tests the view both ways across the water. Stricter."
+    },
+    {
+     "condition_key": "eab153c081a0f8dd009f143740679fdef5c9d02e6974a71cb01f0d41cef7f56a",
+     "fixed": "2026-12-30T11:11:03+00:00",
+     "row": "ps20-figure-lakes-far-bank",
+     "conditions": [
+      {
+       "metric": "places",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give one such pair, 66 m apart with 97% of the line over water.",
+     "replaced_because": "After a second look by the independent reviewer: the check names a bush and a bank with three distances, so only banks like those count now, and each is seen from the other. Stricter."
+    },
+    {
+     "condition_key": "cc6af422fba73885301fe9564731c6ad0bcbdc51bc6fa40ecdf7a6a7f7be589b",
+     "fixed": "2026-12-30T11:38:57+00:00",
+     "row": "ps20-figure-lakes-far-bank",
+     "conditions": [
+      {
+       "metric": "places",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give one such pair, 66 m apart with 97% of the line over water.",
+     "replaced_because": "After a second look by the independent reviewer: the check names a bush and a bank, with three distances. The scene marks neither, so the ten pairs of banks most like them are tried and half must do, instead of any pair on the lake. Stricter."
+    }
+   ]
+  },
+  "lake-edge-on-run-v1": {
+   "condition_key": "487b406ce5d599ed0bb6b445fdf83279420fb558b1d502565a3f9071104e35b3",
+   "fixed": "2026-12-30T11:11:03+00:00",
+   "row": "poa21-harry-sees-dementors-converging",
+   "conditions": [
+    {
+     "metric": "run_in_view",
+     "minimum_m": 1
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They found that no eye at the door itself sees the lake's banks.",
+   "earlier": [
+    {
+     "condition_key": "0784303af4f911e8a56f082ba096117b4063a424c62241ca15d40188ee833b1e",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "poa21-harry-sees-dementors-converging",
+     "conditions": [
+      {
+       "metric": "run_in_view",
+       "minimum_m": 1
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They found that no eye at the door itself sees the lake's banks.",
+     "replaced_because": "After an independent review: seeing people at the edge does not show that the lake does; its surface beside them must show too. Stricter."
+    }
+   ]
+  },
+  "shore-cover-two-banks-v1": {
+   "condition_key": "6763750954aceb358c12262717a5e38a6a210e2233debb825eda307d023ce3b1",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "poa21-lakeshore-reached-willow-castle",
+   "conditions": [
+    {
+     "metric": "places",
+     "minimum": 1,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give a bush 298 m on foot from the hut and a far bank 66 m away. Hedges by the lake had been seen in the scene. The owner ruled on it on 30 December 2026, after seeing: the only hedges at the water stood east of the castle, and none had the tower in view.",
+   "earlier": [
+    {
+     "condition_key": "66a9ba6afca15321bc90488429bd303cc9a27b24e1cead6756a9294832bbacb1",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "poa21-lakeshore-reached-willow-castle",
+     "conditions": [
+      {
+       "metric": "places",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give a bush 298 m on foot from the hut and a far bank 66 m away. Hedges by the lake had been seen in the scene.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling shore-bush-30dec: fail. The limit is unchanged; a search that finds no place now fails the row instead of leaving it open."
+    }
+   ]
+  },
+  "shore-hiding-v1": {
+   "condition_key": "ad5c53882ac735e586bdd6e874bff7b5f9e55e0ad3c3b5fe46e962852d956bdb",
+   "fixed": "2026-12-30T11:11:03+00:00",
+   "row": "ootp38-possible-hide-waters-edge",
+   "conditions": [
+    {
+     "metric": "places",
+     "minimum": 1,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. Hedges by the lake had been seen in the scene.",
+   "earlier": [
+    {
+     "condition_key": "4d4355524758e4dd3637b4efc3599196da994b05cf05864398a0d753171ae55d",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "ootp38-possible-hide-waters-edge",
+     "conditions": [
+      {
+       "metric": "places",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. Hedges by the lake had been seen in the scene.",
+     "replaced_because": "After an independent review: the hiding place itself, and not only the hedge, must be within reach on foot; and it now says that the register's 400 m is a straight line. Stricter."
+    }
+   ]
+  },
+  "lake-bottom-lost-v1": {
+   "condition_key": "9fb859ae3579528ebbb8112c69f9ca2b454752e2870b3da8c793739a1f621376",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "gof12-lake-deep-swimmer-soon",
+   "conditions": [
+    {
+     "metric": "deepest",
+     "minimum_m": 5.5
+    },
+    {
+     "metric": "out_from_typical_bank",
+     "maximum_m": 17.0,
+     "uncertainty": 0.0,
+     "accepted": "The owner accepted this on 30 December 2026, after seeing the measurement. A blind reviewer had asked for 10 m."
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that 4.6 m of water is reached 16 to 20 m from the shore, and that the lake is 12 m deep. The owner ruled on it on 30 December 2026, after seeing: the bottom was out of sight 17 m from a typical bank and 7 m from the best.",
+   "earlier": [
+    {
+     "condition_key": "d189a80105d4ad87553391add641409818fa74c12599d5d73da255fb83e1f6ff",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "gof12-lake-deep-swimmer-soon",
+     "conditions": [
+      {
+       "metric": "deepest",
+       "minimum_m": 5.5
+      },
+      {
+       "metric": "out_from_typical_bank",
+       "maximum_m": 10
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that 4.6 m of water is reached 16 to 20 m from the shore, and that the lake is 12 m deep.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling lake-bottom-30dec: pass. It accepts 17 m from a typical bank. The blind reviewer had asked for 10 m."
+    }
+   ]
+  },
+  "lake-bed-unseen-v1": {
+   "condition_key": "d7ccc1fc3b25f9c2b17e0f6e09e13720db8e2fd8534cf26e290ddae27c1785b4",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "gof26-away-edge-deep-water",
+   "conditions": [
+    {
+     "metric": "bed_unseen",
+     "minimum": 50,
+     "uncertainty": 3
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the lake's median depth is about 7.2 m."
+  },
+  "tomb-reflection-v1": {
+   "condition_key": "4bda7dee9aa7d4858e224a8639babcd3add3ea51a49b9aa681dcb3e075b3739f",
+   "fixed": "2026-12-30T11:38:57+00:00",
+   "row": "hbp30-under-shoreside-beech-look",
+   "conditions": [
+    {
+     "metric": "places",
+     "minimum": 1,
+     "uncertainty": 0
+    },
+    {
+     "metric": "wider_places",
+     "minimum": 10,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure.",
+   "earlier": [
+    {
+     "condition_key": "1f8ed6d63e62c093dd24bd4e5cf03f0477a405757f50481ea22a87f8af0d4cec",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "hbp30-under-shoreside-beech-look",
+     "conditions": [
+      {
+       "metric": "places",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure.",
+     "replaced_because": "After an independent review: the register's ten places are now asked for as well as the one beside the beech. Stricter."
+    },
+    {
+     "condition_key": "e54a27307aab2fb3a583367a066192494bae965345e025ec38da6c8e6df6741c",
+     "fixed": "2026-12-30T11:11:03+00:00",
+     "row": "hbp30-under-shoreside-beech-look",
+     "conditions": [
+      {
+       "metric": "places",
+       "minimum": 1,
+       "uncertainty": 0
+      },
+      {
+       "metric": "wider_places",
+       "minimum": 10,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure.",
+     "replaced_because": "After a second look by the independent reviewer: the register's ten places are asked for as well, and only on low banks within reach of the steps. Stricter."
+    }
+   ]
+  },
+  "front-doors-slope-v1": {
+   "condition_key": "676febf35d74a0ae08cce3d7951958e67f02f7b9e3fc193471a3ecb39eb3875e",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "cos5-main-entrance-substantial-oak",
+   "conditions": [
+    {
+     "metric": "doorway_wide",
+     "minimum_m": 3
+    },
+    {
+     "metric": "doorway_high",
+     "minimum_m": 5
+    },
+    {
+     "metric": "oak",
+     "minimum": 100,
+     "uncertainty": 0
+    },
+    {
+     "metric": "rise",
+     "minimum_m": 1
+    },
+    {
+     "metric": "grass",
+     "minimum": 83.35,
+     "uncertainty": 0,
+     "accepted": "The owner accepted this on 30 December 2026, after seeing the measurement. A blind reviewer had asked for 80%, give or take 5."
+    },
+    {
+     "metric": "higher_on_the_way",
+     "maximum_m": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. The owner ruled on it on 30 December 2026, after seeing: 83.4% of the way was grass, and everything else met its limit.",
+   "earlier": [
+    {
+     "condition_key": "eea1c4d51c5c031d4445753b3c344a35974c62aacbf34ae51be84bbdd35f0b69",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "cos5-main-entrance-substantial-oak",
+     "conditions": [
+      {
+       "metric": "doorway_wide",
+       "minimum_m": 3
+      },
+      {
+       "metric": "doorway_high",
+       "minimum_m": 5
+      },
+      {
+       "metric": "oak",
+       "minimum": 100,
+       "uncertainty": 0
+      },
+      {
+       "metric": "rise",
+       "minimum_m": 1
+      },
+      {
+       "metric": "grass",
+       "minimum": 80,
+       "uncertainty": 5
+      },
+      {
+       "metric": "higher_on_the_way",
+       "maximum_m": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling grass-ways-30dec: pass. It accepts 83.4% of grass. The blind reviewer had asked for 80%, give or take 5."
+    }
+   ]
+  },
+  "courtyard-step-v1": {
+   "condition_key": "92daf0514c9898e0ab781aa54f0af161b8304bba8b353dd691f2eca4ed2d46d2",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "cos6-castle-contains-open-air",
+   "conditions": [
+    {
+     "metric": "courts_with_step",
+     "minimum": 1,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.05,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure."
+  },
+  "lawn-top-lake-middle-v1": {
+   "condition_key": "01867f8c8156a3c961f00d90afc8e287529b14e606216afc44a4a337b7225f9a",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "gof15-lawn-top-before-castle",
+   "conditions": [
+    {
+     "metric": "middle_in_view",
+     "minimum": 50,
+     "uncertainty": 5
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They found the middle hidden by the castle's south-west range from every place they tried within 75 m of the axis, and in view from lawn 90 to 135 m along the front."
+  },
+  "owlery-bare-windows-v1": {
+   "condition_key": "b46acd67ccc4f0b972e733e4a2f703693a285acb218296039c004a6644f63c2b",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "gof15-windows-circular-owlery-open",
+   "conditions": [
+    {
+     "metric": "glazed_windows",
+     "maximum": 0,
+     "uncertainty": 0
+    },
+    {
+     "metric": "out_of_round",
+     "maximum": 10,
+     "uncertainty": 1
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits had found glass in them, and the row does not hold."
+  },
+  "ship-topsail-v1": {
+   "condition_key": "e8664fdf3a322da3de77d65dd4a74cf100a04dbc5dc077ae038caa4890c32e85",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "gof29-least-suitably-placed-upper",
+   "conditions": [
+    {
+     "metric": "sail_in_view",
+     "minimum": 50,
+     "uncertainty": 5
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. One audit had found windows with a clear line to a point 2 m under the masthead."
+  },
+  "carriage-steps-v1": {
+   "condition_key": "60a5906e939d51a0ef1291139c58c9d252200fa806283d5310716f1c3b0f4b1b",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "ootp11-stone-steps-rise-approach",
+   "conditions": [
+    {
+     "metric": "road_to_step",
+     "maximum_m": 3
+    },
+    {
+     "metric": "steps",
+     "minimum": 3,
+     "uncertainty": 0
+    },
+    {
+     "metric": "level_before_doors",
+     "maximum_m": 5
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure."
+  },
+  "beard-evening-sun-v1": {
+   "condition_key": "e1be40aedcfc10faecd115265fa8c6a31b9a2e45833a92c73764a6b8c62cb78b",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "redo2a-cabin-view-sunlit-descending-beard",
+   "conditions": [
+    {
+     "metric": "minutes",
+     "minimum": 1,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say the steps stay sunlit until 21:20 that evening and are in view from both front windows."
+  },
+  "castle-silhouette-air-v1": {
+   "condition_key": "a30fd92e02f53ccf61bdcf5a75941ed62b632033263fafb272bb13bc21b8ea60",
+   "fixed": "2026-12-30T10:12:36+00:00",
+   "row": "new-castle-silhouette-airborne",
+   "conditions": [
+    {
+     "metric": "towers",
+     "minimum": 2,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They found that towers stand against the sky from 30 m over the lake and against the hills from 100 m up.",
+   "earlier": [
+    {
+     "condition_key": "34bb69f7f18fe19e68d76243eb1959166f4aee44d5e99e98c0f6e190f8138ebd",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "new-castle-silhouette-airborne",
+     "conditions": [
+      {
+       "metric": "towers",
+       "minimum": 2,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They found that towers stand against the sky from 30 m over the lake and against the hills from 100 m up.",
+     "replaced_because": "After a first run, which found one tower: the reviewer's figure was half of each tower's projected height, which is what shows of it from the eye, and I had written it down as the upper half of its whole height, most of which the castle's own roofs hide."
+    }
+   ]
+  },
+  "dormitory-beech-v1": {
+   "condition_key": "fa27158628ffd378045449f5b74248d226bfa35f3c79e662f3e3d8b1b1037b99",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "ootp29-shoreside-beech-visible-upper",
+   "conditions": [
+    {
+     "metric": "beeches",
+     "minimum": 1,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They found one beech of 11 to 12.6 m in view from one pane."
+  },
+  "inn-from-high-street-v1": {
+   "condition_key": "3e852c25e4910de2027d63fb0cbc5edfdb1527e2567d1df2eb6f73f7b064a05f",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "ootp24-inn-found-down-street",
+   "conditions": [
+    {
+     "metric": "front_in_view",
+     "minimum": 10,
+     "uncertainty": 2
+    },
+    {
+     "metric": "features_in_view",
+     "minimum": 1,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. The inn's place on its side street was measured on 26 December."
+  },
+  "teashop-small-v1": {
+   "condition_key": "751b56e4b0e6511654ab7cb44a532ae9455221e30f8e108040e7fce30d1c9c7e",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "ootp25-madam-puddifoots-small-teashop",
+   "conditions": [
+    {
+     "metric": "plan_share",
+     "maximum": 92.85,
+     "uncertainty": 0,
+     "accepted": "The owner accepted this on 30 December 2026, after seeing the measurement. A blind reviewer had asked for at most 75%."
+    },
+    {
+     "metric": "from_high_street",
+     "minimum_m": 15
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. The owner ruled on it on 30 December 2026, after seeing: its plan was 74 square metres, less than the Hog's Head's 80 and 93% of the other shops' middling one.",
+   "earlier": [
+    {
+     "condition_key": "ecc3e2031362641e91a52a57a0f43bf07d858ff8a2e0627b8fcb6baeaaaa4b92",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "ootp25-madam-puddifoots-small-teashop",
+     "conditions": [
+      {
+       "metric": "plan_share",
+       "maximum": 75,
+       "uncertainty": 3
+      },
+      {
+       "metric": "from_high_street",
+       "minimum_m": 15
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure.",
+     "replaced_because": "After an independent review: the row's accepted check asks only that the shop be smaller than an inn, so a miss of our own convention alone is the owner's to rule on, not a failure."
+    },
+    {
+     "condition_key": "c3b4c28c2517356f0a02df00d71c13e4fa9a2e164dbe221ba782033a3f964826",
+     "fixed": "2026-12-30T11:11:03+00:00",
+     "row": "ootp25-madam-puddifoots-small-teashop",
+     "conditions": [
+      {
+       "metric": "plan_share",
+       "maximum": 75,
+       "uncertainty": 3
+      },
+      {
+       "metric": "from_high_street",
+       "minimum_m": 15
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling small-teashop-30dec: pass. It accepts a plan of 92.8% of the other shops' middling one. The blind reviewer had asked for at most 75%."
+    }
+   ]
+  },
+  "high-street-windows-v1": {
+   "condition_key": "13d6a0bce8568932d0ec0ee4724312d55fa21f76d758537940b2556d97a8a64b",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "ootp25-villages-main-street-shopfronts",
+   "conditions": [
+    {
+     "metric": "shops_with_windows",
+     "minimum": 2,
+     "uncertainty": 0
+    },
+    {
+     "metric": "share",
+     "minimum": 50,
+     "uncertainty": 1
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure."
+  },
+  "street-skyline-v1": {
+   "condition_key": "3c854d500e3d2988c15e9868dd3c26d6ce58d8c88d5d4102569a148d7de954c5",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "dh28-skyline-beyond-hogsmeade-show",
+   "conditions": [
+    {
+     "metric": "skyline_wide",
+     "minimum": 10,
+     "uncertainty": 1
+    },
+    {
+     "metric": "bend",
+     "minimum": 30,
+     "uncertainty": 3
+    },
+    {
+     "metric": "bend_ahead",
+     "maximum_m": 100
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that southern peaks rise 9 to 11 degrees and that the road bends and climbs."
+  },
+  "shack-sealed-v1": {
+   "condition_key": "422c76d5fcc11075399d8613e5286ed71d3b15ab88fd41aba16e8c2077cd7a93",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "poa14-outside-shack-cannot-simply",
+   "conditions": [
+    {
+     "metric": "ways_in",
+     "maximum": 0,
+     "uncertainty": 0
+    },
+    {
+     "metric": "open_doors",
+     "maximum": 0,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that its door is boarded, one window is clear and 22 openings are boarded."
+  },
+  "station-earth-track-v1": {
+   "condition_key": "7f1ad02c48c90e8d710ec4ccb265e37d52525951fd04861831446524285fb7d4",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "poa5-track-beyond-station-takes",
+   "conditions": [
+    {
+     "metric": "earth_about",
+     "minimum": 60,
+     "uncertainty": 3
+    },
+    {
+     "metric": "earth_first_30m",
+     "minimum": 67.15,
+     "uncertainty": 0,
+     "accepted": "The owner accepted this on 30 December 2026, after seeing the measurement. A blind reviewer had asked for 80%."
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that 80% of the nearby road is earth track. The owner ruled on it on 30 December 2026, after seeing: the first 5.5 m from the door were grass, and 67% of the first 30 m earth.",
+   "earlier": [
+    {
+     "condition_key": "d4ba4eff0b57257dad814dfbad64346074d8c29737d1c517a580daaa0dd6a573",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "poa5-track-beyond-station-takes",
+     "conditions": [
+      {
+       "metric": "earth_about",
+       "minimum": 60,
+       "uncertainty": 3
+      },
+      {
+       "metric": "earth_first_30m",
+       "minimum": 80,
+       "uncertainty": 5
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that 80% of the nearby road is earth track.",
+     "replaced_because": "After an independent review: the row's accepted check is met, so a miss of our own convention alone is the owner's to rule on, not a failure."
+    },
+    {
+     "condition_key": "8457e26848223b6048cf5c91d63313f8868a04e5f885b960905801efbfc52e80",
+     "fixed": "2026-12-30T11:11:03+00:00",
+     "row": "poa5-track-beyond-station-takes",
+     "conditions": [
+      {
+       "metric": "earth_about",
+       "minimum": 60,
+       "uncertainty": 3
+      },
+      {
+       "metric": "earth_first_30m",
+       "minimum": 80,
+       "uncertainty": 5
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that 80% of the nearby road is earth track.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling station-track-30dec: pass. It accepts earth over 67.2% of the first 30 m. The blind reviewer had asked for 80%."
+    }
+   ]
+  },
+  "coach-park-v1": {
+   "condition_key": "0c73523635b4b39fb75c48707454227a0ef192f84096d438ab14d1f1f5d36cca",
+   "fixed": "2026-12-30T11:11:03+00:00",
+   "row": "redo2b-station-hundred-coach-capacity",
+   "conditions": [
+    {
+     "metric": "coaches",
+     "minimum": 90,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give a forecourt of 5,220 square metres, and 99 coaches under other sizes.",
+   "earlier": [
+    {
+     "condition_key": "d102023aa0d509275a139f14b93fa6d7cd9ef13288588a92e87e7f814efe664d",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "redo2b-station-hundred-coach-capacity",
+     "conditions": [
+      {
+       "metric": "coaches",
+       "minimum": 90,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give a forecourt of 5,220 square metres, and 99 coaches under other sizes.",
+     "replaced_because": "After an independent review: it now also reports how many coaches the ground would take packed solid, which bounds any other arrangement. The limit is unchanged."
+    }
+   ]
+  },
+  "stadium-from-drive-v1": {
+   "condition_key": "61a9e50bd6f33c36facbb90057933d59f5af1c2219e71449259d088444e48da8",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "ootp25-people-way-school-village",
+   "conditions": [
+    {
+     "metric": "passes_at",
+     "maximum_m": 52.6,
+     "uncertainty": 0.0,
+     "accepted": "The owner accepted this on 30 December 2026, after seeing the measurement. A blind reviewer had asked for 30 m."
+    },
+    {
+     "metric": "walk_in_view",
+     "minimum_m": 1
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. One judge had called it a failure and the other had not settled it. The owner ruled on it on 30 December 2026, after seeing: the drive's nearest point was 52.6 m from the stands, with players in view from 374 m of it.",
+   "earlier": [
+    {
+     "condition_key": "c22218b68cef347970235682a7e476c5fe41d5d49a6fffadd3a138903485f708",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "ootp25-people-way-school-village",
+     "conditions": [
+      {
+       "metric": "passes_at",
+       "maximum_m": 30
+      },
+      {
+       "metric": "walk_in_view",
+       "minimum_m": 1
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. One judge had called it a failure and the other had not settled it.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling drive-past-stadium-30dec: pass. It accepts 52.6 m from the stands. The blind reviewer had asked for 30 m."
+    }
+   ]
+  },
+  "stadium-under-edge-trees-v1": {
+   "condition_key": "86e9925a944883daf4aadb8a0b5ffeaff2d4ed2ce74850e41b5460f79caf1aea",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "ootp30-people-emerging-forest-see",
+   "conditions": [
+    {
+     "metric": "stadium_in_view",
+     "minimum": 50,
+     "uncertainty": 5
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They found that a few eyes 3 m up reach a stadium target, and that from the path's mouth its top is hidden. The owner ruled on it on 30 December 2026, after seeing: all six hoops' tops showed from the best place, and none of the stands from any.",
+   "earlier": [
+    {
+     "condition_key": "cfd1380f7bae5a3fe39e1f6968001bed1c3e9a7b191d1516fde3c6637d20e613",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "ootp30-people-emerging-forest-see",
+     "conditions": [
+      {
+       "metric": "stadium_in_view",
+       "minimum": 50,
+       "uncertainty": 5
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They found that a few eyes 3 m up reach a stadium target, and that from the path's mouth its top is hidden.",
+     "replaced_because": "After an independent review: the register also tries eyes 3 m up and the hoops' tops; if only those see it, the owner decides."
+    },
+    {
+     "condition_key": "3a2dcd7d13a811df55143adb81523a2a6bf5ea61c34ef31c18fcef1054ef2ed3",
+     "fixed": "2026-12-30T11:11:03+00:00",
+     "row": "ootp30-people-emerging-forest-see",
+     "conditions": [
+      {
+       "metric": "stadium_in_view",
+       "minimum": 50,
+       "uncertainty": 5
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They found that a few eyes 3 m up reach a stadium target, and that from the path's mouth its top is hidden.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling stadium-hoops-30dec: fail. The limit is unchanged; the hoops' tops in view no longer leave the row open."
+    }
+   ]
+  },
+  "pitch-oval-v1": {
+   "condition_key": "ea375b189fc87bc2f975abb2ca9353ef263ef22600a0098123fd24944c5302ca",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "new-pitch-canon-oval-dimensions",
+   "conditions": [
+    {
+     "metric": "length_off",
+     "maximum": 1,
+     "uncertainty": 0.3
+    },
+    {
+     "metric": "width_off",
+     "maximum": 1,
+     "uncertainty": 0.5
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits had measured about 184 by 90 m, and the row does not hold."
+  },
+  "boundary-wall-climb-v1": {
+   "condition_key": "387beb3d44fe985ad1ee485713106b7146761f89f84cac565d8e8c43d5cac04b",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "hbp8-school-enclosing-wall-addition",
+   "conditions": [
+    {
+     "metric": "crossings",
+     "minimum": 1,
+     "uncertainty": 0
+    },
+    {
+     "metric": "wall_high",
+     "minimum_m": 0.9
+    },
+    {
+     "metric": "wall_high",
+     "maximum_m": 2.5
+    }
+   ],
+   "uncertainty_m": 0.1,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. The wall's height in the build's own notes, 2.2 m, had been read."
+  },
+  "patch-detour-v1": {
+   "condition_key": "7bbd5abe7b301114d5037ea09742a5d2fff4f19650aa70e55b4c72740dabd95b",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "hbp22-vegetable-patch-night-cabins",
+   "conditions": [
+    {
+     "metric": "extra_walk",
+     "minimum_m": 1
+    },
+    {
+     "metric": "wall_high",
+     "minimum_m": 0.7
+    },
+    {
+     "metric": "wall_high",
+     "maximum_m": 1.6
+    },
+    {
+     "metric": "window_in_view",
+     "minimum": 50,
+     "uncertainty": 5
+    }
+   ],
+   "uncertainty_m": 0.1,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. The wall's build heights had been read."
+  },
+  "doors-to-forest-v1": {
+   "condition_key": "d7cd9d44308bed8669d4c71e3d17a30fb8ba7bf489d2c135b6d21d141ab324d1",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "ootp33-front-doors-down-steps",
+   "conditions": [
+    {
+     "metric": "longer_by",
+     "maximum": 10,
+     "uncertainty": 1
+    },
+    {
+     "metric": "grass",
+     "minimum": 92.55,
+     "uncertainty": 0,
+     "accepted": "The owner accepted this on 30 December 2026, after seeing the measurement. A blind reviewer had asked for 90%, give or take 3."
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. The owner ruled on it on 30 December 2026, after seeing: the walk was straight, and 92.6% of it grass.",
+   "earlier": [
+    {
+     "condition_key": "0b0704e9f6aa3d261a8befd4248feae95a8f5eaeb5f471ae76331bff48f76e65",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "ootp33-front-doors-down-steps",
+     "conditions": [
+      {
+       "metric": "longer_by",
+       "maximum": 10,
+       "uncertainty": 1
+      },
+      {
+       "metric": "grass",
+       "minimum": 90,
+       "uncertainty": 3
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling grass-ways-30dec: pass. It accepts 92.6% of grass. The blind reviewer had asked for 90%, give or take 3."
+    }
+   ]
+  },
+  "dog-round-hut-v1": {
+   "condition_key": "9d0d5828a44b4126ab8f6fd884114a224aecaeae4e55b953a4ee513628debf50",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "ootp38-person-dog-get-round",
+   "conditions": [
+    {
+     "metric": "way_wide",
+     "minimum_m": 0.6
+    },
+    {
+     "metric": "longer_by",
+     "maximum": 25,
+     "uncertainty": 3
+    }
+   ],
+   "uncertainty_m": 0.05,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure."
+  },
+  "outside-lake-view-v1": {
+   "condition_key": "595cb06e97952f6db182f0f935490ba9eaf6918cef8af842cc74ea3f1a3be357",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "new-cabin-lake-view-screen",
+   "conditions": [
+    {
+     "metric": "gain",
+     "minimum": 10,
+     "uncertainty": 2
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits had found that neither the windows nor the ground round the hut shows the lake's water, and the row does not hold."
+  },
+  "cabin-oak-v1": {
+   "condition_key": "6cb58c5a486b148c732a4a08bd8aefc5167d65f35d2ab425a9f0d11884d40271",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "new-cabin-edge-oak-screen",
+   "conditions": [
+    {
+     "metric": "trunk_wide",
+     "minimum_m": 0.7
+    }
+   ],
+   "uncertainty_m": 0.03,
+   "known_before": "The audits had found no trunk near the hut over 0.65 m, a measurement for another statement gave 0.41 m for an oak by the Forest's edge, and the row does not hold."
+  },
+  "pumpkin-shed-v1": {
+   "condition_key": "0721fd1c5c270da006fa98d2eab5775502d93855a3ff2cd716c2bdf1e90d13fa",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "redo2a-pumpkin-shed-scale",
+   "conditions": [
+    {
+     "metric": "pumpkins",
+     "minimum": 2,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.02,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give pumpkins 1.5 to 2.0 m across and 0.9 to 1.2 m high."
+  },
+  "willow-knot-v1": {
+   "condition_key": "0be74c456e1628f05a76396721a70241766b769f195df0349609d7eb13bb7e94",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "poa17-low-height-reachable-knot",
+   "conditions": [
+    {
+     "metric": "knot_up",
+     "minimum_m": 0.15
+    },
+    {
+     "metric": "knot_up",
+     "maximum_m": 0.7
+    },
+    {
+     "metric": "knot_from_middle",
+     "maximum_m": 2
+    },
+    {
+     "metric": "knot_in_view",
+     "minimum": 30,
+     "uncertainty": 3
+    },
+    {
+     "metric": "lawn_from_knot",
+     "maximum_m": 0.3
+    }
+   ],
+   "uncertainty_m": 0.05,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure."
+  },
+  "willow-whips-v1": {
+   "condition_key": "798bd95f39d6e5d9282f602486781a6254e01000b0a39cb3ce092d6b7848861d",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "dh32-outer-branches-slender-reach",
+   "conditions": [
+    {
+     "metric": "whips",
+     "minimum": 2,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.002,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. The build's own twig thickness, 30 mm at its base, had been read after the limit was set."
+  },
+  "screened-willow-view-v1": {
+   "condition_key": "3ee7c3fccaef3601266bb92f1e2902973b08abbf92c318b4396436d9b1556018",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "poa21-screened-location-near-forest",
+   "conditions": [
+    {
+     "metric": "bearings_closed",
+     "minimum": 52.55,
+     "uncertainty": 0,
+     "accepted": "The owner accepted this on 30 December 2026, after seeing the measurement. A blind reviewer had asked for 75%."
+    },
+    {
+     "metric": "willow_in_view",
+     "minimum": 50,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. The owner ruled on it on 30 December 2026, after seeing: 116 places had half of the Willow in view, and the best was hidden on 53% of the bearings.",
+   "earlier": [
+    {
+     "condition_key": "12cf0921b58464b4b1193b0c7afa1dca7c2d9723b71caff3b4f734860c95f504",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "poa21-screened-location-near-forest",
+     "conditions": [
+      {
+       "metric": "places",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure.",
+     "replaced_because": "After a first run, which passed a place where only one bearing in nineteen came to open ground 40 m off: a place now has to be hidden from the nearest open ground at least 40 m off, on at least half of the bearings. This is stricter."
+    },
+    {
+     "condition_key": "37669fe6d39dae74e91b94b998d1e40324c92ce8e3ee01a8a481e62b8e2361b5",
+     "fixed": "2026-12-30T10:33:45+00:00",
+     "row": "poa21-screened-location-near-forest",
+     "conditions": [
+      {
+       "metric": "places",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling forest-edge-screen-30dec: pass. It accepts a place hidden on 52.6% of the bearings. The blind reviewer had asked for 75%."
+    }
+   ]
+  },
+  "willow-gap-screened-v1": {
+   "condition_key": "495a343593be0d45b884f355062b8fd05453350572a4b1fb298b9142dd8bc62c",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "new-willow-gap-outlooks",
+   "conditions": [
+    {
+     "metric": "places",
+     "minimum": 1,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. The owner ruled on it on 30 December 2026, after seeing: five places had half of the hole in view, and the best was hidden on 11% of the bearings.",
+   "earlier": [
+    {
+     "condition_key": "534103dfa668f4b6542b4aa41f5bbeced376b85160b1706d711dc99770d8c121",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "new-willow-gap-outlooks",
+     "conditions": [
+      {
+       "metric": "places",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling forest-edge-screen-30dec: fail. The limit is unchanged; a search that finds no place now fails the row instead of leaving it open."
+    }
+   ]
+  },
+  "hideout-steps-willow-v1": {
+   "condition_key": "c65f593bb52d00249dc05476c1e10ff70b365d103a7a70d05ef8554eda129967",
+   "fixed": "2026-12-30T17:36:48+00:00",
+   "row": "redo-forest-hideout-castle-steps-view",
+   "conditions": [
+    {
+     "metric": "places",
+     "minimum": 1,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They found one place with clear lines to both, but did not ask how screened it was. The owner ruled on it on 30 December 2026, after seeing: none of 1,088 places had half of both in view.",
+   "earlier": [
+    {
+     "condition_key": "59dec49bfd76747f66ba513bafcfa1610fbc92729785bc8054d401fe29f98220",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "redo-forest-hideout-castle-steps-view",
+     "conditions": [
+      {
+       "metric": "places",
+       "minimum": 1,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They found one place with clear lines to both, but did not ask how screened it was.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling forest-hideout-30dec: fail. The limit is unchanged; a search that finds no place now fails the row instead of leaving it open."
+    }
+   ]
+  },
+  "forest-low-branches-v1": {
+   "condition_key": "dde85099070ae2ef84c94dc3a7281c8fd72f7ed1075a7d2ebba5b7ee0d3bd7d6",
+   "fixed": "2026-12-30T11:11:03+00:00",
+   "row": "new-forest-low-branches",
+   "conditions": [
+    {
+     "metric": "on_foot",
+     "minimum": 2,
+     "uncertainty": 0
+    },
+    {
+     "metric": "riding",
+     "minimum": 2,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that few of the Forest's crowns start under 1.8 m, and that the lowest side branch is 2.56 m up.",
+   "earlier": [
+    {
+     "condition_key": "d7c1635a33e1203dee00e24b43b56616833fe5405110f7e51b72823d4eb61dc9",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "new-forest-low-branches",
+     "conditions": [
+      {
+       "metric": "on_foot",
+       "minimum": 2,
+       "uncertainty": 0
+      },
+      {
+       "metric": "riding",
+       "minimum": 2,
+       "uncertainty": 0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that few of the Forest's crowns start under 1.8 m, and that the lowest side branch is 2.56 m up.",
+     "replaced_because": "After an independent review: the register asks for side wood, and the first run had counted leaves. Stricter."
+    }
+   ]
+  },
+  "centaur-clearing-v1": {
+   "condition_key": "aea92a21ef73b12e5c96060f2acef281cf27af20cdd59c466dc717f9ed5ab58c",
+   "fixed": "2026-12-30T18:22:33+00:00",
+   "row": "new-forest-centaur-gathering-space",
+   "conditions": [
+    {
+     "metric": "open_ground",
+     "minimum": 500,
+     "uncertainty": 10
+    },
+    {
+     "metric": "depth",
+     "minimum_m": 300
+    },
+    {
+     "metric": "canopy_round",
+     "minimum": 80,
+     "uncertainty": 3
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give 7,264 square metres for Grawp's clearing in forest 76% under crowns. The owner ruled on it on 30 December 2026, after seeing: Grawp's clearing had room, lay 190 m from the edge and had crowns over 69% of the ground round it; and three deeper gaps in the trees, which nobody made as clearings.",
+   "earlier": [
+    {
+     "condition_key": "b21acf954b38363630bf011689ea0c650cb7c3a283ce2424e2e4a32bae01792e",
+     "fixed": "2026-12-30T09:38:30+00:00",
+     "row": "new-forest-centaur-gathering-space",
+     "conditions": [
+      {
+       "metric": "open_ground",
+       "minimum": 500,
+       "uncertainty": 10
+      },
+      {
+       "metric": "depth",
+       "minimum_m": 300
+      },
+      {
+       "metric": "canopy_round",
+       "minimum": 80,
+       "uncertainty": 3
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give 7,264 square metres for Grawp's clearing in forest 76% under crowns.",
+     "replaced_because": "After an independent review: the row's accepted check asks for 250 square metres, which are there; how deep and how dense are our own conventions, so missing them is the owner's to rule on, not a failure."
+    },
+    {
+     "condition_key": "abdbea3111e7c4a33e1908c0bd24cd7419a58338f91d3840a9291d3e6fdbb178",
+     "fixed": "2026-12-30T11:11:03+00:00",
+     "row": "new-forest-centaur-gathering-space",
+     "conditions": [
+      {
+       "metric": "open_ground",
+       "minimum": 500,
+       "uncertainty": 10
+      },
+      {
+       "metric": "depth",
+       "minimum_m": 300
+      },
+      {
+       "metric": "canopy_round",
+       "minimum": 80,
+       "uncertainty": 3
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give 7,264 square metres for Grawp's clearing in forest 76% under crowns.",
+     "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling centaur-clearing-30dec: fail. The limits are unchanged and remain the blind reviewer's; a clearing with room but not deep no longer leaves the row open."
+    },
+    {
+     "condition_key": "18b3f6e695120e5f1642ea2ddd3bcce509fcc939a0a127a313c6ff38c32534c3",
+     "fixed": "2026-12-30T17:36:48+00:00",
+     "row": "new-forest-centaur-gathering-space",
+     "conditions": [
+      {
+       "metric": "open_ground",
+       "minimum": 500,
+       "uncertainty": 10
+      },
+      {
+       "metric": "depth",
+       "minimum_m": 300
+      },
+      {
+       "metric": "canopy_round",
+       "minimum": 80,
+       "uncertainty": 3
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give 7,264 square metres for Grawp's clearing in forest 76% under crowns. The owner ruled on it on 30 December 2026, after seeing: Grawp's clearing had room, lay 190 m from the edge and had crowns over 69% of the ground round it; and three deeper gaps in the trees, which nobody made as clearings.",
+     "replaced_because": "The rule is unchanged. The register now marks White Hound's northern clearing as not used, because the spot taken for it, near (-983, 1582), is outside the Forest, and a row's readings are part of what its condition is tied to."
+    }
+   ]
+  },
+  "oak-party-cover-v1": {
+   "condition_key": "d6755f0d0c5ccecca35a6185de86e0a97d98d95fa2436dedd0c5cdf8779e7be3",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "redo2a-forest-oak-party-cover",
+   "conditions": [
+    {
+     "metric": "trunk_wide",
+     "minimum_m": 1.5
+    },
+    {
+     "metric": "oak_high",
+     "minimum_m": 25
+    }
+   ],
+   "uncertainty_m": 0.05,
+   "known_before": "The audits had found trunks of 0.44 to 0.75 m by the path, and the row does not hold. The page's tallest broadleaved tree is 19 m."
+  },
+  "grawp-pines-v1": {
+   "condition_key": "d8693133d420be9d2f565c21cfe39f933b41a59d65350bf9cb72e5247451b71d",
+   "fixed": "2026-12-30T09:38:30+00:00",
+   "row": "ootp31-grawp-uproot-some-pines",
+   "conditions": [
+    {
+     "metric": "pines",
+     "minimum": 2,
+     "uncertainty": 0
+    }
+   ],
+   "uncertainty_m": 0.25,
+   "known_before": "Pines round the clearing had been measured at 9.4 m and more, and the row does not hold."
   }
  }
 }
