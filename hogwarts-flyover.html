@@ -1061,16 +1061,21 @@ vec3 standCol(vec2 xz) {
 vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0., 1.); }
 //__LAMPS__
 
+// The shading pass is two programs, each compiled with its own part of shade(): P3_LAND for the sky, the ground, water and
+// trees (materials 0-3), P3_BUILT for the built things (4-7). As one program it took Edge more than twice as long (REBUILD.md)
 vec3 shade(vec3 ro, vec3 rd, Res r) {
   float t = r.t;
   vec3 p = ro + rd * t, L = uSunDir;
+#ifndef P3_BUILT
   bool primMiss = r.mat == 0, reflMiss = r.mat == 2 && r.rmat == 0;
   vec3 skyc = (primMiss || reflMiss) ? sky(primMiss ? ro : p, primMiss ? rd : r.rd, primMiss ? r.n : r.rn) : vec3(0.);
   if (primMiss) return skyc;
+#endif
   TS s = r.s;
   vec3 gn = r.n;
   float pix = t * 2. * uTanHalf / uRes.y;
   float sh = r.sh * cloudShadow(p);
+#ifndef P3_BUILT
   float depth = max(s.wy - s.gy, 0.);
   vec3 galb = vec3(0.);
   vec2 lb = vec2(0., 1.);                             // the local layer's shingle field and stream distance (locB)
@@ -1094,9 +1099,11 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
     vec3 body = mix(vec3(0.006, 0.0045, 0.0025), galb * vec3(0.55, 0.42, 0.25), exp(-depth * 0.8)) * (uSunCol * max(L.y, 0.) * sh + uSkyCol * 0.6);
     return mix(body, refl, fr) + uSunCol * sh * pow(max(dot(r.rd, L), 0.), 700.) * 40.;
   }
+#endif
 
   vec3 n = gn, alb = vec3(0.1), emi = vec3(0.);
   float ao = 1., spec = 0., shin = 32., wrap = 0., burn = 0.;
+#ifndef P3_BUILT
   if (r.mat == 1) {
     alb = galb;
     if (s.g.lw > 0.) {
@@ -1136,7 +1143,10 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
       ao = s.tp.w > 3.5 ? 0.5 + 0.5 * hf : (0.45 + 0.55 * hf) * (1. - 0.5 * s.conF);
     }
 #endif
-  } else if (r.mat == 4) {                            // castle (meshes)
+  }
+#endif
+#ifndef P3_LAND
+  if (r.mat == 4) {                                   // castle (meshes)
     bool mt = r.aux > 149.5;                          // mesh tower: re-ranked top in ctop, battlements unless the dome
     bool part = r.aux > 39.5 && r.aux < 49.5;         // mesh openings: 40 pane, 41 lit and 45 dimly lit at dusk, 42 oak, 43 their masonry lining, 44 steps, 47 iron
     bool cut = mt || part || (r.aux > 19.5 && r.aux < 39.5);   // real openings (mesh class 20 + roof type): no painted windows
@@ -1208,7 +1218,7 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
   } else if (r.mat == 6) {                            // boundary wall / hedges
     if (r.aux > 0.5) alb = vec3(0.13, 0.125, 0.115) * (0.8 + 0.4 * vnoise(p.xz * 2. + p.y));
     else { alb = vec3(0.03, 0.058, 0.02); n = normalize(n + (vec3(vnoise(p.xz * 3.), vnoise(p.zy * 3.), vnoise(p.xy * 3.)) - 0.5) * 0.8); wrap = 0.3; }
-  } else {                                            // set pieces
+  } else if (r.mat == 7) {                            // set pieces
     float sid = r.aux;
     if (sid < 1.5) { alb = vec3(0.55, 0.38, 0.09); spec = 0.8; shin = 60.; }
     else if (sid < 4.5) alb = vec3(0.045, 0.035, 0.025);
@@ -1434,6 +1444,7 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
       if (!shaded) alb = vec3(0.16, 0.14, 0.11);                                                          // furled sails
     }
   }
+#endif
 
   float ndl = dot(n, L);
   float dif = max((ndl + wrap) / (1. + wrap), 0.);
@@ -1444,6 +1455,7 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
     vec3 hv = normalize(L - rd);
     col += uSunCol * sh * spec * pow(max(dot(n, hv), 0.), shin) * step(0., ndl) * (shin + 8.) / 25.;
   }
+#ifndef P3_BUILT
   if (burn > 0. && (uDbg & 524288) == 0) {
     // a burn's running water over its peaty bed: the sky it mirrors through its riffles, as the lake's Fresnel, and the
     // sun's glints off them; the riffles (still, a metre or so across) flatten where a pixel spans them
@@ -1455,6 +1467,7 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
     float fr = 0.02 + 0.98 * pow(1. - max(dot(-rd, wn), 0.), 5.);
     col = mix(col, skyBase(rr), fr * burn) + uSunCol * sh * burn * pow(max(dot(rr, L), 0.), 700.) * 40.;
   }
+#endif
   return col + emi;
 }
 
@@ -1671,6 +1684,11 @@ void main() {
   vec3 ro = uCamPos;
   ivec2 ip = ivec2(gl_FragCoord.xy);
   vec4 a0 = texelFetch(tG0, ip, 0), a1 = texelFetch(tG1, ip, 0), a2 = texelFetch(tG2, ip, 0);
+#ifdef P3_BUILT
+  if ((int(a0.y) & 7) < 4) discard;                   // the other program's pixel
+#else
+  if ((int(a0.y) & 7) > 3) discard;
+#endif
   vec4 a3 = texelFetch(tG3, ip, 0), a4 = texelFetch(tG4, ip, 0), a5 = texelFetch(tG5, ip, 0);
   vec4 o6 = texelFetch(tG6, ip, 0);
 #if SDIV == 1
@@ -1719,6 +1737,7 @@ void main() {
     r.s.g.lw = a2.x; r.s.g.la.r = a2.y; r.s.dens = a2.z; r.s.wy = a2.w;
     if (r.mat == 2) r.wn = a3.xyz; else r.s.g.luv = a3.xy;
   }
+#ifndef P3_BUILT
   if (uMeshRefl != 0 && r.mat == 2 && abs(r.s.wy - LAKE) < 0.25) {
     // the mirrored pass holds the flat-mirror image (the scene mirrored about the lake, seen from this camera); the
     // rippled ray leaves the water point, not the camera, so look up where the camera sees the rippled ray's point at
@@ -1736,6 +1755,7 @@ void main() {
       if (m.a > 0. && rt > 0. && (r.rmat == 0 || rt < r.rt)) { r.rmat = 5; r.rt = rt; r.rp = m.rgb; }
     }
   }
+#endif
   if ((uDbg & 128) != 0) { outColor = vec4(r.rmat == 5 ? 1. : 0., r.rt, float(r.rmat), -1.); return; }
   if ((uDbg & 16) != 0) { outColor = vec4(vec3(r.it / 400.), -1.); return; }
   if ((uDbg & 32) != 0) { outColor = vec4(vec3(r.t / 8000.), -1.); return; }
@@ -2324,155 +2344,6 @@ function ground(x, z) {           // returns [bed, top incl. water]
   const CG = [{ c: 240, o: -5120, s: 20, n: 512 }, { c: 752, o: -36480, s: 160, n: 456 }, { c: 1208, o: -36480, s: 1280, n: 57 }];
   const SHINGLE = 7, SHINGLE_BLUR = 0.8;   // the lake's shingle class, and the blur (texels) that smooths its edge
 
-  // ---------------------------------------------------------------- data -> textures
-  // the castle's distance-field layers (casA, casB) drew the raymarched castle; the meshes have replaced it
-  const dec = {};
-  try { await Promise.all(Object.keys(DATA.tex).filter((n) => !n.startsWith("cas")).map(async (n) => { dec[n] = await decode(n); })); }
-  catch (e) { return fail("Could not decode the embedded data: " + e); }
-  H.loc = { w: dec.locBed.w, h: dec.locBed.h, bed: dec.locBed.a, wd: dec.locW.a, cb: dec.locCB.a };
-  for (const r of ["M", "A", "B"]) H[r] = { w: dec[r + "Bed"].w, h: dec[r + "Bed"].h, bed: dec[r + "Bed"].a, wd: dec[r + "W"].a };
-  // the box (world x0, z0, x1, z1) round the water the shading pass mirrors the meshes in: the main lake, wholly on the
-  // local grid; drawReflections draws only meshes whose mirror image could show through it
-  const lakeBox = (() => {
-    const L = H.loc, [[a, b, c], [d, e, f]] = M.local.aff, det = a * e - b * d;
-    let i0 = Infinity, i1 = -Infinity, j0 = Infinity, j1 = -Infinity;
-    for (let i = 0; i < L.h; i++) for (let j = 0; j < L.w; j++) {
-      const k = i * L.w + j;
-      if (L.wd[k] > 0 && Math.abs(L.bed[k] + L.wd[k] - M.lake) < 0.25) {   // frag5.glsl: the water the mirror serves
-        i0 = Math.min(i0, i); i1 = Math.max(i1, i); j0 = Math.min(j0, j); j1 = Math.max(j1, j);
-      }
-    }
-    if (i0 > i1) return null;
-    const world = (u, v) => [(e * (u - c) - b * (v - f)) / det, (a * (v - f) - d * (u - c)) / det];
-    const p = [[j0 - 1, i0 - 1], [j1 + 2, i0 - 1], [j0 - 1, i1 + 2], [j1 + 2, i1 + 2]].map(([j, i]) => world(j / L.w, i / L.h));
-    return [Math.min(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[0])), Math.max(...p.map((q) => q[1]))];
-  })();
-  // The lake's shingle (surface class 7) as a smooth field in locB's red channel, which held the raymarched boundary
-  // walls: its 2 m texels blurred, so a beach's edge follows the shore rather than the texel grid (groundAlb breaks it
-  // with the classes' own noise). Under the beach the class map takes the nearest other class.
-  {
-    const N = dec.locN, B = dec.locB, w = N.w, h = N.h, n = w * h, R = 3;
-    const k = Array.from({ length: 2 * R + 1 }, (_, i) => Math.exp(-((i - R) ** 2) / (2 * SHINGLE_BLUR * SHINGLE_BLUR)));
-    const ks = k.reduce((a, b) => a + b), on = new Float32Array(n), rows = new Float32Array(n);
-    for (let i = 0; i < n; i++) on[i] = N.a[N.ch * i] === SHINGLE ? 1 : 0;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      let s = 0;
-      for (let d = -R; d <= R; d++) s += k[d + R] * on[y * w + Math.min(Math.max(x + d, 0), w - 1)];
-      rows[y * w + x] = s / ks;
-    }
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      let s = 0;
-      for (let d = -R; d <= R; d++) s += k[d + R] * rows[Math.min(Math.max(y + d, 0), h - 1) * w + x];
-      B.a[B.ch * (y * w + x)] = Math.round(255 * s / ks);
-    }
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      if (!on[y * w + x]) continue;
-      let c = 1;                                     // lawn, if no other class lies within six texels
-      ring: for (let r = 1; r <= 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
-        const xx = x + dx, yy = y + dy;
-        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r || xx < 0 || yy < 0 || xx >= w || yy >= h || on[yy * w + xx]) continue;
-        c = N.a[N.ch * (yy * w + xx)];
-        break ring;
-      }
-      N.a[N.ch * (y * w + x)] = c;
-    }
-    // the class map rides in locB's third channel, which held the raymarched objects' far-step bound: groundAlb reads
-    // it with texelFetch (nearest), so the class costs the shading pass no sampler of its own
-    for (let i = 0; i < n; i++) B.a[B.ch * i + 2] = N.a[N.ch * i];
-  }
-
-  function mkTex(w, h, ifmt, fmt, type, data, filt) {
-    gl.activeTexture(gl.TEXTURE20);                  // scratch unit; the main program samples units 0-13
-    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, h, 0, fmt, type, data);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filt);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    return t;
-  }
-  function texRG(L) {              // bed, water delta (+ castle base height for the local layer, which the mesh shader reads)
-    const c = L.cb ? 3 : 2, n = L.w * L.h, a = new Float32Array(n * c);
-    for (let i = 0; i < n; i++) {
-      a[c * i] = L.bed[i]; a[c * i + 1] = L.wd[i]; if (c === 3) a[c * i + 2] = L.cb[i];
-    }
-    const f = { 2: [gl.RG32F, gl.RG], 3: [gl.RGB32F, gl.RGB] }[c];
-    return mkTex(L.w, L.h, f[0], f[1], gl.FLOAT, a, fLin ? gl.LINEAR : gl.NEAREST);
-  }
-  function texU8(d, filt) {
-    const f = { 1: [gl.R8, gl.RED], 2: [gl.RG8, gl.RG], 3: [gl.RGB8, gl.RGB], 4: [gl.RGBA8, gl.RGBA] }[d.ch];
-    return mkTex(d.w, d.h, f[0], f[1], gl.UNSIGNED_BYTE, d.a, filt);
-  }
-  function texJpg(d) {
-    const t = mkTex(1, 1, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, d.img);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
-    return t;
-  }
-  const T = {
-    tLocH: texRG(H.loc), tLocA: texU8(dec.locA, gl.LINEAR), tLocB: texU8(dec.locB, gl.LINEAR),
-    tMH: texRG(H.M), tMS: texJpg(dec.MSat), tMF: texU8(dec.MFor, gl.LINEAR),
-    tAH: texRG(H.A), tAS: texJpg(dec.ASat), tAF: texU8(dec.AFor, gl.LINEAR),
-    tBH: texRG(H.B), tBS: texJpg(dec.BSat),
-    tFor: texU8(dec.forest, gl.LINEAR),
-    tTree: mkTex(TREE_N, TREE_N + CONE_ROWS, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.NEAREST),   // filled by the tree pass below; band: grid at load, cone each frame
-  };
-  {
-    // Every height lookup is a convex blend (bilinear, LOD smoothsteps, local-layer mix) of bed and bed + water texels at
-    // most one texel spacing away per axis, so a cell bounds terrain and water by the highest such texel within one
-    // spacing of it. Detail relief adds at most 1.7 * 0.775 m (1.4), vegetation at most 25.5 m + TREE_SAFE (29.35).
-    const ADD = 1.4 + 25.5 + 3.85;
-    const [GF, GM, GA] = CG, gF = new Float32Array(GF.n * GF.n).fill(-Infinity), gM = new Float32Array(GM.n * GM.n).fill(-Infinity);
-    const put = (g, G, x0, x1, z0, z1, v) => {
-      const i0 = Math.floor((x0 - G.o) / G.s), i1 = Math.floor((x1 - G.o) / G.s), j0 = Math.floor((z0 - G.o) / G.s), j1 = Math.floor((z1 - G.o) / G.s);
-      if (i1 < 0 || j1 < 0 || i0 >= G.n || j0 >= G.n) return;
-      for (let j = Math.max(j0, 0), je = Math.min(j1, G.n - 1); j <= je; j++)
-        for (let i = Math.max(i0, 0), ie = Math.min(i1, G.n - 1), r = j * G.n; i <= ie; i++) if (g[r + i] < v) g[r + i] = v;
-    };
-    const both = (x0, x1, z0, z1, v) => { put(gF, GF, x0, x1, z0, z1, v); put(gM, GM, x0, x1, z0, z1, v); };
-    for (const [nm, half, use] of [["M", 5005, (m, s) => m - s < 4990], ["A", 12015, (m, s) => m + s >= 4700 && m - s < 11990], ["B", 36060, (m, s) => m + s >= 11600]]) {
-      const L = H[nm], sx = 2 * half / L.w, sz = 2 * half / L.h;
-      for (let j = 0; j < L.h; j++) {
-        const z = -half + (j + 0.5) * sz;
-        for (let i = 0; i < L.w; i++) {
-          const x = -half + (i + 0.5) * sx;
-          if (!use(Math.max(Math.abs(x), Math.abs(z)), Math.max(sx, sz))) continue;
-          const k = j * L.w + i;
-          let x0 = x - sx, x1 = x + sx, z0 = z - sz, z1 = z + sz;
-          if (nm === "B") {                          // clamp-to-edge: border texels hold for everything beyond
-            if (i === 0) x0 = -Infinity; if (i === L.w - 1) x1 = Infinity; if (j === 0) z0 = -Infinity; if (j === L.h - 1) z1 = Infinity;
-          }
-          both(x0, x1, z0, z1, Math.max(L.bed[k], L.bed[k] + L.wd[k]));
-        }
-      }
-    }
-    {
-      const L = H.loc, [[a, b, c], [d, e, f]] = M.local.aff, det = a * e - b * d;
-      const rad = Math.hypot(e, d) / Math.abs(det) / L.w + Math.hypot(b, a) / Math.abs(det) / L.h;   // one texel along u plus one along v
-      for (let j = 0; j < L.h; j++) {
-        const v = (j + 0.5) / L.h - f;
-        for (let i = 0; i < L.w; i++) {
-          const u = (i + 0.5) / L.w - c, x = (e * u - b * v) / det, z = (a * v - d * u) / det, k = j * L.w + i;
-          both(x - rad, x + rad, z - rad, z + rad, Math.max(L.bed[k], L.bed[k] + L.wd[k]));
-        }
-      }
-    }
-    let top = -Infinity;
-    for (const g of [gF, gM]) for (let k = 0; k < g.length; k++) if (g[k] > top) top = g[k];
-    for (const g of [gF, gM]) for (let k = 0; k < g.length; k++) g[k] = (g[k] === -Infinity ? top : g[k]) + ADD;
-    const gA = new Float32Array(GA.n * GA.n).fill(-Infinity), q = GA.s / GM.s;
-    for (let j = 0; j < GM.n; j++) for (let i = 0; i < GM.n; i++) {
-      const k = Math.floor(j / q) * GA.n + Math.floor(i / q);
-      gA[k] = Math.max(gA[k], gM[j * GM.n + i]);
-    }
-    gl.activeTexture(gl.TEXTURE20); gl.bindTexture(gl.TEXTURE_2D, T.tTree);
-    for (const [G, g] of [[GF, gF], [GM, gM], [GA, gA]])
-      gl.texSubImage2D(gl.TEXTURE_2D, 0, G.c, TREE_N, G.n, G.n, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(g.buffer));
-  }
-  Object.values(T).forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-
   // ---------------------------------------------------------------- shader defines from the georeferenced essay layout
   const poi = (n) => X.poi.find((p) => p.name === n);
   const fl = (x) => { const s = (+x).toFixed(4); return s; };
@@ -2504,72 +2375,7 @@ vec3 lampGlow(int mat, float aux) {
   const fragSrc = $("fragSrc").textContent.replace("//__DEFINES__", Object.entries(defs).map(([k, v]) => `#define ${k} ${v}`).join("\n"))
     .replace("//__LAMPS__", lampGlsl);
 
-  // ---------------------------------------------------------------- the night sky's stars (src/stars.json, packed by assemble.py)
-  // One RGBA32UI texture, which frag4.glsl's starLight reads. Its first rows are a cell table: an equal-angle cube map of
-  // the J2000 sky, STAR_CELLS cells a side per face and each face bordered by one cell more, holding the stars that
-  // project into it from the neighbouring faces, so the 2 x 2 cells nearest any ray hold every star within half a cell
-  // of it. Four cells to a texel, each its first star in the list << 12 | its count. The star list follows from the next
-  // whole row (STAR_LIST0), a star to a texel: its direction's float bits, then its magnitude byte << 24 | its tint.
-  const STAR_CELLS = +defs.STAR_CELLS, STAR_W = +defs.STAR_W, STAR_SIDE = STAR_CELLS + 2, STAR_UNIT = 13;   // beside T's 0-12
-  const STAR_TINT = 0.6;               // how far a star's black-body tint is kept from white: the eye sees star colours faintly
-  // the cell (with its face's border) that holds direction d on face (axis k, sign s), or -1 where that face's grid
-  // (border included) does not reach d; frag4.glsl starLight finds a ray's cells the same way
-  const starCell = (d, k, s) => {
-    const m = d[k];
-    if (m * s <= 0) return -1;
-    const lim = 1 + 2 / STAR_CELLS, a = Math.atan(d[(k + 1) % 3] / m) * 4 / Math.PI, b = Math.atan(d[(k + 2) % 3] / m) * 4 / Math.PI;
-    if (Math.abs(a) >= lim || Math.abs(b) >= lim) return -1;
-    const at = (v) => Math.min(Math.floor((v + 1) * 0.5 * STAR_CELLS + 1), STAR_SIDE - 1);
-    return ((2 * k + (s < 0 ? 1 : 0)) * STAR_SIDE + at(b)) * STAR_SIDE + at(a);
-  };
-  // a star's tint, in bytes, for colour index bv: the black body at Ballesteros' (2012) temperature for it, on Kim et
-  // al.'s (2002) fit of the Planckian locus, in linear sRGB at unit luminance and eased towards white by STAR_TINT
-  const starTint = (bv) => {
-    if (bv === null) return [255, 255, 255];
-    const T = Math.min(Math.max(4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62)), 1667), 25000), t = 1e3 / T;
-    const x = T < 4000 ? ((-0.2661239 * t - 0.2343589) * t + 0.8776956) * t + 0.17991
-                       : ((-3.0258469 * t + 2.1070379) * t + 0.2226347) * t + 0.24039;
-    const y = T < 2222 ? ((-1.1063814 * x - 1.3481102) * x + 2.18555832) * x - 0.20219683
-            : T < 4000 ? ((-0.9549476 * x - 1.37418593) * x + 2.09137015) * x - 0.16748867
-                       : ((3.081758 * x - 5.8733867) * x + 3.75112997) * x - 0.37001483;
-    const X = x / y, Z = (1 - x - y) / y;
-    const c = [3.2406 * X - 1.5372 - 0.4986 * Z, -0.9689 * X + 1.8758 + 0.0415 * Z, 0.0557 * X - 0.204 + 1.057 * Z].map((v) => Math.max(v, 0));
-    const lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], w = c.map((v) => 1 + (v / lum - 1) * STAR_TINT), top = Math.max(...w);
-    return w.map((v) => Math.round(255 * v / top));
-  };
-  async function skyMap() {
-    const n = STARS.n, raw = await inflate(STARS.b64), dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
-    if (raw.length !== 6 * n) throw new Error("the star table does not match its count");
-    const dirs = new Float32Array(3 * n), word = new Uint32Array(n), per = new Uint32Array(6 * STAR_SIDE * STAR_SIDE), at = [];
-    for (let i = 0; i < n; i++) {
-      const ra = dv.getUint16(2 * i, true) / 65536 * 2 * Math.PI, dec = (dv.getUint16(2 * (n + i), true) / 65535 - 0.5) * Math.PI;
-      const d = [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec)], ci = raw[5 * n + i];
-      dirs.set(d, 3 * i);
-      const [r, g, b] = starTint(ci === STARS.ciUnknown ? null : ci / STARS.ci[1] + STARS.ci[0]);
-      word[i] = ((raw[4 * n + i] << 24) | (r << 16) | (g << 8) | b) >>> 0;
-      for (let k = 0; k < 3; k++) for (const s of [1, -1]) {
-        const c = starCell(d, k, s);
-        if (c >= 0) { at.push(c, i); per[c]++; }
-      }
-    }
-    const first = new Uint32Array(per.length), list0 = Math.ceil(Math.ceil(per.length / 4) / STAR_W) * STAR_W;
-    let total = 0, densest = 0;
-    for (let c = 0; c < per.length; c++) { first[c] = total; total += per[c]; densest = Math.max(densest, per[c]); }
-    if (total >= 1 << 20 || densest >= 1 << 12) throw new Error("the star map's cells overflow their entries");
-    const h = Math.ceil((list0 + total) / STAR_W), texels = new Uint32Array(4 * STAR_W * h), f = new Float32Array(texels.buffer);
-    for (let c = 0; c < per.length; c++) texels[c] = ((first[c] << 12) | per[c]) >>> 0;
-    const fill = new Uint32Array(per.length);
-    for (let p = 0; p < at.length; p += 2) {
-      const c = at[p], i = at[p + 1], t = 4 * (list0 + first[c] + fill[c]++);
-      f[t] = dirs[3 * i]; f[t + 1] = dirs[3 * i + 1]; f[t + 2] = dirs[3 * i + 2]; texels[t + 3] = word[i];
-    }
-    const tex = mkTex(STAR_W, h, gl.RGBA32UI, gl.RGBA_INTEGER, gl.UNSIGNED_INT, texels, gl.NEAREST);
-    return { tex, stars: n, entries: total, densest, rows: h };
-  }
-  let starMap;
-  try { starMap = await skyMap(); }
-  catch (e) { return fail("Could not decode the embedded stars: " + e); }
-  gl.activeTexture(gl.TEXTURE0 + STAR_UNIT); gl.bindTexture(gl.TEXTURE_2D, starMap.tex);
+  // ---------------------------------------------------------------- shader sources: the march, the shading and the temporal filter
   const vsSrc = "#version 300 es\nvoid main(){ vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }";
   const upSrc = `#version 300 es
 precision highp float; uniform sampler2D tSrc; uniform vec2 uOut; out vec4 o;
@@ -2644,12 +2450,14 @@ void main() {
   o = vec4(0.);
 }`;
 
+  const sent = [];                     // every program handed over, so that none can fail unnoticed
   function program(fs, vs = vsSrc) {
     const p = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
       const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s);
     }
     gl.linkProgram(p);
+    sent.push(p);
     return p;
   }
   async function linked(p) {
@@ -2664,41 +2472,6 @@ void main() {
     }
     return p;
   }
-  // On Windows the browser's ANGLE compiles a program as it links for one render target, and again at its first draw if
-  // the framebuffer has more. For the march's two programs, which write the G-buffer's seven, that second compile took
-  // 3 to 5 s on the browser's GPU thread and froze the page on its first frame. A triangle drawn into seven one-pixel
-  // targets gets it done here, while a worker thread still compiles the shading pass, by far the slowest program
-  function drawOnce(programs) {
-    if (!gl.getExtension("EXT_color_buffer_float")) return;
-    const fb = gl.createFramebuffer(), at = [0, 1, 2, 3, 4, 5, 6].map((k) => gl.COLOR_ATTACHMENT0 + k);
-    const tex = at.map(() => mkTex(1, 1, gl.RGBA32F, gl.RGBA, gl.FLOAT, null, gl.NEAREST));
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, 1, 1);
-    at.forEach((a, k) => gl.framebufferTexture2D(gl.FRAMEBUFFER, a, gl.TEXTURE_2D, tex[k], 0));
-    gl.drawBuffers(at);
-    for (const p of programs) {
-      setStatic(p); gl.uniform1i(gl.getUniformLocation(p, "tStars"), STAR_UNIT);   // no unit serves samplers of two types
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb); tex.forEach((t) => gl.deleteTexture(t));
-  }
-  loadMsg("Compiling the raymarching shader (about 10–20 s the first time)…");
-  await new Promise((r) => setTimeout(r, 30));
-  const tc0 = performance.now();
-  let prog, up, taa, treeP, coneP, sunP, farP, clsP, shP, p3P;
-  try {
-    const ps = [fragSrc.replace("#version 300 es", "#version 300 es\n#define SPLIT_P1 1"), upSrc, taaSrc, fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_PASS 1"),
-                fragSrc.replace("#version 300 es", "#version 300 es\n#define CONE_PASS 1"),
-                fragSrc.replace("#version 300 es", "#version 300 es\n#define SUN_PASS 1"),
-                fragSrc.replace("#version 300 es", "#version 300 es\n#define FAR_TILE 1\n#define SPLIT_P1 1"), clsSrc,
-                fragSrc.replace("#version 300 es", "#version 300 es\n#define SPLIT_SH 1"), fragSrc.replace("#version 300 es", "#version 300 es\n#define SPLIT_P3 1")].map((fs) => program(fs));
-    await linked(ps[8]);                             // by now a worker is at the shading pass, ps[9]
-    drawOnce([await linked(ps[0]), await linked(ps[6])]);   // the march's two
-    [prog, up, taa, treeP, coneP, sunP, farP, clsP, shP, p3P] = [await linked(ps[0]), await linked(ps[1]), await linked(ps[2]), await linked(ps[3]), await linked(ps[4]),
-                                                       await linked(ps[5]), await linked(ps[6]), await linked(ps[7]), await linked(ps[8]), await linked(ps[9])];
-  }
-  catch (e) { window.__hog = { error: String(e.message || e) }; return fail("Shader failed to compile:\n" + (e.message || e)); }
-  const compileMs = performance.now() - tc0;
-
   // ---------------------------------------------------------------- exterior meshes (build/meshes.js)
   // A depth pre-pass draws the opaque meshes first: each pixel's nearest mesh distance is where P1 ends its march, and
   // its depth stays in the shared depth buffer. After the raymarch, a depth-only pass writes the raymarched hit where it
@@ -2785,7 +2558,6 @@ in vec3 vP;
 uniform vec3 uCamPos;
 out vec4 o;
 void main() { o = vec4(length(vP - uCamPos), 0., 0., 0.); }`;
-  let meshP, resP, shDepthP, reflP, glassP, meshDP, lakeP, lightP;
   const shDepthVs = `#version 300 es
 precision highp float;
 layout(location = 0) in vec3 aPos;
@@ -2983,12 +2755,6 @@ void main() {
   if ((int(texelFetch(tG0, p, 0).y) & 7) != 2 || abs(texelFetch(tG2, p, 0).w - ${defs.LAKE}) >= 0.25) discard;
   o = vec4(0.);
 }`;
-  try {
-    [meshP, resP, shDepthP, reflP, glassP, meshDP, lakeP, lightP] = await Promise.all([program(meshFs, meshVs), program(resolveFs),
-      program("#version 300 es\nprecision highp float;\nvoid main() {}", shDepthVs), program(reflFs, reflVs),
-      program(glassFs, meshVs), program(meshDistFs, meshVs), program(lakeFs), program(lightFs, lightVs)].map(linked));
-  }
-  catch (e) { window.__hog = { error: String(e.message || e) }; return fail("Mesh shader failed to compile:\n" + (e.message || e)); }
   // mesh trees (TREES_ON): each tree an instanced screen quad, the screen box of its sheared bounding box, within which
   // frag5.glsl's TREE_DRAW ray casts the crown and trunk treeSD would march. The depth pre-pass alone draws them, and
   // keeps which instance each pixel shows, from which TREE_RECORD writes the pixel's G-buffer record. The instances are
@@ -3083,20 +2849,286 @@ void main() {
 }`;
   // the tree layer's casters (template_c.html treeShadow): treeMeshVs's trees, into the layer's light space
   const treeShadowVs = treeMeshVs.replace("uniform vec4 uFit;", "uniform vec4 uFit; uniform mat4 uLightM;").replace("  gl_Position = vec4(", "  gl_Position = uLightM * vec4(p, 1.);\n  vec4 view = vec4(");
-  let tinstP = null, treeDrawP = null, treeMeshP = null, treeReflP = null, treeShP = null, treeRecP = null;
-  if (TREES_ON) {
-    try {
-      [tinstP, treeDrawP, treeMeshP, treeReflP, treeShP, treeRecP] = await Promise.all([program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TINST_PASS 1")),
-        program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_DRAW 1").replace("//__TREE_DEPTH__", depthOf), treeVs),
-        program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_MESH 1"), treeMeshVs),
-        program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_DRAW 1\n#define TREE_REFL 1").replace("//__TREE_DEPTH__", depthOf), treeReflVs),
-        program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_SHADOW 1"), treeShadowVs),
-        program(fragSrc.replace("#version 300 es", "#version 300 es\n#define TREE_RECORD 1"))].map(linked));
+  // ---------------------------------------------------------------- the programs
+  // Every program goes to the browser here, all at once and before any data is unpacked, so that it compiles them, each on
+  // a thread of its own, while the page does the rest; `linked` waits for one, and throws its error, where the page first
+  // needs it. The two that make up the shading pass take by far the longest, so they go first. They are two because the
+  // HLSL compiler's time grows much faster than a program does (REBUILD.md): one shades the built things' pixels, the
+  // other all the rest (frag5.glsl)
+  const sentAt = performance.now();
+  const pass = (...names) => fragSrc.replace("#version 300 es", ["#version 300 es", ...names.map((n) => `#define ${n} 1`)].join("\n"));
+  const treeProgram = (fs, vs) => (TREES_ON ? program(fs, vs) : null);
+  const builtP = program(pass("SPLIT_P3", "P3_BUILT"));
+  const landP = program(pass("SPLIT_P3", "P3_LAND"));
+  const prog = program(pass("SPLIT_P1"));
+  const farP = program(pass("FAR_TILE", "SPLIT_P1"));
+  const shP = program(pass("SPLIT_SH"));
+  const coneP = program(pass("CONE_PASS"));
+  const sunP = program(pass("SUN_PASS"));
+  const treeP = program(pass("TREE_PASS"));
+  const clsP = program(clsSrc);
+  const up = program(upSrc);
+  const taa = program(taaSrc);
+  const meshP = program(meshFs, meshVs);
+  const resP = program(resolveFs);
+  const shDepthP = program("#version 300 es\nprecision highp float;\nvoid main() {}", shDepthVs);
+  const reflP = program(reflFs, reflVs);
+  const glassP = program(glassFs, meshVs);
+  const meshDP = program(meshDistFs, meshVs);
+  const lakeP = program(lakeFs);
+  const lightP = program(lightFs, lightVs);
+  const tinstP = treeProgram(pass("TINST_PASS"));
+  const treeDrawP = treeProgram(pass("TREE_DRAW").replace("//__TREE_DEPTH__", depthOf), treeVs);
+  const treeMeshP = treeProgram(pass("TREE_MESH"), treeMeshVs);
+  const treeReflP = treeProgram(pass("TREE_DRAW", "TREE_REFL").replace("//__TREE_DEPTH__", depthOf), treeReflVs);
+  const treeShP = treeProgram(pass("TREE_SHADOW"), treeShadowVs);
+  const treeRecP = treeProgram(pass("TREE_RECORD"));
+
+  // ---------------------------------------------------------------- data -> textures
+  // the castle's distance-field layers (casA, casB) drew the raymarched castle; the meshes have replaced it
+  const dec = {};
+  try { await Promise.all(Object.keys(DATA.tex).filter((n) => !n.startsWith("cas")).map(async (n) => { dec[n] = await decode(n); })); }
+  catch (e) { return fail("Could not decode the embedded data: " + e); }
+  H.loc = { w: dec.locBed.w, h: dec.locBed.h, bed: dec.locBed.a, wd: dec.locW.a, cb: dec.locCB.a };
+  for (const r of ["M", "A", "B"]) H[r] = { w: dec[r + "Bed"].w, h: dec[r + "Bed"].h, bed: dec[r + "Bed"].a, wd: dec[r + "W"].a };
+  // the box (world x0, z0, x1, z1) round the water the shading pass mirrors the meshes in: the main lake, wholly on the
+  // local grid; drawReflections draws only meshes whose mirror image could show through it
+  const lakeBox = (() => {
+    const L = H.loc, [[a, b, c], [d, e, f]] = M.local.aff, det = a * e - b * d;
+    let i0 = Infinity, i1 = -Infinity, j0 = Infinity, j1 = -Infinity;
+    for (let i = 0; i < L.h; i++) for (let j = 0; j < L.w; j++) {
+      const k = i * L.w + j;
+      if (L.wd[k] > 0 && Math.abs(L.bed[k] + L.wd[k] - M.lake) < 0.25) {   // frag5.glsl: the water the mirror serves
+        i0 = Math.min(i0, i); i1 = Math.max(i1, i); j0 = Math.min(j0, j); j1 = Math.max(j1, j);
+      }
     }
-    catch (e) { window.__hog = { error: String(e.message || e) }; return fail("Tree shader failed to compile:\n" + (e.message || e)); }
-    gl.vertexAttribI4ui(2, 0, 0, 0, 0);            // aAttr's constant value must be an unsigned integer, as it is
-    drawOnce([treeMeshP, treeRecP]);               // the opening view has no tree near enough to draw its species, and another start may show no tree at all
+    if (i0 > i1) return null;
+    const world = (u, v) => [(e * (u - c) - b * (v - f)) / det, (a * (v - f) - d * (u - c)) / det];
+    const p = [[j0 - 1, i0 - 1], [j1 + 2, i0 - 1], [j0 - 1, i1 + 2], [j1 + 2, i1 + 2]].map(([j, i]) => world(j / L.w, i / L.h));
+    return [Math.min(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[0])), Math.max(...p.map((q) => q[1]))];
+  })();
+  // The lake's shingle (surface class 7) as a smooth field in locB's red channel, which held the raymarched boundary
+  // walls: its 2 m texels blurred, so a beach's edge follows the shore rather than the texel grid (groundAlb breaks it
+  // with the classes' own noise). Under the beach the class map takes the nearest other class.
+  {
+    const N = dec.locN, B = dec.locB, w = N.w, h = N.h, n = w * h, R = 3;
+    const k = Array.from({ length: 2 * R + 1 }, (_, i) => Math.exp(-((i - R) ** 2) / (2 * SHINGLE_BLUR * SHINGLE_BLUR)));
+    const ks = k.reduce((a, b) => a + b), on = new Float32Array(n), rows = new Float32Array(n);
+    for (let i = 0; i < n; i++) on[i] = N.a[N.ch * i] === SHINGLE ? 1 : 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let s = 0;
+      for (let d = -R; d <= R; d++) s += k[d + R] * on[y * w + Math.min(Math.max(x + d, 0), w - 1)];
+      rows[y * w + x] = s / ks;
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let s = 0;
+      for (let d = -R; d <= R; d++) s += k[d + R] * rows[Math.min(Math.max(y + d, 0), h - 1) * w + x];
+      B.a[B.ch * (y * w + x)] = Math.round(255 * s / ks);
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (!on[y * w + x]) continue;
+      let c = 1;                                     // lawn, if no other class lies within six texels
+      ring: for (let r = 1; r <= 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        const xx = x + dx, yy = y + dy;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r || xx < 0 || yy < 0 || xx >= w || yy >= h || on[yy * w + xx]) continue;
+        c = N.a[N.ch * (yy * w + xx)];
+        break ring;
+      }
+      N.a[N.ch * (y * w + x)] = c;
+    }
+    // the class map rides in locB's third channel, which held the raymarched objects' far-step bound: groundAlb reads
+    // it with texelFetch (nearest), so the class costs the shading pass no sampler of its own
+    for (let i = 0; i < n; i++) B.a[B.ch * i + 2] = N.a[N.ch * i];
   }
+
+  function mkTex(w, h, ifmt, fmt, type, data, filt) {
+    gl.activeTexture(gl.TEXTURE20);                  // scratch unit; the main program samples units 0-13
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, h, 0, fmt, type, data);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filt);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  }
+  function texRG(L) {              // bed, water delta (+ castle base height for the local layer, which the mesh shader reads)
+    const c = L.cb ? 3 : 2, n = L.w * L.h, a = new Float32Array(n * c);
+    for (let i = 0; i < n; i++) {
+      a[c * i] = L.bed[i]; a[c * i + 1] = L.wd[i]; if (c === 3) a[c * i + 2] = L.cb[i];
+    }
+    const f = { 2: [gl.RG32F, gl.RG], 3: [gl.RGB32F, gl.RGB] }[c];
+    return mkTex(L.w, L.h, f[0], f[1], gl.FLOAT, a, fLin ? gl.LINEAR : gl.NEAREST);
+  }
+  function texU8(d, filt) {
+    const f = { 1: [gl.R8, gl.RED], 2: [gl.RG8, gl.RG], 3: [gl.RGB8, gl.RGB], 4: [gl.RGBA8, gl.RGBA] }[d.ch];
+    return mkTex(d.w, d.h, f[0], f[1], gl.UNSIGNED_BYTE, d.a, filt);
+  }
+  function texJpg(d) {
+    const t = mkTex(1, 1, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, d.img);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    return t;
+  }
+  const T = {
+    tLocH: texRG(H.loc), tLocA: texU8(dec.locA, gl.LINEAR), tLocB: texU8(dec.locB, gl.LINEAR),
+    tMH: texRG(H.M), tMS: texJpg(dec.MSat), tMF: texU8(dec.MFor, gl.LINEAR),
+    tAH: texRG(H.A), tAS: texJpg(dec.ASat), tAF: texU8(dec.AFor, gl.LINEAR),
+    tBH: texRG(H.B), tBS: texJpg(dec.BSat),
+    tFor: texU8(dec.forest, gl.LINEAR),
+    tTree: mkTex(TREE_N, TREE_N + CONE_ROWS, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.NEAREST),   // filled by the tree pass below; band: grid at load, cone each frame
+  };
+  {
+    // Every height lookup is a convex blend (bilinear, LOD smoothsteps, local-layer mix) of bed and bed + water texels at
+    // most one texel spacing away per axis, so a cell bounds terrain and water by the highest such texel within one
+    // spacing of it. Detail relief adds at most 1.7 * 0.775 m (1.4), vegetation at most 25.5 m + TREE_SAFE (29.35).
+    const ADD = 1.4 + 25.5 + 3.85;
+    const [GF, GM, GA] = CG, gF = new Float32Array(GF.n * GF.n).fill(-Infinity), gM = new Float32Array(GM.n * GM.n).fill(-Infinity);
+    const put = (g, G, x0, x1, z0, z1, v) => {
+      const i0 = Math.floor((x0 - G.o) / G.s), i1 = Math.floor((x1 - G.o) / G.s), j0 = Math.floor((z0 - G.o) / G.s), j1 = Math.floor((z1 - G.o) / G.s);
+      if (i1 < 0 || j1 < 0 || i0 >= G.n || j0 >= G.n) return;
+      for (let j = Math.max(j0, 0), je = Math.min(j1, G.n - 1); j <= je; j++)
+        for (let i = Math.max(i0, 0), ie = Math.min(i1, G.n - 1), r = j * G.n; i <= ie; i++) if (g[r + i] < v) g[r + i] = v;
+    };
+    const both = (x0, x1, z0, z1, v) => { put(gF, GF, x0, x1, z0, z1, v); put(gM, GM, x0, x1, z0, z1, v); };
+    for (const [nm, half, use] of [["M", 5005, (m, s) => m - s < 4990], ["A", 12015, (m, s) => m + s >= 4700 && m - s < 11990], ["B", 36060, (m, s) => m + s >= 11600]]) {
+      const L = H[nm], sx = 2 * half / L.w, sz = 2 * half / L.h;
+      for (let j = 0; j < L.h; j++) {
+        const z = -half + (j + 0.5) * sz;
+        for (let i = 0; i < L.w; i++) {
+          const x = -half + (i + 0.5) * sx;
+          if (!use(Math.max(Math.abs(x), Math.abs(z)), Math.max(sx, sz))) continue;
+          const k = j * L.w + i;
+          let x0 = x - sx, x1 = x + sx, z0 = z - sz, z1 = z + sz;
+          if (nm === "B") {                          // clamp-to-edge: border texels hold for everything beyond
+            if (i === 0) x0 = -Infinity; if (i === L.w - 1) x1 = Infinity; if (j === 0) z0 = -Infinity; if (j === L.h - 1) z1 = Infinity;
+          }
+          both(x0, x1, z0, z1, Math.max(L.bed[k], L.bed[k] + L.wd[k]));
+        }
+      }
+    }
+    {
+      const L = H.loc, [[a, b, c], [d, e, f]] = M.local.aff, det = a * e - b * d;
+      const rad = Math.hypot(e, d) / Math.abs(det) / L.w + Math.hypot(b, a) / Math.abs(det) / L.h;   // one texel along u plus one along v
+      for (let j = 0; j < L.h; j++) {
+        const v = (j + 0.5) / L.h - f;
+        for (let i = 0; i < L.w; i++) {
+          const u = (i + 0.5) / L.w - c, x = (e * u - b * v) / det, z = (a * v - d * u) / det, k = j * L.w + i;
+          both(x - rad, x + rad, z - rad, z + rad, Math.max(L.bed[k], L.bed[k] + L.wd[k]));
+        }
+      }
+    }
+    let top = -Infinity;
+    for (const g of [gF, gM]) for (let k = 0; k < g.length; k++) if (g[k] > top) top = g[k];
+    for (const g of [gF, gM]) for (let k = 0; k < g.length; k++) g[k] = (g[k] === -Infinity ? top : g[k]) + ADD;
+    const gA = new Float32Array(GA.n * GA.n).fill(-Infinity), q = GA.s / GM.s;
+    for (let j = 0; j < GM.n; j++) for (let i = 0; i < GM.n; i++) {
+      const k = Math.floor(j / q) * GA.n + Math.floor(i / q);
+      gA[k] = Math.max(gA[k], gM[j * GM.n + i]);
+    }
+    gl.activeTexture(gl.TEXTURE20); gl.bindTexture(gl.TEXTURE_2D, T.tTree);
+    for (const [G, g] of [[GF, gF], [GM, gM], [GA, gA]])
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, G.c, TREE_N, G.n, G.n, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(g.buffer));
+  }
+  Object.values(T).forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
+
+  // ---------------------------------------------------------------- the night sky's stars (src/stars.json, packed by assemble.py)
+  // One RGBA32UI texture, which frag4.glsl's starLight reads. Its first rows are a cell table: an equal-angle cube map of
+  // the J2000 sky, STAR_CELLS cells a side per face and each face bordered by one cell more, holding the stars that
+  // project into it from the neighbouring faces, so the 2 x 2 cells nearest any ray hold every star within half a cell
+  // of it. Four cells to a texel, each its first star in the list << 12 | its count. The star list follows from the next
+  // whole row (STAR_LIST0), a star to a texel: its direction's float bits, then its magnitude byte << 24 | its tint.
+  const STAR_CELLS = +defs.STAR_CELLS, STAR_W = +defs.STAR_W, STAR_SIDE = STAR_CELLS + 2, STAR_UNIT = 13;   // beside T's 0-12
+  const STAR_TINT = 0.6;               // how far a star's black-body tint is kept from white: the eye sees star colours faintly
+  // the cell (with its face's border) that holds direction d on face (axis k, sign s), or -1 where that face's grid
+  // (border included) does not reach d; frag4.glsl starLight finds a ray's cells the same way
+  const starCell = (d, k, s) => {
+    const m = d[k];
+    if (m * s <= 0) return -1;
+    const lim = 1 + 2 / STAR_CELLS, a = Math.atan(d[(k + 1) % 3] / m) * 4 / Math.PI, b = Math.atan(d[(k + 2) % 3] / m) * 4 / Math.PI;
+    if (Math.abs(a) >= lim || Math.abs(b) >= lim) return -1;
+    const at = (v) => Math.min(Math.floor((v + 1) * 0.5 * STAR_CELLS + 1), STAR_SIDE - 1);
+    return ((2 * k + (s < 0 ? 1 : 0)) * STAR_SIDE + at(b)) * STAR_SIDE + at(a);
+  };
+  // a star's tint, in bytes, for colour index bv: the black body at Ballesteros' (2012) temperature for it, on Kim et
+  // al.'s (2002) fit of the Planckian locus, in linear sRGB at unit luminance and eased towards white by STAR_TINT
+  const starTint = (bv) => {
+    if (bv === null) return [255, 255, 255];
+    const T = Math.min(Math.max(4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62)), 1667), 25000), t = 1e3 / T;
+    const x = T < 4000 ? ((-0.2661239 * t - 0.2343589) * t + 0.8776956) * t + 0.17991
+                       : ((-3.0258469 * t + 2.1070379) * t + 0.2226347) * t + 0.24039;
+    const y = T < 2222 ? ((-1.1063814 * x - 1.3481102) * x + 2.18555832) * x - 0.20219683
+            : T < 4000 ? ((-0.9549476 * x - 1.37418593) * x + 2.09137015) * x - 0.16748867
+                       : ((3.081758 * x - 5.8733867) * x + 3.75112997) * x - 0.37001483;
+    const X = x / y, Z = (1 - x - y) / y;
+    const c = [3.2406 * X - 1.5372 - 0.4986 * Z, -0.9689 * X + 1.8758 + 0.0415 * Z, 0.0557 * X - 0.204 + 1.057 * Z].map((v) => Math.max(v, 0));
+    const lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], w = c.map((v) => 1 + (v / lum - 1) * STAR_TINT), top = Math.max(...w);
+    return w.map((v) => Math.round(255 * v / top));
+  };
+  async function skyMap() {
+    const n = STARS.n, raw = await inflate(STARS.b64), dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+    if (raw.length !== 6 * n) throw new Error("the star table does not match its count");
+    const dirs = new Float32Array(3 * n), word = new Uint32Array(n), per = new Uint32Array(6 * STAR_SIDE * STAR_SIDE), at = [];
+    for (let i = 0; i < n; i++) {
+      const ra = dv.getUint16(2 * i, true) / 65536 * 2 * Math.PI, dec = (dv.getUint16(2 * (n + i), true) / 65535 - 0.5) * Math.PI;
+      const d = [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec)], ci = raw[5 * n + i];
+      dirs.set(d, 3 * i);
+      const [r, g, b] = starTint(ci === STARS.ciUnknown ? null : ci / STARS.ci[1] + STARS.ci[0]);
+      word[i] = ((raw[4 * n + i] << 24) | (r << 16) | (g << 8) | b) >>> 0;
+      for (let k = 0; k < 3; k++) for (const s of [1, -1]) {
+        const c = starCell(d, k, s);
+        if (c >= 0) { at.push(c, i); per[c]++; }
+      }
+    }
+    const first = new Uint32Array(per.length), list0 = Math.ceil(Math.ceil(per.length / 4) / STAR_W) * STAR_W;
+    let total = 0, densest = 0;
+    for (let c = 0; c < per.length; c++) { first[c] = total; total += per[c]; densest = Math.max(densest, per[c]); }
+    if (total >= 1 << 20 || densest >= 1 << 12) throw new Error("the star map's cells overflow their entries");
+    const h = Math.ceil((list0 + total) / STAR_W), texels = new Uint32Array(4 * STAR_W * h), f = new Float32Array(texels.buffer);
+    for (let c = 0; c < per.length; c++) texels[c] = ((first[c] << 12) | per[c]) >>> 0;
+    const fill = new Uint32Array(per.length);
+    for (let p = 0; p < at.length; p += 2) {
+      const c = at[p], i = at[p + 1], t = 4 * (list0 + first[c] + fill[c]++);
+      f[t] = dirs[3 * i]; f[t + 1] = dirs[3 * i + 1]; f[t + 2] = dirs[3 * i + 2]; texels[t + 3] = word[i];
+    }
+    const tex = mkTex(STAR_W, h, gl.RGBA32UI, gl.RGBA_INTEGER, gl.UNSIGNED_INT, texels, gl.NEAREST);
+    return { tex, stars: n, entries: total, densest, rows: h };
+  }
+  let starMap;
+  try { starMap = await skyMap(); }
+  catch (e) { return fail("Could not decode the embedded stars: " + e); }
+  gl.activeTexture(gl.TEXTURE0 + STAR_UNIT); gl.bindTexture(gl.TEXTURE_2D, starMap.tex);
+  // On Windows the browser's ANGLE compiles a program as it links for one render target, and again at its first draw if
+  // the framebuffer has more. For the march's two programs, which write the G-buffer's seven, that second compile took
+  // 3 to 5 s on the browser's GPU thread and froze the page on its first frame. A triangle drawn into seven one-pixel
+  // targets gets it done here, while worker threads still compile the shading pass's two, by far the slowest
+  function drawOnce(programs) {
+    if (!gl.getExtension("EXT_color_buffer_float")) return;
+    const fb = gl.createFramebuffer(), at = [0, 1, 2, 3, 4, 5, 6].map((k) => gl.COLOR_ATTACHMENT0 + k);
+    const tex = at.map(() => mkTex(1, 1, gl.RGBA32F, gl.RGBA, gl.FLOAT, null, gl.NEAREST));
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, 1, 1);
+    at.forEach((a, k) => gl.framebufferTexture2D(gl.FRAMEBUFFER, a, gl.TEXTURE_2D, tex[k], 0));
+    gl.drawBuffers(at);
+    for (const p of programs) {
+      setStatic(p); gl.uniform1i(gl.getUniformLocation(p, "tStars"), STAR_UNIT);   // no unit serves samplers of two types
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb); tex.forEach((t) => gl.deleteTexture(t));
+  }
+  const shaderFailed = (e) => { window.__hog = { error: String(e.message || e) }; fail("Shader failed to compile:\n" + (e.message || e)); };
+  loadMsg("Compiling the shaders (about 10–20 s)…");
+  await new Promise((r) => setTimeout(r, 30));
+  try {                                              // every program but the shading pass's two, which are waited for once the models are in
+    drawOnce([await linked(prog), await linked(farP)]);
+    for (const p of sent) if (p !== builtP && p !== landP) await linked(p);
+    if (TREES_ON) {
+      gl.vertexAttribI4ui(2, 0, 0, 0, 0);            // aAttr's constant value must be an unsigned integer, as it is
+      drawOnce([treeMeshP, treeRecP]);               // the opening view has no tree near enough to draw its species, and another start may show no tree at all
+    }
+  }
+  catch (e) { return shaderFailed(e); }
+
   // mesh sun shadows: one depth layer per footprint (layer 0 every caster, then the payload's finer regions), cached
   // per sun direction and payload; every caster over a footprint is drawn, never only what the camera sees
   const SH_RES = 2048, SH_LAYERS = +defs.MESH_SH_LAYERS, SH_UNIT = 30, MESH_T_UNIT = 19, APART_UNIT = 14, TREES_UNIT = 15;
@@ -3395,7 +3427,7 @@ void main() {
     return { V, species, C, streams: [pos, nrm, attr, uv], idx: ix };
   }
   // the kit on the GPU: a vertex array per variant level, whose per-tree attributes (locations 4-7, 64-byte records)
-  // read the frame's buffer of near trees (template_c.html treeMeshFrame); its colours go to the shading pass
+  // read the frame's buffer of near trees (template_c.html treeMeshFrame); its colours go to the shading pass each frame
   let treeKit = null;
   function uploadKit(k) {
     if (treeKit) { treeKit.levels.forEach((l) => gl.deleteVertexArray(l.vao)); treeKit.buffers.forEach((b) => gl.deleteBuffer(b)); }
@@ -3426,8 +3458,7 @@ void main() {
     gl.bindVertexArray(null);
     const colours = new Float32Array(9 * KIT_SPECIES);
     k.species.forEach((s, i) => KIT_COLOURS.forEach((c, j) => colours.set(k.C[s][c], 9 * i + 3 * j)));
-    gl.useProgram(p3P); gl.uniform3fv(gl.getUniformLocation(p3P, "uTreeKit"), colours);
-    treeKit = { variants, levels, buffers: [...vb, ib, inst], inst, capacity: 1024, species: k.species,
+    treeKit = { colours, variants, levels, buffers: [...vb, ib, inst], inst, capacity: 1024, species: k.species,
                 con: variants.filter((v) => v.conifer), dec: variants.filter((v) => !v.conifer) };
   }
   // A payload's footprint layer (build_meshes, mesh_footprint) stands in for the data's building distances (locA's
@@ -3622,6 +3653,9 @@ void main() {
   let meshUpload, meshChunks;                      // the payload's meshes, and those of them the passes draw
   try { meshUpload = await uploadMeshes(typeof MESHES === "undefined" ? null : MESHES); meshChunks = shownMeshes(meshUpload); }
   catch (e) { window.__hog = { error: String(e.message || e) }; return fail("Could not load the embedded meshes: " + (e.message || e)); }
+  try { await linked(landP); await linked(builtP); }
+  catch (e) { return shaderFailed(e); }
+  const compileMs = performance.now() - sentAt;
 
   // static uniforms shared by the main program and the tree pass
   function setStatic(p) {
@@ -3648,8 +3682,8 @@ void main() {
   starStatic(U);
   const tw4 = new Float32Array(tw.length * 4), tx4 = new Float32Array(tw.length * 4);
   tw.forEach((t, i) => { tw4.set(t.slice(0, 4), i * 4); tx4[i * 4] = t[4]; });   // the shading pass's mesh towers
-  // split passes: shadow march (G-buffer units 22, 28) and shading (units 22-27, shadow 29)
-  const splitU = [shP, p3P].map((p) => {
+  // split passes: shadow march (G-buffer units 22, 28) and shading, in its two programs (units 22-27, shadow 29)
+  const splitU = [shP, landP, builtP].map((p) => {
     setStatic(p);
     const u = {};
     for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) {
@@ -4587,9 +4621,11 @@ void main() {
       attach(sunFb, sunTex); sunSize = `${fw}x${fh}`;
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, sunFb); gl.viewport(0, 0, fw, fh);
-    gl.useProgram(p3P); gl.uniform1i(splitU[1].uDbg, dbg | 64);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    gl.uniform1i(splitU[1].uDbg, dbg);
+    for (const [p, u] of [[landP, splitU[1]], [builtP, splitU[2]]]) {
+      gl.useProgram(p); gl.uniform1i(u.uDbg, dbg | 64);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform1i(u.uDbg, dbg);
+    }
     const data = cbf ? new Float32Array(4 * fw * fh) : new Uint8Array(4 * fw * fh);
     gl.readPixels(0, 0, fw, fh, gl.RGBA, cbf ? gl.FLOAT : gl.UNSIGNED_BYTE, data);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -4663,17 +4699,19 @@ void main() {
     else meshReflected = lightsMirrored = 0;
     if (mirrorOn) askLake(pos, rot, sw, sh);
     lastView = { jit, pos: pos.slice(), rot: Array.from(rot), tanH, sun: Array.from(L.dir) };
-    for (const [fb, p, Um] of [[sFbo, shP, splitU[0]], [fbo, p3P, splitU[1]]]) {
+    // the sun's march, then the shading pass: its two programs each draw the whole view and leave the other's pixels alone
+    for (const [fb, p, Um] of [[sFbo, shP, splitU[0]], [fbo, landP, splitU[1]], [fbo, builtP, splitU[2]]]) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, fb === sFbo ? Math.ceil(sw / SDIV) : sw, fb === sFbo ? Math.ceil(sh / SDIV) : sh);
       gl.useProgram(p); setFrame(Um);
       if (TREES_ON) gl.uniform1i(Um.uShT, treeLayer);
       if (p === shP && treeLayer >= 0) {           // the sun's march leaves out the trees in the tree layer
         gl.uniformMatrix4fv(Um.uShM, false, shM); gl.uniform4fv(Um.uShP, shPar); gl.uniform2fv(Um.uSpR, treeSh.reach);
       }
-      if (p === p3P) {                              // the shading pass looks the mesh casters up for each pixel
+      if (p !== shP) {                              // the shading pass looks the mesh casters up for each pixel
         gl.uniformMatrix4fv(Um.uShM, false, shM); gl.uniform4fv(Um.uShP, shPar); gl.uniform1i(Um.uShN, nSh + nearSh);
         gl.uniform1i(Um.uMeshRefl, meshRefl ? 1 : 0);
         if (TREES_ON) gl.uniform2fv(Um.uTreeFar, treeMesh ? treeMesh.far : [0, 1]);
+        if (treeKit) gl.uniform3fv(Um.uTreeKit, treeKit.colours);
       }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -4916,7 +4954,7 @@ void main() {
         for (let i = 0, m = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < m; i++) { const u = gl.getActiveUniform(p, i); if (kinds.has(u.type)) n += u.size; }
         return n;
       };
-      const programs = { p1: prog, far: farP, shadow: shP, shade: p3P, cone: coneP, sun: sunP, classify: clsP, mesh: meshP, resolve: resP,
+      const programs = { p1: prog, far: farP, shadow: shP, shadeLand: landP, shadeBuilt: builtP, cone: coneP, sun: sunP, classify: clsP, mesh: meshP, resolve: resP,
                          ...(TREES_ON ? { trees: treeDrawP, treeRecord: treeRecP, treeInstances: tinstP, treeMeshes: treeMeshP, treeShadow: treeShP, treeMirror: treeReflP } : {}) };
       return { limit: gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS), counts: Object.fromEntries(Object.entries(programs).map(([k, p]) => [k, count(p)])) };
     },

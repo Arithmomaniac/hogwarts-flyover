@@ -44,7 +44,7 @@ DBG_NO_CONE = 512                           # the primary march starts at the ca
 # pass to the shading pass. The night sky's star map (tStars) is read by the primary march's two programs, not shading.
 # The mesh trees' six programs (the default page's; none with ?trees=raymarched): the drawn crowns, their records, the
 # instances, the species meshes, their shadow layer and the mirror's crowns; and the shadow pass's table of trees apart (tApart)
-SAMPLERS = {"p1": 11, "far": 11, "shadow": 12, "shade": 15, "cone": 9, "sun": 10, "classify": 1, "mesh": 1, "resolve": 1,
+SAMPLERS = {"p1": 11, "far": 11, "shadow": 12, "shadeLand": 15, "shadeBuilt": 9, "cone": 9, "sun": 10, "classify": 1, "mesh": 1, "resolve": 1,
             "trees": 0, "treeRecord": 3, "treeInstances": 6, "treeMeshes": 1, "treeShadow": 0, "treeMirror": 0}
 GRID = """(step) => {
     const v = __hog.probe(0, 0), [w, h] = v.res, out = [];
@@ -2063,6 +2063,44 @@ class LiteDetailTests(RenderTestCase):
         self.assertGreater(inner.sum(), 1000, "too little canopy in view")
         around = (y[:-2, 1:-1] + y[2:, 1:-1] + y[1:-1, :-2] + y[1:-1, 2:]) / 4
         self.assertLess(float(np.abs(y[1:-1, 1:-1] - around)[inner].mean() / y[band].mean()), LITE_CONTRAST)
+
+
+# the tour's seconds at which the shading pass's two programs are checked to cover the view between them (the castle over
+# the lake, the castle close to, the station, the High Street), and the places they meet there at least, at scale 0.35
+SEAM_TIMES, SEAMS = (29.5, 48.15, 82.45, 426.35), 200
+# In-page JS: for each camera [position, yaw, pitch] in turn, over the first frame drawn from it: the pixels whose distance
+# beside the shaded colour is not the G-buffer's (their colour is an older frame's), and how many places a built thing's
+# pixel (materials 4-7) stands beside another's, where the shading pass's two programs meet
+UNSHADED = f"""async ([cameras, ms]) => {{
+    {NEXT_FRAME}
+    const out = [];
+    for (const [pos, yaw, pitch] of cameras) {{
+      __hog.camera(pos, yaw, pitch);
+      if (!await nextFrame(ms)) throw new Error("no frame came");
+      const [w, h] = __hog.probe(0, 0).res, g = __hog.probeRect(0, 0, w, h), c = __hog.probeColorRect(0, 0, w, h);
+      let stale = 0, seams = 0;
+      g.forEach(([mat, , , , , t], i) => {{
+        const want = mat === 0 ? -1 : t;                     // as frag5.glsl writes it, in a half float
+        if (Math.abs(c[4 * i + 3] - want) > 0.001 * Math.abs(want)) stale++;
+        if ((i + 1) % w && (mat > 3) !== (g[i + 1][0] > 3)) seams++;
+      }});
+      out.push([stale, seams]);
+    }}
+    return out; }}"""
+
+
+class ShadingProgramsTests(RenderTestCase):
+    @smoke
+    async def test_every_pixel_is_shaded_in_each_frame(self):
+        # the shading pass is two programs, each leaving the other's pixels alone: a pixel both left would keep an older
+        # frame's colour, most likely where a building meets the ground
+        cameras = await self.page.evaluate("""(times) => times.map((t) => {
+            const { pos, fwd } = __hog.path(t); return [pos, Math.atan2(fwd[0], fwd[2]), Math.asin(fwd[1])]; })""", SEAM_TIMES)
+        frames = await self.page.evaluate(UNSHADED, [cameras, FRAME_TIMEOUT_S * 1000])
+        for t, (stale, seams) in zip(SEAM_TIMES, frames):
+            with self.subTest(tour_second=t):
+                self.assertEqual(stale, 0)
+                self.assertGreater(seams, SEAMS)
 
 
 def centre_columns(centres, n):

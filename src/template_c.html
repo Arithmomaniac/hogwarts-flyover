@@ -803,9 +803,11 @@
       attach(sunFb, sunTex); sunSize = `${fw}x${fh}`;
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, sunFb); gl.viewport(0, 0, fw, fh);
-    gl.useProgram(p3P); gl.uniform1i(splitU[1].uDbg, dbg | 64);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    gl.uniform1i(splitU[1].uDbg, dbg);
+    for (const [p, u] of [[landP, splitU[1]], [builtP, splitU[2]]]) {
+      gl.useProgram(p); gl.uniform1i(u.uDbg, dbg | 64);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform1i(u.uDbg, dbg);
+    }
     const data = cbf ? new Float32Array(4 * fw * fh) : new Uint8Array(4 * fw * fh);
     gl.readPixels(0, 0, fw, fh, gl.RGBA, cbf ? gl.FLOAT : gl.UNSIGNED_BYTE, data);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -879,17 +881,19 @@
     else meshReflected = lightsMirrored = 0;
     if (mirrorOn) askLake(pos, rot, sw, sh);
     lastView = { jit, pos: pos.slice(), rot: Array.from(rot), tanH, sun: Array.from(L.dir) };
-    for (const [fb, p, Um] of [[sFbo, shP, splitU[0]], [fbo, p3P, splitU[1]]]) {
+    // the sun's march, then the shading pass: its two programs each draw the whole view and leave the other's pixels alone
+    for (const [fb, p, Um] of [[sFbo, shP, splitU[0]], [fbo, landP, splitU[1]], [fbo, builtP, splitU[2]]]) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, fb === sFbo ? Math.ceil(sw / SDIV) : sw, fb === sFbo ? Math.ceil(sh / SDIV) : sh);
       gl.useProgram(p); setFrame(Um);
       if (TREES_ON) gl.uniform1i(Um.uShT, treeLayer);
       if (p === shP && treeLayer >= 0) {           // the sun's march leaves out the trees in the tree layer
         gl.uniformMatrix4fv(Um.uShM, false, shM); gl.uniform4fv(Um.uShP, shPar); gl.uniform2fv(Um.uSpR, treeSh.reach);
       }
-      if (p === p3P) {                              // the shading pass looks the mesh casters up for each pixel
+      if (p !== shP) {                              // the shading pass looks the mesh casters up for each pixel
         gl.uniformMatrix4fv(Um.uShM, false, shM); gl.uniform4fv(Um.uShP, shPar); gl.uniform1i(Um.uShN, nSh + nearSh);
         gl.uniform1i(Um.uMeshRefl, meshRefl ? 1 : 0);
         if (TREES_ON) gl.uniform2fv(Um.uTreeFar, treeMesh ? treeMesh.far : [0, 1]);
+        if (treeKit) gl.uniform3fv(Um.uTreeKit, treeKit.colours);
       }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -1132,7 +1136,7 @@
         for (let i = 0, m = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < m; i++) { const u = gl.getActiveUniform(p, i); if (kinds.has(u.type)) n += u.size; }
         return n;
       };
-      const programs = { p1: prog, far: farP, shadow: shP, shade: p3P, cone: coneP, sun: sunP, classify: clsP, mesh: meshP, resolve: resP,
+      const programs = { p1: prog, far: farP, shadow: shP, shadeLand: landP, shadeBuilt: builtP, cone: coneP, sun: sunP, classify: clsP, mesh: meshP, resolve: resP,
                          ...(TREES_ON ? { trees: treeDrawP, treeRecord: treeRecP, treeInstances: tinstP, treeMeshes: treeMeshP, treeShadow: treeShP, treeMirror: treeReflP } : {}) };
       return { limit: gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS), counts: Object.fromEntries(Object.entries(programs).map(([k, p]) => [k, count(p)])) };
     },

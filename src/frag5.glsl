@@ -2,16 +2,21 @@
 vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0., 1.); }
 //__LAMPS__
 
+// The shading pass is two programs, each compiled with its own part of shade(): P3_LAND for the sky, the ground, water and
+// trees (materials 0-3), P3_BUILT for the built things (4-7). As one program it took Edge more than twice as long (REBUILD.md)
 vec3 shade(vec3 ro, vec3 rd, Res r) {
   float t = r.t;
   vec3 p = ro + rd * t, L = uSunDir;
+#ifndef P3_BUILT
   bool primMiss = r.mat == 0, reflMiss = r.mat == 2 && r.rmat == 0;
   vec3 skyc = (primMiss || reflMiss) ? sky(primMiss ? ro : p, primMiss ? rd : r.rd, primMiss ? r.n : r.rn) : vec3(0.);
   if (primMiss) return skyc;
+#endif
   TS s = r.s;
   vec3 gn = r.n;
   float pix = t * 2. * uTanHalf / uRes.y;
   float sh = r.sh * cloudShadow(p);
+#ifndef P3_BUILT
   float depth = max(s.wy - s.gy, 0.);
   vec3 galb = vec3(0.);
   vec2 lb = vec2(0., 1.);                             // the local layer's shingle field and stream distance (locB)
@@ -35,9 +40,11 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
     vec3 body = mix(vec3(0.006, 0.0045, 0.0025), galb * vec3(0.55, 0.42, 0.25), exp(-depth * 0.8)) * (uSunCol * max(L.y, 0.) * sh + uSkyCol * 0.6);
     return mix(body, refl, fr) + uSunCol * sh * pow(max(dot(r.rd, L), 0.), 700.) * 40.;
   }
+#endif
 
   vec3 n = gn, alb = vec3(0.1), emi = vec3(0.);
   float ao = 1., spec = 0., shin = 32., wrap = 0., burn = 0.;
+#ifndef P3_BUILT
   if (r.mat == 1) {
     alb = galb;
     if (s.g.lw > 0.) {
@@ -77,7 +84,10 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
       ao = s.tp.w > 3.5 ? 0.5 + 0.5 * hf : (0.45 + 0.55 * hf) * (1. - 0.5 * s.conF);
     }
 #endif
-  } else if (r.mat == 4) {                            // castle (meshes)
+  }
+#endif
+#ifndef P3_LAND
+  if (r.mat == 4) {                                   // castle (meshes)
     bool mt = r.aux > 149.5;                          // mesh tower: re-ranked top in ctop, battlements unless the dome
     bool part = r.aux > 39.5 && r.aux < 49.5;         // mesh openings: 40 pane, 41 lit and 45 dimly lit at dusk, 42 oak, 43 their masonry lining, 44 steps, 47 iron
     bool cut = mt || part || (r.aux > 19.5 && r.aux < 39.5);   // real openings (mesh class 20 + roof type): no painted windows
@@ -149,7 +159,7 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
   } else if (r.mat == 6) {                            // boundary wall / hedges
     if (r.aux > 0.5) alb = vec3(0.13, 0.125, 0.115) * (0.8 + 0.4 * vnoise(p.xz * 2. + p.y));
     else { alb = vec3(0.03, 0.058, 0.02); n = normalize(n + (vec3(vnoise(p.xz * 3.), vnoise(p.zy * 3.), vnoise(p.xy * 3.)) - 0.5) * 0.8); wrap = 0.3; }
-  } else {                                            // set pieces
+  } else if (r.mat == 7) {                            // set pieces
     float sid = r.aux;
     if (sid < 1.5) { alb = vec3(0.55, 0.38, 0.09); spec = 0.8; shin = 60.; }
     else if (sid < 4.5) alb = vec3(0.045, 0.035, 0.025);
@@ -161,6 +171,7 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
       //__SET_PIECES_P3__
     }
   }
+#endif
 
   float ndl = dot(n, L);
   float dif = max((ndl + wrap) / (1. + wrap), 0.);
@@ -171,6 +182,7 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
     vec3 hv = normalize(L - rd);
     col += uSunCol * sh * spec * pow(max(dot(n, hv), 0.), shin) * step(0., ndl) * (shin + 8.) / 25.;
   }
+#ifndef P3_BUILT
   if (burn > 0. && (uDbg & 524288) == 0) {
     // a burn's running water over its peaty bed: the sky it mirrors through its riffles, as the lake's Fresnel, and the
     // sun's glints off them; the riffles (still, a metre or so across) flatten where a pixel spans them
@@ -182,6 +194,7 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
     float fr = 0.02 + 0.98 * pow(1. - max(dot(-rd, wn), 0.), 5.);
     col = mix(col, skyBase(rr), fr * burn) + uSunCol * sh * burn * pow(max(dot(rr, L), 0.), 700.) * 40.;
   }
+#endif
   return col + emi;
 }
 
@@ -398,6 +411,11 @@ void main() {
   vec3 ro = uCamPos;
   ivec2 ip = ivec2(gl_FragCoord.xy);
   vec4 a0 = texelFetch(tG0, ip, 0), a1 = texelFetch(tG1, ip, 0), a2 = texelFetch(tG2, ip, 0);
+#ifdef P3_BUILT
+  if ((int(a0.y) & 7) < 4) discard;                   // the other program's pixel
+#else
+  if ((int(a0.y) & 7) > 3) discard;
+#endif
   vec4 a3 = texelFetch(tG3, ip, 0), a4 = texelFetch(tG4, ip, 0), a5 = texelFetch(tG5, ip, 0);
   vec4 o6 = texelFetch(tG6, ip, 0);
 #if SDIV == 1
@@ -446,6 +464,7 @@ void main() {
     r.s.g.lw = a2.x; r.s.g.la.r = a2.y; r.s.dens = a2.z; r.s.wy = a2.w;
     if (r.mat == 2) r.wn = a3.xyz; else r.s.g.luv = a3.xy;
   }
+#ifndef P3_BUILT
   if (uMeshRefl != 0 && r.mat == 2 && abs(r.s.wy - LAKE) < 0.25) {
     // the mirrored pass holds the flat-mirror image (the scene mirrored about the lake, seen from this camera); the
     // rippled ray leaves the water point, not the camera, so look up where the camera sees the rippled ray's point at
@@ -463,6 +482,7 @@ void main() {
       if (m.a > 0. && rt > 0. && (r.rmat == 0 || rt < r.rt)) { r.rmat = 5; r.rt = rt; r.rp = m.rgb; }
     }
   }
+#endif
   if ((uDbg & 128) != 0) { outColor = vec4(r.rmat == 5 ? 1. : 0., r.rt, float(r.rmat), -1.); return; }
   if ((uDbg & 16) != 0) { outColor = vec4(vec3(r.it / 400.), -1.); return; }
   if ((uDbg & 32) != 0) { outColor = vec4(vec3(r.t / 8000.), -1.); return; }

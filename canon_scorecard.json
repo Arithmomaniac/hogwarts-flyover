@@ -4687,7 +4687,7 @@
     "procedure": "harbour-headroom-v1",
     "row": "ps6-reason-boat-passengers-duck",
     "requirement_key": "4579be0d6f7f6752cd5f4ab063fc0b350dec83eeafd94295b2a923e752ded4ea",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -4750,7 +4750,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -4765,7 +4765,7 @@
      "opening_width": 4.5
     },
     "units": "m",
-    "executed": "2026-12-30T04:10:15.238439+00:00",
+    "executed": "2026-12-30T22:25:36.320053+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -4791,8 +4791,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "4579be0d6f7f6752cd5f4ab063fc0b350dec83eeafd94295b2a923e752ded4ea"
     }
@@ -5904,7 +5904,7 @@
     "procedure": "castle-hut-walk-v1",
     "row": "ps8-walk-castle-hagrids-hut",
     "requirement_key": "8f8f52936ade153ef08098053e97b5e1a61efcdb7d6cfa1bcd7ee9b981ab2525",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -5967,7 +5967,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -5984,7 +5984,7 @@
     "other_units": {
      "minutes": "minutes"
     },
-    "executed": "2026-12-30T04:07:39.882664+00:00",
+    "executed": "2026-12-30T22:24:00.454372+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -6007,8 +6007,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "8f8f52936ade153ef08098053e97b5e1a61efcdb7d6cfa1bcd7ee9b981ab2525"
     }
@@ -6574,7 +6574,7 @@
     "procedure": "flying-lawn-v1",
     "row": "ps9-first-flying-lesson-held",
     "requirement_key": "e18c413d35f346963f6d3d050e83ca3cfe920ca4f71ed7460f6af30d20b2d5d2",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -6637,7 +6637,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -6650,7 +6650,7 @@
      "largest_side": 262.4423746272819
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:23.967851+00:00",
+    "executed": "2026-12-30T22:23:48.224081+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -6697,8 +6697,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "e18c413d35f346963f6d3d050e83ca3cfe920ca4f71ed7460f6af30d20b2d5d2"
     }
@@ -7150,7 +7150,7 @@
     "procedure": "castle-lawns-down-v1",
     "row": "ps9-lawns-run-down-pitch",
     "requirement_key": "f8faae1cd745ffe0e73f0c2f3270856ae97f8c79d98bd8635b4a950518b11bc8",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -7213,7 +7213,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -7237,7 +7237,7 @@
      "pitch_lawn_share": "%",
      "willow_lawn_share": "%"
     },
-    "executed": "2026-12-30T04:07:45.572424+00:00",
+    "executed": "2026-12-30T22:24:04.867612+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -7281,8 +7281,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "f8faae1cd745ffe0e73f0c2f3270856ae97f8c79d98bd8635b4a950518b11bc8"
     }
@@ -8088,7 +8088,7 @@
     "procedure": "goal-heights-v1",
     "row": "ps10-goals-approximately-feet-tall",
     "requirement_key": "b40c73f76e59206524a84ce08a0b17fb1779a6068d3ae9e0d5e08fce6bb55ae8",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -8151,7 +8151,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -8171,7 +8171,7 @@
      "ends_with_goals": "ends",
      "goals": "goals"
     },
-    "executed": "2026-12-30T04:07:56.585190+00:00",
+    "executed": "2026-12-30T22:24:13.181995+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -8194,8 +8194,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "b40c73f76e59206524a84ce08a0b17fb1779a6068d3ae9e0d5e08fce6bb55ae8"
     }
@@ -8605,7 +8605,7 @@
     "procedure": "window-pitch-player-v1",
     "row": "ps11-someone-pitch-seen-castles",
     "requirement_key": "5bd3c61fd2a601d1f3eac7118c4d98ac33110f42a7722f5ae1ecea9187268f47",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -8668,7 +8668,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -8687,7 +8687,7 @@
      "windows": "windows",
      "windows_tried": "windows"
     },
-    "executed": "2026-12-30T04:09:32.078679+00:00",
+    "executed": "2026-12-30T22:25:10.505818+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -8702,8 +8702,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "5bd3c61fd2a601d1f3eac7118c4d98ac33110f42a7722f5ae1ecea9187268f47"
     }
@@ -9500,7 +9500,7 @@
     "procedure": "clearing-beech-v1",
     "row": "ps13-climbable-leafy-beech-overlook",
     "requirement_key": "a0131ca1f3aefd9e8d9add342d004538ae0effd49f096c1fe3fa20cb46a8c867",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -9563,7 +9563,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -9582,7 +9582,7 @@
      "beeches": "trees",
      "beeches_near": "trees"
     },
-    "executed": "2026-12-30T04:10:23.838861+00:00",
+    "executed": "2026-12-30T22:25:41.806281+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -9604,8 +9604,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "a0131ca1f3aefd9e8d9add342d004538ae0effd49f096c1fe3fa20cb46a8c867"
     }
@@ -11248,7 +11248,7 @@
     "procedure": "tall-oaks-v1",
     "row": "ps15-large-oak-trees-grow",
     "requirement_key": "742a13432aefc14b932baddc13973ec1305de476ed69df86d5c6079a0e3cfb74",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -11311,7 +11311,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -11328,7 +11328,7 @@
     "other_units": {
      "oaks": "trees"
     },
-    "executed": "2026-12-30T04:10:23.876593+00:00",
+    "executed": "2026-12-30T22:25:41.834362+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -11344,8 +11344,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "742a13432aefc14b932baddc13973ec1305de476ed69df86d5c6079a0e3cfb74"
     }
@@ -12533,7 +12533,7 @@
     "procedure": "forest-path-stream-v1",
     "row": "ps15-running-water-within-wood",
     "requirement_key": "564fd77355951f9c46549f6091f18e51f424993874cb16eef346f32a311f00bd",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -12596,7 +12596,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -12610,7 +12610,7 @@
      "along_path": 422.47518010649287
     },
     "units": "m",
-    "executed": "2026-12-30T04:08:02.958501+00:00",
+    "executed": "2026-12-30T22:24:17.294046+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -12633,8 +12633,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "564fd77355951f9c46549f6091f18e51f424993874cb16eef346f32a311f00bd"
     }
@@ -13057,7 +13057,7 @@
     "procedure": "forest-path-fork-v1",
     "row": "ps15-walk-forest-split-left",
     "requirement_key": "6cda8cf266d41fb229c4bf081728fb0721b3b33aa238c107e009103e5fc6e437",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -13120,7 +13120,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -13139,7 +13139,7 @@
      "forks": "forks",
      "arms_apart": "degrees"
     },
-    "executed": "2026-12-30T04:08:02.919734+00:00",
+    "executed": "2026-12-30T22:24:17.271745+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -13166,8 +13166,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "6cda8cf266d41fb229c4bf081728fb0721b3b33aa238c107e009103e5fc6e437"
     }
@@ -13935,7 +13935,7 @@
     "procedure": "lakeside-hut-slope-v1",
     "row": "ps16-lakeside-grassy-slope-scrambled",
     "requirement_key": "c2f826d87cb483a7f23f2b9d4e633ebadee1a131dd62522eb6df93ea5845fa0d",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -13998,7 +13998,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -14016,7 +14016,7 @@
     "other_units": {
      "lawn_share": "%"
     },
-    "executed": "2026-12-30T04:07:43.351646+00:00",
+    "executed": "2026-12-30T22:24:03.236490+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -14039,8 +14039,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "c2f826d87cb483a7f23f2b9d4e633ebadee1a131dd62522eb6df93ea5845fa0d"
     }
@@ -15263,7 +15263,7 @@
     "procedure": "hall-window-by-steps-v1",
     "row": "cos5-base-entrance-steps-ron",
     "requirement_key": "df8da26503535e4c73c0ee2e4ad6f23d5d2de156e4ade62e0e6bbf5b8cfbb67b",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -15326,7 +15326,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -15347,7 +15347,7 @@
     "other_units": {
      "windows": "windows"
     },
-    "executed": "2026-12-30T04:10:14.292935+00:00",
+    "executed": "2026-12-30T22:25:35.691191+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -15372,8 +15372,8 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "df8da26503535e4c73c0ee2e4ad6f23d5d2de156e4ade62e0e6bbf5b8cfbb67b"
     }
@@ -20543,7 +20543,7 @@
     "procedure": "hut-shell-v1",
     "row": "cos14-cabin-large-enough-hagrid",
     "requirement_key": "08f51225258f8fab08e79886f51f139387ec663f2f3a28f9fed42c43b69b9abf",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -20606,7 +20606,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -20620,7 +20620,7 @@
      "eaves_above_floor": 3.0479566033417314
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:04.846766+00:00",
+    "executed": "2026-12-30T22:23:34.206064+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -20664,8 +20664,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "08f51225258f8fab08e79886f51f139387ec663f2f3a28f9fed42c43b69b9abf"
     }
@@ -22144,7 +22144,7 @@
     "procedure": "aragog-way-descent-v1",
     "row": "cos15-least-part-off-path",
     "requirement_key": "41d2be9ed16e1bc1b7bca88742b9a746c2e5f8d12616f0db7a7119c86761333b",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -22207,7 +22207,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -22221,7 +22221,7 @@
      "stretch": 1040.0
     },
     "units": "m",
-    "executed": "2026-12-30T04:08:18.487506+00:00",
+    "executed": "2026-12-30T22:24:27.356325+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -22241,8 +22241,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "41d2be9ed16e1bc1b7bca88742b9a746c2e5f8d12616f0db7a7119c86761333b"
     }
@@ -22651,7 +22651,7 @@
     "procedure": "forest-path-length-v1",
     "row": "cos15-path-before-leaving-aragog",
     "requirement_key": "c00859653f464a330be4b0cf9a0ec9d9934b91649e0ff24f41e42b41dcaa1ab4",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -22714,7 +22714,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -22728,7 +22728,7 @@
      "whole_path": 1384.0
     },
     "units": "m",
-    "executed": "2026-12-30T04:08:02.860098+00:00",
+    "executed": "2026-12-30T22:24:17.240072+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -23598,7 +23598,7 @@
     "procedure": "aragog-return-drive-v1",
     "row": "cos15-return-through-trees-takes",
     "requirement_key": "0a712002652cb221bb49709d888de0237f78acfcf34f498804538aea0ed9bc98",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -23661,7 +23661,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -23692,7 +23692,7 @@
      "steepest_tilt": "%",
      "average_speed": "km/h"
     },
-    "executed": "2026-12-30T04:08:17.354587+00:00",
+    "executed": "2026-12-30T22:24:26.594341+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -24075,8 +24075,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "0a712002652cb221bb49709d888de0237f78acfcf34f498804538aea0ed9bc98"
     }
@@ -24594,7 +24594,7 @@
     "procedure": "london-bearing-v1",
     "row": "poa5-journey-london-broadly-north",
     "requirement_key": "1ab05a77a03e947a548c51cc5236eae12b616351eb798b50d225caad6e3126fe",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -24657,7 +24657,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -24671,7 +24671,7 @@
      "north_lead": 382718.52411080216
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:16.515459+00:00",
+    "executed": "2026-12-30T22:23:42.333024+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -24705,8 +24705,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "1ab05a77a03e947a548c51cc5236eae12b616351eb798b50d225caad6e3126fe"
     }
@@ -25137,7 +25137,7 @@
     "procedure": "sweeping-drive-v1",
     "row": "poa5-long-sloping-sweeping-drive",
     "requirement_key": "ecd966bbe8809ab4688524be698262a745f2d84e1e7855869d95b96e89c53145",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -25200,7 +25200,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -25223,7 +25223,7 @@
     "other_units": {
      "largest_turn": "degrees"
     },
-    "executed": "2026-12-30T04:08:20.204195+00:00",
+    "executed": "2026-12-30T22:24:28.444319+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -25323,8 +25323,8 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "ecd966bbe8809ab4688524be698262a745f2d84e1e7855869d95b96e89c53145"
     }
@@ -26973,7 +26973,7 @@
     "procedure": "window-lake-south-v1",
     "row": "poa6-lake-water-seen-southerly",
     "requirement_key": "5b77cda97264bbe1fa40c6e4eb66e6470f92a1a813830a9334ee951699179223",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -27036,7 +27036,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -27055,7 +27055,7 @@
      "windows": "windows",
      "windows_tried": "windows"
     },
-    "executed": "2026-12-30T04:09:29.469540+00:00",
+    "executed": "2026-12-30T22:25:09.026637+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -27070,8 +27070,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "5b77cda97264bbe1fa40c6e4eb66e6470f92a1a813830a9334ee951699179223"
     }
@@ -30421,7 +30421,7 @@
     "procedure": "honeydukes-inn-way-v1",
     "row": "poa10-way-between-honeydukes-three",
     "requirement_key": "0e6d46ff4efaaa0a1b4529dfb493974b7d18387e6e969f5044048e84eb554929",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -30484,7 +30484,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -30499,7 +30499,7 @@
      "zonkos_above_post_office": 28.33896727453225
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:31.388216+00:00",
+    "executed": "2026-12-30T22:23:53.382683+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -30526,8 +30526,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "0e6d46ff4efaaa0a1b4529dfb493974b7d18387e6e969f5044048e84eb554929"
     }
@@ -32790,7 +32790,7 @@
     "procedure": "shack-above-village-v1",
     "row": "poa14-shack-stands-uphill-above",
     "requirement_key": "80d873441bb02b76c71863a28d0c414fe9924b9ec7b749b75a9dea9da14edd8e",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -32853,7 +32853,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -32867,7 +32867,7 @@
      "above_three_broomsticks": 26.653274847325406
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:16.180704+00:00",
+    "executed": "2026-12-30T22:23:42.035616+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -32901,8 +32901,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "80d873441bb02b76c71863a28d0c414fe9924b9ec7b749b75a9dea9da14edd8e"
     }
@@ -35193,7 +35193,7 @@
     "procedure": "dormitory-willow-v1",
     "row": "poa15-willow-visible-gryffindor-dormitory",
     "requirement_key": "13da46f7423dd2cb974ac82a3c63776c56b268a1b0859ae323b9033ce5129c88",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -35256,7 +35256,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -35274,7 +35274,7 @@
      "crown_in_view": "%",
      "crown_if_trees_allow": "%"
     },
-    "executed": "2026-12-30T04:08:43.068095+00:00",
+    "executed": "2026-12-30T22:24:43.069385+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -35295,8 +35295,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "13da46f7423dd2cb974ac82a3c63776c56b268a1b0859ae323b9033ce5129c88"
     }
@@ -36427,7 +36427,7 @@
     "procedure": "hut-castle-steps-v1",
     "row": "poa16-castle-steps-visible-hagrids",
     "requirement_key": "4f94d741ef2c71b494f844d4fae3b8b224309903080c1ff6c4b8c5ee61fdc2cc",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -36490,7 +36490,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -36509,7 +36509,7 @@
      "heads_in_view": "%",
      "heads_if_trees_allow": "%"
     },
-    "executed": "2026-12-30T04:09:52.983932+00:00",
+    "executed": "2026-12-30T22:25:23.187326+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -36525,8 +36525,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "4f94d741ef2c71b494f844d4fae3b8b224309903080c1ff6c4b8c5ee61fdc2cc"
     }
@@ -37663,7 +37663,7 @@
     "procedure": "willow-gap-v1",
     "row": "poa17-human-sized-opening-base",
     "requirement_key": "6fdc5cb0144697af6b2f4752196525e5dd1b438bdc0af7ad88cf1e9dd90ed3a8",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -37726,7 +37726,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -37740,7 +37740,7 @@
      "open_height": 0.45
     },
     "units": "m",
-    "executed": "2026-12-30T04:10:15.175418+00:00",
+    "executed": "2026-12-30T22:25:36.270913+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -37762,8 +37762,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "6fdc5cb0144697af6b2f4752196525e5dd1b438bdc0af7ad88cf1e9dd90ed3a8"
     }
@@ -41992,7 +41992,7 @@
     "procedure": "hut-back-spot-v1",
     "row": "poa21-spot-ten-feet-forest",
     "requirement_key": "cb08c3149c5ba29b47bbd94f04e1edae587fd9e90f2df1148d61e5d83bb036ee",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -42055,7 +42055,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -42074,7 +42074,7 @@
      "places": "places",
      "places_tried": "places"
     },
-    "executed": "2026-12-30T04:09:54.410402+00:00",
+    "executed": "2026-12-30T22:25:23.963121+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -42928,7 +42928,7 @@
     "procedure": "castle-high-ground-v1",
     "row": "poa22-departing-train-eventually-lose",
     "requirement_key": "26b7c29db2e5a1a01821093f39f2bf0da57e3de853827bdc596bf9be933f0e92",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -42991,7 +42991,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -43014,7 +43014,7 @@
      "railway_heads": "degrees",
      "lowest_skyline_ahead": "degrees"
     },
-    "executed": "2026-12-30T04:07:57.950025+00:00",
+    "executed": "2026-12-30T22:24:14.160287+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -45787,7 +45787,7 @@
     "procedure": "castle-hut-lawn-v1",
     "row": "gof13-route-herbology-toward-hut",
     "requirement_key": "0691ce8130be1f147a2935b26503d0fa23470e4e70571822edfea88a6369aecd",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -45850,7 +45850,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -45878,7 +45878,7 @@
      "steepest": "%",
      "other_ground_at_ends": "places"
     },
-    "executed": "2026-12-30T04:07:58.278829+00:00",
+    "executed": "2026-12-30T22:24:14.363621+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -45912,8 +45912,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "0691ce8130be1f147a2935b26503d0fa23470e4e70571822edfea88a6369aecd"
     }
@@ -47366,7 +47366,7 @@
     "procedure": "owlery-top-room-v1",
     "row": "gof15-owlery-high-west-tower",
     "requirement_key": "72e88e84e2821435aca45622b0f3535ac65c46b1e20a119e82682241fb3e3b33",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -47429,7 +47429,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -47449,7 +47449,7 @@
      "windows_lower": "%",
      "windows": "windows"
     },
-    "executed": "2026-12-30T04:10:14.334551+00:00",
+    "executed": "2026-12-30T22:25:35.716238+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -47464,8 +47464,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "72e88e84e2821435aca45622b0f3535ac65c46b1e20a119e82682241fb3e3b33"
     }
@@ -47799,7 +47799,7 @@
     "procedure": "ship-plank-gap-v1",
     "row": "gof15-ship-able-approach-bank",
     "requirement_key": "7f852cdd857ad2fde14e3250d0665ad313f09ebf24b5a76703f80619d9b6c089",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -47862,7 +47862,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -47877,7 +47877,7 @@
      "plank_length": 10.840159818683704
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:16.492605+00:00",
+    "executed": "2026-12-30T22:23:42.312088+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -47920,8 +47920,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "7f852cdd857ad2fde14e3250d0665ad313f09ebf24b5a76703f80619d9b6c089"
     }
@@ -48308,7 +48308,7 @@
     "procedure": "ship-anchorage-v1",
     "row": "gof15-ship-move-shallow-water",
     "requirement_key": "25e6ca0f610d4801c10f49f2903a555a7a79b524371057d1458bc96fbe4c911f",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -48371,7 +48371,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -48388,7 +48388,7 @@
      "depth_beside_ship": 4.227975115148396
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:59.430011+00:00",
+    "executed": "2026-12-30T22:24:15.161541+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -48423,8 +48423,8 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "25e6ca0f610d4801c10f49f2903a555a7a79b524371057d1458bc96fbe4c911f"
     }
@@ -49527,7 +49527,7 @@
     "procedure": "hut-open-ring-v1",
     "row": "gof16-open-ground-lies-about",
     "requirement_key": "0f6dd0970a35054d6b0cdf642abc90fc414b2c574177f19dcee3e7aed6a3fbac",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -49590,7 +49590,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -49603,7 +49603,7 @@
      "open_on_mid_ring": 671.9983881422384
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:23.793905+00:00",
+    "executed": "2026-12-30T22:23:48.101889+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -49643,8 +49643,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "0f6dd0970a35054d6b0cdf642abc90fc414b2c574177f19dcee3e7aed6a3fbac"
     }
@@ -52446,7 +52446,7 @@
     "procedure": "gates-hut-walk-v2",
     "row": "gof24-rise-gates-towards-cabin",
     "requirement_key": "e29c0f85910e0bedf88c9d17126c07c5f74c61ab0cbf5b033b70750aa288d633",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -52509,7 +52509,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -52524,7 +52524,7 @@
      "lowest_relative_to_gates": -0.9400000000000546
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:39.224844+00:00",
+    "executed": "2026-12-30T22:23:59.883127+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -52565,8 +52565,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "e29c0f85910e0bedf88c9d17126c07c5f74c61ab0cbf5b033b70750aa288d633"
     }
@@ -52992,7 +52992,7 @@
     "procedure": "high-street-gates-climb-v1",
     "row": "gof24-trip-high-street-castle",
     "requirement_key": "ea8b063d7252a3b1ed9f62571411323e714517df7125518a536932222cfcf5a8",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -53055,7 +53055,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -53071,7 +53071,7 @@
      "highest_above_inn": 24.11183851529819
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:38.597313+00:00",
+    "executed": "2026-12-30T22:23:59.359583+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -53094,8 +53094,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "ea8b063d7252a3b1ed9f62571411323e714517df7125518a536932222cfcf5a8"
     }
@@ -53894,7 +53894,7 @@
     "procedure": "lake-wading-v1",
     "row": "gof26-bather-wade-shallow-water",
     "requirement_key": "742bd68e1c06419f1e73251ba4b487bc2bbd0382f26e3e934733e624c6223516",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -53957,7 +53957,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -53976,7 +53976,7 @@
      "wading_places": "places",
      "places_tried": "places"
     },
-    "executed": "2026-12-30T04:07:57.150896+00:00",
+    "executed": "2026-12-30T22:24:13.601947+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -53995,8 +53995,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "742bd68e1c06419f1e73251ba4b487bc2bbd0382f26e3e934733e624c6223516"
     }
@@ -55140,7 +55140,7 @@
     "procedure": "lake-swimming-depth-v1",
     "row": "gof26-swimmable-depth-offshore-relative",
     "requirement_key": "2af4723cf361b7507f07cb8a3bdabcf9f5e64f98ff4dac501fd21cea39323fa1",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -55203,7 +55203,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -55223,7 +55223,7 @@
      "ways_out": "places",
      "places_tried": "places"
     },
-    "executed": "2026-12-30T04:07:58.664013+00:00",
+    "executed": "2026-12-30T22:24:14.632997+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -55242,8 +55242,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "2af4723cf361b7507f07cb8a3bdabcf9f5e64f98ff4dac501fd21cea39323fa1"
     }
@@ -57698,7 +57698,7 @@
     "procedure": "village-road-climb-v1",
     "row": "gof27-walking-hogsmeade-towards-hogwarts",
     "requirement_key": "2010303b3a2d59ab398148bcb96f23a5145ea87ff19f4ed0f0c4754a85799d85",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -57761,7 +57761,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -57778,7 +57778,7 @@
      "platform_above_high_street": 13.113990042617331
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:24.227701+00:00",
+    "executed": "2026-12-30T22:23:48.412352+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -57821,8 +57821,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "2010303b3a2d59ab398148bcb96f23a5145ea87ff19f4ed0f0c4754a85799d85"
     }
@@ -58632,7 +58632,7 @@
     "procedure": "dervish-mountain-way-v1",
     "row": "gof27-way-village-centre-mountain",
     "requirement_key": "6b44f4a08f3e29e15f4902b6b505ac2b7377c3cb93d1c355af99fa6b829ebd0b",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -58695,7 +58695,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -58714,7 +58714,7 @@
     "other_units": {
      "leaves_off_bearing": "degrees"
     },
-    "executed": "2026-12-30T04:10:19.265126+00:00",
+    "executed": "2026-12-30T22:25:38.915570+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -58813,8 +58813,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "6b44f4a08f3e29e15f4902b6b505ac2b7377c3cb93d1c355af99fa6b829ebd0b"
     }
@@ -61176,7 +61176,7 @@
     "procedure": "window-tree-below-v1",
     "row": "gof31-upper-castle-window-look",
     "requirement_key": "87b6ab7089f5870b846f0bef5031ae88a04b49f696978bcb15bfdb282b2eaba3",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -61239,7 +61239,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -61259,7 +61259,7 @@
      "windows_tried": "windows",
      "steepest": "degrees"
     },
-    "executed": "2026-12-30T04:09:22.953141+00:00",
+    "executed": "2026-12-30T22:25:04.957154+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -61275,8 +61275,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "87b6ab7089f5870b846f0bef5031ae88a04b49f696978bcb15bfdb282b2eaba3"
     }
@@ -62668,7 +62668,7 @@
     "procedure": "pines-lake-walk-v1",
     "row": "ootp10-pines-walk-lake",
     "requirement_key": "74ffeff4110dc843abf985729bef4c28088245527115731556eeaa4e3bb21435",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -62731,7 +62731,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -62754,7 +62754,7 @@
      "pines_left": "%",
      "pines_right": "%"
     },
-    "executed": "2026-12-30T04:10:22.744562+00:00",
+    "executed": "2026-12-30T22:25:41.167345+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -62772,8 +62772,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "74ffeff4110dc843abf985729bef4c28088245527115731556eeaa4e3bb21435"
     }
@@ -63879,7 +63879,7 @@
     "procedure": "station-gates-lane-v1",
     "row": "ootp11-lane-between-station-gates",
     "requirement_key": "29bbba4a38796e271fa0e8193298c971373ce9de69667c1d4af2c79088b91603",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -63942,7 +63942,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -63962,7 +63962,7 @@
     "other_units": {
      "boars_on_pillars": "statues"
     },
-    "executed": "2026-12-30T04:07:42.574278+00:00",
+    "executed": "2026-12-30T22:24:02.658036+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -63989,8 +63989,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "29bbba4a38796e271fa0e8193298c971373ce9de69667c1d4af2c79088b91603"
     }
@@ -64418,7 +64418,7 @@
     "procedure": "gates-hut-windows-v1",
     "row": "ootp11-look-towards-hagrids-windows",
     "requirement_key": "2eb1d414302994f60773f794ba9408eb7431372e3b5fcc6cf3e640d15948b5f3",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -64481,7 +64481,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -64501,7 +64501,7 @@
      "eyes_tried": "places",
      "eyes_if_trees_allow": "places"
     },
-    "executed": "2026-12-30T04:09:53.620905+00:00",
+    "executed": "2026-12-30T22:25:23.557083+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -67473,7 +67473,7 @@
     "procedure": "hogs-head-lane-end-v1",
     "row": "ootp16-hogs-head-lies-side",
     "requirement_key": "fed5597864a090b3669ef095512d52eebb788badd3d1b007eac6536864fbfd3c",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -67536,7 +67536,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -67559,7 +67559,7 @@
      "fronts_beyond_inn": "buildings",
      "turnings_before_inn": "turnings"
     },
-    "executed": "2026-12-30T04:07:29.103179+00:00",
+    "executed": "2026-12-30T22:23:51.763248+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -67597,8 +67597,8 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "fed5597864a090b3669ef095512d52eebb788badd3d1b007eac6536864fbfd3c"
     }
@@ -68789,7 +68789,7 @@
     "procedure": "scrivenshafts-lane-mouth-v1",
     "row": "ootp16-scrivenshafts-lies-high-street",
     "requirement_key": "541245306de0681192b8261315fc522f8090624c2c38bb8814b497161ebae48a",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -68852,7 +68852,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -68870,7 +68870,7 @@
     "other_units": {
      "buildings_before_front": "buildings"
     },
-    "executed": "2026-12-30T04:07:32.622367+00:00",
+    "executed": "2026-12-30T22:23:54.243670+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -68887,8 +68887,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "541245306de0681192b8261315fc522f8090624c2c38bb8814b497161ebae48a"
     }
@@ -70950,7 +70950,7 @@
     "procedure": "ravenclaw-west-side-v1",
     "row": "ootp18-ravenclaw-dormitory-lies-castles",
     "requirement_key": "cf86bb77ea29b298018b4e17605e6200a4d16decaeb9d0c0475611ea604c102a",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -71013,7 +71013,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -71029,7 +71029,7 @@
     "other_units": {
      "from_west_end": "%"
     },
-    "executed": "2026-12-30T04:07:56.848378+00:00",
+    "executed": "2026-12-30T22:24:13.379732+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -71046,8 +71046,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "cf86bb77ea29b298018b4e17605e6200a4d16decaeb9d0c0475611ea604c102a"
     }
@@ -71474,7 +71474,7 @@
     "procedure": "vegetable-hollow-v1",
     "row": "ootp18-water-gather-vegetable-patch",
     "requirement_key": "99bc0c71c164183dbbfb4a06a123dba602029f39b550819f498e55de296b6040",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -71537,7 +71537,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -71553,7 +71553,7 @@
      "walk_length": 421.44574285498425
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:19.025897+00:00",
+    "executed": "2026-12-30T22:23:44.392038+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -74015,7 +74015,7 @@
     "procedure": "yew-pair-v1",
     "row": "ootp21-mature-yews-stand-together",
     "requirement_key": "dbf0dcbf1e0f9b7ce6ffd9aee025730dcc2d54457ea4ed8453e31375d3cac7ee",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -74078,7 +74078,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -74102,7 +74102,7 @@
      "pairs_within_10_m": "pairs",
      "yews": "trees"
     },
-    "executed": "2026-12-30T04:10:23.337131+00:00",
+    "executed": "2026-12-30T22:25:41.495178+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -74122,8 +74122,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "dbf0dcbf1e0f9b7ce6ffd9aee025730dcc2d54457ea4ed8453e31375d3cac7ee"
     }
@@ -77966,7 +77966,7 @@
     "procedure": "castle-lawn-descent-v1",
     "row": "ootp28-possible-walk-downhill-castle",
     "requirement_key": "6a116973a324abf7d6f19db3a0545a28b1e8d79d6b9efcea6c56ce233450cd11",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -78029,7 +78029,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -78046,7 +78046,7 @@
      "greatest_climb": 1.3400000000000318
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:23.742848+00:00",
+    "executed": "2026-12-30T22:23:48.067460+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -78089,8 +78089,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "6a116973a324abf7d6f19db3a0545a28b1e8d79d6b9efcea6c56ce233450cd11"
     }
@@ -78542,7 +78542,7 @@
     "procedure": "lake-edge-beech-v1",
     "row": "ootp28-shade-giving-beech-grows",
     "requirement_key": "d51d6c0f02a8cca5e9cff46471206aa8f59c33abef5f98e9dafd9114e521bda1",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -78605,7 +78605,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -78624,7 +78624,7 @@
      "beeches": "trees",
      "beeches_within_10_m": "trees"
     },
-    "executed": "2026-12-30T04:10:23.552754+00:00",
+    "executed": "2026-12-30T22:25:41.621344+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -78657,8 +78657,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "d51d6c0f02a8cca5e9cff46471206aa8f59c33abef5f98e9dafd9114e521bda1"
     }
@@ -79099,7 +79099,7 @@
     "procedure": "dormitory-hut-door-v1",
     "row": "ootp29-dormitory-window-beside-nevilles",
     "requirement_key": "e93d4ff506641fb17305ceed23474ffdd5f203c7db90fcdbd3f78d6aefd497df",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -79162,7 +79162,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -79182,7 +79182,7 @@
      "doorway_if_trees_allow": "%",
      "windows_stopped": "windows"
     },
-    "executed": "2026-12-30T04:08:22.878127+00:00",
+    "executed": "2026-12-30T22:24:30.059126+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -79656,7 +79656,7 @@
     "procedure": "dormitory-forest-edge-v1",
     "row": "ootp29-early-morning-harry-looks",
     "requirement_key": "2e7bdac1bcdc4680febfd56778669bf3ac571974322a4cdbd8bf385e416a7489",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -79719,7 +79719,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -79738,7 +79738,7 @@
      "edge_in_view": "%",
      "edge_if_trees_allow": "%"
     },
-    "executed": "2026-12-30T04:08:27.291729+00:00",
+    "executed": "2026-12-30T22:24:32.805304+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -81986,7 +81986,7 @@
     "procedure": "front-steps-birds-v1",
     "row": "ootp30-front-doors-top-steps",
     "requirement_key": "580577a5253d40e81db4479681ceb7fc1fca621ee6f611fc89d5199134354917",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -82049,7 +82049,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -82068,7 +82068,7 @@
      "places_in_view": "%",
      "places_if_trees_allow": "%"
     },
-    "executed": "2026-12-30T04:09:54.994940+00:00",
+    "executed": "2026-12-30T22:25:24.268306+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -82090,8 +82090,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "580577a5253d40e81db4479681ceb7fc1fca621ee6f611fc89d5199134354917"
     }
@@ -82506,7 +82506,7 @@
     "procedure": "grawp-last-walk-v1",
     "row": "ootp30-further-substantial-walk-deep",
     "requirement_key": "44ccea3dddc60d821df7eceba8ba15a2c72a8c8b8e0f47ad59f426c775e1d0c4",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -82569,7 +82569,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -82584,7 +82584,7 @@
      "leaving_depth": 78.71467461662147
     },
     "units": "m",
-    "executed": "2026-12-30T04:08:00.018946+00:00",
+    "executed": "2026-12-30T22:24:15.561816+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -82608,8 +82608,8 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "44ccea3dddc60d821df7eceba8ba15a2c72a8c8b8e0f47ad59f426c775e1d0c4"
     }
@@ -83053,7 +83053,7 @@
     "procedure": "grawp-place-v1",
     "row": "ootp30-grawps-place-lies-far",
     "requirement_key": "4902f1cdd209bcd4520af67b746236c0b7849c13d9cd266ea93f9f9cea8134b8",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -83116,7 +83116,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -83142,7 +83142,7 @@
      "tall_pines": "trees",
      "pines_near": "trees"
     },
-    "executed": "2026-12-30T04:10:23.673696+00:00",
+    "executed": "2026-12-30T22:25:41.691178+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -83158,8 +83158,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "4902f1cdd209bcd4520af67b746236c0b7849c13d9cd266ea93f9f9cea8134b8"
     }
@@ -84748,7 +84748,7 @@
     "procedure": "astronomy-hut-doorway-v1",
     "row": "ootp31-astronomy-examination-pupils-see",
     "requirement_key": "c631534de8e0f1bacab55efd27a90ce0109cf01ee2f4e49cae68658c09f4ad3d",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -84811,7 +84811,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -84831,7 +84831,7 @@
      "ground_in_view": "%",
      "doorway_if_trees_allow": "%"
     },
-    "executed": "2026-12-30T04:09:46.957476+00:00",
+    "executed": "2026-12-30T22:25:19.512296+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -85275,7 +85275,7 @@
     "procedure": "astronomy-halfway-figure-v1",
     "row": "ootp31-castle-including-astronomy-tower",
     "requirement_key": "e235cba31264505f45780e21ed3c8d6a1bf7a0b89747edd640e0de28f4c350b2",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -85338,7 +85338,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -85357,7 +85357,7 @@
      "places_on_tower": "places",
      "castle_windows": "windows"
     },
-    "executed": "2026-12-30T04:09:48.041028+00:00",
+    "executed": "2026-12-30T22:25:20.175178+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -85377,8 +85377,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "e235cba31264505f45780e21ed3c8d6a1bf7a0b89747edd640e0de28f4c350b2"
     }
@@ -85804,7 +85804,7 @@
     "procedure": "astronomy-doors-below-v1",
     "row": "ootp31-entrance-lawn-observed-astronomy",
     "requirement_key": "930c99c26a2edaea2b9f4272673392bdd2652a59090910b273301531eb285cfe",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -85867,7 +85867,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -85890,7 +85890,7 @@
      "doors_in_view": "%",
      "threshold_in_view": "%"
     },
-    "executed": "2026-12-30T04:09:50.966401+00:00",
+    "executed": "2026-12-30T22:25:21.925013+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -85914,8 +85914,8 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "930c99c26a2edaea2b9f4272673392bdd2652a59090910b273301531eb285cfe"
     }
@@ -88577,7 +88577,7 @@
     "procedure": "hogs-head-upstairs-v1",
     "row": "ootp37-hogs-head-inn-least",
     "requirement_key": "481cce3d8e797878ce0f6b9709189e06ea6fb587b93acefc97eced5de95445f7",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -88640,7 +88640,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -88658,7 +88658,7 @@
     "other_units": {
      "upper_windows": "windows"
     },
-    "executed": "2026-12-30T04:10:12.220866+00:00",
+    "executed": "2026-12-30T22:25:34.459690+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -88675,8 +88675,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "481cce3d8e797878ce0f6b9709189e06ea6fb587b93acefc97eced5de95445f7"
     }
@@ -89120,7 +89120,7 @@
     "procedure": "office-sunrise-ridge-v1",
     "row": "ootp37-mountain-horizon-over-sun",
     "requirement_key": "b979544ad0460d8982077222033f1b161fb2ecadfd50b950b2411b8be4f9db9c",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -89183,7 +89183,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -89204,7 +89204,7 @@
      "sun_bearing": "degrees",
      "windows": "windows"
     },
-    "executed": "2026-12-30T04:09:00.009826+00:00",
+    "executed": "2026-12-30T22:24:53.383995+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -89226,8 +89226,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "b979544ad0460d8982077222033f1b161fb2ecadfd50b950b2411b8be4f9db9c"
     }
@@ -90862,7 +90862,7 @@
     "procedure": "corridor-pitch-lake-v1",
     "row": "ootp38-succession-corridor-windows-gives",
     "requirement_key": "c8d74bfaa5dafeb67060a65954d050a843b32a0d9a8a299a76897bf0129f86da",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -90925,7 +90925,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -90945,7 +90945,7 @@
      "rows": "rows",
      "rows_tried": "rows"
     },
-    "executed": "2026-12-30T04:09:26.344196+00:00",
+    "executed": "2026-12-30T22:25:07.201953+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -90972,8 +90972,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "c8d74bfaa5dafeb67060a65954d050a843b32a0d9a8a299a76897bf0129f86da"
     }
@@ -91701,7 +91701,7 @@
     "procedure": "gates-castle-foot-v1",
     "row": "hbp8-gates-lantern-bobbing-castles",
     "requirement_key": "7e1ba3248fc66410a538628d009433ff1ae54a18471a3b9ab6acff5381cd98a8",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -91764,7 +91764,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -91783,7 +91783,7 @@
      "lanterns": "places",
      "lanterns_tried": "places"
     },
-    "executed": "2026-12-30T04:09:53.980909+00:00",
+    "executed": "2026-12-30T22:25:23.741154+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -95960,7 +95960,7 @@
     "procedure": "drive-far-end-v1",
     "row": "hbp25-gates-drives-lower-far",
     "requirement_key": "ab7d8298c780847b509f764eb8ff98869ac1c5aa4e8db9b89aa1cbcbe14f1278",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -96023,7 +96023,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -96039,7 +96039,7 @@
      "lowest_below_gates": 9.291447282414481
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:41.019884+00:00",
+    "executed": "2026-12-30T22:24:01.430903+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -96062,8 +96062,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "ab7d8298c780847b509f764eb8ff98869ac1c5aa4e8db9b89aa1cbcbe14f1278"
     }
@@ -96470,7 +96470,7 @@
     "procedure": "office-sunset-v1",
     "row": "hbp25-high-office-also-admits",
     "requirement_key": "cf6c461599ea2d11f390ee664427fd9742471e00fb5824e619c3dc3e1627898b",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -96533,7 +96533,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -96553,7 +96553,7 @@
      "windows": "windows",
      "sun_bearing": "degrees"
     },
-    "executed": "2026-12-30T04:08:50.244125+00:00",
+    "executed": "2026-12-30T22:24:47.675955+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -96575,8 +96575,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "cf6c461599ea2d11f390ee664427fd9742471e00fb5824e619c3dc3e1627898b"
     }
@@ -98463,7 +98463,7 @@
     "procedure": "rosmerta-outlook-v1",
     "row": "hbp27-rosmerta-see-high-street",
     "requirement_key": "c8d6ef1d1d7bf2ede5f05a36da97ee1fbfa01c400c9fc56c607960c422bc62bc",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -98526,7 +98526,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -98544,7 +98544,7 @@
     "other_units": {
      "upper_windows": "windows"
     },
-    "executed": "2026-12-30T04:10:11.130431+00:00",
+    "executed": "2026-12-30T22:25:33.669858+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -98560,8 +98560,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "c8d6ef1d1d7bf2ede5f05a36da97ee1fbfa01c400c9fc56c607960c422bc62bc"
     }
@@ -100032,7 +100032,7 @@
     "procedure": "astronomy-grass-v1",
     "row": "hbp29-person-reach-ground-below",
     "requirement_key": "4682d0679c34458839a4bee8ea87c15494fd07091b2d864d98e78eae505fe621",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -100095,7 +100095,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -100113,7 +100113,7 @@
     "other_units": {
      "places_on_way": "places"
     },
-    "executed": "2026-12-30T04:09:52.322570+00:00",
+    "executed": "2026-12-30T22:25:22.767619+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -100133,8 +100133,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "4682d0679c34458839a4bee8ea87c15494fd07091b2d864d98e78eae505fe621"
     }
@@ -104333,7 +104333,7 @@
     "procedure": "window-flyer-v1",
     "row": "dh30-classroom-window-figure-flying",
     "requirement_key": "fa18620af5a98ff24393360744a0a371de20c6945583e9f80e91aee6b657fe46",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -104396,7 +104396,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -104416,7 +104416,7 @@
      "windows_tried": "windows",
      "bearings": "bearings"
     },
-    "executed": "2026-12-30T04:09:14.822056+00:00",
+    "executed": "2026-12-30T22:25:00.307885+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -104432,8 +104432,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "fa18620af5a98ff24393360744a0a371de20c6945583e9f80e91aee6b657fe46"
     }
@@ -105980,7 +105980,7 @@
     "procedure": "three-highest-towers-v1",
     "row": "dh31-three-towers-dominate-other",
     "requirement_key": "4386d718d984dc6d123f5317907a4a396109ab56c79646e34010524204067fa1",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -106043,7 +106043,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -106060,7 +106060,7 @@
      "highest_other": 45.60000000000002
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:56.777583+00:00",
+    "executed": "2026-12-30T22:24:13.333295+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -106079,8 +106079,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "4386d718d984dc6d123f5317907a4a396109ab56c79646e34010524204067fa1"
     }
@@ -106877,7 +106877,7 @@
     "procedure": "shack-castle-view-v1",
     "row": "dh32-single-clear-window-castle",
     "requirement_key": "e6ee945ad3dcf372d73d1f9d74d7e16206a827f2247dc00356b27faea40bf37c",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -106940,7 +106940,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -106962,7 +106962,7 @@
      "castle_in_view": "%",
      "castle_if_trees_allow": "%"
     },
-    "executed": "2026-12-30T04:10:08.800903+00:00",
+    "executed": "2026-12-30T22:25:32.030454+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -106979,8 +106979,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "e6ee945ad3dcf372d73d1f9d74d7e16206a827f2247dc00356b27faea40bf37c"
     }
@@ -108112,7 +108112,7 @@
     "procedure": "hall-early-sun-v1",
     "row": "dh36-morning-light-enter-great",
     "requirement_key": "1ffcc2c2dde59748717f2dcdd5eb01cf6e05a5da6aeb23e01fb386328a01e4b5",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -108175,7 +108175,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -108196,7 +108196,7 @@
      "sun_height_then": "degrees",
      "sun_bearing_then": "degrees"
     },
-    "executed": "2026-12-30T04:09:00.915225+00:00",
+    "executed": "2026-12-30T22:24:54.046155+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -108232,8 +108232,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "1ffcc2c2dde59748717f2dcdd5eb01cf6e05a5da6aeb23e01fb386328a01e4b5"
     }
@@ -110807,7 +110807,7 @@
     "procedure": "astronomy-foot-v1",
     "row": "new-castle-grounded-towers",
     "requirement_key": "7c124225f2a555a0118ddbc9753998b8099d7c6ed171b9d87b3431d2b7b885b4",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -110870,7 +110870,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -110884,7 +110884,7 @@
      "grass_from_foot": 2.3257593150242437
     },
     "units": "m",
-    "executed": "2026-12-30T04:10:14.952374+00:00",
+    "executed": "2026-12-30T22:25:36.119057+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -110904,8 +110904,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "7c124225f2a555a0118ddbc9753998b8099d7c6ed171b9d87b3431d2b7b885b4"
     }
@@ -112719,7 +112719,7 @@
     "procedure": "hospital-wing-rise-v1",
     "row": "new-hospital-wing-rise",
     "requirement_key": "dc7dda8d53845588f4d9537c68d5090f487fd90978ff8c113f600d4c33067d64",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -112782,7 +112782,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -112799,7 +112799,7 @@
     "other_units": {
      "upper_windows": "windows"
     },
-    "executed": "2026-12-30T04:10:14.601013+00:00",
+    "executed": "2026-12-30T22:25:35.865367+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -112816,8 +112816,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "dc7dda8d53845588f4d9537c68d5090f487fd90978ff8c113f600d4c33067d64"
     }
@@ -113266,7 +113266,7 @@
     "procedure": "main-doors-evening-sun-v1",
     "row": "new-entrance-admits-evening-sun",
     "requirement_key": "b0b5ceb1838d1d8ca9c9061137b419e49d15508cca9947ef18b00e71ab837251",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -113329,7 +113329,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -113349,7 +113349,7 @@
      "sun_bearing": "degrees",
      "doors_face": "degrees"
     },
-    "executed": "2026-12-30T04:09:04.197918+00:00",
+    "executed": "2026-12-30T22:24:55.643787+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -113369,8 +113369,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "b0b5ceb1838d1d8ca9c9061137b419e49d15508cca9947ef18b00e71ab837251"
     }
@@ -114214,7 +114214,7 @@
     "procedure": "station-exits-v1",
     "row": "new-station-separated-exits",
     "requirement_key": "2e91039b741e01bbf2b7022b2c0b6e6bdf2da38b3a43fd67eb774030fb03f0bc",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -114277,7 +114277,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -114301,7 +114301,7 @@
      "lake_way_from_end": "%",
      "platform_doors": "doors"
     },
-    "executed": "2026-12-30T04:10:21.874930+00:00",
+    "executed": "2026-12-30T22:25:40.624858+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -114329,8 +114329,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "2e91039b741e01bbf2b7022b2c0b6e6bdf2da38b3a43fd67eb774030fb03f0bc"
     }
@@ -115855,7 +115855,7 @@
     "procedure": "lawn-oak-v1",
     "row": "new-flying-lesson-oak",
     "requirement_key": "12b8d25f50f930e952a3434c5214f13af497e98d0251199a22a06af0bcc440e1",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -115918,7 +115918,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -115937,7 +115937,7 @@
      "oaks": "trees",
      "oaks_within_10_m": "trees"
     },
-    "executed": "2026-12-30T04:10:24.085062+00:00",
+    "executed": "2026-12-30T22:25:41.951705+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -115982,8 +115982,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "12b8d25f50f930e952a3434c5214f13af497e98d0251199a22a06af0bcc440e1"
     }
@@ -117576,7 +117576,7 @@
     "procedure": "lake-stony-shallows-v1",
     "row": "new-lake-far-end-shallows",
     "requirement_key": "b42a17a9de743f763bcdd02d15d562b8c09beee46c6135088b215b056d49a89d",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -117639,7 +117639,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -117657,7 +117657,7 @@
     "other_units": {
      "stony_places": "places"
     },
-    "executed": "2026-12-30T04:07:57.455375+00:00",
+    "executed": "2026-12-30T22:24:13.811877+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -121979,7 +121979,7 @@
     "procedure": "greenhouse-approach-beds-v1",
     "row": "new-greenhouse-approach-layout",
     "requirement_key": "c6d0f8bf06597ad6fbebef92f809c6066f8f0837acb508c7816b0479fde6647b",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -122042,7 +122042,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -122056,7 +122056,7 @@
      "cabin_walk_on_patch": 50.91168824542295
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:22.935562+00:00",
+    "executed": "2026-12-30T22:23:47.458988+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -122109,8 +122109,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "c6d0f8bf06597ad6fbebef92f809c6066f8f0837acb508c7816b0479fde6647b"
     }
@@ -124693,7 +124693,7 @@
     "procedure": "hogs-head-morning-sun-v1",
     "row": "new-hogshead-morning-sun-entry",
     "requirement_key": "cfd3964377848dbdc408c7e504bb60a260be3ca1c1b36259e017008c9e25c136",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -124756,7 +124756,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -124776,7 +124776,7 @@
      "first": "hours",
      "door_faces": "degrees"
     },
-    "executed": "2026-12-30T04:09:08.104660+00:00",
+    "executed": "2026-12-30T22:24:57.937640+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -124793,8 +124793,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "cfd3964377848dbdc408c7e504bb60a260be3ca1c1b36259e017008c9e25c136"
     }
@@ -125236,7 +125236,7 @@
     "procedure": "puddifoots-inn-run-v1",
     "row": "new-puddifoots-inn-direction-distance",
     "requirement_key": "9d8141dea740ba7076ee311628a70c2992e79df4b78aab01fd8d277f11e3d45b",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -125299,7 +125299,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -125317,7 +125317,7 @@
     "other_units": {
      "sharpest_right_turn": "degrees"
     },
-    "executed": "2026-12-30T04:07:30.392479+00:00",
+    "executed": "2026-12-30T22:23:52.717171+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -125394,8 +125394,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "9d8141dea740ba7076ee311628a70c2992e79df4b78aab01fd8d277f11e3d45b"
     }
@@ -130822,7 +130822,7 @@
     "procedure": "inn-school-route-v1",
     "row": "redo-broomsticks-school-high-street-route",
     "requirement_key": "6aa84a531463e0b7966112666bb2db6a1c20a9ee63380a6bea3de8aa34495b54",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -130885,7 +130885,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -130904,7 +130904,7 @@
     "other_units": {
      "buildings_before_inn": "buildings"
     },
-    "executed": "2026-12-30T04:07:37.470785+00:00",
+    "executed": "2026-12-30T22:23:58.322948+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -131065,8 +131065,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "6aa84a531463e0b7966112666bb2db6a1c20a9ee63380a6bea3de8aa34495b54"
     }
@@ -132091,7 +132091,7 @@
     "procedure": "front-coach-v1",
     "row": "redo-train-front-prefects-carriage",
     "requirement_key": "7907651a09cc26a624c92cc77538a81a7ab8c925fc9cdb544de52cf5a8664f4e",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -132154,7 +132154,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -132174,7 +132174,7 @@
      "front_coach_from_end": "%",
      "vans_ahead": "vans"
     },
-    "executed": "2026-12-30T04:10:21.912184+00:00",
+    "executed": "2026-12-30T22:25:40.646405+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -132202,8 +132202,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "7907651a09cc26a624c92cc77538a81a7ab8c925fc9cdb544de52cf5a8664f4e"
     }
@@ -133000,7 +133000,7 @@
     "procedure": "teashop-shopping-order-v1",
     "row": "redo-village-teashop-shopping-sequence",
     "requirement_key": "7f63c9d6957b5dbad5620942da539f66d441d1ebe843bf0e6fa2abff04140a54",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -133063,7 +133063,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -133082,7 +133082,7 @@
      "shorter_way_doubles_back": 0.0
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:36.318431+00:00",
+    "executed": "2026-12-30T22:23:57.228093+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -133292,8 +133292,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "7f63c9d6957b5dbad5620942da539f66d441d1ebe843bf0e6fa2abff04140a54"
     }
@@ -133892,7 +133892,7 @@
     "procedure": "stadium-grass-walk-v1",
     "row": "redo-stadium-lawn-forest-route",
     "requirement_key": "848dddac089a338fbf38b5f773a628b15689d64b1a314e72495daf610a5dc2dc",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -133955,7 +133955,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -133970,7 +133970,7 @@
      "on_paths": 2.0000000000000955
     },
     "units": "m",
-    "executed": "2026-12-30T04:07:46.577658+00:00",
+    "executed": "2026-12-30T22:24:05.691500+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -133993,8 +133993,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "848dddac089a338fbf38b5f773a628b15689d64b1a314e72495daf610a5dc2dc"
     }
@@ -136002,7 +136002,7 @@
     "procedure": "window-climb-out-v1",
     "row": "redo2a-upper-window-climb-out",
     "requirement_key": "eb405896e58ad07b7d816b8fd49365a1d42f286b3d4c297849fdef1c7b6725b9",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -136065,7 +136065,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -136086,7 +136086,7 @@
      "windows": "windows",
      "windows_tried": "windows"
     },
-    "executed": "2026-12-30T04:09:39.630785+00:00",
+    "executed": "2026-12-30T22:25:15.000089+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -136106,8 +136106,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "eb405896e58ad07b7d816b8fd49365a1d42f286b3d4c297849fdef1c7b6725b9"
     }
@@ -138022,7 +138022,7 @@
     "procedure": "dormitory-bed-sky-v1",
     "row": "redo2a-gryffindor-bed-sky-view",
     "requirement_key": "026240c02c594ba91a9014211a9fe83eb3e049433e2f1a3720222703b2682387",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -138085,7 +138085,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -138103,7 +138103,7 @@
      "sky_through_glass": "%",
      "windows": "windows"
     },
-    "executed": "2026-12-30T04:08:44.475321+00:00",
+    "executed": "2026-12-30T22:24:44.000236+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -138133,8 +138133,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "026240c02c594ba91a9014211a9fe83eb3e049433e2f1a3720222703b2682387"
     }
@@ -142835,7 +142835,7 @@
     "procedure": "willow-knot-branch-v1",
     "row": "redo2a-willow-branch-operated-knot",
     "requirement_key": "bb718dc68fc748982afda69e09bbcff0d2ddc4ec6447447565ad779628c38f76",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -142898,7 +142898,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -142917,7 +142917,7 @@
      "clear_stances": "stances",
      "stances_tried": "stances"
     },
-    "executed": "2026-12-30T04:07:56.545639+00:00",
+    "executed": "2026-12-30T22:24:13.154641+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -142937,8 +142937,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "bb718dc68fc748982afda69e09bbcff0d2ddc4ec6447447565ad779628c38f76"
     }
@@ -143717,7 +143717,7 @@
     "procedure": "first-task-way-in-trees-v1",
     "row": "redo2a-task-ground-adjoining-trees",
     "requirement_key": "4c07ca2cb382a9faba7b38ae2c90c10d1986d7d7e39f6748d1e26497d65f65b9",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -143780,7 +143780,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -143803,7 +143803,7 @@
      "trees_on_left": "trees",
      "trees_on_right": "trees"
     },
-    "executed": "2026-12-30T04:08:01.052447+00:00",
+    "executed": "2026-12-30T22:24:16.275438+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -143869,8 +143869,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "4c07ca2cb382a9faba7b38ae2c90c10d1986d7d7e39f6748d1e26497d65f65b9"
     }
@@ -146826,7 +146826,7 @@
     "procedure": "cabin-bed-v1",
     "row": "redo2a-cabin-massive-bed-envelope",
     "requirement_key": "8c807534ac500788d9913a35771979f0852f2a75dbaa1b2f9f8c9c86c73c643b",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -146889,7 +146889,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -146910,7 +146910,7 @@
     "other_units": {
      "floor_left": "m2"
     },
-    "executed": "2026-12-30T04:07:59.449059+00:00",
+    "executed": "2026-12-30T22:24:15.176636+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -146927,8 +146927,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "8c807534ac500788d9913a35771979f0852f2a75dbaa1b2f9f8c9c86c73c643b"
     }
@@ -147299,7 +147299,7 @@
     "procedure": "cabin-window-crowd-v1",
     "row": "redo2a-cabin-crowd-window-capacity",
     "requirement_key": "db654ced72e9be83810eb1497d34700b5665989eafb6d77da5dd949bde920873",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -147362,7 +147362,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -147385,7 +147385,7 @@
      "fewest_upright": "pupils",
      "windows": "windows"
     },
-    "executed": "2026-12-30T04:07:50.610055+00:00",
+    "executed": "2026-12-30T22:24:08.732628+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -147448,8 +147448,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "db654ced72e9be83810eb1497d34700b5665989eafb6d77da5dd949bde920873"
     }
@@ -149064,7 +149064,7 @@
     "procedure": "hogs-head-side-door-v1",
     "row": "redo2a-hogshead-side-street-entry",
     "requirement_key": "e47dd10a9bb0e0b589328c9c6596cbabd1671bedaed7e7fbc99d4be47ac7750d",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -149127,7 +149127,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -149143,7 +149143,7 @@
      "off_the_street": 0.0
     },
     "units": "m",
-    "executed": "2026-12-30T04:10:13.426199+00:00",
+    "executed": "2026-12-30T22:25:35.137482+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -149172,8 +149172,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "e47dd10a9bb0e0b589328c9c6596cbabd1671bedaed7e7fbc99d4be47ac7750d"
     }
@@ -150250,7 +150250,7 @@
     "procedure": "dervish-poster-window-v1",
     "row": "redo2a-dervish-poster-window",
     "requirement_key": "442c707a3b3733d21049e7793917f2d3f5fa82596ff4816b5ed3c357fbe353d7",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -150313,7 +150313,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -150331,7 +150331,7 @@
     "other_units": {
      "windows": "windows"
     },
-    "executed": "2026-12-30T04:10:13.487453+00:00",
+    "executed": "2026-12-30T22:25:35.171553+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -150352,8 +150352,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "442c707a3b3733d21049e7793917f2d3f5fa82596ff4816b5ed3c357fbe353d7"
     }
@@ -158719,7 +158719,7 @@
     "procedure": "giant-upper-floor-v1",
     "row": "redo2b-giant-upper-floor-attack",
     "requirement_key": "dcdbf7b992cf0748d409be4bf6d7b867b79f1ea6fe2bc70b81e3a3245710206b",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -158782,7 +158782,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -158799,7 +158799,7 @@
     "other_units": {
      "windows": "windows"
     },
-    "executed": "2026-12-30T04:09:45.133530+00:00",
+    "executed": "2026-12-30T22:25:18.508083+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -158823,8 +158823,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "dcdbf7b992cf0748d409be4bf6d7b867b79f1ea6fe2bc70b81e3a3245710206b"
     }
@@ -159245,7 +159245,7 @@
     "procedure": "oak-cover-v1",
     "row": "redo2b-crouch-tall-oak-cover",
     "requirement_key": "d87e1b6c8abeced6bdcfd7014fc7d239b7756bf2cb2cc69cfd3993a160c22b28",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -159308,7 +159308,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -159329,7 +159329,7 @@
      "oaks": "trees",
      "tall_oaks": "trees"
     },
-    "executed": "2026-12-30T04:10:25.098955+00:00",
+    "executed": "2026-12-30T22:25:42.643856+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -159345,8 +159345,8 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "d87e1b6c8abeced6bdcfd7014fc7d239b7756bf2cb2cc69cfd3993a160c22b28"
     }
@@ -159756,7 +159756,7 @@
     "procedure": "dragon-approach-clump-v1",
     "row": "redo2b-dragon-approach-tree-clump",
     "requirement_key": "c2cbb75b771c56c0920b711805ace25799c0ecd4b660e0df2ba2522ea1fdeec1",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -159819,7 +159819,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -159844,7 +159844,7 @@
      "trees_in_bulge": "trees",
      "trees_in_clump": "trees"
     },
-    "executed": "2026-12-30T04:08:02.477507+00:00",
+    "executed": "2026-12-30T22:24:17.055911+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -160093,8 +160093,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "c2cbb75b771c56c0920b711805ace25799c0ecd4b660e0df2ba2522ea1fdeec1"
     }
@@ -163152,7 +163152,7 @@
     "procedure": "honeydukes-inn-encounter-v1",
     "row": "redo2b-honeydukes-broomsticks-encounter",
     "requirement_key": "d257987f3a1d2cb94babc53827d9ca758312c1702dee8027a5752b34b31404aa",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -163215,7 +163215,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -163232,7 +163232,7 @@
     "other_units": {
      "clear_pairs": "pairs"
     },
-    "executed": "2026-12-30T04:07:30.488420+00:00",
+    "executed": "2026-12-30T22:23:52.781174+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -163252,8 +163252,8 @@
     "outcome": "supported-failure",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "d257987f3a1d2cb94babc53827d9ca758312c1702dee8027a5752b34b31404aa"
     }
@@ -163679,7 +163679,7 @@
     "procedure": "puddifoots-overshoot-v1",
     "row": "redo2b-puddifoots-scrivenshafts-nearby",
     "requirement_key": "b79dd5137543e91a3900f9774ee2e293bc21193bde481053187c62560022bdd1",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -163742,7 +163742,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -163763,7 +163763,7 @@
      "slight_enough": "%",
      "slight_and_beyond": "%"
     },
-    "executed": "2026-12-30T04:07:31.369160+00:00",
+    "executed": "2026-12-30T22:23:53.369574+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -166780,7 +166780,7 @@
     "procedure": "great-hall-right-v1",
     "row": "redo2c2-great-hall-right-of-entry",
     "requirement_key": "d897066681c652345d5058005e454973622ab5e5d7a8731212a6800144e22e44",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -166843,7 +166843,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -166860,7 +166860,7 @@
     "other_units": {
      "hall_on_right": "%"
     },
-    "executed": "2026-12-30T04:10:14.706161+00:00",
+    "executed": "2026-12-30T22:25:35.930648+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -166880,8 +166880,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "d897066681c652345d5058005e454973622ab5e5d7a8731212a6800144e22e44"
     }
@@ -167744,7 +167744,7 @@
     "procedure": "grounds-entrances-v1",
     "row": "redo2c2-grounds-access-entrances",
     "requirement_key": "a0884cc1a232cc1ff0822fef36961df301cfed50ab6c6ece5ea8cccd9d1d4557",
-    "page_hash": "5f49e691a5bf",
+    "page_hash": "cb5eae5d3e36",
     "inputs": {
      "build/data.js": "dafe0500e8fec5b133c887af67800f40bfef783f68a39dfe96b02190ddcd5ee1",
      "build/meshes.js": "f1b6e787f341aaf5f9111f0dd900865cc377f3380bc76fc04d6aabb889a3c00e",
@@ -167807,7 +167807,7 @@
      "src/pagetest.py": "25d4a2088bbab02d4c9076d8266d954dd95237f795fe1dde72e06124dc00b2cb",
      "src/railway.py": "4ec36c2a7dac108a9176fb17be906539be735dcd6cc1e9b7e0e4dd650510ebd9",
      "src/render_testing.py": "420e20955323d2d2040e920065286eff101418cbd45268c9073e8ca32c3b7371",
-     "src/shaders.py": "b1290327f0907f0c89739203733325cf4476c6c486ffdc47fb01716509890c51",
+     "src/shaders.py": "157bccd6bea415b0f34c9c646125a0dabd57caafa59ce7f9cda353959f6f6e1a",
      "src/shoot.py": "cf3d0467553db87e2db87b497333e2ef9056ae762bbc44e6369b55643c5e1fc3",
      "src/mesh_scene.json": "d4fdc3c36ade1379a3c4c2aa48ad8685376b89b26ff29c35c1636fc11ea9995b",
      "src/stars.json": "c89f0380b1cbaa0ad31a9bd181abae84dcdc19b863a1441db5222782fec1360b",
@@ -167827,7 +167827,7 @@
     "other_units": {
      "entrances": "entrances"
     },
-    "executed": "2026-12-30T04:10:22.641208+00:00",
+    "executed": "2026-12-30T22:25:41.097190+00:00",
     "runtime": {
      "python": "3.10.11",
      "packages": {
@@ -167848,8 +167848,8 @@
     "outcome": "supported-pass",
     "route": "measurement",
     "reason": "measured-evidence",
-    "page_hash": "5f49e691a5bf",
-    "assembled": "2026-12-30",
+    "page_hash": "cb5eae5d3e36",
+    "assembled": "2026-12-31",
     "judged_against": {
      "measurement_key": "a0884cc1a232cc1ff0822fef36961df301cfed50ab6c6ece5ea8cccd9d1d4557"
     }
