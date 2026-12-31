@@ -554,7 +554,7 @@ def gap_bearing(meta):
     from +x towards +z)."""
     at = np.array(meta["extras"]["willow"], float)
     named = {p["name"]: np.array(p["p"], float) for p in meta["extras"]["poi"]}
-    v = (named["Entrance Hall & Great Hall"] + named["Hagrid's hut"]) / 2 - at
+    v = (named["Entrance Hall"] + named["Hagrid's hut"]) / 2 - at
     return math.atan2(v[1], v[0])
 
 

@@ -1,12 +1,12 @@
 """Mesh trees review views: the raymarched trees (?trees=raymarched) beside the mesh trees as the page ships them (the
 payload kit's species near the camera, farther for trees that stand apart, a lawn's, with the sparse dial on as the page
-opens; the drawn crowns beyond, to 2.6 km, and the raymarched trees' canopy sheet farther), and the drawn crowns alone
+opens; the drawn crowns beyond, to the tree table's edge, and the canopy sheet farther), and the drawn crowns alone
 (?treedetail=0, no species meshes). The tour's views are its waypoints' cameras, numbered as the inspection numbers them
 (tour/NN)."""
 from tools.review.sheet import MESHES
 
 COLUMNS = [("Raymarched trees (trees=raymarched)", MESHES + "&trees=raymarched"),
-           ("Mesh trees: species near, drawn crowns to 2.6 km, the sheet beyond", MESHES + "&trees=mesh"),
+           ("Mesh trees: species near, drawn crowns to the table's edge, the sheet beyond", MESHES + "&trees=mesh"),
            ("Mesh trees: drawn crowns only (treedetail=0)", MESHES + "&trees=mesh&treedetail=0")]
 VIEWS = [
     ("Tour 4: Gryffindor Tower, 15:00", 40.0, 55.0, -262.0, -2.0, 30.0, -166.0, 15.0),

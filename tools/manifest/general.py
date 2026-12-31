@@ -451,10 +451,12 @@ def tour_decisions():
             " the frame, over the 1% the framing test asks of a tree among trees. The old waypoint was 65 m off.",
             delegated),
         "tour-aragogs-hollow": decision(
-            "The tour's Aragog's hollow waypoint stands 228 m north-west of the hollow, about 120 m up, looking"
-            " south-east down into it at 30 degrees, so its cleared bowl is the frame's centre: the hollow's ground"
-            " fills about 8.6% of the frame and no water shows. Coming in, the camera passes just beyond its rim, 60 m"
-            " from its centre, looking steeply down into it. The framing test holds the hollow's ground, within its"
+            "The tour's Aragog's hollow waypoint stands 150 m south-east of the hollow, about 140 m up, looking"
+            " north-west down into it at 50 degrees, so its cleared bowl is the frame's centre: the hollow's ground"
+            " fills about 17% of the frame, and the loch beyond it 0.4%. It stands on the side the hop from the"
+            " Forest's edge comes in on (tour-hops), so the camera arrives facing the hollow. The waypoint before stood"
+            " 228 m north-west of it, 120 m up, where the ground filled about 10% of the frame and the camera had to"
+            " turn right round to leave. The framing test holds the hollow's ground, within its"
             " clearing's recorded outline, to its share of the frame and to more than any water in it. The old"
             " waypoint looked at White Hound's 6g, which at this site lay by Loch Gowan, and framed the loch.",
             note("user", "the user withdrew the framing exemption for Aragog's hollow, Grawp's clearing and Sirius's"
@@ -475,7 +477,7 @@ def tour_decisions():
                          " its centre"),
             delegated),
         "tour-great-hall-closer": decision(
-            "The tour's Entrance Hall & Great Hall waypoint stands 312 m west of the front doors, about 65 m up, where"
+            "The tour's Entrance Hall waypoint stands 312 m west of the front doors, about 65 m up, where"
             " the castle's west front fills about 12% of the frame as the tour comes in from the forest. The old"
             " waypoint was 1,032 m off and 140 m up.", delegated),
         "tour-west-tower-close": decision(
@@ -539,9 +541,22 @@ def tour_decisions():
             " afternoon and evening, and from 56 m its frame was dark cliff, the 4.5 m opening unreadable.",
             delegated),
         "tour-length": decision(
-            "The tour lasts about 545 s, and about 575 s with the later books' stops (tour-later-stops), under the ten"
+            "The tour lasts about 450 s, and about 490 s with the later books' stops (tour-later-stops), under the ten"
             " minutes allowed for it: the camera slows when it flies low and near what it looks at, so the closer"
-            " waypoints lengthen it. Its speed formula stays as it was.",
+            " waypoints lengthen it, and the hops (tour-hops) take about 95 s off it. Off the hops its speed formula"
+            " stays as it was.",
+            delegated),
+        "tour-hops": decision(
+            "Four long, empty legs are hops, as a map app flies to a place: the camera climbs away, crosses quickly high"
+            " up and comes down at the next stop. They are the Forest's edge to Aragog's hollow (12 s instead of 32), the"
+            " hollow to Grawp's clearing (19 instead of 44), the view towards Sirius's cave to the castle (21 instead of"
+            " 40) and the Shrieking Shack to the lake (14 instead of 45). A hop climbs a fifth of the distance it"
+            " crosses, at least 150 m, so 270 to 530 m above the ground, and passes 120 to 130 m/s at its quickest. A"
+            " higher, quicker kind (440 to 780 m, up to 180 m/s) saved 14 s more over the tour, but lost the horizon for"
+            " about 6 s of the turn to the castle. The leg from the gates to Hogsmeade is as long but shows the castle"
+            " and then the village, and a hop there would turn about 280 degrees, so it stays low.",
+            note("user", "the user approved hop legs on 25 December 2026, and on 30 December, shown clips of both kinds,"
+                         " chose the low hops on all four legs"),
             delegated),
     }
 

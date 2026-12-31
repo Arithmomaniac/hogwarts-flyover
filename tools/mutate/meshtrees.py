@@ -7,14 +7,14 @@ fading in the wrong way across the hand-over band, a tree that stands apart keep
 crown's or its species'), the sparse dial always on, off as the page opens, or its drawn crowns' reach kept with the
 dial off, its count of neighbours missing a row of cells, the lake's reflections keeping the trees the mirror draws, or
 the mirror drawing none. And a pixel's record taken from another tree, or written
-over nearer ground. And the drawn crowns' reach: the crowns drawn past it, the march's canopy sheet left out within
-the table, or the lake's reflections marching the sheet within the crowns' reach. And the crowns' quads covering the
+over nearer ground. And the drawn crowns' reach: the crowns stopping short of the table's edge, the march's canopy sheet
+drawn within the table, or the lake's reflections marching the sheet within the crowns' reach. And the crowns' quads covering the
 whole view when a box comes within 1 m of the camera (the clip's loss), which changes no pixel, only the time:
 __hog.crownCover counts a quad's pixels. And the screens' trees (decisions train-screen and station-wood) taking their
 species meshes or the forest's band, or their shadows left out by the sun's march. And the species' own shadows (the
 tree layer): the march keeping the species' drawn crowns, leaving out a tree apart past its reach or giving it the
-forest's reach, the shading pass ignoring the layer, or the shadow dial ignored. And a far tree's leaves never
-widening, and a few broadleaves already turning (decision trees-in-leaf).
+forest's reach, the shading pass ignoring the layer, or the shadow dial ignored. And the trees casting no shadow far
+from the camera, a far tree's leaves never widening, and a few broadleaves already turning (decision trees-in-leaf).
 
 They rebuild the copy's page and need a browser (set HOG_GPU):
 
@@ -33,6 +33,7 @@ MIRROR = (TREES + "test_the_mirror_draws_the_trees_the_lake_reflections_leave_ou
 HIDDEN = (TREES + "test_a_drawn_crown_behind_the_ground_stays_hidden",)
 EDGE = (TREES + "test_the_march_finds_no_tree_at_the_table_edge",)
 CUT = (TREES + "test_the_drawn_crowns_give_way_to_the_canopy_sheet_at_their_reach",)
+FAR_SHADE = (TREES + "test_a_forest_clearing_is_lit_alike_from_near_and_far",)
 CLIP = (TREES + "test_a_tree_beside_the_camera_puts_no_fragment_in_the_crown_pass",)
 SCREEN = (TREES + "test_the_screens_keep_the_castle_out_of_sight_from_the_tunnel_portal_and_the_platform",)
 SPECIES_SHADOW = (TREES + "test_a_species_tree_casts_its_own_crowns_shadow",)
@@ -91,13 +92,14 @@ MUTATIONS = [
              MIRROR),
     Mutation("the mirror draws no trees", "template_c.html",
              "    if (treesShown) drawTreeMirror(pos, rot, tanH, jit, sw, sh, L, lake);", "", MIRROR),
-    Mutation("the drawn crowns past their reach", "frag5.glsl",
-             "((uDbg & 2097152) == 0 && t >= TREE_FAR)) discard;", "((uDbg & 2097152) != 0 && t >= TREE_FAR)) discard;", CUT),
-    Mutation("the march's canopy sheet left out within the table", "frag3.glsl",
-             "(tp < TREE_FAR || (uDbg & 2097152) != 0)", "(tp < TREE_FAR || (uDbg & 2097152) == 0)", CUT),
+    Mutation("the drawn crowns stop short of the table's edge", "frag5.glsl",
+             "((uDbg & 2097152) != 0 && t >= TREE_FAR)) discard;", "((uDbg & 2097152) == 0 && t >= TREE_FAR)) discard;", CUT),
+    Mutation("the march's canopy sheet within the table", "frag3.glsl",
+             "(tp < TREE_FAR || (uDbg & 2097152) == 0)", "(tp < TREE_FAR || (uDbg & 2097152) != 0)", CUT),
+    Mutation("the trees cast no shadow past 900 m", "frag5.glsl",
+             "int vm = uDetail == 1 && !sheet &&", "int vm = uDetail == 1 && rt < 900. && !sheet &&", FAR_SHADE),
     Mutation("the lake's reflections march the sheet within the crowns' reach", "frag3.glsl",
-             "float tp = td < 1e5 ? td : distance(p, vec3(uCamPos.x, 2. * LAKE - uCamPos.y, uCamPos.z));", "float tp = td;",
-             MIRROR),
+             "if (te > 0. && (tp < TREE_FAR", "if (te > 0. && td < 1e5 && (tp < TREE_FAR", MIRROR),
     Mutation("the crown quads cover the whole view near the camera", "template_b.html",
              "  lo = max(lo - j - px, -1.); hi = min(hi - j + px, 1.);\n  bool off = vF <= 0. ||",
              "  bool near = false, ahead = false;\n"

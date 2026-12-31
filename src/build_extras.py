@@ -47,10 +47,10 @@ def main():
     kh = 1735 / 1041
     tb = h2w(300 * kh, 742 * kh)                                       # Three Broomsticks (2c, Hogsmeade map)
     poi = [
-        ("Hogwarts Castle", [0.0, 0.0], "eight storeys plus towers on a mound above a ~120 ft cliff (essay)"),
-        ("Entrance Hall & Great Hall", named["EH"], "front doors face WNW toward the Forest; the June sunset reaches the steps"),
-        ("Astronomy Tower", named["AT"], "thin column with a wider, open, overhanging top beside the main doors"),
-        ("Gryffindor Tower", named["GT"], "wide circular base topped with three trefoil turrets (essay plan)"),
+        ("Hogwarts Castle", [0.0, 0.0], "eight storeys plus towers on a mound above a ~120 ft cliff"),
+        ("Entrance Hall", named["EH"], "front doors face WNW toward the Forest; the June sunset reaches the steps"),
+        ("Astronomy Tower", named["AT"], "thin column with a wider, overhanging top beside the main doors"),
+        ("Gryffindor Tower", named["GT"], "wide circular base topped with three trefoil turrets"),
         ("West Tower (Owlery)", named["WT"], "flat-topped with battlements: Buckbeak landed on them"),
         ("North Tower", named["NT"], "thin column, overhanging top under an onion dome"),
         ("The Lake", ex["lake_c"], "~1,000 yd long, round the side of the castle, not behind it"),
@@ -62,7 +62,8 @@ def main():
         ("Winged-boar gates", ((pa + pb) / 2).tolist(), "south-west of the castle; turn left for Hogsmeade"),
         ("Dumbledore's tomb", ex["tomb"], "white tomb on the lakeside promontory"),
         ("Durmstrang ship", ex["ship"]["a"], "moored in the lake (GoF), masts ~180 ft"),
-        ("Hogsmeade", [float(tb[0]), float(tb[1])], "thatched village ~1 mile SSW of the castle"),
+        ("Hogsmeade", [float(tb[0]), float(tb[1])], "thatched cottages and slated shops, just under a mile south-west of the castle"),
+        ("Hogsmeade High Street", [-835.6, -1185.8], "Honeydukes, Scrivenshaft's, Zonko's, then the Three Broomsticks"),   # the middle of its line
         ("Shrieking Shack", [-877.0, -883.5], "on its own little hill on the Hogwarts side of the High Street"),
         ("Forbidden Forest", [float(v) for v in ff_to_world(1150, 2300)], "mainly deciduous, ~4 miles N-S, west and north-west of the castle"),
         ("Aragog's hollow", list(forest_places.where(SITE, "Aragog's hollow")), "steep-sided crater ~1⅓ miles into the Forest"),

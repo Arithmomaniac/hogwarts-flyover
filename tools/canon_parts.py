@@ -726,30 +726,42 @@ def forest_box(world):
     return _on_ground(world, np.column_stack([e, n]), up=21.0)  # frag1.glsl treeH: no tree is taller
 
 
-def high_street_box(world):
+HIGH_STREET_HALF_M = 6.0
+
+
+def high_street_shops(world):
+    """The named buildings whose fronts stand on the High Street."""
     import mesh_village
 
-    line = np.array(G.high_street(world).line.buffer(6.0).exterior.coords)
+    line = G.high_street(world).line
+    return tuple(a for a in mesh_village.SHOPS if line.distance(_point(G.front(world, a)[0])) < 25.0)
+
+
+def high_street_box(world):
+    line = np.array(G.high_street(world).line.buffer(HIGH_STREET_HALF_M).exterior.coords)
     box = _on_ground(world, line)
-    fronts = [
-        _box(world.payload_part(a)[0].reshape(-1, 3))
-        for a in mesh_village.SHOPS
-        if G.high_street(world).line.distance(_point(G.front(world, a)[0])) < 25.0
-    ]
+    fronts = [_box(world.payload_part(a)[0].reshape(-1, 3)) for a in high_street_shops(world)]
     return _box(np.concatenate([box, *fronts]))
 
 
-def village_box(world, near=200.0):
-    """The buildings this near the High Street: the village, without the farms about it."""
+def village_assets():
     import mesh_village
+
+    return ("village-house", "village-wing", *mesh_village.SHOPS)
+
+
+def village_near(world, pts, near=200.0):
+    """Which points lie this near the High Street: the village's, without the farms' about it."""
     from scipy.spatial import cKDTree
 
     line = G.high_street(world).line
     street = cKDTree([line.interpolate(s).coords[0] for s in np.arange(0.0, line.length, 5.0)])
-    pts = np.concatenate(
-        [world.payload_part(a)[0].reshape(-1, 3) for a in ("village-house", "village-wing", *mesh_village.SHOPS)]
-    )
-    return _box(pts[street.query(pts[:, [0, 2]], distance_upper_bound=near)[0] < near])
+    return street.query(pts[:, [0, 2]], distance_upper_bound=near)[0] < near
+
+
+def village_box(world):
+    pts = np.concatenate([world.payload_part(a)[0].reshape(-1, 3) for a in village_assets()])
+    return _box(pts[village_near(world, pts)])
 
 
 def _point(at):
@@ -758,9 +770,13 @@ def _point(at):
     return Point(*at)
 
 
+def cave_at(world):
+    return np.array(next(p["p"] for p in world.data()["meta"]["extras"]["poi"] if p["name"] == "Sirius's cave"), float)
+
+
 def cave_box(world):
     """The ground 30 m round the cave's place: it is a mark on the regional ground, with no geometry of its own."""
-    at = np.array(next(p["p"] for p in world.data()["meta"]["extras"]["poi"] if p["name"] == "Sirius's cave"), float)
+    at = cave_at(world)
     turn = np.radians(np.arange(0.0, 360.0, 15.0))
     return _on_ground(world, at + 30.0 * np.column_stack([np.sin(turn), np.cos(turn)]))
 
@@ -778,7 +794,7 @@ CAPTIONS = {
     "Aragog's hollow": Subject(clearing="aragogs-hollow"),
     "Grawp's clearing": Subject(clearing="grawps-clearing"),
     "Sirius's cave": Subject(box=cave_box),
-    "Entrance Hall & Great Hall": Subject(wings=("main-doors", "great-hall")),
+    "Entrance Hall": Subject(wings=("main-doors",)),
     "West Tower (Owlery)": Subject(towers=("west-tower",)),
     "Hagrid's hut": Subject(assets=("hut",)),
     "Astronomy Tower": Subject(towers=("astronomy-tower",)),
@@ -791,7 +807,7 @@ CAPTIONS = {
 }
 
 
-def wing_box(world, name):
+def wing_tris(world, name):
     """A wing's masonry, from its base to its roof."""
     tris, attr, _ = world.payload_part("castle")
     m = mass(world, name)
@@ -800,7 +816,7 @@ def wing_box(world, name):
     for t in (*TOWERS, "heads-tower"):
         _, at, r = tower_circle(world, t)
         own &= np.hypot(*(mid - at).T) > 1.05 * r
-    return _box(tris[own].reshape(-1, 3))
+    return tris[own]
 
 
 def bounds(world, caption):
@@ -808,7 +824,7 @@ def bounds(world, caption):
     s = CAPTIONS[caption]
     boxes = [_box(world.payload_part(a)[0].reshape(-1, 3)) for a in s.assets]
     boxes += [_box(tower_tris(world, t).reshape(-1, 3)) for t in s.towers]
-    boxes += [wing_box(world, w) for w in s.wings]
+    boxes += [_box(wing_tris(world, w).reshape(-1, 3)) for w in s.wings]
     if s.clearing:
         boxes.append(_on_ground(world, np.array(G.clearing(world, s.clearing).exterior.coords)))
     if s.box:

@@ -1,4 +1,4 @@
-"""The tour in motion: frame gaps after a cold start and over three stretches of the tour, at default quality (issue #21).
+"""The tour in motion: frame gaps after a cold start and over four stretches of the tour, at default quality (issue #21).
 
 The rendering tests judge paused stills and the probe compares frame times, so neither sees the page stutter or freeze as
 a visitor would. These tests play it, alone on the machine (tools.testrun's motion suite holds the quiet lock), and fail
@@ -130,8 +130,11 @@ class MotionTests(EdgeTestCase):
     async def test_the_tour_is_smooth_from_the_willow_to_the_forest(self):
         await self.smooth("willow-forest", 147)
 
+    async def test_the_tour_is_smooth_over_the_hop_to_the_castle(self):
+        await self.smooth("castle-hop", 205)
+
     async def test_the_tour_is_smooth_over_hogsmeade(self):
-        await self.smooth("hogsmeade", 417)
+        await self.smooth("hogsmeade", 354)
 
 
 if __name__ == "__main__":

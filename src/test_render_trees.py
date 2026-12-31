@@ -13,8 +13,9 @@ tree's crown, which the march's reflections in the main lake then leave out (TRE
 shadow from the tree layer, which the sun's march leaves its drawn crown out of (?treeshadows=envelope gives every tree
 its drawn crown's), and a far tree's leaves widen to keep its cover. A screen's trees (the payload's screens, decisions
 train-screen and station-wood) keep their drawn crowns however near, and their shadows. No broadleaf has turned
-(decision trees-in-leaf). The drawn crowns reach TREE_FAR (2.6 km), and the march draws the raymarched trees' canopy
-sheet beyond, as it does for those; debug bit 2097152 takes the crowns to the table's edge.
+(decision trees-in-leaf). The drawn crowns reach the table's edge, 5 km out, and the march draws the canopy sheet beyond;
+debug bit 2097152 stops them at TREE_FAR (2.6 km), where the raymarched trees give way to it. The trees shade what the
+view shows of the table however far off, so a clearing in the Forest is lit alike from near and far.
 
 The default page's programs, the mesh trees' among them, are test_render_core's
 test_the_page_compiles_the_cpu_checked_programs; the raymarched dial's page compiling none of this, with no MESH_TREES
@@ -37,13 +38,19 @@ from test_render_integrated import aim  # noqa: E402
 
 DBG_P1_RECORD = 256                 # template_c.html drawMeshes: P1's own record, no mesh or mesh-tree G-buffer draw
 DBG_RAYMARCHED_TREES = 1048576      # the raymarched trees in a mesh-tree page (frag1.glsl VM_TREES)
-DBG_CROWNS_TO_EDGE = 2097152        # the drawn crowns to the table's edge, no canopy sheet within it (frag3.glsl evalTop)
+DBG_CROWNS_TO_FAR = 2097152         # the drawn crowns to TREE_FAR alone, the canopy sheet beyond (frag3.glsl evalTop)
 DBG_REFLECTIONS = 128               # the shading pass reports each pixel's reflection: (mirror?, distance, material)
 RMAT_TREE, RMAT_MIRROR = 3, 5       # ... its material: a tree the march's reflection met, or the mirror's image
 MAT_TREE = 3
 CROWN, TRUNK, SHEET = 1.0, 2.0, -1.0  # a 3D tree's part in its record (tp.w), and the far canopy sheet's
 LEAVES, BARK = 3.0, 4.0             # ... and a species mesh's
-TREE_FAR_M = 2600.0                 # the drawn crowns' reach, and the raymarched 3D trees' (frag1.glsl TREE_FAR)
+TREE_FAR_M = 2600.0                 # the raymarched 3D trees' reach (frag1.glsl TREE_FAR)
+# Grawp's clearing at the tour's hour, its floor in its pines' shade: seen from the north-east CLEARING_PITCH down, over
+# the pines on its edge, from each of CLEARING_FROM_M. The sun reaching its ground CLEARING_R_M round its middle differs
+# from the nearest view's by at most CLEARING_SAME. The trees once cast no shadow past 900 m, and 97% of the sun reached
+# its floor from farther, 3% from nearer
+CLEARING_HOUR, CLEARING_PITCH, CLEARING_R_M = 18.5, -0.6, 25.0
+CLEARING_FROM_M, CLEARING_SAME = (500.0, 1100.0, 1900.0, 3400.0), 0.1
 P1_STEPS = 128                      # P1's record counts its march's iterations in 128s of its code; a draw's has none
 FOREST_CELL_M = 100.0               # the forest views look at the densest square of this side
 FOREST_REACH_M = 1500.0             # ... within this of the castle
@@ -103,6 +110,8 @@ SUN = """([x0, y0, w, h, step]) => {
   out.push([x0 + x, y0 + y, p[0], p[5], __hog.probeSun(x0 + x, y0 + y)]);
   }
   return out; }"""
+# In-page JS: SUN over the middle fifth of the rectangle each way
+SUN_MIDDLE = f"([x0, y0, w, h, step]) => ({SUN})([x0, y0, w, h].map((v, i) => Math.round(i < 2 ? v + 0.4 * [w, h][i] : 0.2 * v)).concat(step))"
 # In-page JS: as SAMPLE, rows [x, y, code, t, tc (4), tp (4), the shading pass's colour (r, g, b)]
 TINT = """([x0, y0, w, h, step]) => {
   const rows = __hog.probeTreeRect(x0, y0, w, h), c = __hog.probeColorRect(x0, y0, w, h), out = [];
@@ -332,22 +341,20 @@ class MeshTreeTests(RenderTestCase):
         self.assertEqual(int(beyond.sum()), 0, f"{int(beyond.sum())} pixels show a tree behind the ground they meet")
 
     async def test_the_march_finds_no_tree_at_the_table_edge(self):
-        # With the drawn crowns to the table's edge (by default this view reaches TREE_FAR first), the distance along
-        # the ray to the edge only bounds its steps: a ray crossing it (the horizon's band, seen from anywhere near the
+        # The distance along the ray to the edge only bounds its steps: a ray crossing it (the horizon's band, seen from anywhere near the
         # castle) passes it. Were the bound a hit as it reaches 0, a sample within the march's epsilon of the edge would
         # end the ray as a tree with no tree in its record. From 80 m over the lawn, looking west, the nearest edge 4.8 km
         # off under the ceiling
         await self.show([], at=LAWN, yaw=WEST, pitch=0.06, height=80.0)
-        _, cells = await self.sample(DBG_CROWNS_TO_EDGE, step=1)
+        _, cells = await self.sample(0, step=1)
         mat = cells[:, 2].astype(int) & 7
         self.assertGreater((mat == MAT_SKY).mean(), 0.1)        # rays that cross the edge and run on into the sky
         bogus = (mat == MAT_TREE) & np.all(cells[:, 4:12] == 0, axis=1)
         self.assertEqual(int(bogus.sum()), 0, f"{int(bogus.sum())} pixels end at the table's edge as a tree")
 
     async def test_the_drawn_crowns_give_way_to_the_canopy_sheet_at_their_reach(self):
-        # the drawn crowns reach TREE_FAR, as the raymarched 3D trees do, and beyond it the march draws the canopy sheet
-        # the raymarched trees give way to: there both show the same sheet, and no mesh tree's crown or trunk lies beyond.
-        # Debug bit 2097152 takes the crowns to the table's edge. From 400 m over the lawn, toward the eighth of the
+        # the drawn crowns reach the table's edge, where the raymarched trees give way to the canopy sheet at TREE_FAR. With
+        # debug bit 2097152 the drawn crowns do too: both then show the same sheet, and no crown or trunk lies beyond. From 400 m over the lawn, toward the eighth of the
         # compass with the most trees 2.8 to 4.5 km off, looking at their ground 3.4 km out
         best, bed = await self.page.evaluate("""([cx, cz]) => {
             const n = new Array(8).fill(0), beds = [...Array(8)].map(() => []);
@@ -363,16 +370,32 @@ class MeshTreeTests(RenderTestCase):
         await self.show([], at=LAWN, yaw=best * math.pi / 4, pitch=math.atan2(bed - eye, 3400.0), height=400.0)
         view, marched = await self.sample(DBG_RAYMARCHED_TREES, step=1)
         _, drawn = await self.sample(0, step=1, phase=view["jit"])
-        _, edge = await self.sample(DBG_CROWNS_TO_EDGE, step=1, phase=view["jit"])
+        _, cut = await self.sample(DBG_CROWNS_TO_FAR, step=1, phase=view["jit"])
 
         def sheet(cells):
             return ((cells[:, 2].astype(int) & 7) == MAT_TREE) & (cells[:, 11] == SHEET)
 
         far = sheet(marched) & (marched[:, 3] > TREE_FAR_M + 50.0)
         self.assertGreater(int(far.sum()), 500, "too little far canopy in view")
-        self.assertGreater(sheet(drawn)[far].mean(), 0.95)
-        self.assertEqual(int((is_tree(drawn) & (drawn[:, 3] >= TREE_FAR_M)).sum()), 0, "a drawn crown beyond TREE_FAR")
-        self.assertGreater(int((is_tree(edge) & far).sum()), 0.5 * far.sum(), "debug bit 2097152 leaves the far canopy a sheet")
+        self.assertGreater(int((is_tree(drawn) & far).sum()), 0.5 * far.sum(), "the far canopy is a sheet within the table")
+        self.assertGreater(sheet(cut)[far].mean(), 0.95)
+        self.assertEqual(int((is_tree(cut) & (cut[:, 3] >= TREE_FAR_M)).sum()), 0, "a drawn crown beyond TREE_FAR")
+
+    async def test_a_forest_clearing_is_lit_alike_from_near_and_far(self):
+        e, n = await self.page.evaluate("""DATA.meta.extras.poi.find((p) => p.name === "Grawp's clearing").p""")
+        lit, slant = {}, math.sqrt(0.5) * math.cos(CLEARING_PITCH)
+        await self.page.evaluate("(h) => { __hog.tod(h); __hog.scale(1); }", CLEARING_HOUR)      # the floor is small from afar
+        self.addCleanup(lambda: self.loop.run_until_complete(self.page.evaluate("__hog.scale(0.35)")))      # as QUERY opens it
+        for far in CLEARING_FROM_M:
+            eye = [e + far * slant, await self.ground(e, n) - far * math.sin(CLEARING_PITCH), n + far * slant]
+            await self.look(eye, -0.75 * math.pi, CLEARING_PITCH)
+            view, cells = await self.sample(0, step=1, probe=SUN_MIDDLE)
+            p = world_points(view, cells)
+            floor = (cells[:, 2] == MAT_GROUND) & (np.hypot(p[:, 0] - e, p[:, 2] - n) < CLEARING_R_M)
+            self.assertGreater(int(floor.sum()), 10, f"the clearing's floor hardly shows from {far:g} m")
+            lit[far] = float(cells[floor, 4].mean())
+        near = lit[CLEARING_FROM_M[0]]
+        self.assertLess(max(abs(s - near) for s in lit.values()), CLEARING_SAME, lit)
 
     async def test_a_tree_beside_the_camera_puts_no_fragment_in_the_crown_pass(self):
         # a crown's quad covers what its box reaches beyond the camera's plane, never the whole view: a tree across that

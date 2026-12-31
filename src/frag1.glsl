@@ -30,7 +30,7 @@ uniform float uStarLim;    // the faintest magnitude the eye sees at the zenith,
 uniform vec2 uStarMag;     // a star's magnitude from its byte in the map: offset, step
 #endif
 #ifdef SPLIT_SH
-uniform sampler2D tG0; uniform sampler2D tG6;
+uniform sampler2D tG0; uniform sampler2D tG3; uniform sampler2D tG6;
 #endif
 #if defined(SPLIT_P3) || defined(SUN_PASS) || (defined(SPLIT_SH) && defined(MESH_TREES))
 uniform highp sampler2DArrayShadow tMeshSh;   // mesh casters' sun depth, one layer per footprint (finest last)
@@ -93,7 +93,7 @@ uniform vec4 uTx[NTW];     // tower: roof type
 #define CEIL 1240.0
 #define TMAX 46000.0
 #define VEGMAX 23.0
-#define TREE_FAR 2600.0
+#define TREE_FAR 2600.0          // how far the raymarched trees reach (?trees=raymarched)
 #ifdef MESH_TREES
 // mesh trees (the default; ?trees=raymarched leaves MESH_TREES out): their own pass draws the tree table's trees, so
 // the primary march takes vegetation mode 3
@@ -103,7 +103,7 @@ uniform vec4 uTx[NTW];     // tower: roof type
 #define VM_TREES ((uDbg & 1048576) != 0 ? 1 : 3)
 #define TREE_EDGE 5036.0
 // the lake's mirror pass draws the table's trees too (template_c.html drawReflections): while it does (uTreeRefl), a
-// ray reflected off the main lake marches none of them within TREE_FAR of its path, and the sheet beyond (evalTop;
+// ray reflected off the main lake marches none of them within the table, and the sheet beyond (evalTop;
 // trace()'s r is the hit)
 uniform int uTreeRefl;
 #define VM_REFL (VM_TREES == 3 && uTreeRefl != 0 && abs(r.s.wy - LAKE) < 0.25 ? 3 : 2)
@@ -330,7 +330,7 @@ float treeSD(vec3 p, float gy, float mh, bool tab, out vec4 tc, out vec4 tp) {
   return best;
 }
 
-// far canopy as a smooth sheet (beyond TREE_FAR, lite detail and lake reflections)
+// far canopy as a smooth sheet (beyond the tree table, or TREE_FAR for the raymarched trees; lite detail; lake reflections)
 float canopyTop(vec2 xz, float gy, float dens, float conF, out vec4 tc, out vec4 tp) {
   tc = vec4(0.);
   tp = vec4(conF > 0.5 ? 1. : 0., 0., 0.5, -1.);

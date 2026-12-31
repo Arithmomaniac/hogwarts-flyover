@@ -10,9 +10,9 @@
   "baseline-x": {
     "kind": "file",
     "file": "baseline-x.html",
-    "size": 4462624,
-    "sha256": "9987c038e17e3cd4a4e619f0253179c9f2a8df6449641e389c49de35160f0acb",
-    "about": "the frozen baseline page re-frozen at site X: baseline-s4-idle's renderer with its castle's window band, shading ramp and fog made relative to the lake, the page's colours for the surface classes X's data adds, X's build/data.js (sha256 dafe0500e8fec5b1...) in place of Scardroy's, and the trunk page's tour (its waypoints and path, about 545 s with the later books' pieces hidden) in place of its own; the parity and frame-time reference at X",
+    "size": 4466893,
+    "sha256": "58abdd29949fa1f9637b8acac66576e2e89a408347ba0adf7d4a42e6337d7841",
+    "about": "the frozen baseline page re-frozen at site X: baseline-s4-idle's renderer with its castle's window band, shading ramp and fog made relative to the lake, the page's colours for the surface classes X's data adds, X's build/data.js (sha256 bb6cc610712538e0...) in place of Scardroy's, and the trunk page's tour (its waypoints, hops and path, about 450 s with the later books' pieces hidden) in place of its own; the parity and frame-time reference at X",
     "obtain": "Run python -X utf8 -m tools.site.baseline in a worktree whose build/data.js has that sha256 and whose hogwarts-flyover.html flies that tour: it writes build/inputs/baseline-x.html, where tools.inputs finds it, and checks it against this pin."
   },
   "data-before-railway": {
@@ -26,8 +26,8 @@
   "data-before-railway-x": {
     "kind": "file",
     "file": "data-before-railway-x.js",
-    "size": 4341268,
-    "sha256": "28f22d700fc912ace1335f7eb2d1b6b77a97e6ff2aa692306f43970b223439fb",
+    "size": 4341391,
+    "sha256": "accfde695198fdb6f6d47d729e133e304d7db00a5833c2f37468dfb2ec9c32c1",
     "about": "site X's build/data.js as pack.py and fix_berth.py leave it, before the railway regrade; the input of stage S0",
     "obtain": "Build it in this worktree: run `python -X utf8 -m tools.site.sources fetch`, then `python -X utf8 -m tools.site.build x`, which builds X's data from the pinned sources and writes this file to build/inputs/, where it is found. Don't record it in inputs.json, which every worktree shares."
   },

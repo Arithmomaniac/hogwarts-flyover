@@ -68,7 +68,7 @@ def decisions(ctx):
         "trees-reach": decision(
             "The page draws the Forest's trees as meshes by default, each where the raymarched tree stood: its "
             "species variant to 70 m from the camera (200 m for a tree that stands apart, with at most 12 others "
-            "within 25 m, as on a lawn), its drawn crown beyond to 2.6 km, and the raymarched trees' canopy sheet "
+            "within 25 m, as on a lawn), its drawn crown beyond to the tree table's edge, and the canopy sheet "
             "farther. ?trees=raymarched keeps the raymarched trees for comparison.",
             note("user", "chose the mesh trees as the page's default from the review sheets and frame times; this "
                          "changes how scope-exterior's ordinary trees are drawn, not where they stand")),

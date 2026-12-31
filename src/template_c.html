@@ -80,10 +80,10 @@
     [30, 305, 26, -20, 245, 2, "Greenhouses"],
     [-234, 224, 26, -254.7, 184.3, 6, "Whomping Willow"],
     [-420, 760, 110, -900, 1500, 0, "Forbidden Forest"],
-    [-760, 1880, 120, -581, 1739, 0, "Aragog's hollow"],
+    [-475, 1633, 140, -581, 1739, 0, "Aragog's hollow"],
     [-1620, 730, 110, -1700, 650, 0, "Grawp's clearing"],
     [-1900, 350, 250, -5018, 888, 0, "Sirius's cave"],
-    [-330, -68, 60, -18, -72, 40, "Entrance Hall & Great Hall"],
+    [-330, -68, 60, -18, -72, 40, "Entrance Hall"],
     [-260, 10, 100, -107, -9, 35, "West Tower (Owlery)"],
     [-340, -205, 26, -291.5, -191.8, 3, "Hagrid's hut"],
     [-168, -202, 45, -26, -91, 55, "Astronomy Tower"],
@@ -119,16 +119,39 @@
   }
   const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
   const aim = (c, T) => [Math.atan2(T[3] - c[0], T[5] - c[2]), Math.atan2(T[4] - c[1], Math.hypot(T[3] - c[0], T[5] - c[2]))];
+  // the long, empty legs are hops (decision tour-hops): the camera climbs away from one stop, crosses quickly high up and
+  // comes down at the next, turning its look to it on the way up and then holding it in view. By the caption of the stop
+  // each leaves: the share of the hop by which its look has turned
+  const HOPS = { "Forbidden Forest": 0.5, "Aragog's hollow": 0.55, "Sirius's cave": 0.66, "Shrieking Shack": 0.62 };
+  // a hop's height over the line between its ends, per metre crossed and at least; its mean speed over the ground, its
+  // least time, and the speed at a stop between two hops
+  const HOP_RISE = 0.2, HOP_RISE_M = 150, HOP_MPS = 76, HOP_MIN_S = 11.5, HOP_STOP_MPS = 18;
+  // a caption shows from about half way to its stop until about half way to the next. These show for less (s before their
+  // stops, and after them), for farther off their places are too small, hidden or out of the frame (tools/caption_framing.py)
+  const CAPTION_S = { "The Lake": [5.1, Infinity], "Gryffindor Tower": [6.4, Infinity], "Whomping Willow": [6.4, 7.6],
+                      "Grawp's clearing": [3.6, Infinity], "Winged-boar gates": [5.7, 4.3], "Hogsmeade": [10.8, Infinity] };
+  // position at share f of a hop of T s from a to b, leaving at velocity va and arriving at vb, with no jerk at the ends
+  const hopTrack = (a, b, va, vb, T, f) => {
+    const c = b - a, p = va * T, q = vb * T, f3 = f * f * f;
+    return a + p * f + f3 * ((10 * c - 6 * p - 4 * q) + f * ((-15 * c + 8 * p + 7 * q) + f * (6 * c - 3 * p - 3 * q)));
+  };
+
   // the closed path through `stops`, rows of WP: its length (s), the time it passes each stop, and the camera at a time
   function flight(stops) {
+    const hop = stops.map((w) => HOPS[w[6]]);         // a leg that is a hop: the share of it that its look turns in
     const K = stops.map((w) => [w[0], gtop(w[0], w[1]) + w[2], w[1], w[3], gtop(w[3], w[4]) + w[5], w[4]]);
     const SUB = 220, NW = K.length, NP = NW * SUB;
     const cam = [], seg = [], cap = [];
     for (let k = 0; k < NW; k++) for (let j = 0; j < SUB; j++) {
       const v = ccr(K[(k + NW - 1) % NW], K[k], K[(k + 1) % NW], K[(k + 2) % NW], j / SUB);
       cam.push(v.slice(0, 3)); seg.push([k, j / SUB]);
-      cap.push(stops[j / SUB < 0.55 ? k : (k + 1) % NW][6]);
+      if (hop[k]) cap.push(j / SUB < 0.16 ? stops[k][6] : j / SUB < 0.7 ? null : stops[(k + 1) % NW][6]);   // none high up
+      else cap.push(stops[j / SUB < 0.55 ? k : (k + 1) % NW][6]);
     }
+    const pace = (c, L) => {                  // the tour's speed at a camera point that looks at L
+      const agl = c[1] - gtop(c[0], c[2]), dl = Math.hypot(L[0] - c[0], L[1] - c[1], L[2] - c[2]);
+      return Math.min(Math.max(12 + 0.2 * agl, 15), 68) * Math.min(Math.max(dl / 180, 0.6), 1);
+    };
     const floorY = cam.map((c) => {
       const [b, t] = ground(c[0], c[2]), td = treeDens(c[0], c[2]);
       return t + Math.max(t > b + 0.5 ? 9 : 26, td > 0.03 ? 12 + 23 * sstep(0.03, 0.4, td) : 0);
@@ -138,23 +161,53 @@
       const y = cam.map((c, i) => Math.max(c[1], need[i]));
       for (let i = 0; i < NP; i++) { let s = 0; for (let o = -30; o <= 30; o++) s += y[(i + o + NP) % NP]; cam[i][1] = Math.max(s / 61, floorY[i]); }
     }
+    // the hops, from and to where the smoothed path stands at their ends, at its velocity there. A hop is flown by time,
+    // so it is slow low down and quick high up
+    const hopS = [], velocity = (k, from, to) => {    // at stop k, along the path from `from` samples off it to `to`
+      const a = cam[(k * SUB + from + NP) % NP], b = cam[k * SUB + to], d = b.map((q, i) => q - a[i]), l = Math.hypot(...d);
+      const v = from && to ? HOP_STOP_MPS : pace(cam[k * SUB], K[k].slice(3, 6));
+      return d.map((q) => q / l * v);
+    };
+    const flown = hop.map((by, k) => {
+      if (!by) return null;
+      const n = (k + 1) % NW, A = cam[k * SUB], B = cam[n * SUB], far = Math.hypot(B[0] - A[0], B[2] - A[2]);
+      const T = hopS[k] = Math.max(HOP_MIN_S, far / HOP_MPS), rise = Math.max(HOP_RISE_M, HOP_RISE * far);
+      const va = velocity(k, -1, hop[(k + NW - 1) % NW] ? 1 : 0), vb = velocity(n, hop[n] ? -1 : 0, 1);
+      return Array.from({ length: SUB }, (_, j) => A.map((a, q) =>
+        hopTrack(a, B[q], va[q], vb[q], T, j / SUB) + (q === 1 ? rise * Math.sin(Math.PI * j / SUB) ** 2 : 0)));
+    });
+    flown.forEach((leg, k) => { if (leg) cam.splice(k * SUB, SUB, ...leg); });
     // aim from the current position toward the two neighbouring waypoint targets, easing yaw/pitch between them
     // (interpolating target points instead can sweep the target through the camera and point it at the ground)
     const look = cam.map((c, i) => { const [k, f] = seg[i]; return f < 0.5 ? K[k].slice(3, 6) : K[(k + 1) % NW].slice(3, 6); });
+    // how far round a hop's look turns at each sample: the way that ends nearest where it began, kept to where the two
+    // places lie opposite each other
+    const near = (y, to) => y - 2 * Math.PI * Math.round((y - to) / (2 * Math.PI));
+    const hopTurn = hop.map((by, k) => {
+      if (!by) return null;
+      const leg = cam.slice(k * SUB, (k + 1) * SUB), A = leg.map((c) => aim(c, K[k])[0]), B = leg.map((c) => aim(c, K[(k + 1) % NW])[0]);
+      for (let j = 1; j < SUB; j++) A[j] = near(A[j], A[j - 1]);
+      for (let j = SUB - 1; j >= 0; j--) B[j] = near(B[j], j < SUB - 1 ? B[j + 1] : A[0]);
+      return B.map((b, j) => b - A[j]);
+    });
     const fwd0 = cam.map((c, i) => {
       const [k, f] = seg[i], [ya, pa] = aim(c, K[k]), [yb, pb] = aim(c, K[(k + 1) % NW]);
       let dyaw = yb - ya; dyaw -= 2 * Math.PI * Math.round(dyaw / (2 * Math.PI));
-      const s = sstep(0.12, 0.88, f), yaw = ya + dyaw * s, pit = Math.max(-1.0, mixf(pa, pb, s));
+      if (hop[k]) dyaw = hopTurn[k][i % SUB];
+      const s = hop[k] ? sstep(0.02, hop[k], f) : sstep(0.12, 0.88, f), yaw = ya + dyaw * s, pit = Math.max(-1.0, mixf(pa, pb, s));
       return [Math.sin(yaw) * Math.cos(pit), Math.sin(pit), Math.cos(yaw) * Math.cos(pit)];
     });
     const fwd = fwd0.map((_, i) => { const s = [0, 0, 0]; for (let o = -70; o <= 70; o++) { const f = fwd0[(i + o + NP) % NP], w = Math.exp(-(o * o) / 1800); s[0] += f[0] * w; s[1] += f[1] * w; s[2] += f[2] * w; } return norm(s); });
     const tAt = new Float64Array(NP + 1);
     for (let i = 0; i < NP; i++) {
-      const a = cam[i], b = cam[(i + 1) % NP], ds = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-      const agl = a[1] - gtop(a[0], a[2]), dl = Math.hypot(look[i][0] - a[0], look[i][1] - a[1], look[i][2] - a[2]);
-      const v = Math.min(Math.max(12 + 0.2 * agl, 15), 68) * Math.min(Math.max(dl / 180, 0.6), 1);
-      tAt[i + 1] = tAt[i] + ds / v;
+      const a = cam[i], b = cam[(i + 1) % NP], ds = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), k = seg[i][0];
+      tAt[i + 1] = tAt[i] + (hop[k] ? hopS[k] / SUB : ds / pace(a, look[i]));
     }
+    cap.forEach((name, i) => {
+      const k = seg[i][0], [before, after] = CAPTION_S[name] || [Infinity, Infinity];
+      const off = tAt[i] - tAt[(name === stops[k][6] ? k : k + 1) * SUB];      // from its stop, behind or ahead
+      if (off < -before || off > after) cap[i] = null;
+    });
     const total = tAt[NP];
     function at(t) {
       t = ((t % total) + total) % total;
