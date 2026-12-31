@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw
 
 from materials.trees import COLOURS
 from mesh_willow import Y, blob, faces_out, grow, perpendicular, rotate, tube, unit, vertex_normals
+from portable import dot, norm
 
 FAMILY = "trees"
 BARK, FOLIAGE, CARD = 0, 1, 2
@@ -181,7 +182,7 @@ class Wood(NamedTuple):
 def angled(d, rise):
     """`d` turned up or down to an angle over the horizontal within `rise` (degrees)."""
     flat = np.array([d[0], 0.0, d[2]])
-    flat = unit(flat) if np.linalg.norm(flat) > 1e-9 else np.array([1.0, 0.0, 0.0])
+    flat = unit(flat) if norm(flat) > 1e-9 else np.array([1.0, 0.0, 0.0])
     a = np.clip(math.degrees(math.asin(np.clip(d[1], -1, 1))), *rise)
     return unit(flat * math.cos(math.radians(a)) + Y * math.sin(math.radians(a)))
 
@@ -207,7 +208,7 @@ def skeleton(rng, sp, height, base_y, centres, radii):
                 continue
             target = np.average(centres[mine], axis=0, weights=radii[mine] ** 2)
             d = angled(unit(target - fork), sp.rise)
-            length = max(0.8 * np.linalg.norm(target - fork), 1.0)
+            length = max(0.8 * norm(target - fork), 1.0)
             rl = r[-1] * min(0.8, 1.6 / math.sqrt(k))
             lp, lr, _, _ = grow(rng, fork, d, length, rl, 0.25 * rl, (length / 3, length / 2), (8.0, 18.0), 0.15,
                                 spacing=length / 4)
@@ -224,7 +225,7 @@ def skeleton(rng, sp, height, base_y, centres, radii):
             j = int(np.argmin(np.abs(near[:, 1] - (centre[1] - out * math.tan(rise)))))
             j = min(j, len(near) - 2)
         start = near[j]
-        gap = np.linalg.norm(centre - start)
+        gap = norm(centre - start)
         if gap < 0.8 * cr:
             continue
         rb = min(0.5 * near_r[j], 0.012 * height)
@@ -324,7 +325,7 @@ def cards(rng, sp, crown, centres, radii, counts, size=1.0, floor=None, bound=No
             o = centre + np.clip(rng.normal(0, 0.35, 3), -0.6, 0.6) * cr
             d = unit(rng.normal(size=3))
             d = unit((1 - sp.flat) * d + sp.flat * Y * (1.0 if d[1] >= 0 else -1.0))
-            d = d if d @ crown.outward(o[None])[0] >= 0 else -d       # its face turned out of the crown
+            d = d if dot(d, crown.outward(o[None])[0]) >= 0 else -d       # its face turned out of the crown
             u = rotate(perpendicular(d), d, rng.uniform(0, 2 * np.pi))
             v = np.cross(d, u)
             half = 0.75 * cr * size * rng.uniform(0.9, 1.2)
@@ -341,7 +342,7 @@ def cards(rng, sp, crown, centres, radii, counts, size=1.0, floor=None, bound=No
             if floor is not None:
                 quad[:, 1] += max(floor - float(rings(quad[None])[0][:, 1].min()), 0.0)
             n4 = crown.normals(quad, np.tile(d, (4, 1)), LEAN_IN[0])
-            tri = [0, 1, 2, 0, 2, 3] if np.cross(quad[1] - quad[0], quad[2] - quad[0]) @ d > 0 else [0, 2, 1, 0, 3, 2]
+            tri = [0, 1, 2, 0, 2, 3] if dot(np.cross(quad[1] - quad[0], quad[2] - quad[0]), d) > 0 else [0, 2, 1, 0, 3, 2]
             idx.append(np.array(tri).reshape(2, 3) + 4 * len(pos))
             pos.append(quad)
             nrm.append(n4)

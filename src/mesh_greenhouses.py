@@ -14,6 +14,7 @@ from materials import code
 from mesh_geometry import (bar, concat, fit_rectangle, indexed, lathe, oriented, panel, pierced, prism, rod,
                            rod_radius)
 from mesh_source import field_polygons
+from portable import dot, norm
 
 FAMILY = "greenhouses"
 
@@ -75,11 +76,11 @@ def greenhouse(polygons, ground, open_towards=None):
     ext = 0.0                                       # how far the roof runs on past the open end, to the valleys' foot
     if open_towards is not None:
         v = np.asarray(open_towards, np.float64) - [cx, cz]
-        if abs(v @ [-a[1], a[0]]) > abs(v @ a):
+        if abs(dot(v, [-a[1], a[0]])) > abs(dot(v, a)):
             a, length, width = np.array([-a[1], a[0]]), width, length
-        a = a if v @ a > 0 else -a
+        a = a if dot(v, a) > 0 else -a
         rect = cx, cz, length, width, a
-        ext = min(width / 2, max(0.0, float(v @ a) - length / 2))   # never past the range's ridge
+        ext = min(width / 2, max(0.0, float(dot(v, a)) - length / 2))   # never past the range's ridge
     b = np.array([-a[1], a[0]])
     hl, hw = length / 2, width / 2
     at = lambda s, t, h: np.array([cx + a[0] * s + b[0] * t, h, cz + a[1] * s + b[1] * t])
@@ -158,7 +159,7 @@ def shed(polygons, ground, roof=SLATE, towards=None):
     floor = floor_level(rect, ground)
     eave, rise = floor + SHED_EAVE_M, hw * SHED_PITCH
     up = np.array([0.0, 1.0, 0.0])
-    door_side = 1.0 if towards is None or np.dot(np.asarray(towards) - c, b) >= 0 else -1.0
+    door_side = 1.0 if towards is None or dot(np.asarray(towards) - c, b) >= 0 else -1.0
     parts = []
     for out, centre, span, gable in ((b, b * hw, length, False), (-b, -b * hw, length, False),
                                      (a, a * hl, width, True), (-a, -a * hl, width, True)):
@@ -169,7 +170,7 @@ def shed(polygons, ground, roof=SLATE, towards=None):
         under = lambda u0, u1: float(np.max(ground(*along(np.linspace(u0, u1, 9)).T)))
         base = min(float(np.min(ground(*along(np.arange(0.0, span + SAMPLE_M, SAMPLE_M)).T))) - SINK_M, eave)
         holes, fills = [], []
-        door = not gable and np.dot(out, b) * door_side > 0
+        door = not gable and dot(out, b) * door_side > 0
         runs = [(0.0, span / 2 - DOOR_W / 2), (span / 2 + DOOR_W / 2, span)] if door else [(0.0, span)]
         if door:
             u0, u1 = span / 2 - DOOR_W / 2, span / 2 + DOOR_W / 2
@@ -203,7 +204,7 @@ def shed(polygons, ground, roof=SLATE, towards=None):
     at = lambda s, t, y: np.array([cx + a[0] * s + b[0] * t, y, cz + a[1] * s + b[1] * t])
     for t in (-1.0, 1.0):
         n = np.array([t * b[0] * slope, 1.0, t * b[1] * slope])
-        n /= np.linalg.norm(n)
+        n /= norm(n)
         q = panel([at(-hl - ROOF_OVERHANG_M, t * (hw + ROOF_OVERHANG_M), e), at(hl + ROOF_OVERHANG_M, t * (hw + ROOF_OVERHANG_M), e),
                    at(hl + ROOF_OVERHANG_M, 0.0, eave + rise), at(-hl - ROOF_OVERHANG_M, 0.0, eave + rise)], roof)
         parts.append(indexed(oriented(q.pos[q.idx], n), n, roof))

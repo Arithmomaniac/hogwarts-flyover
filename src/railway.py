@@ -19,6 +19,7 @@ from typing import NamedTuple
 import numpy as np
 
 from mesh_source import MAP_SIZES
+from portable import dot, norm
 
 GRADE = 1 / 40
 FORMATION_M = 5.5                   # level half-width either side of a running line (the 2 m terrain keeps it level under the ballast)
@@ -100,7 +101,7 @@ def point_at(p, at):
 
 def tangent_at(p, at, h=1.0):
     d = point_at(p, at + h) - point_at(p, at - h)
-    return d / np.linalg.norm(d)
+    return d / norm(d)
 
 
 def project(p, q):
@@ -112,7 +113,7 @@ def project(p, q):
 
 
 def unit(v):
-    return v / np.linalg.norm(v)
+    return v / norm(v)
 
 
 def rotate(v, deg):
@@ -134,14 +135,14 @@ def traced(scene, asset, id):
 
 
 def pinned(a, b):
-    n = max(2, int(math.ceil(np.linalg.norm(b - a))) + 1)
+    n = max(2, int(math.ceil(norm(b - a))) + 1)
     return a + (b - a) * np.linspace(0.0, 1.0, n)[:, None]
 
 
 def arc(p0, p1, radius, turn, step=1.0):
     """Points every `step` on the circular arc of `radius` from p0 to p1, turning left (turn = 1) or right (-1)."""
     chord = p1 - p0
-    c = float(np.linalg.norm(chord))
+    c = float(norm(chord))
     d = chord / c
     left = np.array([-d[1], d[0]])
     centre = (p0 + p1) / 2 + left * turn * math.sqrt(radius ** 2 - (c / 2) ** 2)
@@ -154,7 +155,7 @@ def arc(p0, p1, radius, turn, step=1.0):
 def s_curve(p0, t0, p1, t1, step=1.0):
     """Points every `step` on the cubic Bezier from p0 heading t0 to p1 heading t1 whose sharpest bend is gentlest."""
     u = np.linspace(0.0, 1.0, 400)[:, None]
-    chord = float(np.linalg.norm(p1 - p0))
+    chord = float(norm(p1 - p0))
     best = None
     for d0 in np.linspace(0.05, 0.75, 29) * chord:
         for d1 in np.linspace(0.05, 0.75, 29) * chord:
@@ -210,7 +211,7 @@ def alignment(scene, meta, georef):
     join_dir = unit(point_at(loop, join_s + 10.0) - point_at(loop, join_s - 10.0))
     chord = unit(eng[1] - eng[0])
     turn = 1.0 if chord[0] * join_dir[1] - chord[1] * join_dir[0] > 0 else -1.0
-    half = math.degrees(math.asin(np.linalg.norm(eng[1] - eng[0]) / (2 * FOOT_R_M)))
+    half = math.degrees(math.asin(norm(eng[1] - eng[0]) / (2 * FOOT_R_M)))
     tail_dir, nose_dir = rotate(chord, -turn * half), rotate(chord, turn * half)
     bridge = s_curve(car[1], unit(car[1] - car[0]), eng[0], tail_dir)[1:-1]
     standing = arc(eng[0], eng[1], FOOT_R_M, turn)
@@ -231,10 +232,10 @@ def alignment(scene, meta, georef):
 
     along = unit(car[1] - car[0])
     west = np.array([-along[1], along[0]])
-    if west @ (loop_xz.mean(axis=0) - car[0]) > 0:
+    if dot(west, loop_xz.mean(axis=0) - car[0]) > 0:
         west = -west                                 # the platform side faces away from the loop's middle
     ends = [grounds_world(traced(scene, "station", "platform")[k], georef) for k in ("north_west", "south_east")]
-    platform = tuple(float((e - car[0]) @ along) for e in ends)
+    platform = tuple(float(dot(e - car[0], along)) for e in ends)
     from shapely.geometry import Polygon
     from shapely.geometry.polygon import orient
 
@@ -289,13 +290,13 @@ def envelope(al, x, z):
         fl = level - f.fill * reach if f.fill > 0 else np.full(len(q), -np.inf)
         out = ~np.isfinite(d) | (d > REACH_M)
         if f.before is not None:
-            out |= (q - f.before[0]) @ f.before[1] > 0
+            out |= dot(q - f.before[0], f.before[1]) > 0
         c[out], fl[out] = np.inf, -np.inf
         cut, fill = np.minimum(cut, c), np.maximum(fill, fl)
         if k < 2:
             bed |= ~out & (d <= f.half)
     p, t, level = al.portal                          # rock face over the portal, rising from the headwall's top
-    a, lat = (q - p) @ t, np.abs((q - p) @ np.array([-t[1], t[0]]))
+    a, lat = dot(q - p, t), np.abs(dot(q - p, np.array([-t[1], t[0]])))
     face = level + HEADWALL_M + CUT * a + CUT * np.maximum(lat - (FORMATION_M + HEADWALL_M / CUT), 0.0)
     cut = np.where(a > 0, np.minimum(cut, face), cut)
     shape = np.shape(x)

@@ -7,6 +7,8 @@ import numpy as np
 import shapely
 from shapely.geometry import Polygon
 
+from portable import dot, norm
+
 
 class Mesh(NamedTuple):
     pos: np.ndarray    # (n, 3) float64 world metres: x east, y up, z north
@@ -185,11 +187,11 @@ def bar(p0, p1, size, attr):
     """A square-section beam of side `size` from p0 to p1."""
     p0, p1 = np.asarray(p0, np.float64), np.asarray(p1, np.float64)
     axis = p1 - p0
-    axis /= np.linalg.norm(axis)
+    axis /= norm(axis)
     u = np.cross(axis, [0.0, 1.0, 0.0] if abs(axis[1]) < 0.9 else [1.0, 0.0, 0.0])
-    u *= size / 2 / np.linalg.norm(u)
+    u *= size / 2 / norm(u)
     v = np.cross(axis, u)
-    v *= size / 2 / np.linalg.norm(v)
+    v *= size / 2 / norm(v)
     ring = [u + v, -u + v, -u - v, u - v]
     faces = [[p0 + ring[k], p0 + ring[(k + 1) % 4], p1 + ring[(k + 1) % 4], p1 + ring[k]] for k in range(4)]
     faces += [[p1 + q for q in ring], [p0 + q for q in reversed(ring)]]
@@ -319,7 +321,7 @@ def frame(origin, along, y0):
 
 
 def placed(mesh, rot, shift):
-    return Mesh(mesh.pos @ rot.T + shift, mesh.nrm @ rot.T, mesh.attr, mesh.idx)
+    return Mesh(dot(mesh.pos, rot.T) + shift, dot(mesh.nrm, rot.T), mesh.attr, mesh.idx)
 
 
 def box(x0, x1, y0, y1, z0, z1, attr, bottom=False):

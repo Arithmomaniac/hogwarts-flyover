@@ -24,6 +24,7 @@ from materials import code
 from mesh_geometry import (Mesh, box, concat, cylinder_along, frame, indexed, lathe, lid, oriented, panel, pierced,
                            placed, prism)
 from mesh_openings import Opening, facade
+from portable import dot, norm
 
 FAMILY = "transport"
 
@@ -177,7 +178,7 @@ def portal(al):
     d = np.array([t[1], -t[0]])                 # along the headwall, so that it faces back down the cutting
     half = railway.FORMATION_M + railway.HEADWALL_M / railway.CUT + 1.0
     p0, p1 = face - d * half, face + d * half
-    lat = lambda x, z: np.abs((np.stack([x, z], -1) - face) @ d)
+    lat = lambda x, z: np.abs(dot(np.stack([x, z], -1) - face, d))
     base = lambda x, z: level + railway.CUT * np.maximum(lat(x, z) - railway.FORMATION_M, 0.0) - 0.6
     top = level + railway.HEADWALL_M + 0.6
     mouth = Opening(u=half, sill=level - 0.05, width=PORTAL_W, height=PORTAL_H, depth=PORTAL_DEPTH_M, fill=VOID)
@@ -211,8 +212,8 @@ def station(al, ground, footprints):
     top = al.level + RAIL_TOP_M + PLATFORM_HEIGHT_M
     P = lambda s, t: o + a * s + w * t
     plan = lambda s0, s1, t0, t1: orient(Polygon([P(s0, t0), P(s1, t0), P(s1, t1), P(s0, t1)]), 1.0)
-    st = lambda x, z: (np.stack([x, z], -1) - o) @ a
-    tt = lambda x, z: (np.stack([x, z], -1) - o) @ w
+    st = lambda x, z: dot(np.stack([x, z], -1) - o, a)
+    tt = lambda x, z: dot(np.stack([x, z], -1) - o, w)
     sunk = lambda x, z: ground(x, z) - 1.5
     parts = [prism(plan(lo, hi, PLATFORM_EDGE_M, PLATFORM_BACK_M), sunk, top, STONE, cap=False),
              prism(plan(lo, hi, PLATFORM_EDGE_M - 0.02, PLATFORM_EDGE_M + COPING_M), top - 0.06, top + 0.03, COPING),
@@ -253,10 +254,10 @@ def building(al, ground, P, plan, extent, floor, west):
     for p0, p1 in zip(ring[:-1], ring[1:]):                      # counter-clockwise in world, so each wall faces out
         length = float(np.hypot(*(p1 - p0)))
         t = (p1 - p0) / length
-        if (np.array([t[1], -t[0]]) @ west) < -0.9:            # facing the platform
+        if dot(np.array([t[1], -t[0]]), west) < -0.9:            # facing the platform
             spots = np.linspace(0.12, 0.88, 6) * length
             kinds = (window, door, window, window, door, window)
-        elif (np.array([t[1], -t[0]]) @ west) > 0.9:           # facing the road
+        elif dot(np.array([t[1], -t[0]]), west) > 0.9:           # facing the road
             spots = np.linspace(0.15, 0.85, 4) * length
             kinds = (window, lambda u: door(u, 0.85), window, window)
             road_door = p0 + t * spots[1]
@@ -271,7 +272,7 @@ def building(al, ground, P, plan, extent, floor, west):
     up = np.array([0.0, 1.0, 0.0])
     for s in (b0, b1):                                           # gables, each with a lit window over the canopy
         out = np.array([*(P(s, 0) - P((b0 + b1) / 2, 0))[:1], 0.0, *(P(s, 0) - P((b0 + b1) / 2, 0))[1:]])
-        out /= np.linalg.norm(out)
+        out /= norm(out)
         u = np.cross(up, out)                                    # so that u x up faces out
         rise = ridge - eave
         holes = [[(-GABLE_WINDOW_W / 2, GABLE_SILL_M), (GABLE_WINDOW_W / 2, GABLE_SILL_M),
@@ -297,7 +298,7 @@ def building(al, ground, P, plan, extent, floor, west):
         g = float(ground(*(road_door + outward * 1.5)[:, None]))
         rise = floor - g
         n = int(math.ceil(rise / 0.18))
-        s_door = float((road_door - P(0, 0)) @ (P(1, 0) - P(0, 0)))
+        s_door = float(dot(road_door - P(0, 0), P(1, 0) - P(0, 0)))
         for k in range(1, n):
             t0 = f1 + (k - 1) * 0.3
             parts.append(prism(plan(s_door - 0.7, s_door + 0.7, t0, t0 + 0.3), sunk, floor - k * rise / n, STONE))
@@ -431,7 +432,7 @@ def roof(length, y0=COACH_SIDE_M, y1=COACH_ROOF_M, segments=8):
     for k in range(segments):
         p = lambda x, j: np.array([x, y[j], z[j]])
         mid = np.array([0.0, (y[k] + y[k + 1]) / 2 - (y0 - 1.0), (z[k] + z[k + 1]) / 2])
-        n = mid / np.linalg.norm(mid)
+        n = mid / norm(mid)
         parts.append(strip(np.array([p(-length / 2, k), p(length / 2, k)]), np.array([p(-length / 2, k + 1), p(length / 2, k + 1)]),
                            np.array([n, n]), ROOF))
     for sgn in (-1.0, 1.0):
@@ -512,7 +513,7 @@ def train(al):
     parts = []
     for k, v in enumerate(vehicles):
         p1, p2 = (railway.point_at(xz, p) for p in sorted(v.pivots))
-        along = (p2 - p1) / np.linalg.norm(p2 - p1)
+        along = (p2 - p1) / norm(p2 - p1)
         mid = (min(v.pivots) + max(v.pivots)) / 2
         rot, shift = frame((p1 + p2) / 2, along, rail_top)
         length = v.s1 - v.s0
@@ -544,7 +545,7 @@ def ship(meta, ground=None):
 
     a, b = (np.asarray(meta["extras"]["ship"][k], np.float64) for k in ("a", "b"))
     lake = float(meta["lake"])
-    length = float(np.linalg.norm(b - a))
+    length = float(norm(b - a))
     u = (b - a) / length
     across = np.array([-u[1], u[0]])
     beam = SHIP_BEAM * meta["extras"]["ship"]["w"] / 2
@@ -570,7 +571,7 @@ def ship(meta, ground=None):
                       zip(np.concatenate([pf, -pf[::-1]]), np.concatenate([py, py[::-1]]))])
     parts.append(indexed(oriented(np.stack([np.repeat(stern[:1], len(stern) - 2, axis=0), stern[1:-1], stern[2:]], 1),
                                   np.array([u[0], 0.0, u[1]])), np.array([u[0], 0.0, u[1]]), HULL))
-    level = lambda x, z: np.interp((np.stack([x, z], -1) - a) @ u / length, f, sheer)
+    level = lambda x, z: np.interp(dot(np.stack([x, z], -1) - a, u) / length, f, sheer)
     for f0, f1, rise in ((0.03, 0.16, 2.0), (0.76, 1.0, 2.6)):                      # forecastle, quarterdeck
         ss = np.linspace(f0, f1, 8)
         hw = np.interp(ss, f, half) * 0.93
@@ -626,7 +627,7 @@ def ship(meta, ground=None):
 def clear(ground, segments, margin, step=0.5):
     """Whether every segment ((x, y, z), (x, y, z)) stays `margin` above the ground under it."""
     for p0, p1 in segments:
-        k = np.linspace(0.0, 1.0, max(2, int(np.linalg.norm(p1 - p0) / step) + 1))[:, None]
+        k = np.linspace(0.0, 1.0, max(2, int(norm(p1 - p0) / step) + 1))[:, None]
         q = p0 + (p1 - p0) * k
         if np.any(q[:, 1] - ground(q[:, 0], q[:, 2]) < margin):
             return False

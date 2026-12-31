@@ -23,6 +23,7 @@ from scipy.spatial import cKDTree
 
 import meshopt
 from mesh_geometry import Mesh
+from portable import dot
 
 REF_ROWS, FOV_DEG = 1080, 50.0
 PIX_REF = 2 * math.tan(math.radians(FOV_DEG / 2)) / REF_ROWS     # radians per output pixel of the reference view
@@ -79,7 +80,7 @@ def silhouettes(meshes, axes, cell):
     """Each mesh's covered cells seen along the normal of the plane of `axes`, on one grid round all of them; None when
     that grid would exceed MAX_CELLS."""
     basis = np.array(axes, float).T
-    uv = [m.pos[m.idx] @ basis for m in meshes]
+    uv = [dot(m.pos[m.idx], basis) for m in meshes]
     lo = np.min([p.reshape(-1, 2).min(axis=0) for p in uv], axis=0)
     hi = np.max([p.reshape(-1, 2).max(axis=0) for p in uv], axis=0)
     size = np.floor((hi - lo) / cell).astype(np.int64) + 1
