@@ -22,6 +22,7 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
 from mesh_source import MAP_SIZES
+from portable import dot, norm
 
 AXIS_TOL_DEG = 20.0     # an edge this close to a frame axis votes for a wall line there
 LINE_BANDWIDTH_M = 0.35 # wall lines are the peaks of the votes' density at this bandwidth
@@ -72,7 +73,7 @@ class Frame:
 
     def world3(self, P, y0):
         """Plan points (X, Y, Z) to world (x, y, z), with Z measured from the world height y0."""
-        return np.asarray(P, np.float64) @ self.rot3.T + np.array([self.ox, y0, self.oz])
+        return dot(np.asarray(P, np.float64), self.rot3.T) + np.array([self.ox, y0, self.oz])
 
     def to_plan(self, geom):
         return orient(shapely.transform(geom, self.plan), 1.0)
@@ -330,7 +331,7 @@ class Streets:
         if share == 0.0 or self.high_street_distance(pts) >= HIGH_STREET_M:
             return False
         to = np.asarray(self.high.interpolate(self.high.project(Point(mid))).coords[0]) - mid
-        return float(out @ to) > FACING_COS * float(np.linalg.norm(out) * np.linalg.norm(to))
+        return float(dot(out, to)) > FACING_COS * float(norm(out) * norm(to))
 
 
 def edges(poly):
@@ -341,7 +342,7 @@ def edges(poly):
 
 def outward(a, b):
     """The outward unit normal (x, z) of a counter-clockwise ring's edge from a to b."""
-    d = (b - a) / np.linalg.norm(b - a)
+    d = (b - a) / norm(b - a)
     return np.array([d[1], -d[0]])
 
 
@@ -353,7 +354,7 @@ def front_edge(poly, party, streets, to_world=lambda p: p):
     `poly` is counter-clockwise in its own coordinates; `to_world` takes its points to world (x, z)."""
     walls = []
     for k, (a, b) in enumerate(edges(poly)):
-        length = float(np.linalg.norm(b - a))
+        length = float(norm(b - a))
         if k in party or length < 1.0:
             continue
         n = outward(a, b)
@@ -370,4 +371,4 @@ def front_edge(poly, party, streets, to_world=lambda p: p):
         return best[0], bool(high)
     centre = to_world(np.asarray(poly.centroid.coords[0]))
     _, i = streets.tree.query(centre)
-    return max(walls, key=lambda w: float(w[5] @ (streets.tree.data[i] - centre)))[0], False
+    return max(walls, key=lambda w: float(dot(w[5], streets.tree.data[i] - centre)))[0], False

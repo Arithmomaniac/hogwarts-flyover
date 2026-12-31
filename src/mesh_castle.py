@@ -23,6 +23,7 @@ from mesh_geometry import (Mesh, bar, circle, concat, crenellate, faceted, fit_r
 from mesh_openings import EDGE_M, Opening, facade, tube
 from mesh_openings import outline as arch
 from mesh_source import CASTLE_CLASSES, field_polygons, sample
+from portable import dot, norm
 
 FAMILY = "castle"
 
@@ -222,7 +223,7 @@ def tower(t, sunk, attr, openings):
                 q0, q1 = pts[f], pts[(f + 1) % TURRET_FACETS]
                 mid, side = (q0 + q1) / 2, math.dist(q0, q1)
                 spec = TURRET_WINDOW._replace(width=min(TURRET_WINDOW.width, side - 2 * EDGE_M - 0.1))
-                facing = (mid - np.array([cx, cz])) @ away / tr                 # out of the trefoil, not into its fellows
+                facing = dot(mid - np.array([cx, cz]), away) / tr                 # out of the trefoil, not into its fellows
                 sills = np.arange(top + TURRET_WINDOW.first, top + TURRET_M - EDGE_M - spec.height, spec.storey)
                 ops = [glazed(spec, side / 2, mid[0], mid[1], s) for j, s in enumerate(sills)
                        if facing > 0.3 and f % 2 == 0 and (j + f // 2) % 2 == 0 and spec.width >= SLIT_M]
@@ -579,11 +580,11 @@ def hip_roof(outline, party, eave, rise, slope, attr):
         for i in range(len(p)):                         # Newell's normal
             a, b = p[i], p[(i + 1) % len(p)]
             nrm += [(a[1] - b[1]) * (a[2] + b[2]), (a[2] - b[2]) * (a[0] + b[0]), (a[0] - b[0]) * (a[1] + b[1])]
-        nrm /= np.linalg.norm(nrm)
+        nrm /= norm(nrm)
         u = np.cross(nrm, [0.0, 0.0, 1.0] if abs(nrm[2]) < 0.9 else [1.0, 0.0, 0.0])
-        u /= np.linalg.norm(u)
+        u /= norm(u)
         w = np.cross(nrm, u)
-        tris += [p[list(t)] for t in np.asarray(m3.triangulate([np.column_stack([p @ u, p @ w])]))]
+        tris += [p[list(t)] for t in np.asarray(m3.triangulate([np.column_stack([dot(p, u), dot(p, w)])]))]
     if not tris:
         return None
     tris = np.asarray(tris)
@@ -772,7 +773,7 @@ def plan_fit(plan_px, named):
     keys = sorted(plan_px)
     p = np.array([complex(plan_px[k][0], -plan_px[k][1]) for k in keys])
     q = np.array([complex(*named[k]) for k in keys])
-    a = np.conj(p - p.mean()) @ (q - q.mean()) / (np.conj(p - p.mean()) @ (p - p.mean()))
+    a = dot(np.conj(p - p.mean()), q - q.mean()) / dot(np.conj(p - p.mean()), p - p.mean())
     b = q.mean() - a * p.mean()
 
     def world(u, v):
@@ -789,7 +790,7 @@ def front_door(walls, aim, cbase, local):
         t = (p1 - p0) / max(length, 1e-9)
         if t[1] > -0.5 or length < DOOR.width + 2 * EDGE_M + 0.2:      # outward (t.z, -t.x) must face west
             continue
-        u = float(np.clip((aim - p0) @ t, DOOR.width / 2 + EDGE_M + 0.1, length - DOOR.width / 2 - EDGE_M - 0.1))
+        u = float(np.clip(dot(aim - p0, t), DOOR.width / 2 + EDGE_M + 0.1, length - DOOR.width / 2 - EDGE_M - 0.1))
         gap = math.dist(p0 + t * u, aim)
         if best is None or gap < best[0]:
             best = (gap, w, u, p0 + t * u)
@@ -848,7 +849,7 @@ def door_seam(p0, p1, door, attr):
     corners = [base + side + [0, door.sill, 0], base - side + [0, door.sill, 0], base - side + [0, crown, 0],
                base + side + [0, crown, 0]]
     seam = panel(corners, attr)
-    flip = seam.nrm[0] @ out < 0
+    flip = dot(seam.nrm[0], out) < 0
     return Mesh(seam.pos, -seam.nrm if flip else seam.nrm, seam.attr, seam.idx[:, [0, 2, 1]] if flip else seam.idx)
 
 
@@ -866,7 +867,7 @@ def door_boards(p0, p1, door, attr):
     for s in [side * k * BOARD_M for side in (-1, 1) for k in range(1, int((half - 0.05) / BOARD_M) + 1)]:
         head = spring + math.sqrt(max(half ** 2 - s ** 2, 0.0)) - 0.05     # each leaf boarded out from the meeting line
         joint = panel([at(s - 0.015, door.sill), at(s + 0.015, door.sill), at(s + 0.015, head), at(s - 0.015, head)], attr)
-        flip = joint.nrm[0] @ out < 0
+        flip = dot(joint.nrm[0], out) < 0
         parts.append(Mesh(joint.pos, -joint.nrm if flip else joint.nrm, joint.attr,
                           joint.idx[:, [0, 2, 1]] if flip else joint.idx))
     for y in (door.sill + 0.8, (door.sill + spring) / 2 + 0.4, spring - 0.1):
@@ -905,17 +906,17 @@ def passage(outlines, lawn, court, ground):
     o = outlines[host][1]
     crossing = line.intersection(o)
     crossing = max(getattr(crossing, "geoms", [crossing]), key=lambda g: g.length)
-    a = min(np.asarray(crossing.coords), key=lambda p: (p - lawn) @ reach)   # the end towards the lawn
-    toward = -reach / np.linalg.norm(reach)
+    a = min(np.asarray(crossing.coords), key=lambda p: dot(p - lawn, reach))   # the end towards the lawn
+    toward = -reach / norm(reach)
     faces = [(p0, p1) for p0, p1 in edges(o) if math.dist(p0, p1) >= PEND_WIDTH_M + 2 * EDGE_M + 0.4
              and shapely.LineString([p0, p1]).distance(shapely.Point(a)) < 8.0
-             and np.array([p1[1] - p0[1], p0[0] - p1[0]]) @ toward > 0.85 * math.dist(p0, p1)]
+             and dot(np.array([p1[1] - p0[1], p0[0] - p1[0]]), toward) > 0.85 * math.dist(p0, p1)]
     margin = PEND_WIDTH_M / 2 + EDGE_M + 0.2
     square = None
     if faces:
         p0, p1 = min(faces, key=lambda e: shapely.LineString(e).distance(shapely.Point(a)))
         t = (p1 - p0) / math.dist(p0, p1)
-        on = p0 + t * float(np.clip((a - p0) @ t, margin, math.dist(p0, p1) - margin))
+        on = p0 + t * float(np.clip(dot(a - p0, t), margin, math.dist(p0, p1) - margin))
         if math.dist(on, a) <= PEND_SHIFT_M:
             square = t, -np.array([t[1], -t[0]]), on          # into the mass, square to the lawn face
     if square is None:                                     # no wall there faces the lawn: along the traced line
@@ -926,7 +927,7 @@ def passage(outlines, lawn, court, ground):
     strip = shapely.Polygon([a - t * half - d * 20, a + t * half - d * 20, a + t * half + d * 60, a - t * half + d * 60])
     through = o.intersection(strip)
     through = min(getattr(through, "geoms", [through]), key=lambda g: g.distance(shapely.Point(a)))
-    s = (shapely.get_coordinates(through) - a) @ d
+    s = dot(shapely.get_coordinates(through) - a, d)
     s0, s1 = s.min() - 0.5, s.max() + 0.5
     corner = lambda side, depth: a + t * side * half + d * depth
     bay = Polygon([corner(-1, s0), corner(1, s0), corner(1, s1), corner(-1, s1)])
@@ -943,7 +944,7 @@ def passage(outlines, lawn, court, ground):
         tq = (q1 - q0) / math.dist(q0, q1)
         centre = a + d * depth
         walls.append((q0, q1))
-        cuts.append(Polygon(np.column_stack([(centre - q0) @ tq + ring[:, 0] * (t @ tq), ring[:, 1]])))
+        cuts.append(Polygon(np.column_stack([dot(centre - q0, tq) + ring[:, 0] * dot(t, tq), ring[:, 1]])))
     side = t * (half + 0.5)
     corridor = Polygon([a - side + d * (s0 - 2), a + side + d * (s0 - 2), a + side + d * (s1 + 2), a - side + d * (s1 + 2)])
     return Passage(grown, tuple(walls), tuple(cuts), across(s0), across(s1), corridor), host
@@ -953,13 +954,13 @@ def gates(p, attr):
     """Two oak leaves hung inside the court end, folded back against the walls of the way through: each boarded, with
     two ledges and a brace on its face to the passage."""
     d = p.far[:, [0, 2]].mean(axis=0) - p.near[:, [0, 2]].mean(axis=0)
-    d /= np.linalg.norm(d)
+    d /= norm(d)
     feet = p.far[:2, [0, 2]]                          # the outline starts with its two feet
     floor = p.far[0, 1]
     leaves = []
     for k in range(2):
         inward = feet[1 - k] - feet[k]
-        inward /= np.linalg.norm(inward)
+        inward /= norm(inward)
         hinge = feet[k] - d * 0.15 + inward * 0.05
         foot = [hinge, hinge - d * PEND_WIDTH_M / 2, hinge - d * PEND_WIDTH_M / 2 + inward * 0.1, hinge + inward * 0.1]
         leaves.append(prism(orient(Polygon(foot), 1.0), floor, floor + GATE_M, attr))
@@ -977,7 +978,7 @@ def heads_tower(at, garden, cbase, local, ground, sunk):
     and that door's external stair down. Returns (tower, turret (x, z, top) list, meshes, (door facet, door))."""
     base = float(sample(cbase, local, np.array([at[0]]), np.array([at[1]]))[0])
     head = dict(i="HO", x=float(at[0]), z=float(at[1]), r=HEAD_R, top=base + HEAD_RISE_M, kind=FLAT)
-    g = (garden - at) / np.linalg.norm(garden - at)
+    g = (garden - at) / norm(garden - at)
     turrets, parts = [], []
     for turn in (math.pi / 2, -math.pi / 2):
         d = np.array([g[0] * math.cos(turn) - g[1] * math.sin(turn), g[0] * math.sin(turn) + g[1] * math.cos(turn)])
@@ -1002,7 +1003,7 @@ def physick_garden(at, toward, outlines, clear, ground, sunk):
     """The Physick Garden and Headmaster's Pleasaunce: the corner below the Head's tower towards `toward`, clear of the
     castle's masses (and `clear`), walled low with a gate in its far side, its stair let through, and planted with herb
     beds in rows. Returns its meshes and its walls as masses (for the windows' open-air check)."""
-    g = (toward - at) / np.linalg.norm(toward - at)
+    g = (toward - at) / norm(toward - at)
     s = np.array([-g[1], g[0]])
     near = HEAD_R + 0.3
     corner = lambda a, b: at + g * a + s * b
@@ -1031,7 +1032,7 @@ def physick_garden(at, toward, outlines, clear, ground, sunk):
 def stack(x, z, foot, top, attr, along=(1.0, 0.0)):
     """A chimney stack from `foot` to `top` with a projecting cope and two sooted pots on it, its long side along `along`:
     without the pots, a stack seen against the masonry behind it read as a notch in the roof (court-house-15, round 3)."""
-    a = np.asarray(along, np.float64) / np.linalg.norm(along)
+    a = np.asarray(along, np.float64) / norm(along)
     b = np.array([-a[1], a[0]])
     rect = lambda la, lb: orient(Polygon([np.array([x, z]) + a * sa * la + b * sb * lb
                                           for sa, sb in ((-1, -1), (1, -1), (1, 1), (-1, 1))]), 1.0)

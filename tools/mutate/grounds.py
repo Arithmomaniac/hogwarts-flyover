@@ -11,9 +11,10 @@ PATH = ("test_assets_grounds.LakesidePathTests",)
 BUSH = ("test_assets_grounds.ShoreBushTests",)
 BRIDGES = ("test_assets_grounds.BridgesTests",)
 WALLS = ("test_assets_grounds.WallsTests", "test_assets_grounds.HedgesTests", "test_assets_grounds.TombTests")
+STEPS = ("test_assets_portable.WallStepTests",)
 MUTATIONS = [
-    Mutation("front faces away", "mesh_grounds.py", "    if front @ -centre < 0:\n        front = -front",
-             "    if front @ -centre > 0:\n        front = -front", TESTS),
+    Mutation("front faces away", "mesh_grounds.py", "    if dot(front, -centre) < 0:\n        front = -front",
+             "    if dot(front, -centre) > 0:\n        front = -front", TESTS),
     Mutation("4 ft door", "mesh_grounds.py", "DOOR_W, DOOR_H = 5 * FT, 11 * FT", "DOOR_W, DOOR_H = 4 * FT, 11 * FT", TESTS),
     Mutation("4 ft panes", "mesh_grounds.py", "WINDOW_W, SILL_M, HEAD_M, PANE_M = 4 * FT, 3 * FT, 11 * FT, 2 * FT",
              "WINDOW_W, SILL_M, HEAD_M, PANE_M = 4 * FT, 3 * FT, 11 * FT, 4 * FT", TESTS),
@@ -56,7 +57,7 @@ MUTATIONS = [
              "floor = p.level + 0.05", PITCH),
     Mutation("podium against the barrier", "mesh_grounds.py", "PODIUM_U_M, PODIUM_IN_M, PODIUM_SIZE_M, PODIUM_TOP_M, PODIUM_BOARD_M = -12.0, 11.0,",
              "PODIUM_U_M, PODIUM_IN_M, PODIUM_SIZE_M, PODIUM_TOP_M, PODIUM_BOARD_M = -12.0, 8.2,", PITCH),
-    Mutation("boars and gates face the castle", "mesh_grounds.py", "    if out @ mid < 0:", "    if out @ mid > 0:", GATES),
+    Mutation("boars and gates face the castle", "mesh_grounds.py", "    if dot(out, mid) < 0:", "    if dot(out, mid) > 0:", GATES),
     Mutation("short pillars", "mesh_grounds.py", "PIER_M, PIER_H_M, PLINTH_M, CAP_M = 1.0, 4.5,",
              "PIER_M, PIER_H_M, PLINTH_M, CAP_M = 1.0, 3.5,", GATES),
     Mutation("pillars beyond the gap", "mesh_grounds.py", "GATE_OPEN_M = 18 * FT", "GATE_OPEN_M = 60 * FT", GATES),
@@ -64,7 +65,7 @@ MUTATIONS = [
              GATES),
     Mutation("gates too low to be high", "mesh_grounds.py", "GATE_H_M, GATE_RISE_M, BALUSTER_M = 3.0,",
              "GATE_H_M, GATE_RISE_M, BALUSTER_M = 1.6,", GATES),
-    Mutation("no wall up to the pillars", "mesh_grounds.py", "        if (end - face) @ (s * d) > 0.05:", "        if False:",
+    Mutation("no wall up to the pillars", "mesh_grounds.py", "        if dot(end - face, s * d) > 0.05:", "        if False:",
              GATES),
     Mutation("gates on the mapped points, off the wall", "mesh_grounds.py",
              "    o = float(offsets[np.argmin(depth)])", "    o = 0.0", GATES),
@@ -244,6 +245,7 @@ MUTATIONS = [
              "STEP_GRADE, STEP_RISE_M = 0.3, 1.0", WALLS),
     Mutation("a bank climbed in a few tall steps", "mesh_grounds.py", "STEP_GRADE, STEP_RISE_M = 0.6, 1.0",
              "STEP_GRADE, STEP_RISE_M = 0.6, 3.0", WALLS),
+    Mutation("walls' steps cut exactly", "mesh_grounds.py", "CUT_GRID_M = 1e-3", "CUT_GRID_M = None", STEPS, rebuild=False),
     Mutation("the roof stopping where the cut still reaches the terrain", "mesh_grounds.py",
              "CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 2.0, 0.8, 2.25, 6.5,",
              "CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 2.0, 0.8, 2.25, 5.0,", HARBOUR),
