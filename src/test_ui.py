@@ -4,6 +4,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from urllib.parse import quote
 
 from playwright.async_api import expect
 
@@ -459,7 +460,29 @@ class UntimedResolutionTests(ResolutionTestCase):
             await self.assert_slow_gpus_keep_half()
 
 
+# makes the program whose shader source holds ?break= fail to compile, before the page's own script runs
+BREAK_PROGRAM = """(() => {
+  const marker = new URLSearchParams(location.search).get("break"), native = WebGL2RenderingContext.prototype.shaderSource;
+  WebGL2RenderingContext.prototype.shaderSource = function(shader, source) {
+    return native.call(this, shader, marker && source.includes(marker) ? source + "\\nbroken_on_purpose" : source);
+  };
+})()"""
+
+
 class OpeningTests(FlyoverTestCase):
+    async def test_a_program_that_fails_to_compile_shows_its_error_whichever_it_is(self):
+        # every program is handed over at once and waited for later: the march's, the other passes', and last the
+        # shading pass's two
+        page = self.page
+        await page.add_init_script(BREAK_PROGRAM)
+        for marker in ("#define SPLIT_P1 1", "uniform sampler2D tG0, tG2;", "#define TREE_RECORD 1", "#define P3_LAND 1", "#define P3_BUILT 1"):
+            with self.subTest(program=marker):
+                await page.goto(PAGE.as_uri() + self.QUERY + f"&break={quote(marker)}")
+                await page.wait_for_function("window.__hog && (__hog.error || __hog.ready)", timeout=START_TIMEOUT_MS)
+                await expect(page.locator("#load")).to_have_class("err")
+                await expect(page.locator("#loadMsg")).to_contain_text("Shader failed to compile:")
+                await expect(page.locator("#loadMsg")).to_contain_text("broken_on_purpose")
+
     async def test_the_loading_screen_stays_until_the_gpu_has_drawn_the_first_frames(self):
         page = self.page
         await page.add_init_script("""(() => {

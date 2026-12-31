@@ -1,9 +1,8 @@
 """The page's WebGL programs, assembled on the CPU as the page assembles them, for the glslang check (test_shaders.py).
 
-The page builds its programs in JavaScript (template_b.html): the raymarcher's fragment source with the #defines and the
-lamp glow put in, ten programs from it chosen by a #define line or written out, the mesh passes' template literals and,
-with mesh trees (MESH_TREES among the #defines: the default, which ?trees=raymarched turns off), the mesh trees' six
-programs. This module reads that script through assemble.py and takes the same steps. A step it does not recognise raises
+The page builds its programs in JavaScript (template_b.html), one statement each: from the raymarcher's fragment source
+with the #defines and the lamp glow put in, a pass chosen by #define lines, or from a shader literal of the pass's own.
+This module reads that script through assemble.py and takes the same steps. A step it does not recognise raises
 ValueError, so a change in the page's shader plumbing stops the check rather than leaving it checking something else.
 test_render_core.py compares the result with the sources the page hands to WebGL.
 """
@@ -147,65 +146,40 @@ OPERATORS = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b, ast.Mult:
              ast.Div: lambda a, b: a / b}
 
 
-def _items(body, pattern, what):
-    """The matches of `pattern` that make up a comma-separated JavaScript list, which must hold nothing else."""
-    found = list(re.finditer(pattern, body, re.S))
-    rest = re.sub(pattern, "", body, flags=re.S)
-    if not found or rest.replace(",", "").strip():
-        raise ValueError(f"{what}: unrecognised entries {rest.strip()[:80]!r}")
-    return found
+PASS = """  const pass = (...names) => fragSrc.replace("#version 300 es", ["#version 300 es", ...names.map((n) => `#define ${n} 1`)].join("\\n"));
+  const treeProgram = (fs, vs) => (TREES_ON ? program(fs, vs) : null);
+"""
 
 
 def programs(defs):
-    """Every program the page links, in the order it hands their sources to WebGL (vertex shader, then fragment)."""
+    """Every program the page links, in the order it hands their sources to WebGL (vertex shader, then fragment). The
+    mesh trees' programs (treeProgram) are among them when MESH_TREES is among the #defines: the default, which
+    ?trees=raymarched turns off."""
     s = Script(defs)
-    names, links = s.one(r"\[([\w, ]+)\] = \[((?:await linked\(ps\[\d+\]\),?\s*)+)\];", "the raymarcher programs")
-    names = [n.strip() for n in names.split(",")]
-    if [int(i) for i in re.findall(r"ps\[(\d+)\]", links)] != list(range(len(names))):
-        raise ValueError("the raymarcher programs are not linked from ps in order")
-    variants = _items(s.one(r"const ps = \[(.*?)\]\.map\(\(fs\) => program\(fs\)\);", "the ps list"),
-                      rf"fragSrc\.replace\(({STRING}), ({STRING})\)|\b(\w+)\b", "the ps list")
-    if len(variants) != len(names):
-        raise ValueError(f"{len(variants)} raymarcher sources for {len(names)} programs")
-    vertex = s.source("vsSrc")
-    out = []
-    for name, v in zip(names, variants):
-        old, new, ref = v.groups()
-        fragment = js_replace(s.fragment, s.string(old), s.string(new), name) if old else s.source(ref)
-        out.append(Program(name, vertex, fragment))
-    mesh_names, calls = s.one(r"\[(meshP[\w, ]*)\] = await Promise\.all\(\[(.*?)\]\.map\(linked\)\);", "the mesh programs")
-    calls = _items(calls, rf"program\(({STRING}|\w+)(?:, ({STRING}|\w+))?\)", "the mesh programs")
-    mesh_names = [n.strip() for n in mesh_names.split(",")]
-    if len(calls) != len(mesh_names):
-        raise ValueError(f"{len(calls)} mesh programs for {len(mesh_names)} names")
-    for name, call in zip(mesh_names, calls):
-        fs, vs = call.groups()
-        out.append(Program(name, s.source(vs or "vsSrc"), s.source(fs)))
-    out.extend(tree_programs(s))
+    s.one(re.escape(PASS), "the pass and treeProgram helpers")
+    fragment = (rf'pass\(({STRING}(?:, {STRING})*)\)(?:\.replace\(({STRING}), (\w+)\))?|(\w+|{STRING})')
+    call = re.compile(rf"^  const (\w+) = (program|treeProgram)\((?:{fragment})(?:, (\w+))?\);$", re.M)
+    made = s.text.replace(PASS, "").replace("  function program(fs, vs = vsSrc) {\n", "")
+    rest = call.sub("", made)
+    if found := re.search(r".*\b(?:program|treeProgram)\(.*", rest):
+        raise ValueError(f"shaders.py does not know this call: {found.group(0).strip()[:120]!r}")
+    vertex, out = s.source("vsSrc"), []
+    for name, kind, names, marker, insert, ref, vs in call.findall(made):
+        if names:
+            text = "\n".join(["#version 300 es", *(f"#define {n} 1" for n in re.findall(r'"([^"]*)"', names))])
+            source = js_replace(s.fragment, "#version 300 es", text, name)
+            if marker:
+                source = js_replace(source, s.string(marker), s.source(insert), name)
+        else:
+            source = s.source(ref)
+        if kind == "program" or "MESH_TREES" in s.defs:
+            out.append(Program(name, s.source(vs) if vs else vertex, source))
+        elif vs:
+            s.source(vs)                             # its literal is read, though this page builds no such program
     shaders = set(re.findall(r"\bconst (\w+) = `#version", s.text))
     if shaders - s.used:
         raise ValueError(f"shader literals no program uses: {sorted(shaders - s.used)}")
     return out
-
-
-def tree_programs(s):
-    """The mesh trees' programs (the default; none with ?trees=raymarched), which the page compiles after the mesh
-    programs when MESH_TREES is among its #defines: raymarcher variants, some with a marker in their source replaced by a
-    shader literal."""
-    names, calls = s.one(r"\[(tinstP[\w, ]*)\] = await Promise\.all\(\[(.*?)\]\.map\(linked\)\);", "the tree programs")
-    calls = _items(calls, rf"program\(fragSrc\.replace\(({STRING}), ({STRING})\)(?:\.replace\(({STRING}), (\w+)\))?"
-                          rf"(?:, (\w+))?\)", "the tree programs")
-    names = [n.strip() for n in names.split(",")]
-    if len(calls) != len(names):
-        raise ValueError(f"{len(calls)} tree programs for {len(names)} names")
-    out = []
-    for name, call in zip(names, calls):
-        old, new, marker, insert, vs = call.groups()
-        fragment = js_replace(s.fragment, s.string(old), s.string(new), name)
-        if marker:
-            fragment = js_replace(fragment, s.string(marker), s.source(insert), name)
-        out.append(Program(name, s.source(vs or "vsSrc"), fragment))
-    return out if "MESH_TREES" in s.defs else []
 
 
 def cpu_defs(data, float_linear=True, trees=True):

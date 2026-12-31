@@ -28,10 +28,12 @@ PASSES = r"""
   const passExt = gl.getExtension("EXT_disjoint_timer_query_webgl2");
   const passNames = new Map();
   for (const [n, p] of Object.entries({ p1: prog, up, taa, tree: treeP, cone: coneP, sun: sunP, far: farP, classify: clsP,
-      shadow: shP, shade: p3P, ...(typeof meshP === "undefined" ? {} : { mesh: meshP, meshDepth: meshDP, resolve: resP,
+      shadow: shP, ...(typeof meshP === "undefined" ? {} : { mesh: meshP, meshDepth: meshDP, resolve: resP,
       meshShadow: shDepthP, refl: reflP, glass: glassP }), ...(typeof lakeP === "undefined" ? {} : { lake: lakeP }),
       ...(typeof lightP === "undefined" ? {} : { light: lightP }) }))
     passNames.set(p, n);
+  // the shading pass is one program in the frozen baseline and two in the page since: their times add up
+  for (const p of typeof p3P === "undefined" ? [landP, builtP] : [p3P]) passNames.set(p, "shade");
   let passOn = false, passActive = null, passFrame = [];
   const passRows = [], passUse = gl.useProgram.bind(gl);
   const passEnd = () => { if (passActive) { gl.endQuery(passExt.TIME_ELAPSED_EXT); passFrame.push(passActive); passActive = null; } };
