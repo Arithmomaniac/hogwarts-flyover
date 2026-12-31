@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import assets_testing as world  # noqa: E402
 import build_meshes  # noqa: E402
 import mesh_grounds  # noqa: E402
+import mesh_village_roofs as roofs  # noqa: E402
 import portable  # noqa: E402
 
 BUILDERS = ("build_meshes.py", "mesh_*.py", "materials/*.py", "railway.py", "datum_shift.py", "portable.py")
@@ -115,6 +116,24 @@ class WallStepTests(unittest.TestCase):
         for seed in range(6):
             with self.subTest(seed=seed):
                 self.assertTrue(self.tops(seed) == built, "the walls were cut differently")
+
+
+class RoofFaceTests(unittest.TestCase):
+    def test_no_last_digit_folds_a_roof_whose_face_touches_itself(self):
+        """The roof over village building 403's eaves, whose front slope pinches to a point beside its bay: folded, it
+        would be refused for the in-repo roofer's."""
+        ring = np.array([[-0.29000000000000004, -4.159999999999999], [1.5000000000000002, -4.159999999999999],
+                         [1.5, -3.0100000000000002], [3.749999999999999, -3.0100000000000002], [3.75, 3.38],
+                         [-3.680000000000001, 3.3800000000000003], [-3.68, -3.01], [-0.2900000000000005, -3.0100000000000002]])
+        area = shapely.Polygon(ring).area
+        for seed in range(20):
+            r = np.random.default_rng(seed)
+
+            def last_digits(a, b, r=r):
+                out = portable.dot(a, b)
+                return out * (1 + r.integers(-1, 2, np.shape(out)) * np.finfo(float).eps)
+            with self.subTest(seed=seed), mock.patch.object(roofs, "dot", last_digits):
+                self.assertTrue(roofs._stands(*roofs._cgal([ring], [[38.6] * len(ring)], cap=3.0), area))
 
 
 if __name__ == "__main__":
