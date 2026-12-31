@@ -4,6 +4,7 @@ it must fail a subject that is moved out of the frame, hidden behind a wall or t
     .venv\\Scripts\\python.exe -X utf8 -m unittest tools.test_caption_framing
 """
 
+import json
 import math
 import sys
 import tempfile
@@ -21,7 +22,9 @@ import assets_testing as world  # noqa: E402
 from tools import canon_parts as P  # noqa: E402
 from tools import canon_sight as S  # noqa: E402
 from tools import caption_framing as F  # noqa: E402
+from tools import locks  # noqa: E402
 from tools.test_canon_parts import Flat, quad, wall  # noqa: E402
+from tools.test_stages import state  # noqa: E402
 
 FOV = math.radians(50.0)
 HOUSE_M = 10.0
@@ -161,6 +164,19 @@ class CaptionTests(unittest.TestCase):
         a, b = ([self.GOOD if c == "+" else self.GONE for c in s] for s in ("----++++++++++++++++", "++++++++++++++++++--"))
         self.assertEqual(F.better_time(F.OBJECT, [a, b], 6.0), (4, 17))
         self.assertIsNone(F.better_time(F.OBJECT, [a, b], 8.0))
+
+    def test_a_report_has_null_for_the_middle_of_what_is_out_of_view(self):
+        self.assertEqual(json.loads(json.dumps(F.plain(self.GONE), allow_nan=False)), [0.0, 1.0, 0.0, None, None])
+
+    def test_a_subject_is_prepared_as_heavy_work(self):
+        held = []
+
+        def subjects(*_):
+            held.append(len(locks.heavy_work()))
+            return []
+        with state(), mock.patch.object(F, "subjects", subjects):
+            F.check(None, F.tour(), ["The Lake"])
+        self.assertEqual(held, [1])
 
     def test_a_large_subject_may_run_off_the_frame(self):
         self.assertEqual(F.faults(F.OBJECT, F.Seen(0.3, 0.0, 0.12, 0.5, 0.5)), "")

@@ -1673,10 +1673,11 @@ void main() {                                         // the soft-shadow march f
   float stt = a6.w, sh = 1., it = 0.;                // only marched when uSunDir.y > -0.03, where trace starts at 1
   int maxS = uQual == 0 ? 36 : (uQual == 1 ? 60 : 96);
   int cnt = 0;
-  // past the trees too wherever their table holds them, however far off, so that a clearing or a crown is lit alike from
-  // near and far; but for the canopy sheet, whose light allows for its trees' shade (shade())
+  // past the trees too: from anywhere in their table, however far off, so that a clearing or a crown is lit alike from near
+  // and far, and outside the table from within 900 m of the camera. Not from the canopy sheet, whose light allows for its
+  // trees' shade (shade())
   bool sheet = (int(texelFetch(tG0, ip, 0).y) & 7) == 3 && texelFetch(tG3, ip, 0).w < 0.;
-  int vm = uDetail == 1 && !sheet && max(abs(so.x), abs(so.z)) < TREE_G0 * 7. ? 1 : 0;
+  int vm = uDetail == 1 && !sheet && (rt < 900. || max(abs(so.x), abs(so.z)) < TREE_G0 * 7.) ? 1 : 0;
   float td = vm == 1 ? min(rt, TREE_FAR - 1.) : rt;     // evalTop has the trees themselves only within TREE_FAR
   for (int i = ZERO; i < maxS; i++) {
     it += 1.;
@@ -4098,7 +4099,8 @@ void main() {
   let treesShown = false;                           // mesh trees (TREES_ON): whether the last frame drew them
   const when = (T, stop) => stop ? T.starts[T.stops.indexOf(stop)] : T.total;   // a stop's time, or the lap's end
   // the later books' pieces shown or hidden, and the tour with them: it goes on from the place it had reached, at the same
-  // share of the way between two stops it makes either way
+  // share of the way flown between two stops it makes either way. Of the way, not of its time: where one tour hops and
+  // the other goes round by the tomb, the same share of the time can lie 684 m off
   function showLater(on) {
     if (on === laterOn) return;
     const from = tour, lap = ((simT % TOTAL) + TOTAL) % TOTAL;
@@ -4106,7 +4108,14 @@ void main() {
     setTour(on);
     const both = from.stops.filter((w) => tour.stops.includes(w)), k = both.findLastIndex((w) => when(from, w) <= lap);
     const [a0, a1, b0, b1] = [from, tour].flatMap((T) => [when(T, both[k]), when(T, both[k + 1])]);
-    simT = b0 + (lap - a0) / (a1 - a0) * (b1 - b0);
+    const N = 400, flown = (T, t0, t1) => {            // the share of the way flown by each of N equal steps in time
+      const way = [0]; let p = T.at(t0).pos;
+      for (let i = 1; i <= N; i++) { const q = T.at(t0 + i / N * (t1 - t0)).pos; way.push(way[i - 1] + Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2])); p = q; }
+      return way.map((d) => d / way[N]);
+    };
+    const A = flown(from, a0, a1), B = flown(tour, b0, b1), x = (lap - a0) / (a1 - a0) * N, i = Math.floor(x);
+    const share = mixf(A[i], A[i + 1], x - i), j = B.findLastIndex((s) => s <= share);
+    simT = b0 + (j + (share - B[j]) / (B[j + 1] - B[j])) / N * (b1 - b0);
     meshChunks = shownMeshes(meshUpload); meshGen++;
   }
   const laterIn = $("later"); laterIn.checked = laterOn;

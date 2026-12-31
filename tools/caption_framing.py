@@ -594,6 +594,11 @@ def gently(work, label, some=8):
     return out
 
 
+def plain(seen):
+    """A Seen as a report's JSON has it: null where it has no number, as for the middle of what is out of view."""
+    return [None if math.isnan(v) else v for v in seen]
+
+
 def check(world, flight, only=None, extra=(), say=lambda line: None):
     """[the result of each showing of a caption] on a tour."""
     out = []
@@ -605,7 +610,8 @@ def check(world, flight, only=None, extra=(), say=lambda line: None):
         first = math.floor((show.start - show.before) / STEP_S)
         times = show.start + STEP_S * np.arange(-first, math.ceil((show.after - show.start) / STEP_S))
         up = (times >= show.start - 1e-6) & (times < show.end - 1e-6)
-        named = subjects(world, show.caption)
+        with locks.heavy(f"caption framing: {show.caption}"):
+            named = subjects(world, show.caption)
 
         def moment(t, seed):
             k = flight.at(t)
@@ -639,7 +645,7 @@ def check(world, flight, only=None, extra=(), say=lambda line: None):
                 "parts": parts,
                 "better_time": time and [float(times[time[0]]), float(times[time[1]]) + STEP_S],
                 "times": times.round(2).tolist(),
-                "seen": [[{e: list(v) for e, v in m[p].items()} for m in seen] for p in range(len(named))],
+                "seen": [[{e: plain(v) for e, v in m[p].items()} for m in seen] for p in range(len(named))],
             }
         )
         say(line(out[-1]))
@@ -672,10 +678,12 @@ def main(argv):
     sys.path.insert(0, str(ROOT / "src"))
     import assets_testing as world
 
-    extra = [S.solid(world, a) for a in S.LATER] if args.later else ()
-    results = check(world, tour(args.template, args.later), args.only, extra, lambda text: print(text, flush=True))
+    with locks.heavy("caption framing: the tour"):
+        flight = tour(args.template, args.later)
+        extra = [S.solid(world, a) for a in S.LATER] if args.later else ()
+    results = check(world, flight, args.only, extra, lambda text: print(text, flush=True))
     if args.json:
-        write_atomic(args.json, json.dumps(results).encode("utf-8"))
+        write_atomic(args.json, json.dumps(results, allow_nan=False).encode("utf-8"))
     return 0 if all(r["passes"] for r in results) else 1
 
 

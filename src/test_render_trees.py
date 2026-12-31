@@ -15,7 +15,8 @@ its drawn crown's), and a far tree's leaves widen to keep its cover. A screen's 
 train-screen and station-wood) keep their drawn crowns however near, and their shadows. No broadleaf has turned
 (decision trees-in-leaf). The drawn crowns reach the table's edge, 5 km out, and the march draws the canopy sheet beyond;
 debug bit 2097152 stops them at TREE_FAR (2.6 km), where the raymarched trees give way to it. The trees shade what the
-view shows of the table however far off, so a clearing in the Forest is lit alike from near and far.
+view shows of the table however far off, so a clearing in the Forest is lit alike from near and far; outside it, only
+what is within 900 m of the camera.
 
 The default page's programs, the mesh trees' among them, are test_render_core's
 test_the_page_compiles_the_cpu_checked_programs; the raymarched dial's page compiling none of this, with no MESH_TREES
@@ -51,6 +52,10 @@ TREE_FAR_M = 2600.0                 # the raymarched 3D trees' reach (frag1.glsl
 # its floor from farther, 3% from nearer
 CLEARING_HOUR, CLEARING_PITCH, CLEARING_R_M = 18.5, -0.6, 25.0
 CLEARING_FROM_M, CLEARING_SAME = (500.0, 1100.0, 1900.0, 3400.0), 0.1
+# a flat, dense plantation 760 m outside the tree table, where the march has its own trees near the camera: seen from
+# PLANTATION_UP_M over it at SCREEN_HOUR, when its bare ground is in the sun, its trees keep at least PLANTATION_SHADE of
+# the sun from what shows
+PLANTATION, PLANTATION_UP_M, PLANTATION_SHADE = (5800.0, 5800.0), 150.0, 0.05
 P1_STEPS = 128                      # P1's record counts its march's iterations in 128s of its code; a draw's has none
 FOREST_CELL_M = 100.0               # the forest views look at the densest square of this side
 FOREST_REACH_M = 1500.0             # ... within this of the castle
@@ -396,6 +401,16 @@ class MeshTreeTests(RenderTestCase):
             lit[far] = float(cells[floor, 4].mean())
         near = lit[CLEARING_FROM_M[0]]
         self.assertLess(max(abs(s - near) for s in lit.values()), CLEARING_SAME, lit)
+
+    async def test_trees_outside_the_table_shade_what_is_near_the_camera(self):
+        e, n = PLANTATION
+        await self.page.evaluate("(h) => __hog.tod(h)", SCREEN_HOUR)
+        await self.look([e, await self.ground(e, n) + PLANTATION_UP_M, n], 0.0, -1.3)
+        _, bare = await self.sample(DBG_NO_VEGETATION, probe=SUN)
+        self.assertGreater(float(bare[:, 4].mean()), 0.98, "the plantation's ground is not in the sun")
+        _, wood = await self.sample(0, probe=SUN)
+        self.assertGreater(float((wood[:, 2] == MAT_TREE).mean()), 0.5, "the plantation hardly shows")
+        self.assertGreater(1.0 - float(wood[:, 4].mean()), PLANTATION_SHADE)
 
     async def test_a_tree_beside_the_camera_puts_no_fragment_in_the_crown_pass(self):
         # a crown's quad covers what its box reaches beyond the camera's plane, never the whole view: a tree across that

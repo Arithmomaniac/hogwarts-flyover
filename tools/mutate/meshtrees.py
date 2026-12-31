@@ -14,7 +14,7 @@ __hog.crownCover counts a quad's pixels. And the screens' trees (decisions train
 species meshes or the forest's band, or their shadows left out by the sun's march. And the species' own shadows (the
 tree layer): the march keeping the species' drawn crowns, leaving out a tree apart past its reach or giving it the
 forest's reach, the shading pass ignoring the layer, or the shadow dial ignored. And the trees casting no shadow far
-from the camera, a far tree's leaves never widening, and a few broadleaves already turning (decision trees-in-leaf).
+from the camera, or none outside the table, a far tree's leaves never widening, and a few broadleaves already turning (decision trees-in-leaf).
 
 They rebuild the copy's page and need a browser (set HOG_GPU):
 
@@ -34,6 +34,7 @@ HIDDEN = (TREES + "test_a_drawn_crown_behind_the_ground_stays_hidden",)
 EDGE = (TREES + "test_the_march_finds_no_tree_at_the_table_edge",)
 CUT = (TREES + "test_the_drawn_crowns_give_way_to_the_canopy_sheet_at_their_reach",)
 FAR_SHADE = (TREES + "test_a_forest_clearing_is_lit_alike_from_near_and_far",)
+OUTSIDE_SHADE = (TREES + "test_trees_outside_the_table_shade_what_is_near_the_camera",)
 CLIP = (TREES + "test_a_tree_beside_the_camera_puts_no_fragment_in_the_crown_pass",)
 SCREEN = (TREES + "test_the_screens_keep_the_castle_out_of_sight_from_the_tunnel_portal_and_the_platform",)
 SPECIES_SHADOW = (TREES + "test_a_species_tree_casts_its_own_crowns_shadow",)
@@ -98,6 +99,7 @@ MUTATIONS = [
              "(tp < TREE_FAR || (uDbg & 2097152) == 0)", "(tp < TREE_FAR || (uDbg & 2097152) != 0)", CUT),
     Mutation("the trees cast no shadow past 900 m", "frag5.glsl",
              "int vm = uDetail == 1 && !sheet &&", "int vm = uDetail == 1 && rt < 900. && !sheet &&", FAR_SHADE),
+    Mutation("the trees outside the table cast no shadow", "frag5.glsl", "(rt < 900. || max(", "(max(", OUTSIDE_SHADE),
     Mutation("the lake's reflections march the sheet within the crowns' reach", "frag3.glsl",
              "if (te > 0. && (tp < TREE_FAR", "if (te > 0. && td < 1e5 && (tp < TREE_FAR", MIRROR),
     Mutation("the crown quads cover the whole view near the camera", "template_b.html",

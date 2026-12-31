@@ -76,6 +76,11 @@ class FlyoverTestCase(EdgeTestCase):
             await self.page.evaluate(RESTORE_NATIVE_CLOCK)
 
 
+# how far the ship and the tomb's switch may move the camera where the tours with and without them part: 350 m at the most,
+# over the lake
+SWITCH_M = 360
+
+
 class OverlayTests(FlyoverTestCase):
     async def test_dialogs_isolate_scene_keys_and_restore_focus_and_playback(self):
         page = self.page
@@ -156,6 +161,24 @@ class OverlayTests(FlyoverTestCase):
         self.assertEqual(back["assets"], hidden["assets"])
         for before, after in zip(hidden["pos"], back["pos"]):
             self.assertAlmostEqual(before, after, places=3)
+
+    async def test_where_the_two_tours_part_the_switch_stays_near_and_switching_back_returns(self):
+        # beside the ship's stop, and between the Shack and the lake, where one tour hops and the other goes by the tomb
+        cases = [(True, t) for t in (27, 37, 405, 408, 411, 415)] + [(False, t) for t in (30, 46, 416, 420, 426, 440, 450)]
+        found = await self.page.evaluate("""async (cases) => {
+            const drawn = async () => { for (const f = __hog.frames + 2; __hog.frames < f;) await new Promise(requestAnimationFrame); return __hog.probe(0, 0).pos; };
+            const off = (a, b) => Math.hypot(...a.map((v, i) => v - b[i])), out = [];
+            for (const [on, t] of cases) {             // shown or hidden from the t-th second of the tour before
+              __hog.later(!on); __hog.set(t); const here = await drawn();
+              __hog.later(on); const there = await drawn(); __hog.later(!on);
+              out.push([on, t, off(here, there), off(here, await drawn())]);
+            }
+            __hog.later(false); return out; }""", cases)
+        for shown, t, jump, back in found:
+            with self.subTest(shown=shown, second=t):
+                self.assertGreater(jump, 5)             # the tours do part here
+                self.assertLess(jump, SWITCH_M)
+                self.assertLess(back, 0.5)
 
     async def test_playback_stats_and_native_keyboard_controls(self):
         page = self.page

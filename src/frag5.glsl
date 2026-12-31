@@ -400,10 +400,11 @@ void main() {                                         // the soft-shadow march f
   float stt = a6.w, sh = 1., it = 0.;                // only marched when uSunDir.y > -0.03, where trace starts at 1
   int maxS = uQual == 0 ? 36 : (uQual == 1 ? 60 : 96);
   int cnt = 0;
-  // past the trees too wherever their table holds them, however far off, so that a clearing or a crown is lit alike from
-  // near and far; but for the canopy sheet, whose light allows for its trees' shade (shade())
+  // past the trees too: from anywhere in their table, however far off, so that a clearing or a crown is lit alike from near
+  // and far, and outside the table from within 900 m of the camera. Not from the canopy sheet, whose light allows for its
+  // trees' shade (shade())
   bool sheet = (int(texelFetch(tG0, ip, 0).y) & 7) == 3 && texelFetch(tG3, ip, 0).w < 0.;
-  int vm = uDetail == 1 && !sheet && max(abs(so.x), abs(so.z)) < TREE_G0 * 7. ? 1 : 0;
+  int vm = uDetail == 1 && !sheet && (rt < 900. || max(abs(so.x), abs(so.z)) < TREE_G0 * 7.) ? 1 : 0;
   float td = vm == 1 ? min(rt, TREE_FAR - 1.) : rt;     // evalTop has the trees themselves only within TREE_FAR
   for (int i = ZERO; i < maxS; i++) {
     it += 1.;
