@@ -1,0 +1,34 @@
+{
+  "assets": {
+    "data-before-railway-x.js is missing": [
+      "test_assets_grounds.HarbourMouthTests.test_the_registered_cut_is_the_one_found_from_the_mapped_mouth"
+    ]
+  },
+  "tools": {
+    "White Hound file": [
+      "tools.test_canon.CanonTests.test_the_register_passes",
+      "tools.test_canon.CanonTests.test_a_tampered_span_hash_fails",
+      "tools.test_canon.CanonTests.test_an_unaccounted_item_fails",
+      "tools.test_canon.CanonTests.test_six_words_of_a_page_in_a_string_field_fail",
+      "tools.test_canon.CanonTests.test_a_row_disposition_without_a_locator_on_the_row_fails",
+      "tools.test_canon.CanonTests.test_a_waiver_needs_the_user",
+      "tools.test_canon.CanonTests.test_an_unknown_decision_id_fails",
+      "tools.test_canon.CanonTests.test_an_exclusion_names_a_ruling_that_exists",
+      "tools.test_canon.CanonTests.test_show_prints_from_the_cache_with_a_wayback_link_and_writes_nothing",
+      "tools.test_canon_views.CouncilTests.test_what_would_settle_a_row_is_a_camera_if_any_seat_says_so",
+      "tools.test_canon_views.CouncilTests.test_a_judge_may_suggest_several_cameras_and_an_old_single_one_still_counts",
+      "tools.test_canon_views.JudgeRequestTests.test_refresh_assembles_only_exact_evidence_without_a_client_and_preserves_history_on_change",
+      "tools.test_canon_views.VerdictTests.test_a_usable_verdict_is_kept_with_only_its_own_images",
+      "tools.test_canon_views.VerdictTests.test_unroutable_verdicts_are_refused",
+      "tools.test_canon_views.VerdictTests.test_sufficiency_requires_observations_and_all_parts_for_a_pass_but_not_for_a_decisive_failure",
+      "tools.test_canon_views.VerdictTests.test_a_reason_quoting_white_hounds_page_is_refused",
+      "tools.test_canon_views.VerdictTests.test_a_refused_verdict_is_asked_again_in_the_same_session_until_retries_run_out",
+      "tools.test_canon_views.MeasurementTests.test_measuring_again_updates_only_the_measured_rows_and_says_which_changed",
+      "tools.test_canon_views.ScorecardTests.test_the_page_carries_no_white_hound_text"
+    ],
+    "input baseline-s4-idle is not available": [
+      "tools.test_frozen_baseline.FrozenBaselineTests.test_the_sources_reproduce_the_pinned_frozen_page",
+      "tools.test_frozen_baseline.FrozenBaselineTests.test_stale_sources_fail_the_comparison"
+    ]
+  }
+}
