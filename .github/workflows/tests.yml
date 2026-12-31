@@ -1,14 +1,17 @@
 name: Tests any PC can run
 
 # The tests that need no graphics chip and no browser. A few need a file that only the owner's laptop has: they are listed
-# in .github/laptop-only-tests.json by the file they miss, and each run names them as not run.
-on: pull_request
+# in .github/laptop-only-tests.json by the file they miss, and each run names them as not run. It runs once a push, and a
+# pull request shows the runs of its branch.
+on:
+  push:
+    branches-ignore: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: tests-${{ github.event.pull_request.number }}
+  group: tests-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -28,7 +31,7 @@ jobs:
     env:
       PYTHONUTF8: "1"
     steps:
-      - name: Check out the pull request
+      - name: Check out the branch
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
@@ -60,7 +63,7 @@ jobs:
           NAME: ${{ matrix.name }}
           SUITE: ${{ matrix.suite }}
         run: |
-          import json, os, subprocess, sys
+          import json, os, subprocess, sys, winreg
           from pathlib import Path
 
           suite, *options = os.environ["SUITE"].split()
@@ -76,7 +79,9 @@ jobs:
           # a listed test counts as not run only when its own report names the file it misses
           not_run = [t for t, file in missing.items() if t in tests and tests[t]["outcome"] not in passes and file in tests[t]["detail"]]
           passed = [t for t, r in tests.items() if r["outcome"] in passes]
-          wrong = [f"{t}: {r['outcome']}" for t, r in tests.items() if r["outcome"] not in passes and t not in not_run]
+          # on raised or lowered ground, tests that never read the ground are left to the job on normal ground
+          left_out = [t for t, r in tests.items() if r["outcome"] == "not-repeated" and "--shift" in options]
+          wrong = [f"{t}: {r['outcome']}" for t, r in tests.items() if r["outcome"] not in passes and t not in not_run + left_out]
           wrong += [f"{t}: listed as laptop-only, but {'it passed' if t in tests else 'there is no such test'}"
                     for t in missing if t not in tests or t in passed]
           wrong += report["problems"]
@@ -84,9 +89,12 @@ jobs:
           if any(p.is_file() for p in pages.rglob("*")):
               wrong.append("a test downloaded White Hound's pages, which must stay out of public logs")
 
-          headline = f"{len(passed)} of {len(tests)} passed, {len(not_run)} not run here, {len(wrong)} wrong"
-          lines = [f"### {os.environ['NAME']}: {headline}", f"The tests took {report['wall_s'] / 60:.1f} minutes."]
-          for title, names in (("Wrong", wrong), ("Not run: these need a file only the owner's laptop has", not_run)):
+          with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as key:
+              processor = winreg.QueryValueEx(key, "ProcessorNameString")[0].strip()
+          headline = f"{len(passed)} of {len(tests)} passed, {len(not_run)} not run here, {len(left_out)} not repeated, {len(wrong)} wrong"
+          lines = [f"### {os.environ['NAME']}: {headline}", f"The tests took {report['wall_s'] / 60:.1f} minutes on {processor}."]
+          for title, names in (("Wrong", wrong), ("Not run: these need a file only the owner's laptop has", not_run),
+                               ("Not repeated: these never read the ground, so only the job on normal ground runs them", left_out)):
               if names:
                   lines += [f"\n**{title}**\n", *(f"- `{n}`" for n in names)]
           print("\n".join(lines))
