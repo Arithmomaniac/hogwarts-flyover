@@ -20,6 +20,8 @@ LODS = ("test_assets_village.VillageLodTests",)
 BUILT = "                      if max((fp.outline.area for fp in self.parts[cid]), default=0.0) >= plan.MIN_PART_M2}"
 # the build tests construct the village from source themselves, so no rebuild of the payload is needed
 MUTATIONS = [
+    Mutation("a roof face cut with no allowance for rounding", "mesh_village_roofs.py", "FACE_EPS_M = 1e-9", "FACE_EPS_M = -1.0",
+             ("test_assets_portable.RoofFaceTests",), rebuild=False),
     Mutation("fronts turn away from the road", "mesh_village_plan.py",
              "    best = max(high or walls, key=lambda w: (w[2] * w[1], w[1]))",
              "    best = min(high or walls, key=lambda w: (w[2] * w[1], w[1]))", PLAN + BUILD, rebuild=False),

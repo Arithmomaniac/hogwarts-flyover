@@ -23,6 +23,7 @@ from mesh_geometry import (Mesh, bar, circle, concat, crenellate, faceted, fit_r
 from mesh_openings import EDGE_M, Opening, facade, tube
 from mesh_openings import outline as arch
 from mesh_source import CASTLE_CLASSES, field_polygons, sample
+from mesh_village_roofs import FACE_EPS_M
 from portable import dot, norm
 
 FAMILY = "castle"
@@ -584,7 +585,7 @@ def hip_roof(outline, party, eave, rise, slope, attr):
         u = np.cross(nrm, [0.0, 0.0, 1.0] if abs(nrm[2]) < 0.9 else [1.0, 0.0, 0.0])
         u /= norm(u)
         w = np.cross(nrm, u)
-        tris += [p[list(t)] for t in np.asarray(m3.triangulate([np.column_stack([dot(p, u), dot(p, w)])]))]
+        tris += [p[list(t)] for t in np.asarray(m3.triangulate([np.column_stack([dot(p, u), dot(p, w)])], FACE_EPS_M))]
     if not tris:
         return None
     tris = np.asarray(tris)
