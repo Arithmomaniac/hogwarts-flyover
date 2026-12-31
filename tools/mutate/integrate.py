@@ -57,6 +57,9 @@ MIRRORED_LIGHT = LIGHTS + "test_a_lit_window_across_the_lake_shines_in_it"
 FAR = "test_render_integrated.FarTerrainTests."
 CLIFF = "test_render_integrated.CliffTreeTests."
 MUTATIONS = [
+    Mutation("the builders' products through the matrix library", "portable.py",
+             "np.einsum(\"...i,i->...\" if b.ndim == 1 else \"...i,ij->...j\", a, b)", "a @ b",
+             ("test_assets_portable.PortableTests.test_the_same_pieces_come_out_of_every_processors_routines",), rebuild=False),
     Mutation("meshes off by default", "template_c.html",
              'let meshOn = Q.get("meshes") !== "0"', 'let meshOn = Q.get("meshes") === "1"',
              (SCENE + "test_the_page_opens_with_the_meshes_on",)),
@@ -98,7 +101,7 @@ MUTATIONS = [
              "if round_.mean() >= ROUND_SHARE and", "if False and",
              (NARROW + "test_a_long_thin_part_measures_its_least_width_across_its_length",), rebuild=False),
     Mutation("a stick's width taken across its widest", "mesh_thin.py",
-             "width = least_width(q @ axes[1:].T) if", "width = float(extent[1:].max()) if",
+             "width = least_width(dot(q, axes[1:].T)) if", "width = float(extent[1:].max()) if",
              (NARROW + "test_a_long_thin_part_measures_its_least_width_across_its_length",), rebuild=False),
     Mutation("a part's faces never join", "build_meshes.py",
              "mesh_thin.narrow_first(mesh_thin.widths(m, q))",
@@ -109,7 +112,7 @@ MUTATIONS = [
              (LATTICE, THIN_SHADOW + "test_a_lattice_finer_than_two_near_layer_texels_keeps_its_average_shade"),
              rebuild=False),
     Mutation("any thin part alongside makes a lattice, parallel or not", "mesh_thin.py",
-             "crowded = (np.abs(axis @ a) > PARALLEL) & (np.abs(along)", "crowded = (np.abs(along)", (LATTICE,),
+             "crowded = (np.abs(dot(axis, a)) > PARALLEL) & (np.abs(along)", "crowded = (np.abs(along)", (LATTICE,),
              rebuild=False),
     Mutation("the shadow casters (level 3) list no narrow parts", "build_meshes.py",
              'if kind == "opaque" and level in (0, 3):', 'if kind == "opaque" and level == 0:', SHIPPED_NARROW),

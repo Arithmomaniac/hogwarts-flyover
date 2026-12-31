@@ -15,6 +15,7 @@ import numpy as np
 from materials import code
 from materials.willow import BARK_AXES
 from mesh_geometry import Mesh, concat
+from portable import dot, norm
 
 FAMILY = "willow"
 BARK, KNOT, HOLE, LEAVES = (code(n) for n in ("willow-bark", "willow-knot", "willow-root-hole", "willow-leaves"))
@@ -58,12 +59,12 @@ class Branch(NamedTuple):
 
 
 def unit(v):
-    return v / np.linalg.norm(v)
+    return v / norm(v)
 
 
 def rotate(v, axis, angle):
     axis = unit(axis)
-    return v * math.cos(angle) + np.cross(axis, v) * math.sin(angle) + axis * (axis @ v) * (1 - math.cos(angle))
+    return v * math.cos(angle) + np.cross(axis, v) * math.sin(angle) + axis * dot(axis, v) * (1 - math.cos(angle))
 
 
 def perpendicular(d):
@@ -76,7 +77,7 @@ def spline(ctrl, spacing):
     out, at = [], []
     for i in range(1, len(c) - 2):
         p0, p1, p2, p3 = c[i - 1], c[i], c[i + 1], c[i + 2]
-        n = max(1, int(math.ceil(np.linalg.norm(p2 - p1) / spacing)))
+        n = max(1, int(math.ceil(norm(p2 - p1) / spacing)))
         at.append(len(out))
         for t in np.arange(n) / n:
             out.append(0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
@@ -156,7 +157,7 @@ def bark_code(direction):
     """The bark code whose furrows run nearest along `direction`, either way: a lying or rising one, as the trunk's own
     code wraps its furrows round the trunk's axis."""
     d = unit(np.asarray(direction, float))
-    aux = max((a for a in BARK_AXES if a != BARK[1]), key=lambda a: (abs(float(d @ BARK_AXES[a])), -a))
+    aux = max((a for a in BARK_AXES if a != BARK[1]), key=lambda a: (abs(float(dot(d, BARK_AXES[a]))), -a))
     return (BARK[0], aux)
 
 
@@ -265,8 +266,8 @@ def tube(pts, r, attr, segments, radius=None, cap=True, angles=None):
     nx = np.empty_like(pts)
     nx[0] = perpendicular(t[0])
     for i in range(1, n):
-        v = nx[i - 1] - (nx[i - 1] @ t[i]) * t[i]
-        nx[i] = v / np.linalg.norm(v)
+        v = nx[i - 1] - dot(nx[i - 1], t[i]) * t[i]
+        nx[i] = v / norm(v)
     bx = np.cross(t, nx)
     a = 2 * np.pi * np.arange(segments) / segments if angles is None else np.asarray(angles)
     segments = len(a)
@@ -327,7 +328,7 @@ def lumpy(v, rng, amp, waves=5, freq=2.6):
     k = rng.normal(size=(waves, 3))
     k *= freq / np.linalg.norm(k, axis=1, keepdims=True)
     phase = rng.uniform(0, 2 * np.pi, waves)
-    return v * (1 + amp * np.sin(v @ k.T + phase).mean(axis=1, keepdims=True))
+    return v * (1 + amp * np.sin(dot(v, k.T) + phase).mean(axis=1, keepdims=True))
 
 
 def faces_out(pos, idx, centre):
@@ -345,7 +346,7 @@ def blob(centre, radii, attr, rng, subdivisions=0, lumps=0.15, outward=None):
     v, f = icosahedron(subdivisions)
     yaw = rng.uniform(0, 2 * np.pi)
     rot = np.array([[math.cos(yaw), 0, -math.sin(yaw)], [0, 1, 0], [math.sin(yaw), 0, math.cos(yaw)]])
-    pos = centre + (lumpy(v, rng, lumps) * radii) @ rot.T
+    pos = centre + dot(lumpy(v, rng, lumps) * radii, rot.T)
     f, nrm = faces_out(pos, f, centre)
     if outward is not None:
         nrm = 0.7 * nrm + 0.3 * unit(outward)
@@ -372,7 +373,7 @@ def trunk_mesh(trunk, gap, segments=TRUNK_SEGMENTS, knot=None, fine=False):
         t0 = unit(lean)
         nx = perpendicular(t0)
         u = np.array([math.cos(knot[0]), 0.0, math.sin(knot[0])])
-        centre = math.atan2(u @ np.cross(t0, nx), u @ nx)       # the knot's angle about the tube's own frame
+        centre = math.atan2(dot(u, np.cross(t0, nx)), dot(u, nx))       # the knot's angle about the tube's own frame
         reach = float(trunk_radius(np.array([knot[0]]), np.array([knot[1]]), gap)[0])
         span, step = BURL_SPAN_M / reach, BURL_STEP_M / reach
         even = 2 * np.pi * np.arange(segments) / segments
@@ -448,7 +449,7 @@ def mouth(ground, gap):
         idx = np.vstack([idx, np.stack([last + (np.arange(16) + 1) % 16, last + np.arange(16), np.full(16, end)], -1)])
         return pos, idx.astype(np.uint32)
 
-    axis = lambda p: rim + np.clip((p - rim) @ d, 0, None)[:, None] * d
+    axis = lambda p: rim + np.clip(dot(p - rim, d), 0, None)[:, None] * d
     pos, idx = sleeve(1.3, np.linspace(1.0, 0.55, 9))
     nrm = axis(pos) - pos                              # seen from inside: normals towards the tunnel's axis
     nrm[-1] = -d

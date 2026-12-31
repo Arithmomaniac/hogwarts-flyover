@@ -29,6 +29,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import ConvexHull, QhullError
 
 from materials import code
+from portable import dot, principal_axes
 
 # asset -> the materials of its thin round parts. The goals' poles and hoops (PS 8: "three golden poles with hoops on
 # the end ... fifty feet high") are the pitch's only gold; the gates' frame and rails and the glasshouses' frames are
@@ -93,7 +94,7 @@ def least_width(points):
         return 0.0
     edge = np.roll(hull, -1, axis=0) - hull
     across = np.column_stack([-edge[:, 1], edge[:, 0]]) / np.linalg.norm(edge, axis=1)[:, None]
-    return float(np.ptp(hull @ across.T, axis=0).min())
+    return float(np.ptp(dot(hull, across.T), axis=0).min())
 
 
 def widths(mesh, weld):
@@ -122,9 +123,9 @@ def widths(mesh, weld):
         if len(vs) < 3:
             continue
         q = mesh.pos[vs] - mesh.pos[vs].mean(axis=0)
-        axes = np.linalg.svd(q, full_matrices=False)[2]
-        extent = np.ptp(q @ axes.T, axis=0)
-        width = least_width(q @ axes[1:].T) if extent[1:].max() <= CAST_M and extent[0] >= LONG * extent[1:].max() \
+        axes = principal_axes(q)
+        extent = np.ptp(dot(q, axes.T), axis=0)
+        width = least_width(dot(q, axes[1:].T)) if extent[1:].max() <= CAST_M and extent[0] >= LONG * extent[1:].max() \
             else np.inf
         r = tightest[vs]
         round_ = (r > 0) & (r <= CAST_M / 2)
@@ -135,9 +136,9 @@ def widths(mesh, weld):
             found.append((tris, mesh.pos[vs].mean(axis=0), axes[0], extent[0]))
     centre, axis = np.array([f[1] for f in found]).reshape(-1, 3), np.array([f[2] for f in found]).reshape(-1, 3)
     for k, (tris, c, a, length) in enumerate(found):
-        along = (centre - c) @ a
+        along = dot(centre - c, a)
         across = np.linalg.norm(centre - c - np.outer(along, a), axis=1)
-        crowded = (np.abs(axis @ a) > PARALLEL) & (np.abs(along) < length / 2) & (across < CROWD_M)
+        crowded = (np.abs(dot(axis, a)) > PARALLEL) & (np.abs(along) < length / 2) & (across < CROWD_M)
         crowded[k] = False
         if crowded.any():
             out[tris] = np.inf

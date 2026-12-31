@@ -6,6 +6,8 @@ import zlib
 
 import numpy as np
 
+from portable import inverse
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_JS = os.path.join(ROOT, "build", "data.js")
 GEOREF_JSON = os.path.join(ROOT, "georef.json")
@@ -97,7 +99,7 @@ class Grid:
     def __init__(self, g):
         self.nx, self.ny = g["nx"], g["ny"]
         self.aff = np.array(g["aff"], np.float64)
-        self.inv = np.linalg.inv(self.aff[:, :2])
+        self.inv = inverse(self.aff[:, :2])
 
     def to_world(self, i, j):
         """Texel row i, column j (fractional allowed; centres at integer values) -> (east, north)."""

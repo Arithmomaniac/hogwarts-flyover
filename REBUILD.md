@@ -228,6 +228,8 @@ A lane adds a family by adding its own files; it edits no shared file:
 
 A family module finds its source assets at `Path(__file__).with_name("assets") / FAMILY`. Keep their coordinates local to each asset, and place the assets from the sampled ground, the lake or the castle platform, never at absolute heights: the asset gates on a world raised and lowered by 140 m, and the move to site X, depend on it.
 
+A builder multiplies vectors and matrices with [`src/portable.py`](src/portable.py) (`dot`, `norm`, `inverse`, `principal_axes`), never with `@`, `np.dot`, `np.linalg.norm` of one vector or a `np.linalg` solver. Those go through OpenBLAS, which picks its routines by processor, and they round the last digit differently: until December 2026 the grounds and the glasshouses came out different on a processor without AVX-512, one boundary wall with a tilted sliver of coping. Where a shape is cut by another whose corners may lie on its edges, cut on a grid (`grid_size=`), as the walls' steps and the castle's outlines are, so that no last digit decides the cut. `test_assets_portable` checks both.
+
 Every new asset also needs a footprint policy in `src/mesh_footprint.py` (see [Mesh payload format](#mesh-payload-format)), a shared file the trunk keeper edits: S1 fails on an asset without one, and `test_assets_integration` checks that the table names every manifest asset. Leave an asset off the layer only for a reason a visitor would accept: a strip cleared along a wall or a track would read as a cutout.
 
 Reserved material codes (material, aux), from `src/materials`:

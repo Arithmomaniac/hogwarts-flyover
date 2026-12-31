@@ -41,6 +41,7 @@ import mesh_village_roofs as roofs
 from materials import code
 from mesh_geometry import Mesh, concat, indexed, oriented
 from mesh_source import CHANNELS
+from portable import dot, norm
 
 FAMILY = "village"
 SHOPS = ("dervish-and-banges", "gladrags", "three-broomsticks", "zonkos", "post-office", "hogs-head", "scrivenshafts",
@@ -356,7 +357,7 @@ class Village:
         if best is None or best.length < STACK["along"] + 2 * STACK["spare"] + 0.1:
             return None
         p, q = sorted((np.asarray(best.coords[0]), np.asarray(best.coords[-1])), key=tuple)
-        span, room = float(np.linalg.norm(q - p)), STACK["along"] / 2 + STACK["spare"] + 0.05
+        span, room = float(norm(q - p)), STACK["along"] / 2 + STACK["spare"] + 0.05
         t = (q - p) / span
         s = np.linspace(room, span - room, max(2, int((span - 2 * room) / 0.05) + 1))
         line = p + np.outer(s, t)
@@ -407,15 +408,15 @@ class Village:
         pts = np.column_stack([rx, rz])
         traced = next(t for t in s.assets["street-furniture"]["traced"] if t["id"] == "high-street")["plan_px"]
         a, b = plan.hogs_world(np.asarray(traced, np.float64), s.georef)
-        axis = (b - a) / np.linalg.norm(b - a)
+        axis = (b - a) / norm(b - a)
         perp = np.array([-axis[1], axis[0]])
         line = []
-        for t in np.arange(0.0, np.linalg.norm(b - a), 6.0):
+        for t in np.arange(0.0, norm(b - a), 6.0):
             c = a + axis * t
             d = pts - c
-            near = (np.abs(d @ axis) < 4.0) & (np.abs(d @ perp) < HIGH_STREET_SPAN_M)
+            near = (np.abs(dot(d, axis)) < 4.0) & (np.abs(dot(d, perp)) < HIGH_STREET_SPAN_M)
             if near.sum() >= 4:
-                line.append(c + perp * float(np.median(d[near] @ perp)))
+                line.append(c + perp * float(np.median(dot(d[near], perp))))
         return plan.Streets(pts, line)
 
     def _labels(self):
@@ -500,7 +501,7 @@ class Village:
 
         def is_open(k, s, w=0.0, clear=CLEAR_M):
             a, b = es[k]
-            t = (b - a) / np.linalg.norm(b - a)
+            t = (b - a) / norm(b - a)
             out = frame.world(a + plan.outward(a, b)) - frame.world(a)
             return all(self.open_ahead(frame.world(a + t * x), out, clear)
                        for x in (s - w / 2 - 0.1, s, s + w / 2 + 0.1))
@@ -672,13 +673,13 @@ def _tidy(v, f, tri_id):
 
             def keeps(s, to):               # still facing as it did before any apex moved, which one with no area can't
                 n0 = facing[tri_id[s, 1]]
-                return np.linalg.norm(n0) > NO_AREA and n0 @ normal(np.where((f[s] == c)[:, None], to, v[f[s]])) > 0
+                return norm(n0) > NO_AREA and dot(n0, normal(np.where((f[s] == c)[:, None], to, v[f[s]]))) > 0
             # another sliver at this apex whose longest side meets this one's at a corner: laid on either side, the apex
             # lifts off the other, so it joins that corner, the one place on both, and the two slivers go
             corner = next((k for s in around if sides.get(s, (None,) * 3)[2] == c for k in {a, b} & set(sides[s][:2])),
                           None)
             ab = v[b] - v[a]
-            to = v[a] + ab * float((v[c] - v[a]) @ ab / (ab @ ab)) if corner is None else v[corner].copy()
+            to = v[a] + ab * float(dot(v[c] - v[a], ab) / dot(ab, ab)) if corner is None else v[corner].copy()
             stay = around if corner is None else [s for s in around if corner not in f[s]]
             if np.any(to != v[c]) and all(keeps(s, to) for s in stay):
                 v[c], moved = to, True
@@ -691,7 +692,7 @@ def _tidy(v, f, tri_id):
 
 
 def placed_world(mesh, frame, y_ref):
-    return Mesh(frame.world3(mesh.pos, y_ref), mesh.nrm @ frame.rot3.T, mesh.attr, mesh.idx)
+    return Mesh(frame.world3(mesh.pos, y_ref), dot(mesh.nrm, frame.rot3.T), mesh.attr, mesh.idx)
 
 
 def _shaded(v, f, tri_id, specs, frame, y_ref):
@@ -708,7 +709,7 @@ def _shaded(v, f, tri_id, specs, frame, y_ref):
     tris, n, tri_id = tris[flat], n[flat] / area[flat, None], tri_id[flat]
     attr = np.array([specs[t](nn) for t, nn in zip(tri_id, n)], np.uint8).reshape(-1, 2)
     tris = frame.world3(tris.reshape(-1, 3), y_ref).reshape(-1, 3, 3)
-    n = n @ frame.rot3.T
+    n = dot(n, frame.rot3.T)
     _, first, same = np.unique(np.round(n * 1e4).astype(np.int64), axis=0, return_index=True, return_inverse=True)
     n = n[first][same.ravel()]          # faces whose corners indexed() would weld share one normal exactly
     meshes = []
@@ -746,17 +747,17 @@ def roof_angles(u):
     edges = plan.edges(poly)
     out = []
     for k, (a, b) in enumerate(edges):
-        d = (b - a) / np.linalg.norm(b - a)
+        d = (b - a) / norm(b - a)
         across = abs(d[0]) < 0.2 if long_x else abs(d[1]) < 0.2
         out.append(90.0 if k in u.party or (not u.style.hips and rect and across) else u.style.pitch)
     k, m = u.front, len(out)
     rectilinear = all(min(abs((b - a)[0]), abs((b - a)[1])) < 1e-6 for a, b in edges)
-    inside = [float(np.dot(edges[j][1] - edges[j][0], plan.outward(*edges[j - 1]))) > 1e-9 for j in (k, (k + 1) % m)]
+    inside = [float(dot(edges[j][1] - edges[j][0], plan.outward(*edges[j - 1]))) > 1e-9 for j in (k, (k + 1) % m)]
     if u.style.storeys == 1.5 and out[k] < 89.999 and rectilinear and not any(inside):
         a, b = edges[k]
         wd = DORMER_WIDEST_M
         ends = sum(dormer_depth(u.style.pitch, wd) if out[(k + j) % m] < 89.999 else DORMER["end"] for j in (-1, 1))
-        if np.linalg.norm(b - a) < wd + ends:
+        if norm(b - a) < wd + ends:
             out[k] = 90.0
     if all(a >= 89.999 for a in out):
         out = [90.0 if k in u.party else u.style.pitch for k in range(len(out))]   # a terrace house: party gables
@@ -817,7 +818,7 @@ def attic_window(u, angles, is_open=lambda k, s, w=0.0: True):
     `is_open(k, s)`. A gable window keeps under its verge."""
     k = u.front
     a, b = plan.edges(u.outline)[k]
-    length = float(np.linalg.norm(b - a))
+    length = float(norm(b - a))
     t, n = (b - a) / length, plan.outward(a, b)
     centres, pitch_m = bays(length)
     w = min(1.0, pitch_m - 0.6)
@@ -931,7 +932,7 @@ def _cut(back, reveal, out):
     """A cutter's faces: the one facing out of the wall is what the opening shows (glass, a door); the rest are its
     reveals."""
     bk, rv, o = code(back), code(reveal), np.asarray(out, np.float64)
-    return lambda n: bk if n @ o > 0.9 else rv
+    return lambda n: bk if dot(n, o) > 0.9 else rv
 
 
 class _Facades:
@@ -943,8 +944,8 @@ class _Facades:
 
     def _facade(self, k):
         a, b = self.edges[k]
-        t = (b - a) / np.linalg.norm(b - a)
-        return a, t, plan.outward(a, b), float(np.linalg.norm(b - a))
+        t = (b - a) / norm(b - a)
+        return a, t, plan.outward(a, b), float(norm(b - a))
 
 
 class _Building(_Facades):
@@ -1263,8 +1264,8 @@ class _Building(_Facades):
     def _back(self):
         a, b = self.edges[self.u.front]
         n = plan.outward(a, b)
-        cands = [(float(plan.outward(*e) @ n), k) for k, e in enumerate(self.edges)
-                 if k not in self.u.party and k != self.u.front and np.linalg.norm(e[1] - e[0]) > 2.0]
+        cands = [(float(dot(plan.outward(*e), n)), k) for k, e in enumerate(self.edges)
+                 if k not in self.u.party and k != self.u.front and norm(e[1] - e[0]) > 2.0]
         cands = [c for c in cands if c[0] < -0.9]
         return min(cands)[1] if cands else None
 
@@ -1280,9 +1281,9 @@ class _Building(_Facades):
         heights = [self.z_floor + SILL_M] + ([self.z_floor + STOREY_M + SILL_M - 0.1] if st.storeys >= 2.0 else [])
         win_h = 1.15 if st.family in ("cottage", "outshot") else 1.45
         for k, (a, b) in enumerate(self.edges):
-            length = float(np.linalg.norm(b - a))
+            length = float(norm(b - a))
             if (k in u.party or k == u.front or self.angles[k] >= 89.999 or length < SIDE_M
-                    or abs(float(plan.outward(a, b) @ ahead)) > 0.5):
+                    or abs(float(dot(plan.outward(a, b), ahead))) > 0.5):
                 continue
             centres, spots, want = bays(length)[0], [], max(1, round(length / SIDE_M))
             for j in range(want):
@@ -1371,7 +1372,7 @@ class _Building(_Facades):
         for k, (a, b) in enumerate(self.edges):
             if self.angles[k] < 89.999 or (allowed is not None and k not in allowed):
                 continue
-            length = float(np.linalg.norm(b - a))
+            length = float(norm(b - a))
             n = plan.outward(a, b)
             if k in self.u.party:
                 c = self._shared(a, b)
@@ -1411,10 +1412,10 @@ class _Building(_Facades):
         for i in range(len(top)):
             for j in range(i + 1, len(top)):
                 d = top[j] - top[i]
-                if np.linalg.norm(d) > 1e-6:
-                    cands.append(((top[i] + top[j]) / 2, d / np.linalg.norm(d)))
+                if norm(d) > 1e-6:
+                    cands.append(((top[i] + top[j]) / 2, d / norm(d)))
         middle = np.asarray(ring.centroid.coords[0])
-        scored = [(round(ring.exterior.distance(Point(p)), 2), -round(float(np.linalg.norm(p - middle)), 3), i)
+        scored = [(round(ring.exterior.distance(Point(p)), 2), -round(float(norm(p - middle)), 3), i)
                   for i, (p, _) in enumerate(cands) if ring.covers(Point(p))]
         scored = [s for s in scored if s[0] >= need]
         if scored:
@@ -1477,11 +1478,11 @@ class _Building(_Facades):
             allowed = bespoke.stack_gables(them)
             for e in sorted(w.party):
                 p, q = them.edges[e]
-                if (float(plan.outward(p, q) @ n) > -0.99 or them.angles[e] < 89.999
+                if (float(dot(plan.outward(p, q), n)) > -0.99 or them.angles[e] < 89.999
                         or (allowed is not None and e not in allowed)):
                     continue
                 c = self.v.party_point(w, p, q)
                 if (c is not None and line.distance(Point(c)) < 0.05
-                        and self.v.stack_free(w, c, (q - p) / np.linalg.norm(q - p)) <= STACK["free"]):
+                        and self.v.stack_free(w, c, (q - p) / norm(q - p)) <= STACK["free"]):
                     return True
         return False
