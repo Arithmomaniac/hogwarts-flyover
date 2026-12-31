@@ -286,6 +286,84 @@
    "by": "user",
    "summary": "The two old yews that stand closest, 5.6 m apart, stand together. He ruled after seeing the measurement. A blind reviewer had asked for 5 m.",
    "source": "brief:scorecard-rulings-29dec#8"
+  },
+  "railway-country-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "The row on the wild country before Hogwarts fails: the scene lays only 1.1 km of line, about 85 seconds at the 48 km/h an earlier check assumed, and that is not enough. The book has the boys see that country about five minutes before they arrive (PS 6, on White Hound's setting page, lines 337-338). The row's wording stays. He ruled after seeing the measurement.",
+   "source": "brief:scorecard-rulings-30dec#1"
+  },
+  "castle-glimpse-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "What shows of the castle from the arriving train is still a glimpse: at most 11.3% of its upper parts, through gaps in the pines beside the platform. He called it borderline, and would like a tree or two more there, which is a later change to the scene. He ruled after seeing the measurement and pictures from that window. The register's check had asked for at most 5%.",
+   "source": "brief:scorecard-rulings-30dec#2"
+  },
+  "sudden-view-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "The row on the first view across the lake fails, because the view does not open suddenly: it builds up over the last 28 m of the walk. He ruled after seeing the measurement.",
+   "source": "brief:scorecard-rulings-30dec#3"
+  },
+  "lake-bottom-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "A swimmer who loses sight of the bottom 17 m out from a typical bank loses it soon. He ruled after seeing the measurement. A blind reviewer had asked for 10 m.",
+   "source": "brief:scorecard-rulings-30dec#4"
+  },
+  "grass-ways-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "Two ways over grass count as the scene has them: the slope from the Willow up to the front doors, 83% grass, and the walk from the doors to the Forest, 93%. Both clear what a blind reviewer had asked for, 80% and 90%, but by less than the allowance for measuring error. He ruled after seeing the measurement.",
+   "source": "brief:scorecard-rulings-30dec#5"
+  },
+  "small-teashop-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "Madam Puddifoot's is small as the scene has it: 74 square metres, less than the Hog's Head but 93% of the other shops' middling plan. He ruled after seeing the measurement. A blind reviewer had asked for at most 75%.",
+   "source": "brief:scorecard-rulings-30dec#6"
+  },
+  "station-track-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "The earth track outside the station may start 5.5 m from the door, beyond grass, so that 67% of its first 30 m are earth. He ruled after seeing the measurement. A blind reviewer had asked for 80%.",
+   "source": "brief:scorecard-rulings-30dec#7"
+  },
+  "centaur-clearing-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "The row on the centaurs' clearing fails: Grawp's clearing lies 190 m from the Forest's nearest edge, which is not deep. He ruled after seeing the measurement, a map of the Forest and the figures for three deeper gaps in the trees. The 300 m and the 80% of cover it was measured against are a blind reviewer's, not his.",
+   "source": "brief:scorecard-rulings-30dec#8"
+  },
+  "drive-past-stadium-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "The drive passes the Quidditch stadium when it comes within 53 m of the stands. He ruled after seeing the measurement. A blind reviewer had asked for 30 m; the register accepted 250 m.",
+   "source": "brief:scorecard-rulings-30dec#9"
+  },
+  "stadium-hoops-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "The hoops' tops alone do not count as seeing the stadium, so the row on the view from under the Forest's last trees fails. He ruled after seeing the measurement.",
+   "source": "brief:scorecard-rulings-30dec#10"
+  },
+  "forest-edge-screen-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "Standing among the Forest's edge trees is screened enough to watch the Willow, where the best place is hidden on 53% of the bearings from open ground. It is not for the hole in its roots, which is seen only from places hidden on 11% at best, so that row fails. He ruled after seeing the measurement. A blind reviewer had asked for 75% in both.",
+   "source": "brief:scorecard-rulings-30dec#11"
+  },
+  "forest-hideout-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "The row on one hiding place that overlooks both the front steps and the Willow fails: no place tried at the Forest's edge has half of each in view. He ruled after seeing the measurement.",
+   "source": "brief:scorecard-rulings-30dec#12"
+  },
+  "shore-bush-30dec": {
+   "date": "2026-12-30",
+   "by": "user",
+   "summary": "The row on the bush by the lake with the West Tower in view fails: the only hedges at the water stand east of the castle, and none of them sees that tower. A bush in the right place would be a change to the scene. He ruled after seeing the measurement.",
+   "source": "brief:scorecard-rulings-30dec#13"
   }
  },
  "inventory": [
@@ -547,12 +625,24 @@
      "basis": [],
      "result": "At an assumed 48 km/h, half an hour covers 24 km. The exposed route from the local portal to the standing train would take about 27-71 seconds at that speed. The portal is not a change of landscape; no identified earlier transition establishes when the upland scenery began.",
      "result_other": "No incoming line is built: the railway is a local loop about 435 by 425 m by the station, so no scenery change can be placed on the rails and no distance or running time before arrival can be given for it."
+    },
+    {
+     "reading": "The stretch of line that the scene lays is enough, since wild country lines all of it.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling finds 1.1 km of line too short.",
+     "basis": [
+      "ruling:railway-country-30dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:railway-country-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The train runs through wild country for the last minutes before it arrives. The scene's line does run between woods and mountains, but only its last 1.1 km is laid: about 85 seconds at an assumed 48 km/h. The owner ruled that this is not enough, so the row fails. In the book the boys look out on that country about five minutes before they arrive."
    },
    "quote": [
     {
@@ -782,13 +872,22 @@
      "also_at": [
       "site/station-wood"
      ],
-     "tolerance": "Exact component or material class; no tolerance."
+     "tolerance": "Exact component or material class; no tolerance.",
+     "superseded": true
     },
     {
      "kind": "presence",
      "anchor": "transport/track-rails",
      "sample": "the railway's last 3 km before the station: Forest tree cover within 300 m of the line, and the skyline's elevation from an eye 3 m above the rails",
-     "expect": "trees beside the line over at least a quarter of that run, and a skyline at least 3 deg above level on either side"
+     "expect": "trees beside the line over at least a quarter of that run, and a skyline at least 3 deg above level on either side",
+     "superseded": true
+    },
+    {
+     "kind": "distance",
+     "anchor": "transport/track-rails",
+     "select": "Follow the line back from the platform as far as the scene lays it. Measure its length, the stands of trees beside it and the skyline on both sides.",
+     "expect": "The railway's last 3 km before the station, with woods beside at least a quarter of it and a skyline at least 3 degrees above level on either side.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -835,7 +934,7 @@
      "elevation": 25.0,
      "distance": 250.0,
      "hour": 19.5,
-     "look_for": "The rail approach includes woodland with uplands beyond it.",
+     "look_for": "The railway's last 3 km before the station, with woods beside at least a quarter of it and a skyline at least 3 degrees above level on either side.",
      "role": "suggested-aerial-approach",
      "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
     },
@@ -852,7 +951,7 @@
      "elevation": 3.0,
      "distance": 144.0,
      "hour": 19.0,
-     "look_for": "The rail approach includes woodland with uplands beyond it.",
+     "look_for": "The railway's last 3 km before the station, with woods beside at least a quarter of it and a skyline at least 3 degrees above level on either side.",
      "role": "suggested-trackside-along-rails",
      "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
     },
@@ -869,7 +968,7 @@
      "elevation": -2.0,
      "distance": 183.0,
      "hour": 19.0,
-     "look_for": "The rail approach includes woodland with uplands beyond it.",
+     "look_for": "The railway's last 3 km before the station, with woods beside at least a quarter of it and a skyline at least 3 degrees above level on either side.",
      "role": "suggested-carriage-window-woods",
      "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
     },
@@ -886,7 +985,7 @@
      "elevation": 25.01,
      "distance": 14.92,
      "hour": 21.5,
-     "look_for": "The rail approach includes woodland with uplands beyond it.",
+     "look_for": "The railway's last 3 km before the station, with woods beside at least a quarter of it and a skyline at least 3 degrees above level on either side.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -903,7 +1002,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 21.5,
-     "look_for": "The rail approach includes woodland with uplands beyond it.",
+     "look_for": "The railway's last 3 km before the station, with woods beside at least a quarter of it and a skyline at least 3 degrees above level on either side.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -920,14 +1019,14 @@
      "elevation": 25.01,
      "distance": 14.92,
      "hour": 15.0,
-     "look_for": "The rail approach includes woodland with uplands beyond it.",
+     "look_for": "The railway's last 3 km before the station, with woods beside at least a quarter of it and a skyline at least 3 degrees above level on either side.",
      "role": "close-day",
      "by": "auto-framed (tools.canon_views)"
     }
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling railway-country-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -951,6 +1050,9 @@
     "Sl0383",
     "Sl0148",
     "Sl0266"
+   ],
+   "facts": [
+    "Measured 30 December 2026: the scene lays 1,133 m of line, the loop included, which a train at an assumed 48 km/h covers in about 85 seconds. Woods stand within 50 m of 60% of it, and mountains rise at least 3 degrees on both sides all along it."
    ]
   },
   {
@@ -1598,12 +1700,24 @@
      "basis": [],
      "result": "The same approaching observer has the same terrain occlusion day and night. Castle windows include night-emitting faces; no incoming-side dimming or systematically smaller nighttime openings are modelled. Dark sky alone cannot establish a restriction caused by faint glazing.",
      "result_other": "About 1,700-1,970 castle windows face the rail loop, each about 0.93 by 2.18 m, 6-11 arcminutes wide from 295-512 m, and the castle has lit windows at dusk: large and bright enough to read as the castle."
+    },
+    {
+     "reading": "A glimpse is at most 5% of the castle's upper parts.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts 11.3%.",
+     "basis": [
+      "ruling:castle-glimpse-30dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:castle-glimpse-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "Before the walk's last stretch, at most glimpses of the castle show. The most is 11.3% of its upper parts, through gaps in the pines, from the front of the train as it stands at the platform. The owner accepted that as a glimpse after seeing it measured and pictured, and called it borderline; the register's check had asked for at most 5%."
    },
    "quote": [
     {
@@ -1709,14 +1823,23 @@
      "also_at": [
       "site/train-screen"
      ],
-     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given."
+     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given.",
+     "superseded": true
     },
     {
      "kind": "los",
      "from": "transport/station-platform",
      "to": "castle/whole",
      "sample": "eyes 1.6 m above the platform every 15 m along its back, and above the walk every 12 m from 8 m along to 40 m short of its end, then at its last point; 150 random points of the castle more than 10 m above its platform; terrain, meshes and trees block",
-     "expect": "from every eye short of the end at most 5% of the points (a glimpse); from the walk's last point at least 30%"
+     "expect": "from every eye short of the end at most 5% of the points (a glimpse); from the walk's last point at least 30%",
+     "superseded": true
+    },
+    {
+     "kind": "los",
+     "anchor": "site/station-wood",
+     "select": "150 points on the castle's upper parts, from both sides of the line at every metre as the train comes in, from the platform and from the first-years' walk. Count those that no ground, tree or other building hides.",
+     "expect": "From the walk's end, just round a bend, at least 30% of the castle's upper parts show. From the arriving train, the platform and the walk before its last stretch, no more shows than the 11.3% the owner accepted.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -1755,7 +1878,7 @@
      "elevation": -6.0,
      "distance": 207.0,
      "hour": 21.5,
-     "look_for": "Each early eye resolves at most 5 percent; the last eye resolves at least 30 percent.",
+     "look_for": "From the walk's end, just round a bend, at least 30% of the castle's upper parts show. From the arriving train, the platform and the walk before its last stretch, no more shows than the 11.3% the owner accepted.",
      "role": "suggested-after-bend-shore-dusk",
      "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
     },
@@ -1772,7 +1895,7 @@
      "elevation": -5.0,
      "distance": 277.01,
      "hour": 15.0,
-     "look_for": "Each early eye resolves at most 5 percent; the last eye resolves at least 30 percent.",
+     "look_for": "From the walk's end, just round a bend, at least 30% of the castle's upper parts show. From the arriving train, the platform and the walk before its last stretch, no more shows than the 11.3% the owner accepted.",
      "role": "suggested-before-bend-walk",
      "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
     },
@@ -1789,7 +1912,7 @@
      "elevation": -3.0,
      "distance": 445.0,
      "hour": 15.0,
-     "look_for": "Each early eye resolves at most 5 percent; the last eye resolves at least 30 percent.",
+     "look_for": "From the walk's end, just round a bend, at least 30% of the castle's upper parts show. From the arriving train, the platform and the walk before its last stretch, no more shows than the 11.3% the owner accepted.",
      "role": "suggested-train-window-approach",
      "by": "judge-suggested, adopted from arm suggested (tools.canon_arms)"
     },
@@ -1806,7 +1929,7 @@
      "elevation": -8.34,
      "distance": 393.74,
      "hour": 15.0,
-     "look_for": "Each early eye resolves at most 5 percent; the last eye resolves at least 30 percent.",
+     "look_for": "From the walk's end, just round a bend, at least 30% of the castle's upper parts show. From the arriving train, the platform and the walk before its last stretch, no more shows than the 11.3% the owner accepted.",
      "role": "sightline",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -1823,7 +1946,7 @@
      "elevation": -9.53,
      "distance": 335.84,
      "hour": 15.0,
-     "look_for": "Each early eye resolves at most 5 percent; the last eye resolves at least 30 percent.",
+     "look_for": "From the walk's end, just round a bend, at least 30% of the castle's upper parts show. From the arriving train, the platform and the walk before its last stretch, no more shows than the 11.3% the owner accepted.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -1840,14 +1963,14 @@
      "elevation": 30.0,
      "distance": 1679.42,
      "hour": 15.0,
-     "look_for": "Each early eye resolves at most 5 percent; the last eye resolves at least 30 percent.",
+     "look_for": "From the walk's end, just round a bend, at least 30% of the castle's upper parts show. From the arriving train, the platform and the walk before its last stretch, no more shows than the 11.3% the owner accepted.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     }
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling castle-glimpse-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -1865,6 +1988,9 @@
     "P0024",
     "Ss0364",
     "Ss0362"
+   ],
+   "facts": [
+    "Measured 30 December 2026: from the arriving train more than 5% of the castle's upper parts shows at 62 of 920 window positions. The most, 11.3%, shows from the front coach where it stands at the platform. None shows from the platform, and at most 4% from the walk before its last 40 m. From the walk's end 43% shows."
    ]
   },
   {
@@ -2918,12 +3044,24 @@
      "basis": [],
      "result": "The same castle contains substantial roofed ranges with repeated tiers of windows and fourteen enclosed courts larger than 60 square metres; the largest is about 5,004 square metres. The courtyards and occupied-looking blocks coexist within the fortified perimeter.",
      "result_other": "The castle's ranges enclose eight courts of 800 to 2,950 m2 (the largest at (-32, 47)) among massive occupied blocks over a 3.1 ha footprint: open space inside defensible ranges, not one solid house."
+    },
+    {
+     "reading": "The view has only to be there at the walk's end, however slowly it opens.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling asks for a sudden view.",
+     "basis": [
+      "ruling:sudden-view-30dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:sudden-view-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The first view of the castle opens suddenly where the path reaches the shore. In the scene the view itself is there, high across the water with many towers and turrets, but it builds up over the last 28 m of the walk, so the row fails."
    },
    "quote": [
     {
@@ -3158,7 +3296,8 @@
      "also_at": [
       "site/lake-cliff"
      ],
-     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given."
+     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given.",
+     "superseded": true
     },
     {
      "kind": "los",
@@ -3167,12 +3306,21 @@
      "eye_h": 1.6,
      "above": "ground",
      "sample": "eyes 1.6 m above the walk's last point and at 8, 16, 28, 40 and 60 m before it; 60 castle targets (tower tops, roofs, lit windows)",
-     "expect": "at least 20 targets from the end; at most 2 from 16 m back or more (a sudden view)"
+     "expect": "at least 20 targets from the end; at most 2 from 16 m back or more (a sudden view)",
+     "superseded": true
     },
     {
      "kind": "count",
      "anchor": "castle/whole",
-     "expect": "at least 10 towers or turrets across a castle at least 250 m long"
+     "expect": "at least 10 towers or turrets across a castle at least 250 m long",
+     "superseded": true
+    },
+    {
+     "kind": "los",
+     "anchor": "site/station-wood",
+     "select": "Points on the castle's upper parts and its towers and turrets, from the walk's last point and from 16, 28, 40 and 60 m before it.",
+     "expect": "From the walk's last point at least a third of the castle's upper parts show, high across the water, with several towers and turrets. From 16 m back or more almost none does, at most 2 of 60 points: the view is sudden.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -3254,7 +3402,7 @@
      "elevation": -8.34,
      "distance": 393.74,
      "hour": 15.0,
-     "look_for": "The final view reveals elevated, turreted massing across open water.",
+     "look_for": "From the walk's last point at least a third of the castle's upper parts show, high across the water, with several towers and turrets. From 16 m back or more almost none does, at most 2 of 60 points: the view is sudden.",
      "role": "sightline",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -3271,7 +3419,7 @@
      "elevation": -9.53,
      "distance": 335.84,
      "hour": 15.0,
-     "look_for": "The final view reveals elevated, turreted massing across open water.",
+     "look_for": "From the walk's last point at least a third of the castle's upper parts show, high across the water, with several towers and turrets. From 16 m back or more almost none does, at most 2 of 60 points: the view is sudden.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -3288,7 +3436,7 @@
      "elevation": 30.0,
      "distance": 1679.42,
      "hour": 15.0,
-     "look_for": "The final view reveals elevated, turreted massing across open water.",
+     "look_for": "From the walk's last point at least a third of the castle's upper parts show, high across the water, with several towers and turrets. From 16 m back or more almost none does, at most 2 of 60 points: the view is sudden.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -3310,7 +3458,7 @@
      "elevation": -4.0,
      "distance": 350.0,
      "hour": 21.5,
-     "look_for": "The final view reveals elevated, turreted massing across open water.",
+     "look_for": "From the walk's last point at least a third of the castle's upper parts show, high across the water, with several towers and turrets. From 16 m back or more almost none does, at most 2 of 60 points: the view is sudden.",
      "role": "suggested-shore-across-water",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -3334,7 +3482,7 @@
      "elevation": -3.0,
      "distance": 220.0,
      "hour": 21.0,
-     "look_for": "The final view reveals elevated, turreted massing across open water.",
+     "look_for": "From the walk's last point at least a third of the castle's upper parts show, high across the water, with several towers and turrets. From 16 m back or more almost none does, at most 2 of 60 points: the view is sudden.",
      "role": "suggested-boat-midlake",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -3358,7 +3506,7 @@
      "elevation": -3.0,
      "distance": 380.0,
      "hour": 22.0,
-     "look_for": "The final view reveals elevated, turreted massing across open water.",
+     "look_for": "From the walk's last point at least a third of the castle's upper parts show, high across the water, with several towers and turrets. From 16 m back or more almost none does, at most 2 of 60 points: the view is sudden.",
      "role": "suggested-shore-across-water-night",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -3367,7 +3515,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling sudden-view-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -3403,7 +3551,8 @@
     "Sc0621"
    ],
    "facts": [
-    "No accepted passage adds a requirement; the row's measured result stands."
+    "No accepted passage adds a requirement; the row's measured result stands.",
+    "Measured 30 December 2026: from the walk's end 43% of the castle's upper parts show, with seven towers and turrets at least half in view. From 16 m back 13% shows already, and from 28 m 9%; from 40 m none does."
    ]
   },
   {
@@ -11619,11 +11768,24 @@
   {
    "id": "cos5-main-entrance-substantial-oak",
    "assertion": "Great oak doors form the castle's front entrance, at the top of a grassy slope that rises to them from the Whomping Willow.",
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "The slope is grass for clearly more than 80% of the way, with an allowance of 5 points for error.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts 83%.",
+     "basis": [
+      "ruling:grass-ways-30dec"
+     ]
+    }
+   ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:grass-ways-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The oak doors stand at the top of a slope that is grass for 83% of the way up from the Willow. The owner accepted that share after seeing it measured. A blind reviewer had asked for 80%, which it clears by less than the allowance for error."
    },
    "quote": [
     {
@@ -11720,13 +11882,22 @@
      "anchor": "castle/main-doors",
      "select": "Select the paired public entrance leaves at the top of the exterior steps; read assigned materials.",
      "expect": "Both leaves use oak material.",
-     "tolerance": "Exact material family; no colour-distance proxy."
+     "tolerance": "Exact material family; no colour-distance proxy.",
+     "superseded": true
     },
     {
      "kind": "material",
      "anchor": "castle/main-doors",
      "sample": "the doorway's size and its leaves' material; the lawn's rise from the Willow to the steps' foot",
-     "expect": "oak double doors in a doorway at least 3 m wide and 5 m high; the lawn rising toward them"
+     "expect": "oak double doors in a doorway at least 3 m wide and 5 m high; the lawn rising toward them",
+     "superseded": true
+    },
+    {
+     "kind": "material",
+     "anchor": "castle/main-doors",
+     "select": "The doorway's size and its leaves' material; the shortest way over open ground from the Willow to the foot of the main steps, with its rise and its surface.",
+     "expect": "Oak double doors in a doorway at least 3 m wide and 5 m high, at the top of ground that rises to them from the Willow and is grass for at least the 83% of the way that the owner accepted.",
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -11741,7 +11912,7 @@
      "elevation": 18.63,
      "distance": 20.38,
      "hour": 17.0,
-     "look_for": "Both leaves use oak material.",
+     "look_for": "Oak double doors in a doorway at least 3 m wide and 5 m high, at the top of ground that rises to them from the Willow and is grass for at least the 83% of the way that the owner accepted.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -11758,7 +11929,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 17.0,
-     "look_for": "Both leaves use oak material.",
+     "look_for": "Oak double doors in a doorway at least 3 m wide and 5 m high, at the top of ground that rises to them from the Willow and is grass for at least the 83% of the way that the owner accepted.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -11780,7 +11951,7 @@
      "elevation": 3.01,
      "distance": 20.0,
      "hour": 12.0,
-     "look_for": "Both leaves use oak material.",
+     "look_for": "Oak double doors in a doorway at least 3 m wide and 5 m high, at the top of ground that rises to them from the Willow and is grass for at least the 83% of the way that the owner accepted.",
      "role": "suggested-doors-close",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -11804,7 +11975,7 @@
      "elevation": 4.0,
      "distance": 390.0,
      "hour": 12.0,
-     "look_for": "Both leaves use oak material.",
+     "look_for": "Oak double doors in a doorway at least 3 m wide and 5 m high, at the top of ground that rises to them from the Willow and is grass for at least the 83% of the way that the owner accepted.",
      "role": "suggested-willow-uphill",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -11828,7 +11999,7 @@
      "elevation": 5.0,
      "distance": 320.0,
      "hour": 12.0,
-     "look_for": "Both leaves use oak material.",
+     "look_for": "Oak double doors in a doorway at least 3 m wide and 5 m high, at the top of ground that rises to them from the Willow and is grass for at least the 83% of the way that the owner accepted.",
      "role": "suggested-side-profile",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -11837,7 +12008,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Test gap: test_site.py:1015 was removed from this row; what it checks: seat A: On raised terrain away from the lake, the maximum grade is capped and western sectors are gentler than eastern ones. | seat O: On the castle mound's raised lawns away from the lake front, no grade exceeds 0.45; the west side stays within the lawn grade and is gentler than the east.",
+   "note": "Test gap: test_site.py:1015 was removed from this row; what it checks: seat A: On raised terrain away from the lake, the maximum grade is capped and western sectors are gentler than eastern ones. | seat O: On the castle mound's raised lawns away from the lake front, no grade exceeds 0.45; the west side stays within the lawn grade and is gentler than the east. Ruling grass-ways-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -11858,6 +12029,9 @@
     "P0475",
     "P0169",
     "P0708"
+   ],
+   "facts": [
+    "Measured 30 December 2026: an oak double door in a doorway 4.4 m wide and 6.6 m high. The way up from the Willow is 355 m long, rises 22 m and is grass for 83.4% of its length."
    ]
   },
   {
@@ -17093,12 +17267,24 @@
      "basis": [],
      "result": "The whole 2.74 km road is earth track with no paved stretch; its one bridge, 14 m long about 135 m from the station, carries a gravel deck toned like the track itself. So earth, not paving, runs its full length, not just by the station. Orchestrator decision (redo check 2): The same reading as ootp11-lane-between-station-gates#a6, whose rc1 decision moved with it: bridges carry the road over water and don't make an earth road a surfaced one. Both seats find earth track along the whole road, about 2.75 km, and no paving; the one bridge, 13 to 14 m long, has a gravel deck. Seat A dissents.",
      "result_other": "All 56 terrain samples along the 2,761 m road returned track. The actual walking surface changes at the bridge: the road centreline overlaps 13.35 m of raised gravel deck. Gravel is unpaved, but it is neither earth nor mud; the terrain underneath does not determine the deck material."
+    },
+    {
+     "reading": "The earth track starts at the station's door.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts grass for the first few metres.",
+     "basis": [
+      "ruling:station-track-30dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:station-track-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "An earth road leads passengers away from the station. It starts 5.5 m from the door, beyond grass, so 67% of the first 30 m are earth. The owner accepted that after seeing it measured; a blind reviewer had asked for 80%."
    },
    "quote": [
     {
@@ -17266,13 +17452,22 @@
      "also_at": [
       "transport/station-platform"
      ],
-     "tolerance": "Exact material family; no colour-distance proxy."
+     "tolerance": "Exact material family; no colour-distance proxy.",
+     "superseded": true
     },
     {
      "kind": "material",
      "anchor": "transport/station-building",
      "select": "road texels within 150 m of the station outside the platform",
-     "expect": "at least 60% earth track"
+     "expect": "at least 60% earth track",
+     "superseded": true
+    },
+    {
+     "kind": "material",
+     "anchor": "transport/station-building",
+     "select": "The surface of the road about the station outside the platform, and of the way from the station's road door along it.",
+     "expect": "At least 60% of the road within 150 m of the station is earth, and at least the 67% of the first 30 m from its door that the owner accepted.",
+     "for": "holds"
     },
     {
      "kind": "route",
@@ -17314,7 +17509,7 @@
      "elevation": 6.45,
      "distance": 26.7,
      "hour": 15.0,
-     "look_for": "There is a rough earthen track leading towards carriage space.",
+     "look_for": "At least 60% of the road within 150 m of the station is earth, and at least the 67% of the first 30 m from its door that the owner accepted.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -17331,7 +17526,7 @@
      "elevation": 30.0,
      "distance": 167.95,
      "hour": 15.0,
-     "look_for": "There is a rough earthen track leading towards carriage space.",
+     "look_for": "At least 60% of the road within 150 m of the station is earth, and at least the 67% of the first 30 m from its door that the owner accepted.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -17353,7 +17548,7 @@
      "elevation": 8.0,
      "distance": 24.0,
      "hour": 13.0,
-     "look_for": "There is a rough earthen track leading towards carriage space.",
+     "look_for": "At least 60% of the road within 150 m of the station is earth, and at least the 67% of the first 30 m from its door that the owner accepted.",
      "role": "suggested-exit-eye-level-along-track",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -17377,7 +17572,7 @@
      "elevation": 12.0,
      "distance": 100.02,
      "hour": 13.0,
-     "look_for": "There is a rough earthen track leading towards carriage space.",
+     "look_for": "At least 60% of the road within 150 m of the station is earth, and at least the 67% of the first 30 m from its door that the owner accepted.",
      "role": "suggested-exit-low-along-track-alt",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -17401,7 +17596,7 @@
      "elevation": 34.98,
      "distance": 12.0,
      "hour": 12.0,
-     "look_for": "There is a rough earthen track leading towards carriage space.",
+     "look_for": "At least 60% of the road within 150 m of the station is earth, and at least the 67% of the first 30 m from its door that the owner accepted.",
      "role": "suggested-close-track-surface",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -17410,7 +17605,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling station-track-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -17430,7 +17625,8 @@
     "Sg2576"
    ],
    "facts": [
-    "Splashing carriages repeat a wet earth track; 80% of nearby road samples are earth track."
+    "Splashing carriages repeat a wet earth track; 80% of nearby road samples are earth track.",
+    "Measured 30 December 2026: 79% of the road within 150 m of the station is earth. The first 5.5 m from the door are grass, and 67% of the first 30 m are earth."
    ]
   },
   {
@@ -27590,12 +27786,24 @@
      "basis": [],
      "result": "The launch bush and cabin are on one local side. The casualty lies about 65 m north of the bush, toward the castle rather than across the lake from it. Opposing the cabin-side observer does not make the casualty shore opposite the castle as well.",
      "result_other": "Straight lines from the hut and from the castle to the attack point cross no water; it stands on their side of the inlet, not across the lake."
+    },
+    {
+     "reading": "The shore and its views are enough, without a bush that has them.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling lets the failure stand.",
+     "basis": [
+      "ruling:shore-bush-30dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:shore-bush-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The cover on the shore has to have the West Tower in view. The scene's only hedges at the water stand east of the castle, and none of them sees that tower, so the row fails."
    },
    "quote": [
     {
@@ -27755,7 +27963,8 @@
       "grounds/hut-front",
       "castle/lit-windows-dusk"
      ],
-     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given."
+     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given.",
+     "superseded": true
     },
     {
      "kind": "los",
@@ -27772,7 +27981,8 @@
      "eye_h": 1.6,
      "above": "ground",
      "sample": "bush B and the opposite point P as in ps20-figure-lakes-far-bank; water normals must face each other (dot at least 0.5)",
-     "expect": "line clear, at least 80% over water"
+     "expect": "line clear, at least 80% over water",
+     "superseded": true
     },
     {
      "kind": "los",
@@ -27781,7 +27991,15 @@
      "eye_h": 1.6,
      "above": "ground",
      "sample": "eyes 1.6 m above the bank at 104 bushes on the lake's edge; targets West Tower's top and the castle windows to its right",
-     "expect": "at least one bush sees West Tower and at least 3 windows to its right"
+     "expect": "at least one bush sees West Tower and at least 3 windows to its right",
+     "superseded": true
+    },
+    {
+     "kind": "los",
+     "anchor": "renderer/lake-water",
+     "select": "Every hedge or bush within 2 m of the lake, with lines from behind it to the far bank, the West Tower and the castle's upper windows.",
+     "expect": "A hedge or bush at the water's edge, reached on foot from the Willow, from behind which one sees someone on the far bank, the West Tower and at least three upper windows to its right.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -27826,7 +28044,7 @@
      "elevation": -7.16,
      "distance": 457.09,
      "hour": 18.5,
-     "look_for": "A bush has mutually visible facing shores, with the Owlery tower and upper windows visible to its observer.",
+     "look_for": "A hedge or bush at the water's edge, reached on foot from the Willow, from behind which one sees someone on the far bank, the West Tower and at least three upper windows to its right.",
      "role": "sightline",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -27843,7 +28061,7 @@
      "elevation": 3.24,
      "distance": 70.82,
      "hour": 18.5,
-     "look_for": "A bush has mutually visible facing shores, with the Owlery tower and upper windows visible to its observer.",
+     "look_for": "A hedge or bush at the water's edge, reached on foot from the Willow, from behind which one sees someone on the far bank, the West Tower and at least three upper windows to its right.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -27860,7 +28078,7 @@
      "elevation": 30.0,
      "distance": 335.89,
      "hour": 18.5,
-     "look_for": "A bush has mutually visible facing shores, with the Owlery tower and upper windows visible to its observer.",
+     "look_for": "A hedge or bush at the water's edge, reached on foot from the Willow, from behind which one sees someone on the far bank, the West Tower and at least three upper windows to its right.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -27882,7 +28100,7 @@
      "elevation": 0.5,
      "distance": 240.0,
      "hour": 15.0,
-     "look_for": "A bush has mutually visible facing shores, with the Owlery tower and upper windows visible to its observer.",
+     "look_for": "A hedge or bush at the water's edge, reached on foot from the Willow, from behind which one sees someone on the far bank, the West Tower and at least three upper windows to its right.",
      "role": "suggested-shore-bush-across-water",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -27906,7 +28124,7 @@
      "elevation": -4.5,
      "distance": 295.0,
      "hour": 15.0,
-     "look_for": "A bush has mutually visible facing shores, with the Owlery tower and upper windows visible to its observer.",
+     "look_for": "A hedge or bush at the water's edge, reached on foot from the Willow, from behind which one sees someone on the far bank, the West Tower and at least three upper windows to its right.",
      "role": "suggested-shore-bush-to-west-tower",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -27930,7 +28148,7 @@
      "elevation": 55.0,
      "distance": 619.99,
      "hour": 12.0,
-     "look_for": "A bush has mutually visible facing shores, with the Owlery tower and upper windows visible to its observer.",
+     "look_for": "A hedge or bush at the water's edge, reached on foot from the Willow, from behind which one sees someone on the far bank, the West Tower and at least three upper windows to its right.",
      "role": "suggested-aerial-route",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -27939,7 +28157,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling shore-bush-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -27972,7 +28190,8 @@
     "Sg2612"
    ],
    "facts": [
-    "No accepted passage adds a requirement; the row's measured result stands."
+    "No accepted passage adds a requirement; the row's measured result stands.",
+    "Measured 30 December 2026: field hedges east of the castle are the only growth at the water. From none of the 1,270 places tried behind them does the West Tower show."
    ]
   },
   {
@@ -28898,12 +29117,24 @@
      "basis": [],
      "result": "A screened woodland-edge eye 48 m from the hut sees stairs and Willow together. This patch belongs to the main woodland margin, not an isolated grove standing between castle, hut and Willow. A clump beside a different task clearing is not the same witness.",
      "result_other": "The screened eyes that see the Willow and the steps lie on the main Forest's own margin, the best 48 m from the hut; no detached clump serves as the cover."
+    },
+    {
+     "reading": "A screened place is hidden on at least 75% of the bearings from open ground.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts 53%.",
+     "basis": [
+      "ruling:forest-edge-screen-30dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:forest-edge-screen-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "Someone standing among the Forest's edge trees is screened enough. The best place with the Willow in view is hidden on 53% of the bearings from open ground. The owner accepted that after seeing it measured; a blind reviewer had asked for 75%."
    },
    "quote": [
     {
@@ -29046,7 +29277,8 @@
       "castle/main-doors",
       "grounds/hut-front"
      ],
-     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given."
+     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given.",
+     "superseded": true
     },
     {
      "kind": "los",
@@ -29055,7 +29287,15 @@
      "eye_h": 1.6,
      "above": "ground",
      "sample": "261 eyes 1.6 m up among the trees of the Forest edge between the hut and the Willow; 7 targets on the Willow's crown",
-     "expect": "an eye with trees close round it still sees the Willow"
+     "expect": "an eye with trees close round it still sees the Willow",
+     "superseded": true
+    },
+    {
+     "kind": "los",
+     "anchor": "site/forest-edge",
+     "select": "Places among the trees of the Forest's margin near the Willow and the hut: the share of the Willow in view, and the bearings out of the Forest on which people on open ground would not see someone there.",
+     "expect": "One place just inside the Forest's edge has at least half of the Willow in view, and is hidden from open ground on at least the 53% of bearings that the owner accepted.",
+     "for": "holds"
     },
     {
      "kind": "los",
@@ -29089,7 +29329,7 @@
      "elevation": 1.43,
      "distance": 385.12,
      "hour": 15.0,
-     "look_for": "A single screened position shows the Willow and figures approaching from the castle.",
+     "look_for": "One place just inside the Forest's edge has at least half of the Willow in view, and is hidden from open ground on at least the 53% of bearings that the owner accepted.",
      "role": "sightline",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -29106,7 +29346,7 @@
      "elevation": 10.0,
      "distance": 149.28,
      "hour": 15.0,
-     "look_for": "A single screened position shows the Willow and figures approaching from the castle.",
+     "look_for": "One place just inside the Forest's edge has at least half of the Willow in view, and is hidden from open ground on at least the 53% of bearings that the owner accepted.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -29123,7 +29363,7 @@
      "elevation": 30.0,
      "distance": 447.84,
      "hour": 15.0,
-     "look_for": "A single screened position shows the Willow and figures approaching from the castle.",
+     "look_for": "One place just inside the Forest's edge has at least half of the Willow in view, and is hidden from open ground on at least the 53% of bearings that the owner accepted.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -29145,7 +29385,7 @@
      "elevation": 9.11,
      "distance": 382.82,
      "hour": 21.5,
-     "look_for": "A single screened position shows the Willow and figures approaching from the castle.",
+     "look_for": "One place just inside the Forest's edge has at least half of the Willow in view, and is hidden from open ground on at least the 53% of bearings that the owner accepted.",
      "role": "suggested-eye-level-through-clump-dusk",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -29169,7 +29409,7 @@
      "elevation": 9.11,
      "distance": 382.82,
      "hour": 15.0,
-     "look_for": "A single screened position shows the Willow and figures approaching from the castle.",
+     "look_for": "One place just inside the Forest's edge has at least half of the Willow in view, and is hidden from open ground on at least the 53% of bearings that the owner accepted.",
      "role": "suggested-eye-level-through-clump-afternoon",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -29193,7 +29433,7 @@
      "elevation": 12.0,
      "distance": 90.0,
      "hour": 15.0,
-     "look_for": "A single screened position shows the Willow and figures approaching from the castle.",
+     "look_for": "One place just inside the Forest's edge has at least half of the Willow in view, and is hidden from open ground on at least the 53% of bearings that the owner accepted.",
      "role": "suggested-close-oblique-willow-toward-edge",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -29202,7 +29442,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling forest-edge-screen-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -29224,7 +29464,8 @@
     "Sg2642"
    ],
    "facts": [
-    "Check 2 already tests the objected passage: 35 of 261 concealed eye points have clear sight lines to the Whomping Willow and to the top of the castle's front steps."
+    "Check 2 already tests the objected passage: 35 of 261 concealed eye points have clear sight lines to the Whomping Willow and to the top of the castle's front steps.",
+    "Measured 30 December 2026: 116 of 1,065 places among the edge's trees have half of the Willow in view. The best hidden, 82 m from it, is hidden on 53% of the bearings from open ground."
    ]
   },
   {
@@ -30940,12 +31181,24 @@
      "basis": [],
      "result": "On the course from the first-years' walk's end to the harbour mouth, the water away from the shore shelves is 3.0 m deep at least, 5.3-5.5 m at the median, and 3.66 m or more on 92-94% of it. My blind measured a course from the wrong shore. Orchestrator decision (redo check 2): D1. Seat A's own connected route has a central minimum of 3.60 m, within the reading's 'about'. Seat O's course from the walk's end is never under 3.0 m away from the shore shelves, is 3.66 m or deeper on 92 to 94% of it, and has a median of 5.3 to 5.5 m. Seat A dissents: the crossing is not uniformly that deep.",
      "result_other": "A connected route at 0.5 m draft has a central minimum of 3.60 m, just under 3.66. A deeper 113 m course exists, but starts 47 m from the marked path and finishes 14 m short of the harbour. It does not establish a uniformly deep initial crossing."
+    },
+    {
+     "reading": "The bottom goes out of sight within 10 m of a typical bank.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts 17 m.",
+     "basis": [
+      "ruling:lake-bottom-30dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:lake-bottom-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The lake is 12 m deep, and a swimmer loses sight of the bottom 17 m out from a typical bank. The owner accepted that as soon after seeing it measured; a blind reviewer had asked for 10 m."
    },
    "quote": [
     {
@@ -31061,14 +31314,23 @@
      "expect": "The lake contains deep swimming water where the bed need not remain visible.",
      "from": "renderer/lake-water",
      "to": "site/beach",
-     "tolerance": "0.25 m for local surface interpolation; signs outside that band."
+     "tolerance": "0.25 m for local surface interpolation; signs outside that band.",
+     "superseded": true
     },
     {
      "kind": "height",
      "anchor": "extra:lake_c",
      "h": -5.5,
      "above": "lake",
-     "expect": "the deepest bed lies at least 5.5 m (three fathoms) below the lake surface"
+     "expect": "the deepest bed lies at least 5.5 m (three fathoms) below the lake surface",
+     "superseded": true
+    },
+    {
+     "kind": "height",
+     "anchor": "renderer/lake-water",
+     "select": "Water depth along straight ways out from every bank of the lake, and the depth at which the page's water hides the bed.",
+     "expect": "The lake is at least 5.5 m (three fathoms) deep at its deepest, and its bottom goes out of sight no farther out from a typical bank than the 17 m the owner accepted.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -31099,7 +31361,7 @@
      "elevation": 3.24,
      "distance": 70.82,
      "hour": 18.5,
-     "look_for": "The lake contains deep swimming water where the bed need not remain visible.",
+     "look_for": "The lake is at least 5.5 m (three fathoms) deep at its deepest, and its bottom goes out of sight no farther out from a typical bank than the 17 m the owner accepted.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -31116,14 +31378,14 @@
      "elevation": 30.0,
      "distance": 335.89,
      "hour": 18.5,
-     "look_for": "The lake contains deep swimming water where the bed need not remain visible.",
+     "look_for": "The lake is at least 5.5 m (three fathoms) deep at its deepest, and its bottom goes out of sight no farther out from a typical bank than the 17 m the owner accepted.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     }
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling lake-bottom-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -31153,7 +31415,8 @@
     "Sg2612"
    ],
    "facts": [
-    "No accepted passage adds a requirement; the row's measured result stands."
+    "No accepted passage adds a requirement; the row's measured result stands.",
+    "Measured 30 December 2026: the lake is 12 m deep at its deepest. Its bed is out of sight under 3.7 m of water, which is reached 17 m out from a typical bank and 7 m from the best one. From 1.4% of the banks it takes 10 m or less."
    ]
   },
   {
@@ -51047,15 +51310,25 @@
      "holds": false,
      "result": "From the actual High Street junction at (-759.2, -1230.8), the side road runs 266.4 m to the teashop. It accumulates 1.30 m uphill and 3.51 m downhill, ending 2.21 m lower. It does not climb throughout.",
      "result_other": "The side road from the High Street's south-east end runs 144 m to the teashop and stays level within 1.1 m, under 1% grade, so there is no sustained climb up to the shop or fall on leaving."
+    },
+    {
+     "reading": "A small shop covers at most 75% of the other shops' middling plan.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts 93%.",
+     "basis": [
+      "ruling:small-teashop-30dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
+    "by": "user",
     "basis": [
+     "ruling:small-teashop-30dec",
      "ruling:reading-questions-26nov"
     ],
     "differs_from_wh": false,
-    "text": "The direction is along the side street away from the High Street, without any required climb."
+    "text": "The direction is along the side street away from the High Street, without any required climb. The teashop is small as the scene has it: 74 square metres, less than the Hog's Head's 80. The owner accepted that after seeing it measured; a blind reviewer had asked for at most 75% of the other shops' middling plan, and it is 93%."
    },
    "quote": [
     {
@@ -51184,14 +51457,23 @@
      "also_at": [
       "village/streets"
      ],
-     "tolerance": "Resolve paths to within one source-grid cell; include bends and explicit waypoints."
+     "tolerance": "Resolve paths to within one source-grid cell; include bends and explicit waypoints.",
+     "superseded": true
     },
     {
      "kind": "route",
      "from": "village/high-street",
      "to": "village/puddifoots",
      "sample": "the shortest road path from the High Street's centre line to the shop",
-     "expect": "the teashop on a side road off the High Street"
+     "expect": "the teashop on a side road off the High Street",
+     "superseded": true
+    },
+    {
+     "kind": "distance",
+     "anchor": "village/high-street",
+     "select": "The plans of the village's named shops and inns, and how far the teashop's front stands from the High Street's middle.",
+     "expect": "Madam Puddifoot's stands off the High Street on a side road. Its plan is no larger than the 93% of the other shops' middling plan that the owner accepted.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -51214,7 +51496,7 @@
      "elevation": 31.66,
      "distance": 140.12,
      "hour": 13.0,
-     "look_for": "The teashop is smaller than an inn and lies off the main street.",
+     "look_for": "Madam Puddifoot's stands off the High Street on a side road. Its plan is no larger than the 93% of the other shops' middling plan that the owner accepted.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -51231,7 +51513,7 @@
      "elevation": 30.0,
      "distance": 1119.62,
      "hour": 13.0,
-     "look_for": "The teashop is smaller than an inn and lies off the main street.",
+     "look_for": "Madam Puddifoot's stands off the High Street on a side road. Its plan is no larger than the 93% of the other shops' middling plan that the owner accepted.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -51253,7 +51535,7 @@
      "elevation": 78.0,
      "distance": 260.0,
      "hour": 12.0,
-     "look_for": "The teashop is smaller than an inn and lies off the main street.",
+     "look_for": "Madam Puddifoot's stands off the High Street on a side road. Its plan is no larger than the 93% of the other shops' middling plan that the owner accepted.",
      "role": "suggested-aerial-junction",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -51277,7 +51559,7 @@
      "elevation": 40.0,
      "distance": 160.0,
      "hour": 12.0,
-     "look_for": "The teashop is smaller than an inn and lies off the main street.",
+     "look_for": "Madam Puddifoot's stands off the High Street on a side road. Its plan is no larger than the 93% of the other shops' middling plan that the owner accepted.",
      "role": "suggested-oblique-from-high-street",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -51301,7 +51583,7 @@
      "elevation": 8.0,
      "distance": 35.0,
      "hour": 12.0,
-     "look_for": "The teashop is smaller than an inn and lies off the main street.",
+     "look_for": "Madam Puddifoot's stands off the High Street on a side road. Its plan is no larger than the 93% of the other shops' middling plan that the owner accepted.",
      "role": "suggested-frontage-alt-side",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -51310,7 +51592,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling small-teashop-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -51327,6 +51609,9 @@
     "P0728",
     "Sh1532",
     "Sh1480"
+   ],
+   "facts": [
+    "Measured 30 December 2026: the teashop's plan is 74 square metres. The Hog's Head has 80, the Post Office 106, Honeydukes 108 and Gladrags 125; Zonko's, Dervish and Banges and Scrivenshaft's have 47 to 54. Its front is 119 m from the High Street's middle."
    ]
   },
   {
@@ -51588,12 +51873,24 @@
      "basis": [],
      "result": "The nearest drive point is 53 m from the stadium perimeter. Even allowing roughly 25 m more to the nominal playing boundary gives less than 91 m. The 149 m centre distance measures a different endpoint.",
      "result_other": "The field lies 55-63 m from the drive, under 91 m."
+    },
+    {
+     "reading": "To pass the stadium the drive has to come within 30 m of the stands.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts 53 m.",
+     "basis": [
+      "ruling:drive-past-stadium-30dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:drive-past-stadium-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The drive passes the Quidditch stadium where it comes within 53 m of the stands. The owner accepted that after seeing it measured; a blind reviewer had asked for 30 m, and the register for 250 m."
    },
    "quote": [
     {
@@ -51792,7 +52089,8 @@
       "castle/main-doors",
       "site/drive-dip"
      ],
-     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given."
+     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given.",
+     "superseded": true
     },
     {
      "kind": "los",
@@ -51801,7 +52099,15 @@
      "eye_h": 1.6,
      "above": "ground",
      "sample": "eyes 1.6 m above the drive from the steps' foot to the gates; targets 5 and 12 m above the stands",
-     "expect": "the drive passes within 250 m of the pitch, and the air over the stands is in view from it"
+     "expect": "the drive passes within 250 m of the pitch, and the air over the stands is in view from it",
+     "superseded": true
+    },
+    {
+     "kind": "los",
+     "anchor": "grounds/gates-outside",
+     "select": "The drive from the main steps to the gates, its nearest point to the stands, and lines from eyes on it to players 5 m above the stands.",
+     "expect": "The drive down to the gates comes at least as close to the stands as the 53 m the owner accepted, and players in the air over the stands are in view from it.",
+     "for": "holds"
     },
     {
      "kind": "distance",
@@ -51855,7 +52161,7 @@
      "elevation": 5.49,
      "distance": 199.1,
      "hour": 15.0,
-     "look_for": "Players aloft can be seen as walkers pass the ground.",
+     "look_for": "The drive down to the gates comes at least as close to the stands as the 53 m the owner accepted, and players in the air over the stands are in view from it.",
      "role": "sightline",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -51872,7 +52178,7 @@
      "elevation": 2.9,
      "distance": 17.98,
      "hour": 15.0,
-     "look_for": "Players aloft can be seen as walkers pass the ground.",
+     "look_for": "The drive down to the gates comes at least as close to the stands as the 53 m the owner accepted, and players in the air over the stands are in view from it.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -51889,7 +52195,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 15.0,
-     "look_for": "Players aloft can be seen as walkers pass the ground.",
+     "look_for": "The drive down to the gates comes at least as close to the stands as the 53 m the owner accepted, and players in the air over the stands are in view from it.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -51906,7 +52212,7 @@
      "elevation": 5.49,
      "distance": 199.1,
      "hour": 15.0,
-     "look_for": "Players aloft can be seen as walkers pass the ground.",
+     "look_for": "The drive down to the gates comes at least as close to the stands as the 53 m the owner accepted, and players in the air over the stands are in view from it.",
      "role": "sightline",
      "by": "judge-suggested, adopted from arm replan (tools.canon_arms)"
     },
@@ -51923,7 +52229,7 @@
      "elevation": 2.9,
      "distance": 17.98,
      "hour": 15.0,
-     "look_for": "Players aloft can be seen as walkers pass the ground.",
+     "look_for": "The drive down to the gates comes at least as close to the stands as the 53 m the owner accepted, and players in the air over the stands are in view from it.",
      "role": "close",
      "by": "judge-suggested, adopted from arm replan (tools.canon_arms)"
     },
@@ -51940,14 +52246,14 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 15.0,
-     "look_for": "Players aloft can be seen as walkers pass the ground.",
+     "look_for": "The drive down to the gates comes at least as close to the stands as the 53 m the owner accepted, and players in the air over the stands are in view from it.",
      "role": "context",
      "by": "judge-suggested, adopted from arm replan (tools.canon_arms)"
     }
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling drive-past-stadium-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -51969,6 +52275,9 @@
     "Sg2131",
     "Sg2560",
     "Sg2666"
+   ],
+   "facts": [
+    "Measured 30 December 2026: the drive's nearest point is 52.6 m from the stands, and players over them are in view from 374 m of its 634 m."
    ]
   },
   {
@@ -56281,12 +56590,24 @@
      "basis": [],
      "result": "The pitch does not first appear at the mouth. Even 4–12 m back among the thinning trees, eight of forty sampled 3 m eyes reach a stadium target. At the outer edge some ordinary standing eyes already see stands or hoop tops.",
      "result_other": "From the track's mouth, from 10-70 m inside it and from 10-20 m out on the lawn, the stands' top is hidden at eye height; the scene gives no view at the mouth either."
+    },
+    {
+     "reading": "The hoops are part of the stadium, so seeing their tops is enough.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling asks for more than the hoops' tops.",
+     "basis": [
+      "ruling:stadium-hoops-30dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:stadium-hoops-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "Seeing the stadium means seeing its stands. From under the Forest's last trees only the tops of the hoops show, so the row fails."
    },
    "quote": [
     {
@@ -56403,7 +56724,8 @@
      "also_at": [
       "renderer/trees"
      ],
-     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given."
+     "tolerance": "Terminal surfaces within 1 m of the target count as reached, unless a different depth margin is given.",
+     "superseded": true
     },
     {
      "kind": "los",
@@ -56412,7 +56734,15 @@
      "eye_h": 1.7,
      "above": "ground",
      "sample": "40 eyes 0-4 m inside the Forest body within 250 m of the hut, 1.7 and 3 m up; the six hoops' tops and twelve points on the stands' top rail",
-     "expect": "the stadium in view from under the edge trees"
+     "expect": "the stadium in view from under the edge trees",
+     "superseded": true
+    },
+    {
+     "kind": "los",
+     "anchor": "site/forest-edge",
+     "select": "Places under a tree's crown just inside the Forest's edge near the hut, with lines to the stands and the hoops.",
+     "expect": "From one place under the Forest's last trees, within 250 m of the hut, much of the Quidditch stadium is in view: its stands, not only the tops of its hoops.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -56435,7 +56765,7 @@
      "elevation": 4.6,
      "distance": 306.52,
      "hour": 15.0,
-     "look_for": "The field comes into view before the trees are wholly behind the walkers.",
+     "look_for": "From one place under the Forest's last trees, within 250 m of the hut, much of the Quidditch stadium is in view: its stands, not only the tops of its hoops.",
      "role": "sightline",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -56452,7 +56782,7 @@
      "elevation": 10.0,
      "distance": 149.28,
      "hour": 15.0,
-     "look_for": "The field comes into view before the trees are wholly behind the walkers.",
+     "look_for": "From one place under the Forest's last trees, within 250 m of the hut, much of the Quidditch stadium is in view: its stands, not only the tops of its hoops.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -56469,7 +56799,7 @@
      "elevation": 30.0,
      "distance": 447.84,
      "hour": 15.0,
-     "look_for": "The field comes into view before the trees are wholly behind the walkers.",
+     "look_for": "From one place under the Forest's last trees, within 250 m of the hut, much of the Quidditch stadium is in view: its stands, not only the tops of its hoops.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -56491,7 +56821,7 @@
      "elevation": 0.0,
      "distance": 40.0,
      "hour": 12.0,
-     "look_for": "The field comes into view before the trees are wholly behind the walkers.",
+     "look_for": "From one place under the Forest's last trees, within 250 m of the hut, much of the Quidditch stadium is in view: its stands, not only the tops of its hoops.",
      "role": "suggested-eye-under-edge-trees-to-pitch",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -56515,7 +56845,7 @@
      "elevation": 0.0,
      "distance": 60.0,
      "hour": 12.0,
-     "look_for": "The field comes into view before the trees are wholly behind the walkers.",
+     "look_for": "From one place under the Forest's last trees, within 250 m of the hut, much of the Quidditch stadium is in view: its stands, not only the tops of its hoops.",
      "role": "suggested-eye-deeper-among-trunks-to-pitch",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -56539,7 +56869,7 @@
      "elevation": 0.14,
      "distance": 40.0,
      "hour": 12.0,
-     "look_for": "The field comes into view before the trees are wholly behind the walkers.",
+     "look_for": "From one place under the Forest's last trees, within 250 m of the hut, much of the Quidditch stadium is in view: its stands, not only the tops of its hoops.",
      "role": "suggested-eye-path-mouth-by-hut-to-stands",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -56548,7 +56878,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling stadium-hoops-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -56564,6 +56894,9 @@
     "Sg1600",
     "P0781",
     "Sf0489"
+   ],
+   "facts": [
+    "Measured 30 December 2026: from 29 of 645 places under the last trees at least one hoop's top shows, all six from the best. None of the stands shows from any of them, even from 3 m up."
    ]
   },
   {
@@ -58877,12 +59210,24 @@
      "basis": [],
      "result": "From the stair foot to a connected Forest margin the exterior walk is 222 m, descending 12.3 m overall (net grade about 5.5%). At an assumed 1 m/s in darkness that is 3.7 minutes. The route does not include travel through the castle.",
      "result_other": "From the doors to the nearest Forest trees by the hut is 333 m over grass, falling 11.8 m: 4.0 minutes at 1.4 m/s, or 5.5 minutes at a dark-night 1.0 m/s, within two to five minutes."
+    },
+    {
+     "reading": "The walk is grass for clearly more than 90% of its length, with an allowance of 3 points for error.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling accepts 93%.",
+     "basis": [
+      "ruling:grass-ways-30dec"
+     ]
     }
    ],
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:grass-ways-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "From the steps' foot the walk to the Forest's first trees is straight, and grass for 93% of its length. The owner accepted that share after seeing it measured. A blind reviewer had asked for 90%, which it clears by less than the allowance for error."
    },
    "quote": [
     {
@@ -59010,13 +59355,22 @@
      "also_at": [
       "site/ground-lawn"
      ],
-     "tolerance": "Resolve paths to within one source-grid cell; include bends and explicit waypoints."
+     "tolerance": "Resolve paths to within one source-grid cell; include bends and explicit waypoints.",
+     "superseded": true
     },
     {
      "kind": "route",
      "from": "castle/main-doors",
      "to": "site/forest-edge",
-     "expect": "a walk over lawn from the steps' foot to the nearest Forest edge, without obstacles"
+     "expect": "a walk over lawn from the steps' foot to the nearest Forest edge, without obstacles",
+     "superseded": true
+    },
+    {
+     "kind": "route",
+     "anchor": "castle/main-doors",
+     "select": "The shortest way over open ground from the foot of the main steps to the nearest of the Forest's first trees, and its surface.",
+     "expect": "A walk from the steps' foot to the nearest of the Forest's first trees, at most a tenth longer than a straight line, and grass for at least the 93% of its length that the owner accepted.",
+     "for": "holds"
     },
     {
      "kind": "presence",
@@ -59039,7 +59393,7 @@
      "elevation": 18.63,
      "distance": 20.38,
      "hour": 17.0,
-     "look_for": "An open crossing leads from the entrance stairs to the first tree cover.",
+     "look_for": "A walk from the steps' foot to the nearest of the Forest's first trees, at most a tenth longer than a straight line, and grass for at least the 93% of its length that the owner accepted.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -59056,7 +59410,7 @@
      "elevation": 30.0,
      "distance": 120.0,
      "hour": 17.0,
-     "look_for": "An open crossing leads from the entrance stairs to the first tree cover.",
+     "look_for": "A walk from the steps' foot to the nearest of the Forest's first trees, at most a tenth longer than a straight line, and grass for at least the 93% of its length that the owner accepted.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -59078,7 +59432,7 @@
      "elevation": 10.99,
      "distance": 14.0,
      "hour": 17.0,
-     "look_for": "An open crossing leads from the entrance stairs to the first tree cover.",
+     "look_for": "A walk from the steps' foot to the nearest of the Forest's first trees, at most a tenth longer than a straight line, and grass for at least the 93% of its length that the owner accepted.",
      "role": "suggested-top-step-outward",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -59102,7 +59456,7 @@
      "elevation": 8.0,
      "distance": 160.0,
      "hour": 15.0,
-     "look_for": "An open crossing leads from the entrance stairs to the first tree cover.",
+     "look_for": "A walk from the steps' foot to the nearest of the Forest's first trees, at most a tenth longer than a straight line, and grass for at least the 93% of its length that the owner accepted.",
      "role": "suggested-low-side-oblique",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -59126,7 +59480,7 @@
      "elevation": 37.15,
      "distance": 173.85,
      "hour": 13.0,
-     "look_for": "An open crossing leads from the entrance stairs to the first tree cover.",
+     "look_for": "A walk from the steps' foot to the nearest of the Forest's first trees, at most a tenth longer than a straight line, and grass for at least the 93% of its length that the owner accepted.",
      "role": "suggested-high-behind-outward",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -59135,7 +59489,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "",
+   "note": "Ruling grass-ways-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [
@@ -59151,6 +59505,9 @@
     "P1012",
     "P1045",
     "Sf0581"
+   ],
+   "facts": [
+    "Measured 30 December 2026: the walk is 226 m long, straight, and grass for 92.6% of its length."
    ]
   },
   {
@@ -79803,9 +80160,12 @@
    "id": "new-willow-gap-outlooks",
    "assertion": "The Willow's root gap can be seen from a screened place beside the Forest.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:forest-edge-screen-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The place has to be screened as well as have the view. Five places among the Forest's edge trees see the hole in the Willow's roots, but the best of them is hidden on only 11% of the bearings from open ground, so the row fails."
    },
    "alternatives": [
     {
@@ -79816,6 +80176,15 @@
      "basis": [],
      "result": "The Forest oak sees the Willow hole from 154.4 m. From the castle frontage, terrain blocks all 1,320 ground-level rays. Only one of 5,131 elevated rays clears the terrain, masonry, roots and intervening trees. That exceptional pane does not give a general diagonal view.",
      "result_other": "54 Forest-edge eyes in cover see the root gap, but of 69 lines from it only 8 reach castle masonry, all at the west range's foot, 32-62 degrees off the gap's facing (162.5); terrain hides the entrance front."
+    },
+    {
+     "reading": "A place among the edge's trees counts as screened wherever it stands.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling asks for more cover than these places have.",
+     "basis": [
+      "ruling:forest-edge-screen-30dec"
+     ]
     }
    ],
    "quote": [
@@ -79881,7 +80250,15 @@
      "expect": "Trace from site/forest-edge tree-clump cover to willow/roots gap; require a visible opening while the observer remains screened.",
      "for": "holds",
      "to": "willow/roots",
-     "result_other": "The gap faces 162.5 degrees. Of 1,850 Forest-edge eyes in tree cover within 65 degrees of its facing, 54 see the hollow's front at the mouth's height clear of terrain, meshes and crowns; the nearest stand 148 to 159 m away, in cover 0.9 to 1.0."
+     "result_other": "The gap faces 162.5 degrees. Of 1,850 Forest-edge eyes in tree cover within 65 degrees of its facing, 54 see the hollow's front at the mouth's height clear of terrain, meshes and crowns; the nearest stand 148 to 159 m away, in cover 0.9 to 1.0.",
+     "superseded": true
+    },
+    {
+     "kind": "los",
+     "anchor": "site/forest-edge",
+     "select": "Places among the trees of the Forest's margin near the Willow: the share of the hole in view, and the bearings out of the Forest on which people on open ground would not see someone there.",
+     "expect": "One place just inside the Forest's edge has at least half of the hole in the Willow's roots in view, and is hidden from most of the open ground.",
+     "for": "holds"
     },
     {
      "kind": "los",
@@ -79907,7 +80284,7 @@
      "elevation": 2.16,
      "distance": 385.27,
      "hour": 15.0,
-     "look_for": "Trace from site/forest-edge tree-clump cover to willow/roots gap; require a visible opening while the observer remains screened.",
+     "look_for": "One place just inside the Forest's edge has at least half of the hole in the Willow's roots in view, and is hidden from most of the open ground.",
      "role": "sightline",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -79924,7 +80301,7 @@
      "elevation": 10.0,
      "distance": 149.28,
      "hour": 15.0,
-     "look_for": "Trace from site/forest-edge tree-clump cover to willow/roots gap; require a visible opening while the observer remains screened.",
+     "look_for": "One place just inside the Forest's edge has at least half of the hole in the Willow's roots in view, and is hidden from most of the open ground.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -79941,7 +80318,7 @@
      "elevation": 30.0,
      "distance": 447.84,
      "hour": 15.0,
-     "look_for": "Trace from site/forest-edge tree-clump cover to willow/roots gap; require a visible opening while the observer remains screened.",
+     "look_for": "One place just inside the Forest's edge has at least half of the hole in the Willow's roots in view, and is hidden from most of the open ground.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -79963,7 +80340,7 @@
      "elevation": 9.53,
      "distance": 370.09,
      "hour": 21.5,
-     "look_for": "Trace from site/forest-edge tree-clump cover to willow/roots gap; require a visible opening while the observer remains screened.",
+     "look_for": "One place just inside the Forest's edge has at least half of the hole in the Willow's roots in view, and is hidden from most of the open ground.",
      "role": "suggested-inside-forest-clump-dusk",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -79987,7 +80364,7 @@
      "elevation": 8.71,
      "distance": 404.64,
      "hour": 21.5,
-     "look_for": "Trace from site/forest-edge tree-clump cover to willow/roots gap; require a visible opening while the observer remains screened.",
+     "look_for": "One place just inside the Forest's edge has at least half of the hole in the Willow's roots in view, and is hidden from most of the open ground.",
      "role": "suggested-behind-forest-clump-dusk",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -80011,7 +80388,7 @@
      "elevation": 80.0,
      "distance": 480.0,
      "hour": 15.0,
-     "look_for": "Trace from site/forest-edge tree-clump cover to willow/roots gap; require a visible opening while the observer remains screened.",
+     "look_for": "One place just inside the Forest's edge has at least half of the hole in the Willow's roots in view, and is hidden from most of the open ground.",
      "role": "suggested-plan-aerial",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -80020,7 +80397,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Book checks decide holds. Optional interpretations are unmeasured and assessed separately; no scene fixes are authorized.",
+   "note": "Book checks decide holds. Optional interpretations are unmeasured and assessed separately; no scene fixes are authorized. Ruling forest-edge-screen-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -80028,7 +80405,8 @@
    "status": "agreed",
    "facts": [
     "An eye beside a Forest-edge oak 154.4 m from the Willow sees its dark root opening. Exact transformed tree and root meshes clear the ray; three neighbouring tree centres lie within 7.8 m.",
-    "Screened eyes about 150 m south of the Willow, inside dense edge woodland, see the root gap."
+    "Screened eyes about 150 m south of the Willow, inside dense edge woodland, see the root gap.",
+    "Measured 30 December 2026: 5 of 653 places among the edge's trees have half of the hole in view. The best hidden, 167 m from it, is hidden on 11% of the bearings from open ground. A blind reviewer had asked for 75%."
    ]
   },
   {
@@ -84286,19 +84664,31 @@
    "id": "new-forest-centaur-gathering-space",
    "assertion": "Deep in the Forest, beyond dense canopy, a clearing has room for about fifty centaurs.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:centaur-clearing-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "The clearing lies deep in the Forest. Grawp's clearing has the room, but it is 190 m from the Forest's nearest edge, and the owner ruled that this is not deep, so the row fails. He gave no number: the 300 m and the 80% of cover it was measured against are a blind reviewer's."
    },
    "alternatives": [
     {
      "reading": "White Hound places a canopied gathering clearing north of the castle, with room for roughly fifty centaurs.",
      "by": "wh",
-     "followed": true,
-     "why": "This interpretation is optional; the cited book requirement alone decides whether the row holds.",
+     "followed": false,
+     "why": "The scene has no such clearing in the Forest: the spot near (-983, 1582) that was taken for it is in another wood, about 88 m outside the Forest.",
      "basis": [],
      "result": "On bearing 330° from the castle, 47 nonoverlapping standing positions fit under crowns at 5.5 m clearance in a 60 m diameter near (−983, 1582). A 74 m diameter nearby fits 61. This is a northern gathering space distinct from the named giant and spider sites.",
      "result_other": "Conceded: an unmarked space on bearing about 330 degrees, near (-983, 1582), fits some fifty standing places under crowns 5.5 m up: a northern gathering ground."
+    },
+    {
+     "reading": "Grawp's clearing is deep enough, because the walk to it from the hut is long and nearly all inside the Forest.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling goes by how near the Forest's edge is.",
+     "basis": [
+      "ruling:centaur-clearing-30dec"
+     ]
     }
    ],
    "quote": [
@@ -84425,7 +84815,15 @@
      "select": "Inspect a dim clearing reached through dense woodland; distinguish its approach and margin from the occupied open ground.",
      "expect": "Measure the open area of a deep site/forest-above clearing; it must fit about fifty centaurs, about 250 m2 or more.",
      "for": "holds",
-     "result_other": "Grawp's clearing has 7,264 m2 of open ground inside forest 76% under crowns; fifty centaurs need roughly 250 to 500 m2."
+     "result_other": "Grawp's clearing has 7,264 m2 of open ground inside forest 76% under crowns; fifty centaurs need roughly 250 to 500 m2.",
+     "superseded": true
+    },
+    {
+     "kind": "presence",
+     "anchor": "site/forest-above",
+     "select": "The clearings the scene makes in the Forest: the open ground in each, its distance from the Forest's nearest edge, and the crowns over the ground round it.",
+     "expect": "A clearing deep in the Forest, well away from every edge, among dense trees, with open ground for about fifty centaurs, about 250 m2 or more.",
+     "for": "holds"
     },
     {
      "kind": "distance",
@@ -84449,7 +84847,7 @@
      "elevation": 14.07,
      "distance": 909.33,
      "hour": 15.0,
-     "look_for": "Measure the open area of a deep site/forest-above clearing; it must fit about fifty centaurs, about 250 m2 or more.",
+     "look_for": "A clearing deep in the Forest, well away from every edge, among dense trees, with open ground for about fifty centaurs, about 250 m2 or more.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -84466,7 +84864,7 @@
      "elevation": 30.0,
      "distance": 6717.7,
      "hour": 15.0,
-     "look_for": "Measure the open area of a deep site/forest-above clearing; it must fit about fifty centaurs, about 250 m2 or more.",
+     "look_for": "A clearing deep in the Forest, well away from every edge, among dense trees, with open ground for about fifty centaurs, about 250 m2 or more.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -84488,7 +84886,7 @@
      "elevation": 87.0,
      "distance": 260.0,
      "hour": 12.0,
-     "look_for": "Measure the open area of a deep site/forest-above clearing; it must fit about fifty centaurs, about 250 m2 or more.",
+     "look_for": "A clearing deep in the Forest, well away from every edge, among dense trees, with open ground for about fifty centaurs, about 250 m2 or more.",
      "role": "suggested-overhead",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -84512,7 +84910,7 @@
      "elevation": 35.0,
      "distance": 220.01,
      "hour": 15.0,
-     "look_for": "Measure the open area of a deep site/forest-above clearing; it must fit about fifty centaurs, about 250 m2 or more.",
+     "look_for": "A clearing deep in the Forest, well away from every edge, among dense trees, with open ground for about fifty centaurs, about 250 m2 or more.",
      "role": "suggested-low-oblique",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -84536,7 +84934,7 @@
      "elevation": 13.95,
      "distance": 123.58,
      "hour": 12.0,
-     "look_for": "Measure the open area of a deep site/forest-above clearing; it must fit about fifty centaurs, about 250 m2 or more.",
+     "look_for": "A clearing deep in the Forest, well away from every edge, among dense trees, with open ground for about fifty centaurs, about 250 m2 or more.",
      "role": "suggested-approach",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -84545,7 +84943,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Book checks decide holds. Optional interpretations are unmeasured and assessed separately; no scene fixes are authorized.",
+   "note": "Book checks decide holds. Optional interpretations are unmeasured and assessed separately; no scene fixes are authorized. Ruling centaur-clearing-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -84554,7 +84952,10 @@
    "facts": [
     "The canopy is dense on approach. The gathering is in a dim clearing; the evidence does not require a crown directly over every occupant.",
     "The measured space fits 158 separate 2.4 × 0.96 m footprints with tree clearance to 2.6 m. Of these, 116 also lie beneath crown projections.",
-    "Aragog's hollow offers another 22,700 m2 of open ground deep in the Forest."
+    "Aragog's hollow offers another 22,700 m2 of open ground deep in the Forest.",
+    "Measured 30 December 2026: Grawp's clearing has 3,480 m2 of open ground. Its outline is 190 m from the Forest's nearest edge, which is the one away from the school, and crowns cover 69% of the 20 m round it. The walk to it from the hut is 1.9 km, nearly all inside the Forest. Aragog's hollow is 75 m from the edge, not deep.",
+    "Three gaps in the trees lie deeper and have room for fifty, but nobody made them as clearings and the cover round them is thin. The best is gap A at (-602, 886), 530 m from every edge, with 1,060 m2 free of trunks; crowns cover only 54% of the 20 m round it, against about 64% on average in the deep Forest. The others are at (-1192, 318), 538 m deep with 740 m2, and at (-128, 1090), 355 m deep with 770 m2. Trees could be read for about a third of the Forest, so there may be more.",
+    "The northern spot at (-983, 1582) is in another wood, about 88 m outside the Forest."
    ]
   },
   {
@@ -85571,11 +85972,24 @@
    "id": "redo-forest-hideout-castle-steps-view",
    "assertion": "The Forest-edge hiding place overlooks the castle's front steps as well as the Willow.",
    "reading": {
-    "by": "book",
-    "basis": [],
-    "differs_from_wh": false
+    "by": "user",
+    "basis": [
+     "ruling:forest-hideout-30dec"
+    ],
+    "differs_from_wh": false,
+    "text": "One place has to overlook both the front steps and the Willow. No place tried at the Forest's edge has half of each in view, so the row fails."
    },
-   "alternatives": [],
+   "alternatives": [
+    {
+     "reading": "Clear lines to a few points of the steps and of the Willow are enough.",
+     "by": "ours",
+     "followed": false,
+     "why": "The ruling lets the failure stand.",
+     "basis": [
+      "ruling:forest-hideout-30dec"
+     ]
+    }
+   ],
    "quote": [
     {
      "page": "wh-grounds",
@@ -85651,7 +86065,15 @@
      "for": "holds",
      "from": "site/forest-edge",
      "to": "castle/main-doors",
-     "result_other": "Of 349 points 3 m inside the Forest's edge within 600 m of the doors, one, at (-588, -286), has clear rays to both the front steps and the Willow's crown; nine see the steps alone."
+     "result_other": "Of 349 points 3 m inside the Forest's edge within 600 m of the doors, one, at (-588, -286), has clear rays to both the front steps and the Willow's crown; nine see the steps alone.",
+     "superseded": true
+    },
+    {
+     "kind": "los",
+     "anchor": "site/forest-edge",
+     "select": "Places among the trees of the Forest's margin within 600 m of the main doors: the share of the main steps and of the Willow in view from each.",
+     "expect": "One screened place just inside the Forest's edge has both the castle's front steps and the Willow in view, at least half of each.",
+     "for": "holds"
     },
     {
      "kind": "still",
@@ -85666,7 +86088,7 @@
      "elevation": -1.77,
      "distance": 335.54,
      "hour": 15.0,
-     "look_for": "From one concealed Forest-edge witness, require simultaneous unobstructed rays to castle/main-doors steps and willow/whole; do not substitute two independent viewpoints.",
+     "look_for": "One screened place just inside the Forest's edge has both the castle's front steps and the Willow in view, at least half of each.",
      "role": "sightline",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -85683,7 +86105,7 @@
      "elevation": 10.0,
      "distance": 149.28,
      "hour": 15.0,
-     "look_for": "From one concealed Forest-edge witness, require simultaneous unobstructed rays to castle/main-doors steps and willow/whole; do not substitute two independent viewpoints.",
+     "look_for": "One screened place just inside the Forest's edge has both the castle's front steps and the Willow in view, at least half of each.",
      "role": "close",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -85700,7 +86122,7 @@
      "elevation": 30.0,
      "distance": 447.84,
      "hour": 15.0,
-     "look_for": "From one concealed Forest-edge witness, require simultaneous unobstructed rays to castle/main-doors steps and willow/whole; do not substitute two independent viewpoints.",
+     "look_for": "One screened place just inside the Forest's edge has both the castle's front steps and the Willow in view, at least half of each.",
      "role": "context",
      "by": "auto-framed (tools.canon_views)"
     },
@@ -85722,7 +86144,7 @@
      "elevation": 60.0,
      "distance": 650.0,
      "hour": 15.0,
-     "look_for": "From one concealed Forest-edge witness, require simultaneous unobstructed rays to castle/main-doors steps and willow/whole; do not substitute two independent viewpoints.",
+     "look_for": "One screened place just inside the Forest's edge has both the castle's front steps and the Willow in view, at least half of each.",
      "role": "suggested-aerial",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -85746,7 +86168,7 @@
      "elevation": 8.77,
      "distance": 389.33,
      "hour": 15.0,
-     "look_for": "From one concealed Forest-edge witness, require simultaneous unobstructed rays to castle/main-doors steps and willow/whole; do not substitute two independent viewpoints.",
+     "look_for": "One screened place just inside the Forest's edge has both the castle's front steps and the Willow in view, at least half of each.",
      "role": "suggested-clump-to-willow",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -85770,7 +86192,7 @@
      "elevation": 9.25,
      "distance": 350.51,
      "hour": 21.5,
-     "look_for": "From one concealed Forest-edge witness, require simultaneous unobstructed rays to castle/main-doors steps and willow/whole; do not substitute two independent viewpoints.",
+     "look_for": "One screened place just inside the Forest's edge has both the castle's front steps and the Willow in view, at least half of each.",
      "role": "suggested-dusk-panorama",
      "by": "judge-suggested, adopted from arm r4 (tools.canon_arms)",
      "brief": false,
@@ -85779,7 +86201,7 @@
    ],
    "holds": true,
    "failure": null,
-   "note": "Check design only; no measurements, waivers or scene fixes were made.",
+   "note": "Check design only; no measurements, waivers or scene fixes were made. Ruling forest-hideout-30dec set this reading on 30 December 2026, after its measurement had been seen; holds was recorded before it and is unchanged.",
    "waiver": null,
    "verified_on": "720edefc4121",
    "evidence": [],
@@ -85792,7 +86214,8 @@
    ],
    "facts": [
     "A range or treetop visible from another eye is not counted toward the simultaneous view.",
-    "One spot inside the Forest's edge sees both the front steps and the Willow."
+    "One spot inside the Forest's edge sees both the front steps and the Willow.",
+    "Measured 30 December 2026: none of 1,088 places, about 7 m apart, has half of both in view. The spot noted above has clear lines to a few points of each, which is less than this asks for."
    ]
   },
   {

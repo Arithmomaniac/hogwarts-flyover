@@ -1044,7 +1044,7 @@ ABSENT = (  # parts that rows mention and the scene leaves out, so there is noth
         ("poa6-hagrids-teaching-paddock-climbable", "new-teaching-paddock-gate-and-size"),
     ),
     Absent("a school carriage", ("redo2a-carriage-five-pupil-capacity",)),
-    Absent("bushes on the lake's shore", ("new-beech-shore-bushes",)),
+    Absent("bushes beside a beech on the lake's shore", ("new-beech-shore-bushes",)),
 )
 
 PARTS = {

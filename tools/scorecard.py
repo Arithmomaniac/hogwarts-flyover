@@ -467,7 +467,7 @@ function measured(x) {
   const shown = (k, v) => unit(k, p.units?.[k] ? +Number(v).toFixed(1) : Number(v).toFixed(2));
   const rule = p.conditions.map((c) => {
     const least = "minimum_m" in c || "minimum" in c, slack = c.uncertainty ?? p.uncertainty_m;
-    return `<li>${esc(p.values[c.metric])}: ${least ? "at least" : "at most"} ${esc(unit(c.metric, c.minimum_m ?? c.maximum_m ?? c.minimum ?? c.maximum))}${slack ? ` (allowing ${esc(unit(c.metric, slack))} for measuring error)` : ""}${c.accepted ? `. ${esc(c.accepted)}` : ""}</li>`;
+    return `<li>${esc(p.values[c.metric])}: ${least ? "at least" : "at most"} ${esc(unit(c.metric, +Number(c.minimum_m ?? c.maximum_m ?? c.minimum ?? c.maximum).toFixed(2)))}${slack ? ` (allowing ${esc(unit(c.metric, slack))} for measuring error)` : ""}${c.accepted ? `. ${esc(c.accepted)}` : ""}</li>`;
   }).join("");
   const some = p.pass_only ? "Missing this" : p.conditions.some((c) => c.pass_only) ? "Missing a part that was only searched for" : "";
   const verdict = rule ? `<p>To pass:</p><ul>${rule}</ul>${some ? `<p>${some} leaves the requirement unsettled rather than failed.</p>` : ""}` : "<p>No pass rule has been set yet, so this only reports what was measured.</p>";

@@ -10,6 +10,7 @@ in the canon_measure_*.py files beside this one each return (observed values, de
 for the decoded world, assets_testing. None changes the requirement or uses a historical result as an observation.
 """
 import argparse
+import concurrent.futures
 import datetime
 import importlib.metadata
 import json
@@ -22,7 +23,8 @@ from pathlib import Path
 import numpy as np
 
 from tools import (canon, canon_evidence as E, canon_measure_drive, canon_measure_forest, canon_measure_grounds,
-                   canon_measure_parts, canon_measure_views, canon_measure_village, locks)
+                   canon_measure_outlook, canon_measure_parts, canon_measure_paths, canon_measure_shore,
+                   canon_measure_views, canon_measure_village, locks)
 from tools.canon_ground import (BANK_LOW_M, BANK_REACH_M, LAWN, OPEN_CLASSES, OPEN_TREES, SHINGLE, WALK_GRADE, _arrived,
                                 _castle_steps_foot, _local, _patch, _path_length_in, _routes, _trace, _walk, lawn_across, village)
 from tools.paths import BUILD, PAGE, ROOT, page_tag, write_atomic
@@ -282,7 +284,8 @@ PROCEDURES = {E.HUT_MEASUREMENT: hut_shell, E.SHACK_MEASUREMENT: shack_above_vil
               E.APPROACH_MEASUREMENT: greenhouse_approaches, E.DESCENT_MEASUREMENT: castle_descent,
               E.RING_MEASUREMENT: hut_open_ring, E.LAWN_MEASUREMENT: flying_lawn, E.ROAD_MEASUREMENT: village_road_climb,
               **canon_measure_village.PROCEDURES, **canon_measure_grounds.PROCEDURES, **canon_measure_forest.PROCEDURES,
-              **canon_measure_drive.PROCEDURES, **canon_measure_views.PROCEDURES, **canon_measure_parts.PROCEDURES}
+              **canon_measure_drive.PROCEDURES, **canon_measure_views.PROCEDURES, **canon_measure_parts.PROCEDURES,
+              **canon_measure_shore.PROCEDURES, **canon_measure_paths.PROCEDURES, **canon_measure_outlook.PROCEDURES}
 CONDITIONS = ROOT / "tools" / "canon_conditions.json"
 
 
@@ -329,7 +332,26 @@ def plain(value):
     return value.item() if isinstance(value, np.generic) else value
 
 
-def measure(only=()):
+def run_one(procedure):
+    """One procedure's plain (observed values, details) and the seconds it took."""
+    sys.path.insert(0, str(ROOT / "src"))
+    import assets_testing as world
+
+    began = time.perf_counter()
+    observed, extra = map(plain, PROCEDURES[procedure](world))
+    return observed, extra, time.perf_counter() - began
+
+
+def run_all(wanted, jobs):
+    """run_one() for each in turn, or in `jobs` processes that take a few neighbours each, which share much of the scene."""
+    if jobs <= 1:
+        yield from map(run_one, wanted)
+        return
+    with concurrent.futures.ProcessPoolExecutor(jobs) as pool:
+        yield from pool.map(run_one, wanted, chunksize=3)
+
+
+def measure(only=(), jobs=1):
     """Run every procedure (or only those named) and return the records; prints each one's time and outcome."""
     sys.path.insert(0, str(ROOT / "src"))
     import assets_testing as world
@@ -348,17 +370,15 @@ def measure(only=()):
     if unknown := set(only) - set(PROCEDURES):
         raise ValueError("no such procedure: " + ", ".join(sorted(unknown)))
     rows = {r["id"]: r for r in canon.load(canon.CANON)["rows"]}
-    records = {}
-    for procedure, run in PROCEDURES.items():
-        if only and procedure not in only:
-            continue
-        policy = E.MEASUREMENTS[procedure]
-        row = rows[policy["row"]]
-        if E.measurement_key(row) != policy["requirement_key"]:
+    records, wanted = {}, [p for p in PROCEDURES if not only or p in only]
+    for procedure in wanted:
+        row = rows[E.MEASUREMENTS[procedure]["row"]]
+        if E.measurement_key(row) != E.MEASUREMENTS[procedure]["requirement_key"]:
             raise ValueError(f"{row['id']}: requirement changed; review this procedure before requalifying it")
         require_fixed(procedure)
-        began = time.perf_counter()
-        observed, extra = map(plain, run(world))
+    for procedure, (observed, extra, seconds) in zip(wanted, run_all(wanted, jobs)):
+        policy = E.MEASUREMENTS[procedure]
+        row = rows[policy["row"]]
         record = {"version": E.MEASUREMENT_VERSION, "procedure": procedure, "row": row["id"],
                   "requirement_key": E.measurement_key(row), "page_hash": page_hash, "inputs": inputs,
                   "observed": observed, "units": "m", **({"other_units": policy["units"]} if policy.get("units") else {}),
@@ -371,7 +391,7 @@ def measure(only=()):
         record.update(extra)
         state = E.measurement_state(row, record, page_hash, inputs)
         records[row["id"]] = record
-        print(f"{time.perf_counter() - began:6.1f} s  {state['outcome']:18} {procedure}  {json.dumps(observed)}"
+        print(f"{seconds:6.1f} s  {state['outcome']:18} {procedure}  {json.dumps(observed)}"
               + (f"  [{record['inconclusive']}]" if record.get("inconclusive") else ""), flush=True)
     if inputs != E.measurement_inputs(ROOT) or page_hash != page_tag():
         raise ValueError("Scene or procedure inputs changed during measurement; no records were published")
@@ -385,12 +405,13 @@ def main(argv=None):
     parser.add_argument("--fix", action="store_true", help="record every new condition before anything is measured against it")
     parser.add_argument("--refix", nargs=2, action="append", default=[], metavar=("PROCEDURE", "REASON"),
                         help="record a changed condition, keeping the earlier one and the reason beside it")
+    parser.add_argument("--jobs", type=int, default=1, help="processes to share the work between (default 1)")
     args = parser.parse_args(argv)
     if args.fix or args.refix:
         print(f"{len(fix_conditions(args.refix)['procedures'])} conditions on record in {CONDITIONS}")
         return 0
     with locks.heavy("measuring canon residuals"):
-        result = measure(args.only)
+        result = measure(args.only, args.jobs)
     if args.only:
         return 0
     args.out.parent.mkdir(parents=True, exist_ok=True)
