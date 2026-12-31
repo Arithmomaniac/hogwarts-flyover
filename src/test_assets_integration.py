@@ -49,10 +49,10 @@ TREES_FROM_M, TREES_FULL_M = mesh_footprint.TREES_FROM_M, mesh_footprint.TREES_F
 RELIEF_FULL_M = 3.0      # frag1.glsl detailH: the micro-relief is whole from this far from a wall
 TEXEL_REACH_M = 2.0 * math.sqrt(2.0)    # common.TEXEL_REACH_M: a bilinear lookup reads texel centres a diagonal away
 # the assets the footprint layer leaves off on purpose: linear features (a strip cleared along them would read as a
-# cutout), the train and the ship, the Willow (a tree among trees), the Forest's trees (they stand where the layer lets
-# them) and the street furniture (in streets, where no tree grows)
-UNMARKED = {"track", "train", "ship", "grounds-walls", "field-boundaries", "bridges", "willow", "forest-trees",
-            "street-furniture"}
+# cutout), the train and the ship, the Willow and the bush on the shore (growth among growth), the Forest's trees (they
+# stand where the layer lets them) and the street furniture (in streets, where no tree grows)
+UNMARKED = {"track", "train", "ship", "grounds-walls", "field-boundaries", "bridges", "willow", "shore-bush",
+            "forest-trees", "street-furniture"}
 QUANTIZED = 1.02         # the payload's 16-bit positions move a level's measured deviation by under 1% (measured 0.7%)
 STRUCTURE_M = 64.0       # the widest unit a family that builds its own levels makes: the village's widest building, 54 m
 LONG_THIN_M = (0.5, 0.25)   # a long thin part, found apart from mesh_thin: at least this long, at most this across
@@ -127,11 +127,24 @@ class RaymarchedObjectsTests(unittest.TestCase):
                 self.assertGreater(float(np.mean(d <= REACH_M)), PIECE_SHARE)
 
     def test_every_claimed_building_footprint_has_a_mesh(self):
-        # the manifest's excluded components and the moved cottages' old sites are left unbuilt on purpose
+        # the manifest's excluded components, the moved cottages' old sites and the end taken off a house are left unbuilt
+        # on purpose
         labels, _ = building_labels(self.data)
         unbuilt = {c["id"] for c in self.scene["excluded"]["components"]} | set(mesh_village.MOVED)
         bsd = sd_bytes(decode(self.data["tex"]["locA"])[..., CHANNELS["locA"].index("bsd")])
-        self.assert_replaced("building", self.local, (bsd < BUILDING_LEVEL) & ~np.isin(labels, list(unbuilt)))
+        left = np.isin(labels, list(unbuilt)) | self.cut_off(labels)
+        self.assert_replaced("building", self.local, (bsd < BUILDING_LEVEL) & ~left)
+
+    def cut_off(self, labels):
+        """The texels on the ends taken off the mapped houses that are built shorter (mesh_village.SHORTENED)."""
+        s, out = build_meshes.Scene(self.data, self.scene), np.zeros(labels.shape, bool)
+        for cid in mesh_village.SHORTENED:
+            (c,) = [c for c in s.labelled[1] if c["id"] == cid]
+            kept = shapely.union_all([mesh_village.shortened(t, c) for t in s.footprint(c)])
+            i, j = np.nonzero(labels == cid)
+            out[i, j] = ~shapely.contains_xy(kept, *self.local.to_world(i, j))
+        self.assertTrue(out.any())
+        return out
 
     def test_every_set_piece_has_its_asset(self):
         meta, extras = self.data["meta"], self.data["meta"]["extras"]
@@ -505,7 +518,7 @@ class RodTests(unittest.TestCase):
 class LevelTests(unittest.TestCase):
     """Levels of detail (mesh_levels): every group keeps its full level, each coarser level costs less than the one
     before and passes its guards from its switch distance on, the village and the Willow use their lanes' own levels,
-    thin parts are whole at every level and glazing has its full level only."""
+    thin parts are whole at every level a view draws and glazing has its full level only."""
     FAR_PANES = 0.85                # of the castle's panes, in every level (0.9 as built: slivers of each arch go)
 
     @classmethod
@@ -596,7 +609,7 @@ class LevelTests(unittest.TestCase):
         for g, levels in self.groups.items():
             if levels[0][0]["asset"] not in mesh_thin.POLICY:
                 continue
-            thin = {k: np.sort(np.concatenate([c["thin"][c["thin"] > 0] for c in chunks])) for k, chunks in levels.items()}
+            thin = {k: np.sort(np.concatenate([c["thin"][c["thin"] > 0] for c in chunks])) for k, chunks in levels.items() if k < 3}
             for k in thin:
                 with self.subTest(group=g, level=k):
                     np.testing.assert_array_equal(thin[k], thin[0])

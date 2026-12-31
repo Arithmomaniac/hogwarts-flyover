@@ -1109,10 +1109,43 @@ class TombTests(unittest.TestCase):
         self.assertTrue(np.all(span(base) > span(chest) + 0.6), (span(base), span(chest)))   # on a stepped base
 
 
+class ShoreBushTests(unittest.TestCase):
+    """"There was a bush at the very edge of the water. Harry threw himself behind it": big enough to hide behind, rooted
+    on the lake's dry brink, with a far bank across the open water before it (shore-bush)."""
+
+    def setUp(self):
+        data = world.data()
+        self.grid, self.level = Grid(data["meta"]["local"]), float(data["meta"]["lake"])
+        self.bed, self.depth = decode(data["tex"]["locBed"]), decode(data["tex"]["locW"])
+        tris, self.attr, _ = payload_part("shore-bush")
+        self.pts = tris.reshape(-1, 3)
+        self.up = self.pts[:, 1] - sample(self.bed, self.grid, self.pts[:, 0], self.pts[:, 2])
+
+    def test_it_is_as_high_as_a_man_and_wide_enough_to_hide_behind(self):
+        self.assertTrue(np.all(self.attr == code("hedge")))
+        self.assertTrue(1.5 < float(self.up.max()) < 2.0, float(self.up.max()))
+        hull = shapely.MultiPoint(self.pts[(self.up > 0.6) & (self.up < 1.2)][:, [0, 2]]).minimum_rotated_rectangle
+        e = np.asarray(hull.exterior.coords)
+        depth, width = sorted((np.hypot(*(e[1] - e[0])), np.hypot(*(e[2] - e[1]))))
+        self.assertTrue(2.2 < width < 3.5 and 1.0 < depth < 2.2, (width, depth))
+
+    def test_it_stands_on_the_dry_brink_of_the_lake(self):
+        foot = self.pts[np.abs(self.up) < 0.15]
+        self.assertGreater(len(foot), 0)
+        self.assertLess(float(sample(self.depth, self.grid, foot[:, 0], foot[:, 2]).max()), 0.1)
+        mid = self.pts[:, [0, 2]].mean(axis=0)
+        b = np.radians(np.arange(0, 360, 5))
+        way = np.column_stack([np.sin(b), np.cos(b)])
+        reach = lambda d: sample(self.depth, self.grid, *(mid + d * way).T) > 0.0  # noqa: E731
+        self.assertTrue(reach(2.0).any())                                           # water at its foot
+        wet = np.array([reach(d) for d in np.arange(4.0, 60.0, 2.0)])
+        self.assertTrue(wet.all(axis=0).any())                                      # and broad before it
+
+
 class LakesidePathTests(unittest.TestCase):
     """"while they took another long walk around the lake": a walkable band of ground near the shore (gentler than 0.6
     in 1, within 40 m of the water) runs right round the lake, and none of the grounds' walls, hedges, fences, gates,
-    stands or tomb cuts it."""
+    stands, tomb or bush on the shore cuts it."""
 
     def test_the_lake_can_be_walked_right_round(self):
         data = world.data()
@@ -1125,7 +1158,7 @@ class LakesidePathTests(unittest.TestCase):
         gz, gx = np.gradient(bed, spacing)
         band = (dist > 1.0) & (dist < 40.0) & (np.hypot(gx, gz) < 0.6) & (wd <= 0)
         blocked = np.zeros_like(band)
-        for asset in ("grounds-walls", "field-boundaries", "gates", "hut-garden", "pitch", "tomb"):
+        for asset in ("grounds-walls", "field-boundaries", "gates", "hut-garden", "pitch", "tomb", "shore-bush"):
             tris = payload_part(asset)[0]
             edge = np.linalg.norm(tris - np.roll(tris, 1, axis=1), axis=2).max(axis=1)
             for k in np.unique(np.clip(np.ceil(edge / (spacing / 2)), 1, 64)).astype(int):
@@ -1189,7 +1222,7 @@ class HarbourMouthTests(unittest.TestCase):
         c = tris.mean(axis=1)
         self.assertTrue(shapely.contains_xy(Polygon(rec["bounds"]).buffer(4.0), c[:, 0], c[:, 2]).all())
 
-    def test_a_boat_passes_in_under_the_ivy_with_heads_bent(self):
+    def test_a_boat_passes_in_through_the_ivy_with_heads_bent(self):
         # "'Heads down!' yelled Hagrid as the first boats reached the cliff; they all bent their heads and the little
         # boats carried them through a curtain of ivy which hid a wide opening in the cliff face"
         tris, attr, normal = self.shell()
@@ -1206,7 +1239,7 @@ class HarbourMouthTests(unittest.TestCase):
         self.assertTrue(1.6 < headroom < 2.3, headroom)                            # low: heads bent, not a boathouse
         a, w, h = self.local(ivy.reshape(-1, 3))
         hanging = np.abs(w) < 2.0
-        self.assertTrue(0.7 < float(h[hanging].min()) < 1.3, h[hanging].min())     # the ivy hangs to head height
+        self.assertLess(float(h[hanging].min()), 0.05)                             # the ivy hangs to the water
         self.assertGreater(float(np.ptp(w[hanging])), 2 * mesh_grounds.CHANNEL_HALF_M - 0.8)   # across the opening
 
     def test_the_channel_is_open_to_the_back_wall_across_its_width(self):
@@ -1273,6 +1306,24 @@ class HarbourMouthTests(unittest.TestCase):
         self.assertGreater(float(h.max()), mesh_grounds.CROWN_M + 1.5)               # over the face above it
         hanging = np.abs(w) < mesh_grounds.CHANNEL_HALF_M - 0.3
         self.assertLess(float(h[hanging].min()), 1.0)                                # and low across the opening
+
+    def test_the_ivy_hides_the_opening_from_a_boat(self):
+        # "a curtain of ivy which hid a wide opening in the cliff face": from a seated passenger's eye all the way in,
+        # next to nothing of the opening shows between the strands, over the water or to either side
+        tris, attr, _ = self.shell()
+        _, m, u, side, lake = self.mouth()
+        half = mesh_grounds.CHANNEL_HALF_M
+        w, y = np.meshgrid(np.arange(-half + 0.05, half, 0.1), np.arange(0.05, mesh_grounds.CROWN_M, 0.1))
+        inside = y < mesh_grounds.vault(w)
+        aim = m + (mesh_grounds.PORTAL_M + 0.6) * u + w[inside][:, None] * side
+        aim = np.column_stack([aim[:, 0], lake + y[inside], aim[:, 1]])
+        for off in (60.0, 30.0, 10.0):
+            for turn in (-20.0, 0.0, 20.0):
+                b = math.radians(turn)
+                eye = m - off * (math.cos(b) * u + math.sin(b) * side)
+                start = np.tile([eye[0], lake + 1.2, eye[1]], (len(aim), 1))
+                with self.subTest(off=off, turn=turn):
+                    self.assertGreaterEqual(float(world.segment_hits(start, aim - start, 1.0, tris).mean()), 0.98)
 
     def roof_face(self, h):
         """(w, a) where the harbour roof's rock and the terrain's cliff beside it stand `h` above the lake, across w."""

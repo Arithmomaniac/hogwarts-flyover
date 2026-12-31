@@ -1452,7 +1452,7 @@
       "images": ["castle_Caldicot_inside.jpg"]
     },
     "castle-norman-openings": {
-      "text": "Windows and doors are deep, Norman-style round-arched openings.",
+      "text": "Windows and doors are deep, Norman-style round-arched openings; the main doors stand nearer the wall's face (front-doors-seen-from-above), and the Owlery's windows have no glass (owlery-without-glass).",
       "basis": [
         {
           "source": "wh-castle",
@@ -2377,6 +2377,38 @@
       ],
       "inferred": true
     },
+    "front-doors-seen-from-above": {
+      "text": "The main doors stand 0.7 m back in their arch, not the 1.2 m they did, so that about a third of their leaves shows from the Astronomy Tower's parapet, where the arch hid them before.",
+      "basis": [
+        {
+          "source": "wh-castle",
+          "quote": "the front doors of the castle opened directly below the parapet where he was standing"
+        },
+        {"source": "wh-castle", "quote": "pointing to the foot of the castle where the front doors had opened again"}
+      ],
+      "inferred": true
+    },
+    "hall-window-by-the-steps": {
+      "text": "The first ground-storey window to the right of the front steps is large, low and always lit, as the one Ron looks in through at the foot of them. It opens on the front range, not on the Great Hall: the Hall as White Hound's plan places it lies off to one side, its nearest corner 4.8 m away. The user chose the window, and chose that the scorecard's row on it stays a miss, when told that the Hall was about 8 m behind it; the 4.8 m to one side was measured afterwards.",
+      "basis": [
+        {"source": "wh-castle", "quote": "crossing quietly to look through a brightly lit window"},
+        {"source": "wh-castle", "quote": "he and Ron peered in at the Great Hall"}
+      ],
+      "inferred": true
+    },
+    "owlery-without-glass": {
+      "text": "The windows of the West Tower's top storey, the Owlery, have no glass: each opens through the wall on to the dark of the room, and none is lit.",
+      "basis": [
+        {
+          "source": "wh-forest",
+          "quote": "The Owlery was a circular stone room, rather cold and draughty, because none of the windows had glass in them."
+        },
+        {
+          "source": "wh-castle",
+          "quote": "finally arriving at the Owlery, which was situated at the top of West Tower"
+        }
+      ]
+    },
     "pitch-stairs-from-lawn": {
       "text": "Each of the four 15 ft stairs climbs from the lawn behind the stands to a landing at the top tier, and continues down through a 15 ft cut in the tiers to the walkway behind the barrier (user: lawn, as White Hound writes).",
       "basis": [
@@ -2423,11 +2455,24 @@
       "inferred": true
     },
     "harbour-heads-down": {
-      "text": "The opening is wide and low: a wide elliptical arch whose crown stands 2 m above the water, curtained by ivy hanging to 1 m above it, so the boats pass in under the ivy with heads bent.",
+      "text": "The opening is wide and low: a wide elliptical arch whose crown stands 2 m above the water, hidden by a curtain of ivy: strands that hang from the rock above it almost to the water, and a second layer of broader ones just inside the arch, trailing in it. The boats push in through the ivy, under the low arch, with heads bent. It hung to 1 m above the water before, and left the lower half of the opening in plain view.",
       "basis": [
         {"source": "wh-grounds", "quote": "yelled Hagrid as the first boats reached the cliff"},
         {"source": "wh-grounds", "quote": "they all bent their heads"},
         {"source": "wh-grounds", "quote": "a curtain of ivy which hid a wide opening in the cliff face"}
+      ],
+      "inferred": true
+    },
+    "shore-bush": {
+      "text": "One bush stands at the lake's brink on the shore nearest Hagrid's house, about 3 m along the shore and as high as a man, of the field hedges' leaves. From behind it the West Tower and the windows to the right of it are in view, and the far bank lies some 90 m away over the water. White Hound's map draws scrub along this shore without a label; the bush stands at the south end of it, where the drawn trees leave the most of the tower in view. Her labelled bushes by the lake (7b), on the point below the castle, are a clump apart and are not built.",
+      "basis": [
+        {
+          "source": "wh-grounds",
+          "quote": "There was a bush at the very edge of the water. Harry threw himself behind it"
+        },
+        {"source": "wh-grounds", "quote": "began counting the windows to the right of the West Tower"},
+        {"source": "wh-grounds", "quote": "The attack by the Dementors on Sirius took place on the opposite bank"},
+        {"source": "wh-grounds-map", "note": "scrub drawn along the west shore, north of the pitch's near end"}
       ],
       "inferred": true
     },
@@ -2523,6 +2568,20 @@
         }
       ],
       "images": ["JKR_WW.gif", "St_Pierre_tree.jpg", "Golders_Green_willow.jpg"],
+      "inferred": true
+    },
+    "willow-whips": {
+      "text": "Twelve long, slender whips spring from the limbs and hang: three over the way in at the roots, the rest round the crown, their tips 1.6 to 3.2 m from the ground. Each is at most 26 mm thick and at least fifty times as long, where the crown's own twigs are short. They are drawn at every distance the tree is, widened with it as the scene's other thin parts are, so none comes or goes.",
+      "basis": [
+        {
+          "source": "wh-grounds",
+          "quote": "the Willow that protected the secret at its roots with whip-like, slashing branches"
+        },
+        {
+          "source": "wh-grounds",
+          "quote": "as thick and gnarled as an ancient oak, but as flexible and whippy as a normal willow"
+        }
+      ],
       "inferred": true
     },
     "willow-root-gap-size": {
@@ -2654,6 +2713,14 @@
           "quote": "The presence of bay windows and the general state of delapidation suggest to me that the Hog's Head is probably tiled not thatched."
         }
       ]
+    },
+    "hogs-head-at-the-street-end": {
+      "text": "The house across the side street from the Hog's Head (component 150) is built without its far end, 6 m of the 11 the map draws, so that the inn stands at the top of the street and no house runs on past it. It keeps its place on the street and its width.",
+      "basis": [
+        {"source": "wh-hogsmeade", "quote": "turned up a side-street at the top of which stood a small inn"},
+        {"source": "wh-hogsmeade", "quote": "It is positioned at the top of a side-street"}
+      ],
+      "inferred": true
     },
     "hogs-head-plan": {
       "text": "The Hog's Head is built to White Hound's plan of it: its door at the left of its front as you face it, a canted bay just right of the front's middle and another on its left side wall near the front, both glazed in grimy glass; its eaves run along its street and its sides are gables, its one stack rising in the right gable, where his plan puts every fireplace (flush in the gable like the village's other gable stacks, rather than on the outside breasts he draws); its sign hangs from a rusty bracket straight over the door, each face of the board a white cloth painted with the boar's severed head and its blood; and it is built of dark rubble.",
@@ -3152,6 +3219,9 @@
         "castle-speck-threshold",
         "castle-plan-interiors-excluded",
         "astronomy-beside-doors",
+        "front-doors-seen-from-above",
+        "hall-window-by-the-steps",
+        "owlery-without-glass",
         "lamplit-windows"
       ]
     },
@@ -4041,6 +4111,32 @@
       "decisions": ["tomb-chest", "later-books-hidden"]
     },
     {
+      "id": "shore-bush",
+      "family": "grounds",
+      "title": "The bush at the edge of the lake",
+      "status": "built",
+      "sources": [
+        {"source": "wh-grounds", "quote": "There was a bush at the very edge of the water."},
+        {
+          "source": "wh-grounds",
+          "quote": "on the side nearest to Hagrid's house, and which commands a view of the West Tower and windows to the right of it"
+        }
+      ],
+      "inputs": ["meta.lake"],
+      "traced": [
+        {
+          "id": "shore-bush",
+          "frame": "wh-grounds-map",
+          "feature": "the south end, at the water's edge, of the scrub drawn along the shore nearest Hagrid's house",
+          "plan_px": [[965.7, 1233.8]]
+        }
+      ],
+      "dimensions": {"height_m": 1.8, "width_m": 3.0},
+      "parts": ["one rounded bush"],
+      "materials": ["the field hedges' leaves"],
+      "decisions": ["shore-bush"]
+    },
+    {
       "id": "harbour-mouth",
       "family": "grounds",
       "title": "Cliff opening to the underground harbour",
@@ -4064,7 +4160,7 @@
       "dimensions": {
         "opening_width_m": 4.5,
         "crown_above_water_m": 2.0,
-        "ivy_to_above_water_m": 1.0,
+        "ivy_to_above_water_m": 0.05,
         "recess_depth_m": 10.0
       },
       "parts": ["recessed cliff opening", "rock roof and closed back", "ivy curtain"],
@@ -4137,6 +4233,7 @@
         "knuckles",
         "flared roots with a gap",
         "finer asymmetric growth",
+        "long hanging whips",
         "an arching root",
         "the knot in its burl",
         "leaves"
@@ -4150,6 +4247,7 @@
       "decisions": [
         "willow-root-gap",
         "willow-limbs",
+        "willow-whips",
         "willow-root-gap-size",
         "willow-arching-root",
         "willow-knot",
@@ -4345,7 +4443,8 @@
         "village-units",
         "village-shop-labels",
         "hogs-head-slate",
-        "hogs-head-plan"
+        "hogs-head-plan",
+        "hogs-head-at-the-street-end"
       ]
     },
     {

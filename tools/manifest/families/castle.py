@@ -64,7 +64,8 @@ def assets(ctx):
             decisions=["wh-skyline", "towers-flat-battlemented", "north-tower-stands-clear", "warm-masonry", "castle-colour-red-cast",
                        "ravenclaw-battlements", "small-scottish-turrets", "court-buildings-as-houses",
                        "castle-norman-openings", "mont-orgueil-roofed-wall-walks", "castle-speck-threshold",
-                       "castle-plan-interiors-excluded", "astronomy-beside-doors", "lamplit-windows"]),
+                       "castle-plan-interiors-excluded", "astronomy-beside-doors", "front-doors-seen-from-above",
+                       "hall-window-by-the-steps", "owlery-without-glass", "lamplit-windows"]),
     ]
 
 
@@ -100,6 +101,25 @@ def decisions(ctx):
             note(CP, "the plan draws the tower about 15 m along the front from the traced door point"),
             q(C, "you can see the front door, past the Astronomy tower"),
             choice(choices["astronomy_doors"])),
+        "front-doors-seen-from-above": decision(
+            "The main doors stand 0.7 m back in their arch, not the 1.2 m they did, so that about a third of their leaves"
+            " shows from the Astronomy Tower's parapet, where the arch hid them before.",
+            q(C, "the front doors of the castle opened directly below the parapet where he was standing"),
+            q(C, "pointing to the foot of the castle where the front doors had opened again"), inferred=True),
+        "hall-window-by-the-steps": decision(
+            "The first ground-storey window to the right of the front steps is large, low and always lit, as the one Ron"
+            " looks in through at the foot of them. It opens on the front range, not on the Great Hall: the Hall as White"
+            " Hound's plan places it lies off to one side, its nearest corner 4.8 m away. The user chose the window, and"
+            " chose that the scorecard's row on it stays a miss, when told that the Hall was about 8 m behind it; the"
+            " 4.8 m to one side was measured afterwards.",
+            q(C, "crossing quietly to look through a brightly lit window"),
+            q(C, "he and Ron peered in at the Great Hall"), inferred=True),
+        "owlery-without-glass": decision(
+            "The windows of the West Tower's top storey, the Owlery, have no glass: each opens through the wall on to"
+            " the dark of the room, and none is lit.",
+            q("wh-forest", "The Owlery was a circular stone room, rather cold and draughty, because none of the windows"
+                           " had glass in them."),
+            q(C, "finally arriving at the Owlery, which was situated at the top of West Tower")),
         "castle-colour-red-cast": decision(
             "The masonry may take a red cast in warm light, without becoming pink.",
             q(C, "probably with a red cast in some lights"), images=["castle_Caerlaverock.jpg"]),
@@ -115,7 +135,8 @@ def decisions(ctx):
             " walls.", q(C, "domestic, house-like buildings and even gardens within a more stark curtain wall"),
             images=["castle_Caldicot_inside.jpg"]),
         "castle-norman-openings": decision(
-            "Windows and doors are deep, Norman-style round-arched openings.",
+            "Windows and doors are deep, Norman-style round-arched openings; the main doors stand nearer the wall's face"
+            " (front-doors-seen-from-above), and the Owlery's windows have no glass (owlery-without-glass).",
             q(C, "The architectural style would be essentially Norman, as at Chepstow, literally towering above the"
                  " water."), images=["castle_Chepstow_above.jpg", "castle_Caldicot_front.jpg"], inferred=True),
         "mont-orgueil-roofed-wall-walks": decision(

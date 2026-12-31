@@ -32,12 +32,13 @@ from materials import code
 
 # asset -> the materials of its thin round parts. The goals' poles and hoops (PS 8: "three golden poles with hoops on
 # the end ... fifty feet high") are the pitch's only gold; the gates' frame and rails and the glasshouses' frames are
-# round bars (mesh_geometry.rod).
-POLICY = {"pitch": ("gold",), "gates": ("black-iron",), "greenhouses-north": ("building-glass",),
+# round bars (mesh_geometry.rod), and the Willow's whips are single slender rods.
+POLICY = {"pitch": ("gold",), "willow": ("willow-whip",), "gates": ("black-iron",), "greenhouses-north": ("building-glass",),
           "greenhouses-5b": ("building-glass",), "court-glasshouse": ("building-glass",)}
 # asset -> the widest radius (metres) its parts are widened to, where they stand in rows; the goals widen however far off.
-# The glasshouses' rafters stand 1.2 m apart and the gates' rails 1.1 m or more: at the most, a fifth of that is iron
-WIDEST_M = {"gates": 0.12, "greenhouses-north": 0.12, "greenhouses-5b": 0.12, "court-glasshouse": 0.12}
+# The glasshouses' rafters stand 1.2 m apart and the gates' rails 1.1 m or more: at the most, a fifth of that is iron.
+# The Willow's whips, 26 mm thick, stay thin lines, no thicker than the branches they spring from
+WIDEST_M = {"willow": 0.04, "gates": 0.12, "greenhouses-north": 0.12, "greenhouses-5b": 0.12, "court-glasshouse": 0.12}
 SIDES = 8                            # the fewest sides of a round part that 2 * THIN_PX pixels across keep a pixel wide
 UNIT_M = 1e-4                        # radii travel as u16 steps of 0.1 mm; 0 is a vertex that never widens
 MAX_M = 0.5                          # a rounder surface of a listed material keeps its true size

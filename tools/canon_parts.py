@@ -187,11 +187,22 @@ def tower_circle(world, name):
 
 @functools.lru_cache(maxsize=None)
 def panes(world):
-    """Every window of the castle: its glass, but for the seam of light between the main doors."""
+    """Every window of the castle: its glass, but for the seam of light between the main doors, or the dark behind one that
+    has none (bare_windows)."""
     import mesh_castle as C
 
     all_glass = pieces(world, "castle", tuple((4, a) for a in C.GLASS_PANES))
-    return found("castle window", (p for p in all_glass if p.width > 0.15))
+    return found("castle window", [*(p for p in all_glass if p.width > 0.15), *bare_windows(world)])
+
+
+@functools.lru_cache(maxsize=None)
+def bare_windows(world):
+    """The castle's windows without glass."""
+    import mesh_castle as C
+
+    if not np.all(world.payload_part("castle")[1] == C.BARE, axis=1).any():
+        return ()
+    return tuple(p for p in pieces(world, "castle", (C.BARE,)) if p.width > 0.15)
 
 
 @functools.lru_cache(maxsize=None)

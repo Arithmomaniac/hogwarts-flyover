@@ -2,11 +2,12 @@
 
 The skeleton follows White Hound and JKR's sketch: a short thick trunk that splits low into six or seven thick, sinuous
 limbs, each bent at knuckles (a kink with a bulge); unevenly spread finer branches and whippy twigs whose tips curl in
-like clenched fingers; flared buttress roots, one arching out of the ground, framing a gap with a tunnel mouth that
-faces the lawn between the castle doors and Hagrid's hut (willow-root-gap); a knot low on the trunk; and lower branches
-that stay clear of the ground. It is in leaf, as the scene is: grey-green clumps on the twigs, light enough to show the
-limbs. Everything is built in a local frame on the trunk's base (x east, y up, z north) over the ground relative to it,
-then moved to the mapped place. One seed fixes the tree, so the payload rebuilds byte for byte."""
+like clenched fingers; long whips that hang round it and over the way in; flared buttress roots, one arching out of the
+ground, framing a gap with a tunnel mouth that faces the lawn between the castle doors and Hagrid's hut
+(willow-root-gap); a knot low on the trunk; and lower branches that stay clear of the ground. It is in leaf, as the
+scene is: grey-green clumps on the twigs, light enough to show the limbs. Everything is built in a local frame on the
+trunk's base (x east, y up, z north) over the ground relative to it, then moved to the mapped place. One seed fixes the
+tree, so the payload rebuilds byte for byte."""
 import math
 from typing import NamedTuple
 
@@ -17,7 +18,8 @@ from materials.willow import BARK_AXES
 from mesh_geometry import Mesh, concat
 
 FAMILY = "willow"
-BARK, KNOT, HOLE, LEAVES = (code(n) for n in ("willow-bark", "willow-knot", "willow-root-hole", "willow-leaves"))
+BARK, KNOT, HOLE, LEAVES, WHIP = (code(n) for n in ("willow-bark", "willow-knot", "willow-root-hole", "willow-leaves",
+                                                   "willow-whip"))
 SEED = 1971                         # "They planted the Whomping Willow the same year that I arrived at Hogwarts."
 
 TRUNK_R, FORK_R, FORK_M, SINK_M = 0.95, 0.72, 2.4, 1.0
@@ -32,6 +34,12 @@ KNUCKLE = 1.35                      # a knuckle's bulge over the limb's radius
 BRANCHES, BRANCH_LEN = (2, 6), (1.8, 4.2)
 TWIGS, TWIG_LEN, TWIG_R = (2, 5), (0.9, 2.0), 0.015
 BRANCH_STEP_M, TWIG_STEP_M = 0.2, 0.24  # sample spacing along branches and twigs
+# the whips (willow-whips): long, slender rods that spring from the limbs and hang. Those over the way in, each's tip as
+# (radians round from the gap, metres from the trunk's axis, metres over the ground); then the others, spread round the crown
+WHIPS_OVER_GAP = ((-0.3, 1.5, 2.25), (0.05, 1.4, 2.4), (0.4, 1.45, 2.1))
+WHIPS_ROUND, WHIP_REACH, WHIP_TIP_M = 9, (4.5, 8.5), (1.6, 3.2)
+WHIP_R, WHIP_DROP_M = (0.013, 0.006), 1.0  # radius at the limb and at the tip; the least fall from the one to the other
+WHIP_SAMPLES, WHIP_SIDES = 9, 8         # eight sides are the fewest that widen with distance (mesh_thin.SIDES)
 CROWN_M = 11.0                      # no growth reaches further from the trunk's axis
 ROOTS, ROOT_LEN, ROOT_R = 7, (2.0, 2.4), 0.36
 ROOT_START_M = 0.45                 # roots start deep in the trunk, so their open ends stay hidden
@@ -228,6 +236,30 @@ def pruned(b):
         return b
     keep = max(int(far[0]), 2)
     return Branch(b.pts[:keep], b.r[:keep], b.level)
+
+
+def whips(branches, ground, gap, seed):
+    """The whips (willow-whips), as (points, radii): each springs up and outwards from the limb or branch nearest above
+    where its tip hangs, arches over and hangs. Drawn from a generator of their own, so the rest of the tree keeps its shape."""
+    rng = np.random.default_rng([seed, 3])
+    wood = [b for b in branches if b.level in (1, 2)]
+    at = np.concatenate([b.pts for b in wood])
+    turn = 2 * np.pi * (np.arange(WHIPS_ROUND) + rng.uniform(0.2, 0.8, WHIPS_ROUND)) / WHIPS_ROUND
+    tips = list(WHIPS_OVER_GAP) + [(a, rng.uniform(*WHIP_REACH), rng.uniform(*WHIP_TIP_M)) for a in turn]
+    out = []
+    for a, r, over in tips:
+        x, z = r * math.cos(gap + a), r * math.sin(gap + a)
+        tip = np.array([x, float(ground(np.array([x]), np.array([z]))[0]) + over, z])
+        drop = at[:, 1] - tip[1]
+        far = np.hypot(at[:, 0] - x, at[:, 2] - z)
+        start = at[np.argmin(np.where(drop > WHIP_DROP_M, far + 0.4 * drop, np.inf))]
+        reach = np.linalg.norm(tip - start)
+        spring = unit(unit(start * [1.0, 0.0, 1.0]) + rng.uniform(0.5, 1.0) * Y)
+        bend = np.array([start, start + 0.45 * reach * spring, tip + 0.5 * reach * Y, tip])
+        t = np.linspace(0.0, 1.0, WHIP_SAMPLES)[:, None]
+        pts = (1 - t) ** 3 * bend[0] + 3 * (1 - t) ** 2 * t * bend[1] + 3 * (1 - t) * t ** 2 * bend[2] + t ** 3 * bend[3]
+        out.append((pts, np.interp(arc_of(pts) / arc_of(pts)[-1], (0.0, 1.0), WHIP_R)))
+    return out
 
 
 def roots(rng, ground, gap):
@@ -503,13 +535,14 @@ class Level(NamedTuple):
     grow: float         # the leaf masses' growth, standing in for dropped twigs and clumps
     roots: bool
     details: bool       # the tunnel mouth
+    whips: bool         # whole wherever the tree is seen; so thin a rod's shadow is lost in the sun's own blur
 
 
 LEVELS = {
-    "lod0": Level(3, 1, 1.0, TRUNK_SEGMENTS, 2, True, 1.0, True, True),
-    "lod1": Level(2, 2, 0.5, 24, 1, False, 1.12, True, True),
-    "lod2": Level(1, 3, 0.0, 10, 0, False, 1.2, True, False),
-    "shadow": Level(2, 3, 0.0, 10, 1, False, 1.12, False, False),
+    "lod0": Level(3, 1, 1.0, TRUNK_SEGMENTS, 2, True, 1.0, True, True, True),
+    "lod1": Level(2, 2, 0.5, 24, 1, False, 1.12, True, True, True),
+    "lod2": Level(1, 3, 0.0, 10, 0, False, 1.2, True, False, True),
+    "shadow": Level(2, 3, 0.0, 10, 1, False, 1.12, False, False, False),
 }
 
 
@@ -539,7 +572,8 @@ def meshes(branches, ground, gap, seed=SEED, level=LEVELS["lod0"]):
     wood.append(concat(piece))
     leaves = foliage(branches, seed, level.leaves, level.clumps, level.grow)
     half = len(leaves) // 2
-    return [concat(base)] + wood + [concat(leaves[:half]), concat(leaves[half:])]
+    rods = [tube(pts, r, WHIP, WHIP_SIDES) for pts, r in whips(branches, ground, gap, seed)] if level.whips else []
+    return [concat(base)] + wood + [concat(leaves[:half]), concat(leaves[half:])] + ([concat(rods)] if rods else [])
 
 
 def levels(ground, gap=-math.pi / 2, seed=SEED):

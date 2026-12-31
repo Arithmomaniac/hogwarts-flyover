@@ -10,6 +10,8 @@ import sys
 import unittest
 
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -23,13 +25,14 @@ from mesh_source import CHANNELS, Grid, decode, sample  # noqa: E402
 
 # the faults trimesh finds in this family's decoded meshes (assets_testing.mesh_faults), pinned: none
 MESH_FAULTS = {"winding": {}, "collapsed": {}}
-BARK, KNOT, HOLE, LEAVES = (code(n) for n in ("willow-bark", "willow-knot", "willow-root-hole", "willow-leaves"))
+BARK, KNOT, HOLE, LEAVES, WHIP = (code(n) for n in ("willow-bark", "willow-knot", "willow-root-hole", "willow-leaves",
+                                                    "willow-whip"))
 BARKS = {(7, aux) for aux in BARK_AXES}         # the bark, once for each direction its furrows run in
 
 
 def is_bark(attr):
     return (attr[..., 0] == 7) & np.isin(attr[..., 1], list(BARK_AXES))
-TRIANGLE_BUDGET = 50_000
+TRIANGLE_BUDGET = 52_000                        # 50,000 for the tree, and its whips
 
 
 def flat(x, z):
@@ -157,6 +160,12 @@ class WillowSkeletonTests(unittest.TestCase):
         w, a = np.concatenate(weights), np.concatenate(bearings)
         self.assertGreater(abs(np.sum(w * np.exp(1j * a))) / np.sum(w), 0.1)
 
+    def test_its_whips_are_slender(self):
+        # at most 30 mm thick and at least 50 times as long: a whip, not a branch
+        for k, (pts, r) in enumerate(mesh_willow.whips(self.tree, flat, -math.pi / 2, mesh_willow.SEED)):
+            with self.subTest(whip=k):
+                self.assertLessEqual(2 * float(r.max()), 0.03)
+                self.assertGreaterEqual(float(mesh_willow.arc_of(pts)[-1]), 50 * 2 * float(np.median(r)))
     def test_the_tree_is_reproducible(self):
         again = mesh_willow.tree(flat)
         self.assertEqual(len(again), len(self.tree))
@@ -259,6 +268,27 @@ class WillowTests(unittest.TestCase):
         self.assertGreater(beyond.sum(), 0)
         self.assertGreaterEqual(w.above[beyond].min(), 1.0)
 
+    def test_whips_hang_over_the_way_in_and_round_the_crown(self):
+        # DH 32: "the Willow that protected the secret at its roots with whip-like, slashing branches": two at least hang
+        # within a metre of the hole and two of its top, and none nearer the ground than the lower branches may
+        w = placed()
+        mine = np.all(w.tri_attr == WHIP, axis=1)
+        self.assertTrue(mine.any(), "the Willow has no whips")
+        self.assertGreaterEqual(float(w.above[np.all(w.attr == WHIP, axis=1)].min()), 1.3)
+        corner = np.unique(np.round(w.tris[mine].reshape(-1, 3) * 1000).astype(np.int64), axis=0, return_inverse=True)[1]
+        corner = corner.reshape(-1, 3)
+        link = coo_matrix((np.ones(2 * len(corner)), (np.r_[corner[:, 0], corner[:, 1]], np.r_[corner[:, 1], corner[:, 2]])))
+        whip = connected_components(link, directed=False)[1][corner[:, 0]]
+        hole = w.pos[np.all(w.attr == HOLE, axis=1)]
+        lo, hi = hole.min(axis=0), hole.max(axis=0)
+        over, quarters = 0, set()
+        for k in np.unique(whip):
+            pts = w.tris[mine][whip == k].reshape(-1, 3)
+            beside = np.hypot(*np.maximum(np.maximum(lo[[0, 2]] - pts[:, [0, 2]], pts[:, [0, 2]] - hi[[0, 2]]), 0.0).T)
+            over += bool(np.any((beside <= 1.0) & (pts[:, 1] <= hi[1] + 2.0)))
+            quarters.add(int(bearing(pts[np.argmin(pts[:, 1])][[0, 2]] - w.at) // (math.pi / 2)))
+        self.assertGreaterEqual(over, 2)
+        self.assertEqual(len(quarters), 4)                                                   # on every side of the tree
     def test_it_stands_alone_within_its_clearing(self):
         w = placed()
         self.assertLessEqual(w.out.max(), 12.0)
@@ -279,7 +309,7 @@ class WillowTests(unittest.TestCase):
     def test_it_uses_its_own_bark_knot_hole_and_leaves(self):
         found = {tuple(int(v) for v in a) for a in placed().attr}
         self.assertLessEqual({BARK, KNOT, HOLE, LEAVES}, found)
-        self.assertLessEqual(found, BARKS | {KNOT, HOLE, LEAVES})
+        self.assertLessEqual(found, BARKS | {KNOT, HOLE, LEAVES, WHIP})
 
     def test_the_gap_in_its_roots_faces_the_lawn_between_the_doors_and_the_hut(self):
         w = placed()
@@ -469,12 +499,20 @@ class WillowLodTests(unittest.TestCase):
                     self.assertGreaterEqual(iou(silhouette(self.levels[level], self.views[name]), self.full[name]),
                                             floor)
 
+    def test_the_whips_are_the_same_at_every_level_drawn(self):
+        # willow-whips: none comes or goes as the tree nears
+        whips = [m.pos[m.idx[np.all(m.attr[m.idx[:, 0]] == WHIP, axis=1)]] for m in map(self.levels.get, ("lod0", "lod1", "lod2"))]
+        self.assertGreater(len(whips[0]), 0)
+        for level, tris in enumerate(whips[1:], 1):
+            with self.subTest(level=level):
+                np.testing.assert_array_equal(tris, whips[0])
+
     def test_the_shadow_caster_casts_the_trees_shadow(self):
         # seen along the sun, the caster covers what the full tree covers
         self.assertGreaterEqual(iou(silhouette(self.levels["shadow"], self.views["sun"]), self.full["sun"]), 0.8)
 
     def test_every_level_is_wound_with_its_normals_in_its_own_codes(self):
-        codes = BARKS | {KNOT, HOLE, LEAVES}
+        codes = BARKS | {KNOT, HOLE, LEAVES, WHIP}
         for level, m in self.levels.items():
             with self.subTest(level=level):
                 self.assertEqual(opposed_faces(m), 0)

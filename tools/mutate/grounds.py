@@ -8,6 +8,7 @@ PITCH = ("test_assets_grounds.PitchTests",)
 GATES = ("test_assets_grounds.GatesTests",)
 HARBOUR = ("test_assets_grounds.HarbourMouthTests",)
 PATH = ("test_assets_grounds.LakesidePathTests",)
+BUSH = ("test_assets_grounds.ShoreBushTests",)
 BRIDGES = ("test_assets_grounds.BridgesTests",)
 WALLS = ("test_assets_grounds.WallsTests", "test_assets_grounds.HedgesTests", "test_assets_grounds.TombTests")
 MUTATIONS = [
@@ -124,8 +125,8 @@ MUTATIONS = [
     Mutation("a boathouse-high arch", "mesh_grounds.py",
              "CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 2.0,",
              "CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 5.0,", HARBOUR),
-    Mutation("ivy cropped above the heads", "mesh_grounds.py", "IVY_TO_M, IVY_STRAND_M, IVY_PITCH_M = 0.8,",
-             "IVY_TO_M, IVY_STRAND_M, IVY_PITCH_M = 1.6,", HARBOUR),
+    Mutation("the ivy's inner layer cropped above the water", "mesh_grounds.py", "lake - 0.1 - 0.2 * h1, 7)",
+             "lake + 1.2 - 0.2 * h1, 7)", HARBOUR),
     Mutation("ivy over the opening alone, none on the face round it", "mesh_grounds.py",
              "IVY_SPREAD_M, IVY_ABOVE_M = 1.2, 3.0", "IVY_SPREAD_M, IVY_ABOVE_M = 0.0, 0.0", HARBOUR),
     Mutation("an open slot, unroofed", "mesh_grounds.py",
@@ -246,6 +247,8 @@ MUTATIONS = [
     Mutation("the roof stopping where the cut still reaches the terrain", "mesh_grounds.py",
              "CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 2.0, 0.8, 2.25, 6.5,",
              "CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 2.0, 0.8, 2.25, 5.0,", HARBOUR),
+    Mutation("the bush back from the water", "mesh_scene.json", '"plan_px": [[965.7, 1233.8]]', '"plan_px": [[957.7, 1238.8]]', BUSH),
+    Mutation("a bush too low to hide behind", "mesh_grounds.py", "BUSH_SUNK_M = 0.15 ", "BUSH_SUNK_M = 0.95 ", BUSH),
     Mutation("the ivy in stacked rectangles", "mesh_grounds.py",
              "            tilt = (0.06 + 0.04 * q1) * (1 if r % 2 else -1)", "            tilt = 0.0", HARBOUR),
     Mutation("the roof lying on the cliff beyond the cut", "mesh_grounds.py", "TUCK_M, PROUD_M = 0.6, 0.3",
