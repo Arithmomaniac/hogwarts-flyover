@@ -73,7 +73,7 @@ HOP_CLIMB_M = 100.0                 # a hop's top over the higher of its two sto
 HOP_DOWN = 0.6                      # the share of a hop's time after which it comes down on the next stop
 FOV_TAN = math.tan(math.radians(25.0))      # half the page's field of view (template_c.html FOV)
 FRAME_S, JUMP_MPS = 1 / 60, 15.0    # the most the camera's velocity changes from one frame to the next
-JOIN_MPS, JOIN_S = 3.0, 0.2         # ... and within JOIN_S of where a hop meets the legs beside it (1.3 m/s, measured)
+JOIN_MPS, JOIN_S = 3.0, 0.3         # ... and within JOIN_S of where a hop meets the legs beside it (1.4 m/s, measured)
 GRID = """() => {
     const view = __hog.probe(0, 0), [w, h] = view.res, out = [];
     for (let y = 2; y < h; y += 4) for (let x = 2; x < w; x += 4) { const p = __hog.probe(x, y); out.push([x, y, p.t, p.mat]); }
@@ -257,10 +257,11 @@ class TourFramingTests(PageTestCase):
         velocity = np.diff(np.asarray(positions, float), axis=0) / FRAME_S
         change = np.linalg.norm(np.diff(velocity, axis=0), axis=1)
         self.assertLess(change.max(), JUMP_MPS, f"at {change.argmax() * FRAME_S:.1f} s of {total:.0f}")
+        at = FRAME_S * np.arange(1, len(change) + 1)        # change k is between the steps before and after sample k + 1
         for caption, *ends, _ in await self.hops():
             for t in ends:
                 with self.subTest(hop=caption, second=round(t, 1)):
-                    self.assertLess(change[round((t - JOIN_S) / FRAME_S):round((t + JOIN_S) / FRAME_S)].max(), JOIN_MPS)
+                    self.assertLess(change[np.abs(at - t) <= JOIN_S].max(), JOIN_MPS)
 
     async def test_the_camera_keeps_out_of_every_building(self):
         _, positions = await self.page.evaluate(tour.TRACK, tour.STEP_S)
