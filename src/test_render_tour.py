@@ -73,6 +73,7 @@ HOP_CLIMB_M = 100.0                 # a hop's top over the higher of its two sto
 HOP_DOWN = 0.6                      # the share of a hop's time after which it comes down on the next stop
 FOV_TAN = math.tan(math.radians(25.0))      # half the page's field of view (template_c.html FOV)
 FRAME_S, JUMP_MPS = 1 / 60, 15.0    # the most the camera's velocity changes from one frame to the next
+JOIN_MPS, JOIN_S = 3.0, 0.2         # ... and within JOIN_S of where a hop meets the legs beside it (1.3 m/s, measured)
 GRID = """() => {
     const view = __hog.probe(0, 0), [w, h] = view.res, out = [];
     for (let y = 2; y < h; y += 4) for (let x = 2; x < w; x += 4) { const p = __hog.probe(x, y); out.push([x, y, p.t, p.mat]); }
@@ -227,17 +228,19 @@ class TourFramingTests(PageTestCase):
         told = set(await self.page.evaluate("DATA.meta.extras.poi.map((p) => p.name)"))
         self.assertEqual(flown - {None} - told, set(), "the page shows no caption that its points of interest lack")
 
-    async def test_a_hop_climbs_and_shows_the_next_stop_all_the_way_down(self):
-        hops = json.loads(re.search(r"const HOPS = (\{.*?\});", PAGE.read_text(encoding="utf-8", errors="replace"))[1])
+    async def hops(self):
+        """[the caption of the stop a hop leaves, when it leaves it and when it reaches the next, the next's waypoint]"""
+        named = json.loads(re.search(r"const HOPS = (\{.*?\});", PAGE.read_text(encoding="utf-8", errors="replace"))[1])
         wps = self.waypoints()
         _, positions = await self.page.evaluate(tour.TRACK, tour.STEP_S)
         times = tour.waypoint_times(positions, wps)
-        self.assertLessEqual(hops.keys(), {w[6] for w in wps})
-        for k, (start, end) in enumerate(zip(times, times[1:])):
-            if wps[k][6] not in hops:
-                continue
-            e, n, up = wps[k + 1][3:6]
-            with self.subTest(hop=wps[k][6]):
+        self.assertLessEqual(named.keys(), {w[6] for w in wps})
+        return [(w[6], start, end, to) for w, start, end, to in zip(wps, times, times[1:], wps[1:]) if w[6] in named]
+
+    async def test_a_hop_climbs_and_shows_the_next_stop_all_the_way_down(self):
+        for caption, start, end, to in await self.hops():
+            e, n, up = to[3:6]
+            with self.subTest(hop=caption):
                 path = await self.page.evaluate("(ts) => ts.map((t) => __hog.path(t))", np.linspace(start, end, 81).tolist())
                 heights = [p["pos"][1] for p in path]
                 self.assertGreater(max(heights), max(heights[0], heights[-1]) + HOP_CLIMB_M)
@@ -254,6 +257,10 @@ class TourFramingTests(PageTestCase):
         velocity = np.diff(np.asarray(positions, float), axis=0) / FRAME_S
         change = np.linalg.norm(np.diff(velocity, axis=0), axis=1)
         self.assertLess(change.max(), JUMP_MPS, f"at {change.argmax() * FRAME_S:.1f} s of {total:.0f}")
+        for caption, *ends, _ in await self.hops():
+            for t in ends:
+                with self.subTest(hop=caption, second=round(t, 1)):
+                    self.assertLess(change[round((t - JOIN_S) / FRAME_S):round((t + JOIN_S) / FRAME_S)].max(), JOIN_MPS)
 
     async def test_the_camera_keeps_out_of_every_building(self):
         _, positions = await self.page.evaluate(tour.TRACK, tour.STEP_S)

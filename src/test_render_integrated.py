@@ -397,7 +397,7 @@ class IntegratedSceneTests(RenderTestCase):
         self.assertGreater(min(s for _, s in looks[False]), 0.9, "with no meshes nothing should shade the court")
 
     async def test_the_castles_shadow_is_its_meshs_in_the_sun_cache(self):
-        # the sun cache (tTree's alpha, per 7 m cell) is what the march reads beyond SUN_NEAR, 3.2 km
+        # the sun cache (tTree's alpha, per 7 m cell) is what the march reads in lite detail beyond SUN_NEAR, 3.2 km
         cache = {}
         for payload in (True, False):
             await self.at_castle_shade(payload)
