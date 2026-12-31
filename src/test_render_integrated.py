@@ -43,8 +43,7 @@ DBG_NO_CONE = 512                           # the primary march starts at the ca
 # class moved into locB's third channel, read with texelFetch, and the mesh casters' shadow layers moved from the shadow
 # pass to the shading pass. The night sky's star map (tStars) is read by the primary march's two programs, not shading.
 # The mesh trees' six programs (the default page's; none with ?trees=raymarched): the drawn crowns, their records, the
-# instances, the species meshes, their shadow layer and the mirror's crowns; and the shadow pass's table of trees apart (tApart)
-# and the G-buffer's tG3, by which it leaves the canopy sheet out of the trees' shade
+# instances, the species meshes, their shadow layer and the mirror's crowns; and the shadow pass's table of trees apart (tApart) and tG3 (is it the canopy sheet?)
 SAMPLERS = {"p1": 11, "far": 11, "shadow": 13, "shadeLand": 15, "shadeBuilt": 9, "cone": 9, "sun": 10, "classify": 1, "mesh": 1, "resolve": 1,
             "trees": 0, "treeRecord": 2, "treeInstances": 6, "treeMeshes": 0, "treeShadow": 0, "treeMirror": 0}
 GRID = """(step) => {
