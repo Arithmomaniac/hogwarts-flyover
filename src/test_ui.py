@@ -214,13 +214,17 @@ class OverlayTests(FlyoverTestCase):
 
     async def test_the_status_shows_the_whole_second_the_tour_is_at(self):
         # wrapping the tour time as ((t % total) + total) % total rounds some whole seconds down to the one before, and
-        # which ones depends on the tour's length, so pick one that this page's length rounds down
+        # which ones depends on the tour's length, so pick one that the tour's length rounds down, without the ship and the
+        # tomb or with them
         page = self.page
-        second = await page.evaluate("""() => { const T = __hog.total;
-            for (let k = 1; k < T; k++) if (((k % T) + T) % T < k) return k;
+        second = await page.evaluate("""() => {
+            for (const shown of [false, true]) {
+              __hog.later(shown); const T = __hog.total;
+              for (let k = 1; k < T; k++) if (((k % T) + T) % T < k) return k;
+            }
             return null; }""")
         if second is None:
-            self.skipTest("this tour's length rounds no whole second down")
+            self.skipTest("neither tour's length rounds a whole second down")
         await page.evaluate("(k) => __hog.set(k)", second)
         await expect(page.locator("#status")).to_contain_text(f"flyover {second} /")
 
