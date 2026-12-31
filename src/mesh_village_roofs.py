@@ -23,6 +23,8 @@ from portable import dot, norm
 
 BACKENDS = ("cgal", "inrepo")
 BACKEND = "cgal"
+FACE_EPS_M = 1e-9     # how far a face's corners may be out by rounding: where one touches itself, manifold3d's own
+                      # allowance is too small for it, and folds the face's triangles over each other by the last digit
 
 
 def roof(outline, angles, backend=None, cap=None):
@@ -93,7 +95,7 @@ def _cgal(rings, per_ring, cap):
         u = np.cross(n, [0.0, 0.0, 1.0] if abs(n[2]) < 0.9 else [1.0, 0.0, 0.0])
         u /= norm(u)
         w = np.cross(n, u)
-        for t in np.asarray(m3.triangulate([np.column_stack([dot(p, u), dot(p, w)])])):
+        for t in np.asarray(m3.triangulate([np.column_stack([dot(p, u), dot(p, w)])], FACE_EPS_M)):
             tris.append([face[k] for k in t])
     return v, np.asarray(tris, np.int64)
 
