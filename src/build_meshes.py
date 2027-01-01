@@ -179,7 +179,8 @@ def encode_assets(meshes, units=None):
     whose full levels are the asset's pieces in `meshes`) is grouped unit by unit (unit_groups). Each lod0 chunk of every
     other asset is a group whose coarser levels the simplifier makes (generated_groups). A chunk the sun-shadow layers
     draw (an opaque full level or shadow caster) leads with its narrow parts' triangles, narrowest first, and lists their
-    runs as `narrow` (mesh_thin.narrow_first); one with parts that widen to a limit names it as `widest` (mesh_thin.WIDEST_M)."""
+    runs as `narrow` (mesh_thin.narrow_first); one with parts that widen to a limit names it as `widest` (mesh_thin.WIDEST_M);
+    and the full level's parts that cast no shadow are a chunk of their own, its `casts` false (mesh_thin.UNCAST)."""
     out = {}
     for asset in sorted(meshes):
         chunks, groups, streams, thin = [], [], {k: [] for k in RAW}, mesh_thin.codes(asset)
@@ -188,14 +189,14 @@ def encode_assets(meshes, units=None):
         for kind, levels, switch in found:
             mine, data, box = [], [], None
             for level in sorted(levels):
-                for m in levels[level]:
+                for m, casts in (part for m in levels[level] for part in (mesh_thin.cast_apart(m, asset) if level == 0 else [(m, True)])):
                     lo = np.round(np.floor(m.pos.min(axis=0) * 1000) / 1000, 3)
                     hi = np.maximum(np.round(np.ceil(m.pos.max(axis=0) * 1000) / 1000, 3), lo + 0.001)
                     q, m = quantized(m, lo, hi)
                     if not len(m.idx):
                         continue
                     runs = []
-                    if kind == "opaque" and level in (0, 3):
+                    if kind == "opaque" and level in (0, 3) and casts:
                         order, runs = mesh_thin.narrow_first(mesh_thin.widths(m, q))
                         m = Mesh(m.pos, m.nrm, m.attr, m.idx[order])
                     radii = mesh_thin.radii(m, thin)
@@ -203,7 +204,7 @@ def encode_assets(meshes, units=None):
                     mine.append({"asset": asset, **({"pass": kind} if kind != "opaque" else {}),
                                  "box": [float(v) for v in (*lo, *hi)], "verts": len(m.pos), "tris": len(m.idx),
                                  "group": len(groups), "level": level, **({"narrow": runs} if runs else {}),
-                                 **({"widest": widest} if widest else {})})
+                                 **({"widest": widest} if widest else {}), **({} if casts else {"casts": False})})
                     if level == 0:
                         box = (lo, hi) if box is None else (np.minimum(box[0], lo), np.maximum(box[1], hi))
                     data.append((q.tobytes(), oct_encode(m.nrm).tobytes(), m.attr.astype(np.uint8).tobytes(),

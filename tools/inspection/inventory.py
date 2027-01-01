@@ -478,11 +478,13 @@ def castle_objects(world):
          ("wh-skyline", "north-tower-stands-clear"), None),
         ("ravenclaw-tower", "Ravenclaw Tower", ("RT",), "RT", 30.0, 60.0, ("wh-skyline", "ravenclaw-battlements"),
          ("castle", "Ravenclaw Tower")),
-        ("west-tower", "West Tower (the Owlery)", ("WT",), "WT", 25.0, 50.0, ("towers-flat-battlemented",), None),
+        ("west-tower", "West Tower (the Owlery)", ("WT",), "WT", 25.0, 50.0,
+         ("towers-flat-battlemented", "owlery-without-glass"), None),
         ("great-hall", "Great Hall", ("GH",), "GH", 15.0, 50.0, ("castle-norman-openings", "warm-masonry"),
          GREAT_HALL),
         ("main-doors", "The Entrance Hall's main doors and their steps", ("EH",), "EH", 3.0, 16.0,
-         ("astronomy-beside-doors", "castle-norman-openings"), ("castle", "Main doors and their steps, 17:00")),
+         ("astronomy-beside-doors", "front-doors-seen-from-above", "hall-window-by-the-steps",
+          "castle-norman-openings"), ("castle", "Main doors and their steps, 17:00")),
         ("north-battlements", "North Battlements curtain wall", ("NB",), "NB", 8.0, 40.0,
          ("mont-orgueil-roofed-wall-walks", "towers-flat-battlemented"), None),
         ("east-wing", "East wing", ("EW",), "EW", 15.0, 50.0, ("castle-norman-openings", "small-scottish-turrets"),
@@ -688,6 +690,9 @@ def grounds_objects(world):
     out.append(Obj(id="grounds/hut-back", title="Hagrid's hut, its back and side", family="grounds", kind="part",
                    at=hut_at, size=16.0, assets=("hut",), box=hut, azimuth=round(back, 1),
                    decisions=("hut-plan", "hut-stovepipe", "lamplit-windows")))
+    (bush_at, _), bush = asset_spot(world, "shore-bush")
+    out.append(Obj(id="grounds/shore-bush", title="The bush at the edge of the lake", family="grounds", kind="part",
+                   at=bush_at, size=8.0, assets=("shore-bush",), box=bush, decisions=("shore-bush",), elevation=20.0))
     for asset, what, decisions, cap in (("field-boundaries", "hedges", ("hedge-heuristic", "hedge-crowns"), 30.0),
                                         ("grounds-walls", "lengths of wall", ("walls-coped",), 30.0),
                                         ("bridges", "bridges", ("bridges-stone-arch",), 20.0)):
@@ -717,7 +722,8 @@ def willow_objects(world):
     return [
         obj("whole", "The Whomping Willow", (w("The Willow from the castle side, 16:00"),
                                               w("Across the lawn from the castle's side, 17:00")),
-            ("willow-limbs", "willow-crown", "willow-in-leaf", "willow-branch-clearance", "willow-root-gap"),
+            ("willow-limbs", "willow-whips", "willow-crown", "willow-in-leaf", "willow-branch-clearance",
+             "willow-root-gap"),
             labels=("wh-grounds-map:5a",), box=box),
         obj("roots", "Its root gap, arching root and knot", (w("The root gap and the knot, close up, 15:00"),),
             ("willow-root-gap", "willow-root-gap-size", "willow-arching-root", "willow-knot"), size=4.0),

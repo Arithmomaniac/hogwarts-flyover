@@ -20,7 +20,7 @@ SHOPS = (("dervish-and-banges", 86, "2a"), ("gladrags", 110, "2b"), ("three-broo
          ("honeydukes", 183, "2h"), ("puddifoots", 316, "2i"))
 VILLAGE_BUILDINGS = (("kirk", 42, "3a"), ("school", 52, "3b"), ("distillery", 108, "3c"), ("village-hall", 411, "3d"),
                      ("carriage-hangar", 517, "3e"), ("shrieking-shack", 74, "1f"))
-OWN_DECISIONS = {"hogs-head": ["hogs-head-slate", "hogs-head-plan"], "honeydukes": ["honeydukes-mullions"],
+OWN_DECISIONS = {"hogs-head": ["hogs-head-slate", "hogs-head-plan", "hogs-head-at-the-street-end"], "honeydukes": ["honeydukes-mullions"],
                  "three-broomsticks": ["three-broomsticks-two-parts"], "post-office": ["post-office-owl-loft"],
                  "scrivenshafts": ["scrivenshafts-crow-steps"], "puddifoots": ["puddifoots-steamed-windows"],
                  "gladrags": ["gladrags-shop-blind"], "zonkos": ["zonkos-open"],
@@ -205,6 +205,13 @@ def decisions(ctx):
             "The Hog's Head is slated, not thatched.",
             q(H, "The presence of bay windows and the general state of delapidation suggest to me that the Hog's Head"
                  " is probably tiled not thatched.")),
+        "hogs-head-at-the-street-end": decision(
+            "The house across the side street from the Hog's Head (component 150) is built without its far end, 6 m of the"
+            " 11 the map draws, so that the inn stands at the top of the street and no house runs on past it. It keeps"
+            " its place on the street, its width and its ridge along the street, between gable ends: almost square now, it"
+            " would rise to a point under the hipped roof it had.",
+            q(H, "turned up a side-street at the top of which stood a small inn"),
+            q(H, "It is positioned at the top of a side-street"), inferred=True),
         "hogs-head-plan": decision(
             "The Hog's Head is built to White Hound's plan of it: its door at the left of its front as you face it, a"
             " canted bay just right of the front's middle and another on its left side wall near the front, both glazed"

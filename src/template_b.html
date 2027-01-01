@@ -770,7 +770,7 @@ void main() {
     shKey = key; shN = 0;
     if (!key) return 0;
     // each group's shadow caster where it has one, else its full level: casters stay as still as the sun
-    const chunks = payload.groups.flatMap((g) => g.levels[3].length ? g.levels[3] : g.levels[0]);
+    const chunks = payload.groups.flatMap((g) => g.levels[3].length ? g.levels[3] : g.levels[0]).filter((c) => c.casts);
     shCasters = chunks.filter((c) => c.level === 3).length;
     const zl = [-dir[0], -dir[1], -dir[2]];
     const ref = Math.abs(zl[1]) > 0.999 ? [1, 0, 0] : [0, 1, 0];
@@ -818,7 +818,7 @@ void main() {
     });
     gl.bindVertexArray(null); gl.disable(gl.POLYGON_OFFSET_FILL); gl.disable(gl.DEPTH_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     shN = layers.length;
-    const full = payload.groups.flatMap((g) => g.levels[0]).filter((c) => !c.glass);
+    const full = payload.groups.flatMap((g) => g.levels[0]).filter((c) => !c.glass && c.casts);
     shFrame = { span, xl, yl, zl, near, far, full, spans: full.map((c) => span(c.lo, c.hi)) };
     nearKey = "";
     return shN;
@@ -1172,7 +1172,7 @@ void main() {
       const thinParts = thin.subarray(v0, v0 + c.verts).some((r) => r > 0);
       if (thinParts) { gl.bindBuffer(gl.ARRAY_BUFFER, vb[3]); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.UNSIGNED_SHORT, true, 2, 2 * v0); }
       out.push({ asset: c.asset, vao, lo: c.box.slice(0, 3), hi: c.box.slice(3), count: 3 * c.tris, offset: 6 * t0, glass: c.pass === "glass", thin: thinParts, widest: c.widest ?? NO_LIMIT_M,
-                 group: c.group, level: c.level, narrow, lines: 2 * lines });
+                 group: c.group, level: c.level, casts: c.casts !== false, narrow, lines: 2 * lines });   // casts: mesh_thin.UNCAST
       v0 += c.verts; t0 += c.tris;
     }
     const ib = buf(gl.ELEMENT_ARRAY_BUFFER, elems);

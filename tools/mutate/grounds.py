@@ -8,11 +8,13 @@ PITCH = ("test_assets_grounds.PitchTests",)
 GATES = ("test_assets_grounds.GatesTests",)
 HARBOUR = ("test_assets_grounds.HarbourMouthTests",)
 PATH = ("test_assets_grounds.LakesidePathTests",)
+BUSH = ("test_assets_grounds.ShoreBushTests",)
 BRIDGES = ("test_assets_grounds.BridgesTests",)
 WALLS = ("test_assets_grounds.WallsTests", "test_assets_grounds.HedgesTests", "test_assets_grounds.TombTests")
+STEPS = ("test_assets_portable.WallStepTests",)
 MUTATIONS = [
-    Mutation("front faces away", "mesh_grounds.py", "    if front @ -centre < 0:\n        front = -front",
-             "    if front @ -centre > 0:\n        front = -front", TESTS),
+    Mutation("front faces away", "mesh_grounds.py", "    if dot(front, -centre) < 0:\n        front = -front",
+             "    if dot(front, -centre) > 0:\n        front = -front", TESTS),
     Mutation("4 ft door", "mesh_grounds.py", "DOOR_W, DOOR_H = 5 * FT, 11 * FT", "DOOR_W, DOOR_H = 4 * FT, 11 * FT", TESTS),
     Mutation("4 ft panes", "mesh_grounds.py", "WINDOW_W, SILL_M, HEAD_M, PANE_M = 4 * FT, 3 * FT, 11 * FT, 2 * FT",
              "WINDOW_W, SILL_M, HEAD_M, PANE_M = 4 * FT, 3 * FT, 11 * FT, 4 * FT", TESTS),
@@ -55,7 +57,7 @@ MUTATIONS = [
              "floor = p.level + 0.05", PITCH),
     Mutation("podium against the barrier", "mesh_grounds.py", "PODIUM_U_M, PODIUM_IN_M, PODIUM_SIZE_M, PODIUM_TOP_M, PODIUM_BOARD_M = -12.0, 11.0,",
              "PODIUM_U_M, PODIUM_IN_M, PODIUM_SIZE_M, PODIUM_TOP_M, PODIUM_BOARD_M = -12.0, 8.2,", PITCH),
-    Mutation("boars and gates face the castle", "mesh_grounds.py", "    if out @ mid < 0:", "    if out @ mid > 0:", GATES),
+    Mutation("boars and gates face the castle", "mesh_grounds.py", "    if dot(out, mid) < 0:", "    if dot(out, mid) > 0:", GATES),
     Mutation("short pillars", "mesh_grounds.py", "PIER_M, PIER_H_M, PLINTH_M, CAP_M = 1.0, 4.5,",
              "PIER_M, PIER_H_M, PLINTH_M, CAP_M = 1.0, 3.5,", GATES),
     Mutation("pillars beyond the gap", "mesh_grounds.py", "GATE_OPEN_M = 18 * FT", "GATE_OPEN_M = 60 * FT", GATES),
@@ -63,7 +65,7 @@ MUTATIONS = [
              GATES),
     Mutation("gates too low to be high", "mesh_grounds.py", "GATE_H_M, GATE_RISE_M, BALUSTER_M = 3.0,",
              "GATE_H_M, GATE_RISE_M, BALUSTER_M = 1.6,", GATES),
-    Mutation("no wall up to the pillars", "mesh_grounds.py", "        if (end - face) @ (s * d) > 0.05:", "        if False:",
+    Mutation("no wall up to the pillars", "mesh_grounds.py", "        if dot(end - face, s * d) > 0.05:", "        if False:",
              GATES),
     Mutation("gates on the mapped points, off the wall", "mesh_grounds.py",
              "    o = float(offsets[np.argmin(depth)])", "    o = 0.0", GATES),
@@ -124,8 +126,13 @@ MUTATIONS = [
     Mutation("a boathouse-high arch", "mesh_grounds.py",
              "CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 2.0,",
              "CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 5.0,", HARBOUR),
-    Mutation("ivy cropped above the heads", "mesh_grounds.py", "IVY_TO_M, IVY_STRAND_M, IVY_PITCH_M = 0.8,",
-             "IVY_TO_M, IVY_STRAND_M, IVY_PITCH_M = 1.6,", HARBOUR),
+    Mutation("the ivy's last tier cropped above the water", "mesh_grounds.py", "(1.8, 0.1, -0.6, 0.1, 0.45, 0.12))",
+             "(1.8, 0.1, 0.6, 0.1, 0.45, 0.12))", HARBOUR),
+    Mutation("the ivy a flat green door", "mesh_grounds.py",
+             "IVY_TIERS = ((1.15, 0.15, 0.16, 0.22, 0.04, 0.2), (1.8, 0.1, -0.6, 0.1, 0.45, 0.12))\nIVY_ROOT_M, IVY_SWELL_M, IVY_DEEP_M = 0.4, 0.25, 0.22 ",
+             "IVY_TIERS = ((1.8, 0.1, -0.6, 0.0, -0.1, 0.12),)\nIVY_ROOT_M, IVY_SWELL_M, IVY_DEEP_M = 0.0, 0.25, 0.0 ", HARBOUR),
+    Mutation("the ivy in pale and dark stripes", "mesh_grounds.py", "            rows.append([(at(y + tilt), y + tilt, mid - half),",
+             "            rows.append([(at(y + tilt) - 0.1, y + tilt, mid - half),", HARBOUR),
     Mutation("ivy over the opening alone, none on the face round it", "mesh_grounds.py",
              "IVY_SPREAD_M, IVY_ABOVE_M = 1.2, 3.0", "IVY_SPREAD_M, IVY_ABOVE_M = 0.0, 0.0", HARBOUR),
     Mutation("an open slot, unroofed", "mesh_grounds.py",
@@ -243,9 +250,14 @@ MUTATIONS = [
              "STEP_GRADE, STEP_RISE_M = 0.3, 1.0", WALLS),
     Mutation("a bank climbed in a few tall steps", "mesh_grounds.py", "STEP_GRADE, STEP_RISE_M = 0.6, 1.0",
              "STEP_GRADE, STEP_RISE_M = 0.6, 3.0", WALLS),
+    Mutation("walls' steps cut exactly", "mesh_grounds.py", "CUT_GRID_M = 1e-3", "CUT_GRID_M = None", STEPS, rebuild=False),
     Mutation("the roof stopping where the cut still reaches the terrain", "mesh_grounds.py",
              "CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 2.0, 0.8, 2.25, 6.5,",
              "CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 2.0, 0.8, 2.25, 5.0,", HARBOUR),
+    Mutation("the bush back from the water", "mesh_scene.json", '"plan_px": [[965.7, 1233.8]]', '"plan_px": [[957.7, 1238.8]]', BUSH),
+    Mutation("a bush too low to hide behind", "mesh_grounds.py", "BUSH_SUNK_M = 0.15 ", "BUSH_SUNK_M = 0.95 ", BUSH),
+    Mutation("the bush as smooth as an egg", "mesh_grounds.py", "BUSH_CORE, BUSH_LEAVES = 0.9, 900 ",
+             "BUSH_CORE, BUSH_LEAVES = 1.0, 9 ", BUSH),
     Mutation("the ivy in stacked rectangles", "mesh_grounds.py",
              "            tilt = (0.06 + 0.04 * q1) * (1 if r % 2 else -1)", "            tilt = 0.0", HARBOUR),
     Mutation("the roof lying on the cliff beyond the cut", "mesh_grounds.py", "TUCK_M, PROUD_M = 0.6, 0.3",

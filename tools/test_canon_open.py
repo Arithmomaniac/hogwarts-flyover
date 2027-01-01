@@ -21,6 +21,7 @@ from tools import canon_ground as G  # noqa: E402
 from tools import canon_measure_outlook as outlook  # noqa: E402
 from tools import canon_measure_paths as paths  # noqa: E402
 from tools import canon_measure_shore as shore  # noqa: E402
+from tools import canon_parts as P  # noqa: E402
 from tools import canon_open_policies as policies  # noqa: E402
 from tools import canon_evidence as E  # noqa: E402
 from tools import canon_trees as T  # noqa: E402
@@ -106,6 +107,40 @@ class SharedTests(unittest.TestCase):
         self.assertEqual(shore.round_growth(f, far, long_, foot), math.inf)
         self.assertLess(shore.round_growth(f, far, long_[(long_[:, 1] < -1.0) | (long_[:, 1] > 1.0)], foot), 104.0)
         self.assertEqual(shore.round_growth(f, far, long_[:1], np.array([9.0, 0.0])), math.inf)  # too far off
+
+
+class OwleryTests(unittest.TestCase):
+    """"None of the windows had glass in them": the Owlery's row passes with every window open, and one pane fails it."""
+
+    def painted(self, glazed):
+        """The page's scene with glass in the first `glazed` of the Owlery's windows, and the dark room behind the rest."""
+        import mesh_castle
+
+        tris, attr, normal = world.payload_part("castle")
+        attr, glass = attr.copy(), [(4, a) for a in mesh_castle.GLASS_PANES]
+        filling = np.any([np.all(attr == c, axis=1) for c in (*glass, mesh_castle.BARE)], axis=0)
+        windows = P.top_storeys(P.in_tower(world, "west-tower"), 1)
+        for k, p in enumerate(windows):
+            own = filling & np.all((tris > p.lo - 0.01) & (tris < p.hi + 0.01), axis=(1, 2))
+            self.assertTrue(own.any())
+            attr[own] = glass[0] if k < glazed else mesh_castle.BARE
+
+        class Painted:
+            def __getattr__(self, name):
+                return getattr(world, name)
+
+            def payload_part(self, asset):
+                return (tris, attr, normal) if asset == "castle" else world.payload_part(asset)
+
+        return Painted(), len(windows)
+
+    def test_a_single_glazed_window_fails_the_row(self):
+        for glazed, then in ((0, E.PASS), (1, E.FAIL), (3, E.FAIL)):
+            with self.subTest(glazed=glazed):
+                scene, windows = self.painted(glazed)
+                observed, _ = paths.owlery_bare_windows(scene)
+                self.assertEqual((observed["glazed_windows"], observed["windows"], windows), (glazed, 3, 3))
+                self.assertEqual(outcome("owlery-bare-windows-v1", **observed), then)
 
 
 class SizeTests(unittest.TestCase):
@@ -277,11 +312,20 @@ class RulingTests(unittest.TestCase):
             ("stadium-under-edge-trees-v1", {"stadium_in_view": 60.0}),
             ("willow-gap-screened-v1", {"places": 1}),
             ("hideout-steps-willow-v1", {"places": 1}),
-            ("shore-cover-two-banks-v1", {"places": 1}),
         ):
             with self.subTest(procedure):
                 self.assertEqual(outcome(procedure), E.FAIL)
                 self.assertEqual(outcome(procedure, **better), E.PASS)
+
+    def test_the_rows_the_scene_has_since_met_fail_again_without_what_was_built(self):
+        for procedure, worse in (
+            ("shore-cover-two-banks-v1", {"places": 0}),
+            ("ivy-opening-v1", {"hidden": 31.0}),
+            ("willow-whips-v1", {"whips": 0}),
+        ):
+            with self.subTest(procedure):
+                self.assertEqual(outcome(procedure), E.PASS)
+                self.assertEqual(outcome(procedure, **worse), E.FAIL)
 
     def test_a_result_between_the_ruling_and_the_loosest_reading_stays_open(self):
         """With the owner's limit set a little stricter than the scene, each of these falls between the two."""

@@ -196,6 +196,24 @@ class MeshPayloadTests(unittest.TestCase):
         np.testing.assert_array_equal(chunk["idx"][first:second], rod.idx + len(hut.pos))
         np.testing.assert_array_equal(chunk["idx"][second:], hut.idx)
 
+    def test_parts_that_cast_no_shadow_are_a_chunk_of_their_own(self):
+        # the Willow's whips (mesh_thin.UNCAST): the shadow layers leave out a chunk whose `casts` is false
+        y = world.datum()
+        rod = lambda x, name: lathe(x, 3.0, [(0.01, y), (0.01, y + 6.0)], code(name), 12, cap=False)
+        whip, twig = rod(2.0, "willow-whip"), rod(4.0, "willow-bark")
+        with mock.patch.dict(mesh_thin.UNCAST, {"pitch": ("willow-whip",)}), \
+                mock.patch.dict(mesh_thin.POLICY, {"pitch": ("willow-whip",)}):
+            found = self.full_level(build_meshes.encode_payload({"hut": [self.hut()], "pitch": [whip, twig]}, self.SCENE))
+        kept, bare = (c for c in found if c["asset"] == "pitch")
+        self.assertNotIn("casts", kept)
+        self.assertEqual(kept["tris"], len(twig.idx))
+        self.assertTrue(np.all(kept["attr"] == code("willow-bark")))
+        self.assertIs(bare["casts"], False)
+        self.assertEqual(bare["tris"], len(whip.idx))
+        self.assertTrue(np.all(bare["attr"] == code("willow-whip")))
+        self.assertNotIn("narrow", bare)
+        self.assertTrue(np.all(bare["thin"] > 0))                          # it still widens with distance
+
     def test_payload_holds_meshoptimizer_streams(self):
         payload = json.loads(build_meshes.strip_js(build_meshes.encode_payload(self.several_chunks(), self.SCENE)))
         self.assertEqual(payload["version"], 4)

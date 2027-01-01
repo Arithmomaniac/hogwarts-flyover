@@ -13,7 +13,8 @@ Every footprint is built but one whose plan is only specks: a single texel of th
 to but cut off from it by the map's 2 m grid, which the village leaves out (the generic massing stood there as a
 flat-topped pier as tall as the house's eaves). So that the Shrieking Shack stands a little way above the rest of the
 village (PoA 14), the manifest leaves the hamlet on the hill to its north-west unbuilt, and two cottages are built
-across their lane from where the map draws them (MOVED).
+across their lane from where the map draws them (MOVED). So that the Hog's Head stands at the top of its side street
+(OotP 16), the house across from it is built shorter than the map draws it (SHORTENED).
 The village keeps to its share of the payload by spending fine detail where the flyover, passing 50 m and more above it,
 can see it: stacks are capped flush, a raised door's steps are one block, and off the High Street a stack carries one
 pot and a back wall one window.
@@ -39,8 +40,9 @@ import mesh_village_named as bespoke
 import mesh_village_plan as plan
 import mesh_village_roofs as roofs
 from materials import code
-from mesh_geometry import Mesh, concat, indexed, oriented
+from mesh_geometry import Mesh, concat, fit_rectangle, indexed, oriented
 from mesh_source import CHANNELS
+from portable import dot, norm
 
 FAMILY = "village"
 SHOPS = ("dervish-and-banges", "gladrags", "three-broomsticks", "zonkos", "post-office", "hogs-head", "scrivenshafts",
@@ -55,6 +57,10 @@ HIGH_STREET_SPAN_M = 16.0       # road texels this far either side of the traced
 # in degrees about it). Each turns about the lane onto its far side, its front still looking across at the lane.
 MOVED = {23: ((-1242.94, -643.56), (-1268.42, -661.65), 180.0),
          28: ((-1220.83, -685.26), (-1243.84, -730.85), 155.64)}
+# The house across the side street from the Hog's Head, built without the end that ran on past the inn's front (the
+# manifest decision "hogs-head-at-the-street-end"): component -> (its decoded centre; the middle of the wall that comes
+# in, world x and z; how far)
+SHORTENED = {150: ((-746.94, -1184.12), (-742.62, -1180.71), 6.0)}
 
 SINK_M = 1.5                    # walls reach this far below the lowest ground under them
 FLOOR_OVER_M = 0.15             # the floor stands this far above the ground at the front
@@ -250,16 +256,38 @@ def _village(scene):
     return Village(scene)
 
 
+def _decoded_at(c, at, what):
+    """Fail unless component c is still decoded at `at`, where the village `what`: MOVED and SHORTENED name places."""
+    from build_meshes import CLAIM_TOLERANCE_M
+    if math.dist(at, (c["x"], c["z"])) > CLAIM_TOLERANCE_M:
+        raise ValueError(f"component {c['id']} is no longer where the village {what}")
+
+
 def _moved(frame, c, at, to, turn):
     """A footprint part's `frame` turned `turn` degrees about `at`, its component c's decoded centre, and carried with
     that point to `to` (MOVED)."""
-    from build_meshes import CLAIM_TOLERANCE_M
-    if math.dist(at, (c["x"], c["z"])) > CLAIM_TOLERANCE_M:
-        raise ValueError(f"component {c['id']} is no longer where the village moves it from")
+    _decoded_at(c, at, "moves it from")
     t = math.radians(turn)
     dx, dz = frame.ox - at[0], frame.oz - at[1]
     return plan.Frame(to[0] + dx * math.cos(t) - dz * math.sin(t), to[1] + dx * math.sin(t) + dz * math.cos(t),
                       frame.theta + t)
+
+
+def shortened(trace, c):
+    """Component c's traced outline without the end that SHORTENED takes off it: a cut square across its long axis."""
+    at, wall, by = SHORTENED[c["id"]]
+    _decoded_at(c, at, "shortens it")
+    x, z, length, width, along = fit_rectangle(trace)
+    along = along * math.copysign(1.0, float(dot(along, np.subtract(wall, at))))
+    across = np.array([-along[1], along[0]]) * width
+    near, far = np.array([x, z]) - along * length, np.array([x, z]) + along * (length / 2 - by)
+    return trace.intersection(orient(Polygon([near - across, far - across, far + across, near + across]), 1.0))
+
+
+def kept_ridge(cid, style):
+    """A building's style, its ends gabled where SHORTENED leaves it almost square: hipped, its thatch would rise to a
+    point, where the ridge ran along the street."""
+    return replace(style, hips=False) if cid in SHORTENED else style
 
 
 class Village:
@@ -271,7 +299,7 @@ class Village:
         self.streets = self._streets()
         self.parts = {}
         for cid, c in sorted(self.components.items()):
-            traces = scene.footprint(c)
+            traces = [shortened(t, c) for t in scene.footprint(c)] if cid in SHORTENED else scene.footprint(c)
             found = [fp for k, t in enumerate(traces) for fp in plan.plan_footprint(t, cid * 31 + k)]
             self.parts[cid] = [fp for fp in found if fp.outline.area >= plan.MIN_PART_M2] or \
                 sorted(found, key=lambda fp: -fp.outline.area)[:1]                  # specks go, unless nothing else
@@ -356,7 +384,7 @@ class Village:
         if best is None or best.length < STACK["along"] + 2 * STACK["spare"] + 0.1:
             return None
         p, q = sorted((np.asarray(best.coords[0]), np.asarray(best.coords[-1])), key=tuple)
-        span, room = float(np.linalg.norm(q - p)), STACK["along"] / 2 + STACK["spare"] + 0.05
+        span, room = float(norm(q - p)), STACK["along"] / 2 + STACK["spare"] + 0.05
         t = (q - p) / span
         s = np.linspace(room, span - room, max(2, int((span - 2 * room) / 0.05) + 1))
         line = p + np.outer(s, t)
@@ -407,15 +435,15 @@ class Village:
         pts = np.column_stack([rx, rz])
         traced = next(t for t in s.assets["street-furniture"]["traced"] if t["id"] == "high-street")["plan_px"]
         a, b = plan.hogs_world(np.asarray(traced, np.float64), s.georef)
-        axis = (b - a) / np.linalg.norm(b - a)
+        axis = (b - a) / norm(b - a)
         perp = np.array([-axis[1], axis[0]])
         line = []
-        for t in np.arange(0.0, np.linalg.norm(b - a), 6.0):
+        for t in np.arange(0.0, norm(b - a), 6.0):
             c = a + axis * t
             d = pts - c
-            near = (np.abs(d @ axis) < 4.0) & (np.abs(d @ perp) < HIGH_STREET_SPAN_M)
+            near = (np.abs(dot(d, axis)) < 4.0) & (np.abs(dot(d, perp)) < HIGH_STREET_SPAN_M)
             if near.sum() >= 4:
-                line.append(c + perp * float(np.median(d[near] @ perp)))
+                line.append(c + perp * float(np.median(dot(d[near], perp))))
         return plan.Streets(pts, line)
 
     def _labels(self):
@@ -484,10 +512,11 @@ class Village:
                 family = "cottage-dormer"
             rng = np.random.default_rng([cid, part, k, 7])
             own = owner if is_named or owner in BUILDINGS else None
-            style = choose_style(rng, family, own, previous if party else None)
+            style = kept_ridge(cid, choose_style(rng, family, own, previous if party else None))
             unit = Unit(cid, part, k, fp, u, frozenset(party), front, high, asset, style)
             if style.storeys == 1.5 and attic_window(unit, roof_angles(unit), self.opener(fp.frame, u)) is None:
-                style = choose_style(rng, "cottage", None, previous if party else None)   # no room for an attic window
+                # no room for an attic window
+                style = kept_ridge(cid, choose_style(rng, "cottage", None, previous if party else None))
                 unit = Unit(cid, part, k, fp, u, frozenset(party), front, high, asset, style)
             previous = style
             out.append(unit)
@@ -500,7 +529,7 @@ class Village:
 
         def is_open(k, s, w=0.0, clear=CLEAR_M):
             a, b = es[k]
-            t = (b - a) / np.linalg.norm(b - a)
+            t = (b - a) / norm(b - a)
             out = frame.world(a + plan.outward(a, b)) - frame.world(a)
             return all(self.open_ahead(frame.world(a + t * x), out, clear)
                        for x in (s - w / 2 - 0.1, s, s + w / 2 + 0.1))
@@ -672,13 +701,13 @@ def _tidy(v, f, tri_id):
 
             def keeps(s, to):               # still facing as it did before any apex moved, which one with no area can't
                 n0 = facing[tri_id[s, 1]]
-                return np.linalg.norm(n0) > NO_AREA and n0 @ normal(np.where((f[s] == c)[:, None], to, v[f[s]])) > 0
+                return norm(n0) > NO_AREA and dot(n0, normal(np.where((f[s] == c)[:, None], to, v[f[s]]))) > 0
             # another sliver at this apex whose longest side meets this one's at a corner: laid on either side, the apex
             # lifts off the other, so it joins that corner, the one place on both, and the two slivers go
             corner = next((k for s in around if sides.get(s, (None,) * 3)[2] == c for k in {a, b} & set(sides[s][:2])),
                           None)
             ab = v[b] - v[a]
-            to = v[a] + ab * float((v[c] - v[a]) @ ab / (ab @ ab)) if corner is None else v[corner].copy()
+            to = v[a] + ab * float(dot(v[c] - v[a], ab) / dot(ab, ab)) if corner is None else v[corner].copy()
             stay = around if corner is None else [s for s in around if corner not in f[s]]
             if np.any(to != v[c]) and all(keeps(s, to) for s in stay):
                 v[c], moved = to, True
@@ -691,7 +720,7 @@ def _tidy(v, f, tri_id):
 
 
 def placed_world(mesh, frame, y_ref):
-    return Mesh(frame.world3(mesh.pos, y_ref), mesh.nrm @ frame.rot3.T, mesh.attr, mesh.idx)
+    return Mesh(frame.world3(mesh.pos, y_ref), dot(mesh.nrm, frame.rot3.T), mesh.attr, mesh.idx)
 
 
 def _shaded(v, f, tri_id, specs, frame, y_ref):
@@ -708,7 +737,7 @@ def _shaded(v, f, tri_id, specs, frame, y_ref):
     tris, n, tri_id = tris[flat], n[flat] / area[flat, None], tri_id[flat]
     attr = np.array([specs[t](nn) for t, nn in zip(tri_id, n)], np.uint8).reshape(-1, 2)
     tris = frame.world3(tris.reshape(-1, 3), y_ref).reshape(-1, 3, 3)
-    n = n @ frame.rot3.T
+    n = dot(n, frame.rot3.T)
     _, first, same = np.unique(np.round(n * 1e4).astype(np.int64), axis=0, return_index=True, return_inverse=True)
     n = n[first][same.ravel()]          # faces whose corners indexed() would weld share one normal exactly
     meshes = []
@@ -746,17 +775,17 @@ def roof_angles(u):
     edges = plan.edges(poly)
     out = []
     for k, (a, b) in enumerate(edges):
-        d = (b - a) / np.linalg.norm(b - a)
+        d = (b - a) / norm(b - a)
         across = abs(d[0]) < 0.2 if long_x else abs(d[1]) < 0.2
         out.append(90.0 if k in u.party or (not u.style.hips and rect and across) else u.style.pitch)
     k, m = u.front, len(out)
     rectilinear = all(min(abs((b - a)[0]), abs((b - a)[1])) < 1e-6 for a, b in edges)
-    inside = [float(np.dot(edges[j][1] - edges[j][0], plan.outward(*edges[j - 1]))) > 1e-9 for j in (k, (k + 1) % m)]
+    inside = [float(dot(edges[j][1] - edges[j][0], plan.outward(*edges[j - 1]))) > 1e-9 for j in (k, (k + 1) % m)]
     if u.style.storeys == 1.5 and out[k] < 89.999 and rectilinear and not any(inside):
         a, b = edges[k]
         wd = DORMER_WIDEST_M
         ends = sum(dormer_depth(u.style.pitch, wd) if out[(k + j) % m] < 89.999 else DORMER["end"] for j in (-1, 1))
-        if np.linalg.norm(b - a) < wd + ends:
+        if norm(b - a) < wd + ends:
             out[k] = 90.0
     if all(a >= 89.999 for a in out):
         out = [90.0 if k in u.party else u.style.pitch for k in range(len(out))]   # a terrace house: party gables
@@ -817,7 +846,7 @@ def attic_window(u, angles, is_open=lambda k, s, w=0.0: True):
     `is_open(k, s)`. A gable window keeps under its verge."""
     k = u.front
     a, b = plan.edges(u.outline)[k]
-    length = float(np.linalg.norm(b - a))
+    length = float(norm(b - a))
     t, n = (b - a) / length, plan.outward(a, b)
     centres, pitch_m = bays(length)
     w = min(1.0, pitch_m - 0.6)
@@ -931,7 +960,7 @@ def _cut(back, reveal, out):
     """A cutter's faces: the one facing out of the wall is what the opening shows (glass, a door); the rest are its
     reveals."""
     bk, rv, o = code(back), code(reveal), np.asarray(out, np.float64)
-    return lambda n: bk if n @ o > 0.9 else rv
+    return lambda n: bk if dot(n, o) > 0.9 else rv
 
 
 class _Facades:
@@ -943,8 +972,8 @@ class _Facades:
 
     def _facade(self, k):
         a, b = self.edges[k]
-        t = (b - a) / np.linalg.norm(b - a)
-        return a, t, plan.outward(a, b), float(np.linalg.norm(b - a))
+        t = (b - a) / norm(b - a)
+        return a, t, plan.outward(a, b), float(norm(b - a))
 
 
 class _Building(_Facades):
@@ -1263,8 +1292,8 @@ class _Building(_Facades):
     def _back(self):
         a, b = self.edges[self.u.front]
         n = plan.outward(a, b)
-        cands = [(float(plan.outward(*e) @ n), k) for k, e in enumerate(self.edges)
-                 if k not in self.u.party and k != self.u.front and np.linalg.norm(e[1] - e[0]) > 2.0]
+        cands = [(float(dot(plan.outward(*e), n)), k) for k, e in enumerate(self.edges)
+                 if k not in self.u.party and k != self.u.front and norm(e[1] - e[0]) > 2.0]
         cands = [c for c in cands if c[0] < -0.9]
         return min(cands)[1] if cands else None
 
@@ -1280,9 +1309,9 @@ class _Building(_Facades):
         heights = [self.z_floor + SILL_M] + ([self.z_floor + STOREY_M + SILL_M - 0.1] if st.storeys >= 2.0 else [])
         win_h = 1.15 if st.family in ("cottage", "outshot") else 1.45
         for k, (a, b) in enumerate(self.edges):
-            length = float(np.linalg.norm(b - a))
+            length = float(norm(b - a))
             if (k in u.party or k == u.front or self.angles[k] >= 89.999 or length < SIDE_M
-                    or abs(float(plan.outward(a, b) @ ahead)) > 0.5):
+                    or abs(float(dot(plan.outward(a, b), ahead))) > 0.5):
                 continue
             centres, spots, want = bays(length)[0], [], max(1, round(length / SIDE_M))
             for j in range(want):
@@ -1371,7 +1400,7 @@ class _Building(_Facades):
         for k, (a, b) in enumerate(self.edges):
             if self.angles[k] < 89.999 or (allowed is not None and k not in allowed):
                 continue
-            length = float(np.linalg.norm(b - a))
+            length = float(norm(b - a))
             n = plan.outward(a, b)
             if k in self.u.party:
                 c = self._shared(a, b)
@@ -1411,10 +1440,10 @@ class _Building(_Facades):
         for i in range(len(top)):
             for j in range(i + 1, len(top)):
                 d = top[j] - top[i]
-                if np.linalg.norm(d) > 1e-6:
-                    cands.append(((top[i] + top[j]) / 2, d / np.linalg.norm(d)))
+                if norm(d) > 1e-6:
+                    cands.append(((top[i] + top[j]) / 2, d / norm(d)))
         middle = np.asarray(ring.centroid.coords[0])
-        scored = [(round(ring.exterior.distance(Point(p)), 2), -round(float(np.linalg.norm(p - middle)), 3), i)
+        scored = [(round(ring.exterior.distance(Point(p)), 2), -round(float(norm(p - middle)), 3), i)
                   for i, (p, _) in enumerate(cands) if ring.covers(Point(p))]
         scored = [s for s in scored if s[0] >= need]
         if scored:
@@ -1477,11 +1506,11 @@ class _Building(_Facades):
             allowed = bespoke.stack_gables(them)
             for e in sorted(w.party):
                 p, q = them.edges[e]
-                if (float(plan.outward(p, q) @ n) > -0.99 or them.angles[e] < 89.999
+                if (float(dot(plan.outward(p, q), n)) > -0.99 or them.angles[e] < 89.999
                         or (allowed is not None and e not in allowed)):
                     continue
                 c = self.v.party_point(w, p, q)
                 if (c is not None and line.distance(Point(c)) < 0.05
-                        and self.v.stack_free(w, c, (q - p) / np.linalg.norm(q - p)) <= STACK["free"]):
+                        and self.v.stack_free(w, c, (q - p) / norm(q - p)) <= STACK["free"]):
                     return True
         return False

@@ -29,9 +29,9 @@ from render_testing import (EDGE_MARGIN_M, FRAME_TIMEOUT_S, JITTER_CYCLE, LAWN, 
                             ahead, box_hit, ray)
 from tools.inspection.frame import rays  # noqa: E402
 
-# the opening is 4.5 m wide and 2 m high under its ivy (harbour-heads-down): from 40 degrees off its facing and 80 m
-# out, half the rays through it meet the water, the ivy or a channel wall within about a metre of the cliff face beside
-# it, far short of the recess's 8.5 m behind that face. Lane A is rebuilding the harbour mouth.
+# HB1 asks for a mouth that shows its recess; the ivy now hides the opening down to the water, as the books say
+# (harbour-heads-down), so from 40 degrees off its facing and 80 m out it stands in front of 18% of the rays through
+# the opening from one side and 56% from the other, where HB1 allows 5%.
 EXPECTED_FAILURES = ("HarbourMouthViewTests.test_the_harbour_mouth_reads_as_recessed_from_oblique_views",)
 
 IDLE_N = int(re.search(r"const IDLE_N = (\d+);", (ROOT / "src" / "template_c.html").read_text(encoding="utf-8"))[1])

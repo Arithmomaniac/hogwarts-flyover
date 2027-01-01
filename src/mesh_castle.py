@@ -23,6 +23,8 @@ from mesh_geometry import (Mesh, bar, circle, concat, crenellate, faceted, fit_r
 from mesh_openings import EDGE_M, Opening, facade, tube
 from mesh_openings import outline as arch
 from mesh_source import CASTLE_CLASSES, field_polygons, sample
+from mesh_village_roofs import FACE_EPS_M
+from portable import dot, norm
 
 FAMILY = "castle"
 
@@ -41,6 +43,7 @@ REAL_AUX = code("castle-class-openings")[1]            # class k with real openi
 GLASS, GLASS_LIT, OAK, REVEAL = (code(n)[1] for n in ("castle-glass", "castle-glass-lit", "castle-oak", "castle-reveal"))
 GLASS_DIM = code("castle-glass-dim")[1]               # a pane lit dimly at dusk: the room's candle further from the window
 GLASS_PANES = (GLASS, GLASS_LIT, GLASS_DIM)
+BARE = code("arch-shadow")                             # the dark of the room behind a window without glass
 IRON = code("castle-iron")[1]                          # the oak doors' straps and the joints of their boards
 COURSE = code("castle-course")[1]                      # string courses and cornices
 PLAIN = code("castle-plain")[1]                        # exposed plain masonry (steps): P3 paints no windows or slate on it
@@ -97,6 +100,8 @@ TOWER_WINDOW = Fenestration(0.9, 1.9, 0.6, 0.0, 4.0, 1.0)   # columns on every 2
 # principal storey over it, the ordinary storeys, and a small attic under the eaves, as (width, height) by storey
 STOREYS = {"ground": (0.8, 1.5), "principal": (1.2, 3.0), "attic": (0.8, 1.4)}
 SPACINGS = (2.9, 3.3, 3.8, 4.4)            # each wing spaces its windows by one of these, picked by its position
+HALL_WINDOW = (1.2, 2.6)                   # the bright window beside the steps (hall-window-by-the-steps), as (width, height)
+BARE_DEPTH_M = 1.0                         # an unglazed window opens through the wall's thickness on to the dark
 COURSE_M, COURSE_OUT_M = 0.25, 0.12        # string courses' and the cornice's height and projection
 CORNICE_M = 0.05                           # the cornice's top this far under the eaves, the attic's heads under it
 SLIT_M = 0.2                                # a slender drum's facets take windows down to this narrow (slits)
@@ -104,9 +109,10 @@ TURRET_WINDOW = Fenestration(0.7, 1.6, 0.4, 0.0, 4.0, 2.5)  # Gryffindor's turre
                                                             # the drum's battlements
 TURRET_FACETS = 16
 BOARD_M, STRAP_M = 0.32, 0.07              # the main doors' boards and their iron straps
-# the main doors (castle-norman-openings): a deep doorway stepping in by two orders to oak double doors, its threshold
-# raised for "a flight of stone steps"
-DOOR = Opening(u=0.0, sill=0.0, width=4.4, height=6.6, depth=0.4, fill=(4, OAK), orders=((0.35, 0.35), (0.35, 0.45)))
+# the main doors (front-doors-seen-from-above): a doorway stepping in by two orders to oak double doors, no deeper than the
+# windows are, so that the arch does not hide the leaves from the Astronomy Tower; its threshold raised for "a flight of
+# stone steps"
+DOOR = Opening(u=0.0, sill=0.0, width=4.4, height=6.6, depth=0.25, fill=(4, OAK), orders=((0.35, 0.2), (0.35, 0.25)))
 THRESHOLD_M = 1.2                          # above the castle base
 RISE_M, TREAD_M, LANDING_M = 0.17, 0.38, 1.6
 STAIR_MARGIN_M = 1.0                       # the flight is this much wider than the doorway on each side
@@ -218,7 +224,7 @@ def tower(t, sunk, attr, openings):
                 q0, q1 = pts[f], pts[(f + 1) % TURRET_FACETS]
                 mid, side = (q0 + q1) / 2, math.dist(q0, q1)
                 spec = TURRET_WINDOW._replace(width=min(TURRET_WINDOW.width, side - 2 * EDGE_M - 0.1))
-                facing = (mid - np.array([cx, cz])) @ away / tr                 # out of the trefoil, not into its fellows
+                facing = dot(mid - np.array([cx, cz]), away) / tr                 # out of the trefoil, not into its fellows
                 sills = np.arange(top + TURRET_WINDOW.first, top + TURRET_M - EDGE_M - spec.height, spec.storey)
                 ops = [glazed(spec, side / 2, mid[0], mid[1], s) for j, s in enumerate(sills)
                        if facing > 0.3 and f % 2 == 0 and (j + f // 2) % 2 == 0 and spec.width >= SLIT_M]
@@ -575,11 +581,11 @@ def hip_roof(outline, party, eave, rise, slope, attr):
         for i in range(len(p)):                         # Newell's normal
             a, b = p[i], p[(i + 1) % len(p)]
             nrm += [(a[1] - b[1]) * (a[2] + b[2]), (a[2] - b[2]) * (a[0] + b[0]), (a[0] - b[0]) * (a[1] + b[1])]
-        nrm /= np.linalg.norm(nrm)
+        nrm /= norm(nrm)
         u = np.cross(nrm, [0.0, 0.0, 1.0] if abs(nrm[2]) < 0.9 else [1.0, 0.0, 0.0])
-        u /= np.linalg.norm(u)
+        u /= norm(u)
         w = np.cross(nrm, u)
-        tris += [p[list(t)] for t in np.asarray(m3.triangulate([np.column_stack([p @ u, p @ w])]))]
+        tris += [p[list(t)] for t in np.asarray(m3.triangulate([np.column_stack([dot(p, u), dot(p, w)])], FACE_EPS_M))]
     if not tris:
         return None
     tris = np.asarray(tris)
@@ -768,7 +774,7 @@ def plan_fit(plan_px, named):
     keys = sorted(plan_px)
     p = np.array([complex(plan_px[k][0], -plan_px[k][1]) for k in keys])
     q = np.array([complex(*named[k]) for k in keys])
-    a = np.conj(p - p.mean()) @ (q - q.mean()) / (np.conj(p - p.mean()) @ (p - p.mean()))
+    a = dot(np.conj(p - p.mean()), q - q.mean()) / dot(np.conj(p - p.mean()), p - p.mean())
     b = q.mean() - a * p.mean()
 
     def world(u, v):
@@ -785,13 +791,31 @@ def front_door(walls, aim, cbase, local):
         t = (p1 - p0) / max(length, 1e-9)
         if t[1] > -0.5 or length < DOOR.width + 2 * EDGE_M + 0.2:      # outward (t.z, -t.x) must face west
             continue
-        u = float(np.clip((aim - p0) @ t, DOOR.width / 2 + EDGE_M + 0.1, length - DOOR.width / 2 - EDGE_M - 0.1))
+        u = float(np.clip(dot(aim - p0, t), DOOR.width / 2 + EDGE_M + 0.1, length - DOOR.width / 2 - EDGE_M - 0.1))
         gap = math.dist(p0 + t * u, aim)
         if best is None or gap < best[0]:
             best = (gap, w, u, p0 + t * u)
     _, w, u, at = best
     sill = float(sample(cbase, local, np.array([at[0]]), np.array([at[1]]))[0]) + THRESHOLD_M
     return w, DOOR._replace(u=u, sill=sill)
+
+
+def hall_window(openings, door):
+    """The openings of the main doors' wall with the first ground-storey window clear of the steps on the Great Hall's side
+    (on the right as one goes in) made the bright window beside them: HALL_WINDOW large and lit (hall-window-by-the-steps)."""
+    width, height = HALL_WINDOW
+    ground = min(o.sill for o in openings if o is not door)
+    clear = door.u + door.width / 2 + STAIR_MARGIN_M + width / 2
+    k = min((k for k, o in enumerate(openings) if o is not door and o.u > clear and o.sill < ground + 0.5),
+            key=lambda k: openings[k].u)
+    return [o._replace(width=width, height=height, fill=(4, GLASS_LIT)) if i == k else o for i, o in enumerate(openings)]
+
+
+def unglazed(found):
+    """A tower's windows {(drum, facet): [Opening]} with those of the top storey open to the air (owlery-without-glass)."""
+    top = max(o.sill for ops in found.values() for o in ops)
+    return {key: [o._replace(depth=BARE_DEPTH_M, fill=BARE) if o.sill > top - 0.5 else o for o in ops]
+            for key, ops in found.items()}
 
 
 def front_steps(p0, p1, door, ground, sunk, attr, drop=THRESHOLD_M, margin=STAIR_MARGIN_M):
@@ -826,7 +850,7 @@ def door_seam(p0, p1, door, attr):
     corners = [base + side + [0, door.sill, 0], base - side + [0, door.sill, 0], base - side + [0, crown, 0],
                base + side + [0, crown, 0]]
     seam = panel(corners, attr)
-    flip = seam.nrm[0] @ out < 0
+    flip = dot(seam.nrm[0], out) < 0
     return Mesh(seam.pos, -seam.nrm if flip else seam.nrm, seam.attr, seam.idx[:, [0, 2, 1]] if flip else seam.idx)
 
 
@@ -844,7 +868,7 @@ def door_boards(p0, p1, door, attr):
     for s in [side * k * BOARD_M for side in (-1, 1) for k in range(1, int((half - 0.05) / BOARD_M) + 1)]:
         head = spring + math.sqrt(max(half ** 2 - s ** 2, 0.0)) - 0.05     # each leaf boarded out from the meeting line
         joint = panel([at(s - 0.015, door.sill), at(s + 0.015, door.sill), at(s + 0.015, head), at(s - 0.015, head)], attr)
-        flip = joint.nrm[0] @ out < 0
+        flip = dot(joint.nrm[0], out) < 0
         parts.append(Mesh(joint.pos, -joint.nrm if flip else joint.nrm, joint.attr,
                           joint.idx[:, [0, 2, 1]] if flip else joint.idx))
     for y in (door.sill + 0.8, (door.sill + spring) / 2 + 0.4, spring - 0.1):
@@ -883,17 +907,17 @@ def passage(outlines, lawn, court, ground):
     o = outlines[host][1]
     crossing = line.intersection(o)
     crossing = max(getattr(crossing, "geoms", [crossing]), key=lambda g: g.length)
-    a = min(np.asarray(crossing.coords), key=lambda p: (p - lawn) @ reach)   # the end towards the lawn
-    toward = -reach / np.linalg.norm(reach)
+    a = min(np.asarray(crossing.coords), key=lambda p: dot(p - lawn, reach))   # the end towards the lawn
+    toward = -reach / norm(reach)
     faces = [(p0, p1) for p0, p1 in edges(o) if math.dist(p0, p1) >= PEND_WIDTH_M + 2 * EDGE_M + 0.4
              and shapely.LineString([p0, p1]).distance(shapely.Point(a)) < 8.0
-             and np.array([p1[1] - p0[1], p0[0] - p1[0]]) @ toward > 0.85 * math.dist(p0, p1)]
+             and dot(np.array([p1[1] - p0[1], p0[0] - p1[0]]), toward) > 0.85 * math.dist(p0, p1)]
     margin = PEND_WIDTH_M / 2 + EDGE_M + 0.2
     square = None
     if faces:
         p0, p1 = min(faces, key=lambda e: shapely.LineString(e).distance(shapely.Point(a)))
         t = (p1 - p0) / math.dist(p0, p1)
-        on = p0 + t * float(np.clip((a - p0) @ t, margin, math.dist(p0, p1) - margin))
+        on = p0 + t * float(np.clip(dot(a - p0, t), margin, math.dist(p0, p1) - margin))
         if math.dist(on, a) <= PEND_SHIFT_M:
             square = t, -np.array([t[1], -t[0]]), on          # into the mass, square to the lawn face
     if square is None:                                     # no wall there faces the lawn: along the traced line
@@ -904,7 +928,7 @@ def passage(outlines, lawn, court, ground):
     strip = shapely.Polygon([a - t * half - d * 20, a + t * half - d * 20, a + t * half + d * 60, a - t * half + d * 60])
     through = o.intersection(strip)
     through = min(getattr(through, "geoms", [through]), key=lambda g: g.distance(shapely.Point(a)))
-    s = (shapely.get_coordinates(through) - a) @ d
+    s = dot(shapely.get_coordinates(through) - a, d)
     s0, s1 = s.min() - 0.5, s.max() + 0.5
     corner = lambda side, depth: a + t * side * half + d * depth
     bay = Polygon([corner(-1, s0), corner(1, s0), corner(1, s1), corner(-1, s1)])
@@ -921,7 +945,7 @@ def passage(outlines, lawn, court, ground):
         tq = (q1 - q0) / math.dist(q0, q1)
         centre = a + d * depth
         walls.append((q0, q1))
-        cuts.append(Polygon(np.column_stack([(centre - q0) @ tq + ring[:, 0] * (t @ tq), ring[:, 1]])))
+        cuts.append(Polygon(np.column_stack([dot(centre - q0, tq) + ring[:, 0] * dot(t, tq), ring[:, 1]])))
     side = t * (half + 0.5)
     corridor = Polygon([a - side + d * (s0 - 2), a + side + d * (s0 - 2), a + side + d * (s1 + 2), a - side + d * (s1 + 2)])
     return Passage(grown, tuple(walls), tuple(cuts), across(s0), across(s1), corridor), host
@@ -931,13 +955,13 @@ def gates(p, attr):
     """Two oak leaves hung inside the court end, folded back against the walls of the way through: each boarded, with
     two ledges and a brace on its face to the passage."""
     d = p.far[:, [0, 2]].mean(axis=0) - p.near[:, [0, 2]].mean(axis=0)
-    d /= np.linalg.norm(d)
+    d /= norm(d)
     feet = p.far[:2, [0, 2]]                          # the outline starts with its two feet
     floor = p.far[0, 1]
     leaves = []
     for k in range(2):
         inward = feet[1 - k] - feet[k]
-        inward /= np.linalg.norm(inward)
+        inward /= norm(inward)
         hinge = feet[k] - d * 0.15 + inward * 0.05
         foot = [hinge, hinge - d * PEND_WIDTH_M / 2, hinge - d * PEND_WIDTH_M / 2 + inward * 0.1, hinge + inward * 0.1]
         leaves.append(prism(orient(Polygon(foot), 1.0), floor, floor + GATE_M, attr))
@@ -955,7 +979,7 @@ def heads_tower(at, garden, cbase, local, ground, sunk):
     and that door's external stair down. Returns (tower, turret (x, z, top) list, meshes, (door facet, door))."""
     base = float(sample(cbase, local, np.array([at[0]]), np.array([at[1]]))[0])
     head = dict(i="HO", x=float(at[0]), z=float(at[1]), r=HEAD_R, top=base + HEAD_RISE_M, kind=FLAT)
-    g = (garden - at) / np.linalg.norm(garden - at)
+    g = (garden - at) / norm(garden - at)
     turrets, parts = [], []
     for turn in (math.pi / 2, -math.pi / 2):
         d = np.array([g[0] * math.cos(turn) - g[1] * math.sin(turn), g[0] * math.sin(turn) + g[1] * math.cos(turn)])
@@ -980,7 +1004,7 @@ def physick_garden(at, toward, outlines, clear, ground, sunk):
     """The Physick Garden and Headmaster's Pleasaunce: the corner below the Head's tower towards `toward`, clear of the
     castle's masses (and `clear`), walled low with a gate in its far side, its stair let through, and planted with herb
     beds in rows. Returns its meshes and its walls as masses (for the windows' open-air check)."""
-    g = (toward - at) / np.linalg.norm(toward - at)
+    g = (toward - at) / norm(toward - at)
     s = np.array([-g[1], g[0]])
     near = HEAD_R + 0.3
     corner = lambda a, b: at + g * a + s * b
@@ -1009,7 +1033,7 @@ def physick_garden(at, toward, outlines, clear, ground, sunk):
 def stack(x, z, foot, top, attr, along=(1.0, 0.0)):
     """A chimney stack from `foot` to `top` with a projecting cope and two sooted pots on it, its long side along `along`:
     without the pots, a stack seen against the masonry behind it read as a notch in the roof (court-house-15, round 3)."""
-    a = np.asarray(along, np.float64) / np.linalg.norm(along)
+    a = np.asarray(along, np.float64) / norm(along)
     b = np.array([-a[1], a[0]])
     rect = lambda la, lb: orient(Polygon([np.array([x, z]) + a * sa * la + b * sb * lb
                                           for sa, sb in ((-1, -1), (1, -1), (1, 1), (-1, 1))]), 1.0)
@@ -1208,7 +1232,7 @@ def castle(data, csd, castle_grid, local, cbase, keep, ground, sunk, dropped, tr
     specs = [fenestration(m) for m in masses]
     openings = wall_windows([(p0, p1, specs[j], m.eave, j) for j, m, p0, p1 in walls], cbase, local, air)
     w, door = front_door(walls, plan(*traced["front-steps"]["plan_px"]), cbase, local)
-    openings[w] = [door] + openings[w]                  # windows crowding the doorway give way to it
+    openings[w] = hall_window([door] + openings[w], door)     # windows crowding the doorway give way to it
     _, _, p0, p1 = walls[w]
     pieces += front_steps(p0, p1, door, ground, sunk, (4, PLAIN)) + [door_seam(p0, p1, door, (4, GLASS))]
     pieces += door_boards(p0, p1, door, (4, IRON))
@@ -1226,7 +1250,10 @@ def castle(data, csd, castle_grid, local, cbase, keep, ground, sunk, dropped, tr
     head_openings = tower_windows(head, cbase, local, air)
     head_openings[(0, door_facet)] = [head_door] + head_openings.get((0, door_facet), [])
     pieces += head_parts + garden + [tower(head, sunk, (4, REAL_AUX + CASTLE_CLASSES.index("keep")), head_openings)]
-    pieces += [tower(t, sunk, (4, MESH_TOWER_AUX + t["i"]), tower_windows(t, cbase, local, air)) for t in towers]
+    owlery = min(towers, key=lambda t: math.dist((t["x"], t["z"]), named["WT"]))["i"]
+    for t in towers:
+        found = tower_windows(t, cbase, local, air)
+        pieces.append(tower(t, sunk, (4, MESH_TOWER_AUX + t["i"]), unglazed(found) if t["i"] == owlery else found))
     panes = sum(len(o) for o in openings)
     return pieces, towers, report + [f"{panes} wall windows"]
 

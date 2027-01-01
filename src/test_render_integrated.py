@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 import re
 import sys
+from unittest import mock
 
 import numpy as np
 from PIL import Image
@@ -21,6 +22,7 @@ import assets_testing as at  # noqa: E402
 import build_meshes  # noqa: E402
 import mesh_footprint  # noqa: E402
 import mesh_grounds  # noqa: E402
+import mesh_thin  # noqa: E402
 import mesh_village_small  # noqa: E402
 from mesh_geometry import bar, box, concat, lathe  # noqa: E402
 from materials import code  # noqa: E402
@@ -1385,6 +1387,17 @@ class ThinShadowTests(RenderTestCase):
             top = base + np.array([0.0, THIN_POLE_M, 0.0]) + side * THIN_LEAN_M
             return bar(base - np.array([0.0, 0.5, 0.0]), top, 2 * GOAL_POLE_R_M, WALL), (base, top)
         self.assertWhole(await self.pole_shadow(pole, DBG_NO_NEAR_LAYER))
+
+    async def test_a_part_that_casts_no_shadow_leaves_its_ground_in_sun(self):
+        # the Willow's whips (mesh_thin.UNCAST), too thin for even a near-layer texel: a dark band would fall where the
+        # sun's own width blurs their shadow away
+        def pole(base, sun, side):
+            top = base + np.array([0.0, THIN_POLE_M, 0.0]) + side * THIN_LEAN_M
+            return bar(base - np.array([0.0, 0.5, 0.0]), top, 0.02, code("willow-whip")), (base, top)
+        with mock.patch.dict(mesh_thin.UNCAST, {"diagnostic": ("willow-whip",)}):
+            lit = await self.pole_shadow(pole)
+        self.assertGreater(float(lit.min()), THIN_GAP_SUN)
+        self.assertWhole(await self.pole_shadow(pole))                          # and the same whip casting one draws it whole
 
     async def test_a_lattice_finer_than_two_near_layer_texels_keeps_its_average_shade(self):
         # a gate's pickets: lines a near-layer texel wide would merge their shadows into a solid one, so a lattice's

@@ -6415,9 +6415,9 @@
    "contested": false,
    "judge_links": [
     "Sg2137",
-    "T:test_assets_integration.py:396",
-    "T:test_render_integrated.py:1303",
-    "T:test_render_integrated.py:729"
+    "T:test_assets_integration.py:409",
+    "T:test_render_integrated.py:1305",
+    "T:test_render_integrated.py:731"
    ]
   },
   {
@@ -19885,7 +19885,7 @@
    },
    "contested": false,
    "judge_links": [
-    "T:test_assets_village.py:1941"
+    "T:test_assets_village.py:1980"
    ]
   },
   {
@@ -21430,7 +21430,7 @@
    },
    "contested": false,
    "judge_links": [
-    "T:test_assets_village.py:902"
+    "T:test_assets_village.py:941"
    ]
   },
   {
@@ -46385,7 +46385,7 @@
    "contested": false,
    "judge_links": [
     "Sh0737",
-    "T:test_assets_village.py:644"
+    "T:test_assets_village.py:683"
    ]
   },
   {
@@ -66812,8 +66812,8 @@
    },
    "contested": false,
    "judge_links": [
-    "T:test_assets_village.py:794",
-    "T:test_assets_village.py:793",
+    "T:test_assets_village.py:833",
+    "T:test_assets_village.py:832",
     "T:test_render_village.py:40",
     "Sh0113",
     "Sh1474",
@@ -169760,11 +169760,11 @@
    "disposition": "asset:train",
    "by": "rule"
   },
-  "T:test_assets_integration.py:396": {
+  "T:test_assets_integration.py:409": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_integration.py",
-    "line": 396,
+    "line": 409,
     "book": "PS",
     "chapter": 8
    },
@@ -169798,11 +169798,11 @@
    "reason": "The cited line places Rosmerta's rooms above the pub with a High Street outlook.",
    "confirm": true
   },
-  "T:test_assets_village.py:624": {
+  "T:test_assets_village.py:663": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 624,
+    "line": 663,
     "book": "OotP",
     "chapter": 16
    },
@@ -169811,11 +169811,11 @@
    "reason": "The test explicitly checks projecting dirty-glazed bays.",
    "confirm": true
   },
-  "T:test_assets_village.py:644": {
+  "T:test_assets_village.py:683": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 644,
+    "line": 683,
     "book": "OotP",
     "chapter": 16
    },
@@ -169823,11 +169823,11 @@
    "by": "judge",
    "reason": "The cited test covers the bracket-mounted boar sign over the door."
   },
-  "T:test_assets_village.py:764": {
+  "T:test_assets_village.py:803": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 764,
+    "line": 803,
     "book": "HBP",
     "chapter": 27
    },
@@ -169836,11 +169836,11 @@
    "reason": "The streetlamp placement implements the row's sparse fixed night lighting.",
    "confirm": true
   },
-  "T:test_assets_village.py:793": {
+  "T:test_assets_village.py:832": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 793,
+    "line": 832,
     "book": "HBP",
     "chapter": 27
    },
@@ -169848,11 +169848,11 @@
    "by": "judge",
    "reason": "This tests upper-floor lamplight and dark shop glass, not distant mountains or the road bend."
   },
-  "T:test_assets_village.py:794": {
+  "T:test_assets_village.py:833": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 794,
+    "line": 833,
     "book": "HBP",
     "chapter": 25
    },
@@ -169860,11 +169860,11 @@
    "by": "judge",
    "reason": "The cited line requires lit upper-floor windows above dark storefronts."
   },
-  "T:test_assets_village.py:858": {
+  "T:test_assets_village.py:897": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 858,
+    "line": 897,
     "book": "DH",
     "chapter": 32
    },
@@ -169873,11 +169873,11 @@
    "reason": "The test keeps one unboarded opening facing the castle.",
    "confirm": true
   },
-  "T:test_assets_village.py:902": {
+  "T:test_assets_village.py:941": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 902,
+    "line": 941,
     "book": "PoA",
     "chapter": 14
    },
@@ -169885,11 +169885,11 @@
    "by": "judge",
    "reason": "The cited test preserves the low perimeter fence and standing viewpoint."
   },
-  "T:test_assets_village.py:1302": {
+  "T:test_assets_village.py:1341": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 1302,
+    "line": 1341,
     "book": "OotP",
     "chapter": 16
    },
@@ -169897,11 +169897,11 @@
    "by": "judge",
    "reason": "The loft's ridge position and flight holes are a documented implementation choice."
   },
-  "T:test_assets_village.py:1359": {
+  "T:test_assets_village.py:1398": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 1359,
+    "line": 1398,
     "book": "OotP",
     "chapter": 25
    },
@@ -169909,11 +169909,11 @@
    "by": "judge",
    "reason": "The window finish and closed-shop night behaviour are explicitly documented."
   },
-  "T:test_assets_village.py:1384": {
+  "T:test_assets_village.py:1423": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 1384,
+    "line": 1423,
     "book": "GoF",
     "chapter": 8
    },
@@ -169921,11 +169921,11 @@
    "by": "judge",
    "reason": "The canvas awning is the documented outfitter-front choice."
   },
-  "T:test_assets_village.py:1396": {
+  "T:test_assets_village.py:1435": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 1396,
+    "line": 1435,
     "book": "HBP",
     "chapter": 12
    },
@@ -169933,11 +169933,11 @@
    "by": "judge",
    "reason": "The selected earlier-era scene records the open shop instead of the later closure."
   },
-  "T:test_assets_village.py:1407": {
+  "T:test_assets_village.py:1446": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 1407,
+    "line": 1446,
     "book": "PoA",
     "chapter": 5
    },
@@ -169945,11 +169945,11 @@
    "by": "judge",
    "reason": "The projecting clock is documented as an instrument-shop embellishment."
   },
-  "T:test_assets_village.py:1941": {
+  "T:test_assets_village.py:1980": {
    "kind": "test-line",
    "locator": {
     "file": "test_assets_village.py",
-    "line": 1941,
+    "line": 1980,
     "book": "PoA",
     "chapter": 10
    },
@@ -169957,11 +169957,11 @@
    "by": "judge",
    "reason": "The cited test covers upright window divisions."
   },
-  "T:test_render_integrated.py:729": {
+  "T:test_render_integrated.py:731": {
    "kind": "test-line",
    "locator": {
     "file": "test_render_integrated.py",
-    "line": 729,
+    "line": 731,
     "book": "PS",
     "chapter": 8
    },
@@ -169969,11 +169969,11 @@
    "by": "judge",
    "reason": "Projected endpoints are inputs to raster continuity; physical height is carried by ps10-goals-approximately-feet-tall."
   },
-  "T:test_render_integrated.py:1303": {
+  "T:test_render_integrated.py:1305": {
    "kind": "test-line",
    "locator": {
     "file": "test_render_integrated.py",
-    "line": 1303,
+    "line": 1305,
     "book": "PS",
     "chapter": 8
    },

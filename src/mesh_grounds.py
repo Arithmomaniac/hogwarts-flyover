@@ -34,7 +34,9 @@ Walls, hedges and the tomb (walls-coped, cliff-edge-safety-wall, vegetable-patch
 the boundary walls (3a) 2.2 m high under a pale coping; the wall along the cliff's edge (2e) a low coped safety wall on
 the contour near the top of its mapped footprint; the wall at the edge of the vegetable patch (5d) the thick, low,
 broken remnant of the former curtain wall; the field hedges with irregular crowns; and Dumbledore's white marble chest
-tomb on two steps (meta.extras.tomb)."""
+tomb on two steps (meta.extras.tomb).
+
+The bush (shore-bush): one rounded bush at the lake's brink, on the shore nearest the hut."""
 import math
 from pathlib import Path
 from typing import NamedTuple
@@ -45,10 +47,13 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
+import railway
 from materials import code
 from mesh_geometry import (Mesh, bar, box, concat, faceted, fit_rectangle, frame, gabled, lathe, lid, panel, pierced,
                            placed, prism, rod)
 from mesh_source import CHANNELS, decode, field_polygons, sample, sd_bytes
+from mesh_willow import blob
+from portable import dot, norm, principal_axes
 
 FAMILY = "grounds"
 
@@ -111,7 +116,7 @@ def hut_layout(footprint, ground):
     cx, cz, _, _, axis = fit_rectangle(footprint)
     centre = np.array([cx, cz])
     front = np.array([-axis[1], axis[0]])
-    if front @ -centre < 0:
+    if dot(front, -centre) < 0:
         front = -front
     right = np.array([-front[1], front[0]])          # facing north (0, 1), your right is east (1, 0)
     s, t = np.meshgrid(np.linspace(-0.5, 0.5, 5) * HUT_W, np.linspace(-0.5, 0.5, 4) * HUT_D)
@@ -128,7 +133,7 @@ def world(h, x, z):
 
 def toward(m, direction):
     """A flat panel turned to face `direction`."""
-    return m if m.nrm[0] @ direction > 0 else Mesh(m.pos, -m.nrm, m.attr, m.idx[:, [0, 2, 1]])
+    return m if dot(m.nrm[0], direction) > 0 else Mesh(m.pos, -m.nrm, m.attr, m.idx[:, [0, 2, 1]])
 
 
 def footprint(h, grow=0.0):
@@ -725,7 +730,7 @@ def road_centre(scene, a, b):
     """How far along the gap a -> b the road through it is centred: the middle of the stretch inside the road channel,
     or of the gap where no road is mapped."""
     road = sd_bytes(scene.locA[..., CHANNELS["locA"].index("road")])
-    gap = float(np.linalg.norm(b - a))
+    gap = float(norm(b - a))
     s = np.linspace(0.0, gap, 121)
     pts = a + s[:, None] * (b - a) / gap
     inside = s[sample(road, scene.local, pts[:, 0], pts[:, 1]) > 0.0]
@@ -737,7 +742,7 @@ def gate_line(scene, a, b):
     the opening on the wall's own centre line, which can lie a few metres off the mapped points, and the wall's
     thickness."""
     field = sd_bytes(decode(scene.tex["locB"])[..., CHANNELS["locB"].index("wall")])
-    gap = float(np.linalg.norm(b - a))
+    gap = float(norm(b - a))
     d = (b - a) / gap
     n = np.array([-d[1], d[0]])
     s = np.arange(-12.0, gap + 12.0, 0.1)
@@ -761,11 +766,11 @@ def gates(scene):
     of the road with a winged boar on each, facing out of the grounds; high, paired wrought-iron leaves, closed, their
     bars reaching down to the ground; and the wall run on from each pillar into the boundary wall."""
     a, b, thick = gate_line(scene, *(np.asarray(p, np.float64) for p in scene.meta["extras"]["gates"]))
-    gap = float(np.linalg.norm(b - a))
+    gap = float(norm(b - a))
     d = (b - a) / gap
     out = np.array([-d[1], d[0]])
     mid = a + d * road_centre(scene, a, b)
-    if out @ mid < 0:                              # the boars and the gates' faces look away from the castle
+    if dot(out, mid) < 0:                              # the boars and the gates' faces look away from the castle
         out = -out
     g = lambda xz: float(scene.ground(*np.asarray(xz, np.float64).reshape(-1, 2).T)[0])
     parts, half = [], GATE_OPEN_M / 2 + PIER_M / 2
@@ -786,7 +791,7 @@ def gates(scene):
         parts.append(placed(statue, rot, np.array([c[0], top + CAP_M + 0.12, c[1]])))
         end = (a if s < 0 else b) + s * d * 0.3    # the wall from the pillar's side into the boundary wall
         face = c + s * d * r
-        if (end - face) @ (s * d) > 0.05:
+        if dot(end - face, s * d) > 0.05:
             wall = Polygon([p + q * out * thick / 2 for p, q in ((face, -1), (end, -1), (end, 1), (face, 1))])
             parts += coped(scene, [wall], WALL_HEIGHT_M)
     floor = max(g(mid + t * d) for t in np.linspace(-GATE_OPEN_M / 2, GATE_OPEN_M / 2, 9)) + 0.05
@@ -827,6 +832,8 @@ MARBLE = code("white-marble")
 STEP_GRADE, STEP_RISE_M = 0.6, 1.0         # a boundary wall's coping steps, in rises of this, where the ground along
                                             # it climbs steeper than 1 in 1/STEP_GRADE (banks); gentler slopes rake it
 WALL_SAMPLE_M = 4.0                         # its outline sampled this often: no long coping triangles twisted on a slope
+CUT_GRID_M = 1e-3                           # its steps are cut out of it on this grid: where a step's corner lies on another's
+# edge, a last digit decides whether an exact cut leaves a tongue of no width there, tilted between their two levels
 
 
 def above(scene, h, reach=0.0):
@@ -844,11 +851,11 @@ def steps(poly, base, passes=3):
     run of the wall (`across`); a wall turning on a bank gets the rest of it in the next."""
     out = []
     for _ in range(passes):
-        cut = unary_union([g for g, _ in out]) if out else None
-        new = [s for piece in pieces_of(poly.difference(cut) if cut else poly) for s in across(piece, base)]
+        cut = shapely.union_all([g for g, _ in out], grid_size=CUT_GRID_M) if out else None
+        new = [s for piece in pieces_of(poly.difference(cut, grid_size=CUT_GRID_M) if cut else poly) for s in across(piece, base)]
         if not new:
             break
-        out += [(g.difference(cut) if cut else g, y) for g, y in new]
+        out += [(g.difference(cut, grid_size=CUT_GRID_M) if cut else g, y) for g, y in new]
     return out
 
 
@@ -870,7 +877,7 @@ def across(poly, base, sample=0.25, margin=1.0, half=2.0, bin=0.1):
         u = u / np.hypot(*u)
         v = np.array([-u[1], u[0]])
         c = np.asarray(blob.centroid.coords[0])
-        t = (mid[shapely.contains_xy(blob, mid[:, 0], mid[:, 1])] - c) @ u
+        t = np.round(dot(mid[shapely.contains_xy(blob, mid[:, 0], mid[:, 1])] - c, u), 6)   # so no last digit adds a bin
         edges = np.arange(t.min() - margin, t.max() + margin + bin, bin)
         tt, ss = np.meshgrid(edges, np.arange(-half, half + bin, bin), indexing="ij")
         px, pz = c[0] + u[0] * tt + v[0] * ss, c[1] + u[1] * tt + v[1] * ss
@@ -906,9 +913,9 @@ def coped(scene, polygons, height, base=None, foot=None, step=None, stepped=Fals
         cap = poly.buffer(COPING_OVER_M, join_style=2)
         cap = cap.segmentize(step) if step else cap
         strips = steps(poly, base) if stepped else []
-        cut = unary_union([g for g, _ in strips]) if strips else None
-        parts = [(poly.difference(cut), cap.difference(cut), base)] if strips else [(poly, cap, base)]
-        parts += [(poly.intersection(g), cap.intersection(g), lambda x, z, y=y: np.full(np.shape(x), y))
+        cut = shapely.union_all([g for g, _ in strips], grid_size=CUT_GRID_M) if strips else None
+        parts = [(poly.difference(cut, grid_size=CUT_GRID_M), cap.difference(cut, grid_size=CUT_GRID_M), base)] if strips else [(poly, cap, base)]
+        parts += [(poly.intersection(g, grid_size=CUT_GRID_M), cap.intersection(g, grid_size=CUT_GRID_M), lambda x, z, y=y: np.full(np.shape(x), y))
                   for g, y in strips]
         for body, cover, level in parts:
             at = lambda h, level=level: (lambda x, z: level(x, z) + h)
@@ -968,7 +975,7 @@ def safety_wall(scene, footprint):
             return here
         m, u = np.asarray(rec["mouth"], np.float64), np.asarray(rec["axis"], np.float64)
         rel = np.stack([x, z], -1) - m                          # only by the roof: elsewhere its foot is under it,
-        a, w = rel @ u, rel @ np.array([-u[1], u[0]])           # not hung down the cliff face beyond the brink
+        a, w = dot(rel, u), dot(rel, np.array([-u[1], u[0]]))           # not hung down the cliff face beyond the brink
         by_roof = (a > PORTAL_M - 2.0) & (a < rec["depth"] + ROOF_PAST_M) & (np.abs(w) < SHELL_HALF_M)
         return np.where(by_roof, low, here)
     drop = g(p - 1.5 * n) - g(p + 1.5 * n) > 0.3
@@ -1153,7 +1160,7 @@ def centrelines(row):
             for end, nb_ in ((0, 1), (-1, -2)):          # carry an end on to the row's own end
                 if graph.degree(chain[end]) == 1:
                     d = xy[end] - xy[nb_]
-                    d /= max(np.linalg.norm(d), 1e-9)
+                    d /= max(norm(d), 1e-9)
                     reach = float(radius[chain[end]])
                     xy = np.concatenate([xy[:1] + d * reach, xy]) if end == 0 else np.concatenate([xy, xy[-1:] + d * reach])
             line = LineString(xy)
@@ -1252,6 +1259,60 @@ def tomb(scene):
     return [placed(concat(parts), rot, shift)]
 
 
+# ---------------------------------------------------------------- the bush on the lake's shore
+BUSH_WATER = (0.68, 0.73)                 # the way the water lies from where it stands
+# each mass of its leaves: along the shore, towards the water and up to its middle; half its width and half its height
+BUSH_MASSES = ((0.0, 0.0, 0.85, 0.9, 1.1), (-0.85, 0.1, 0.55, 0.7, 0.8), (0.85, -0.05, 0.65, 0.75, 0.9),
+               (-0.35, -0.25, 1.15, 0.6, 0.7), (0.4, 0.2, 1.05, 0.6, 0.7))
+BUSH_SUNK_M = 0.15                        # the masses' middles this much lower, so their feet are in the ground
+BUSH_CORE, BUSH_LEAVES = 0.9, 900         # the masses are solid this far out; the leaves stand out of them
+LEAF_M, LEAF_WIDE, LEAF_ROUND = (0.13, 0.26), 0.5, 0.45   # a leaf's length, its width over that, and how far its light
+                                          # follows the mass's own roundness rather than its own face
+
+
+def shore_bush(scene):
+    """One bush at the lake's brink to hide behind (shore-bush), where the manifest traces it, of the field hedges'
+    green: five lumpy masses run together, about 3 m along the shore, 1.5 m deep and as high as a man, covered in leaves
+    that stand out every way, so that up close it is broken and leafy, and from afar the same bush."""
+    at = railway.grounds_world(scene.assets["shore-bush"]["traced"][0]["plan_px"], scene.georef)[0]
+    out = np.asarray(BUSH_WATER) / np.hypot(*BUSH_WATER)
+    along = np.array([-out[1], out[0]])
+    masses, rng = [], np.random.default_rng([21, len(BUSH_MASSES)])
+    for k, (a, w, up, r, h) in enumerate(BUSH_MASSES):
+        x, z = at + a * along + w * out
+        y = float(np.asarray(scene.ground(np.array([x]), np.array([z])))[0]) + up - BUSH_SUNK_M
+        masses.append(blob(np.array([x, y, z]), BUSH_CORE * np.array([r, h, r]), FOLIAGE, np.random.default_rng([21, k]), 1,
+                           lumps=0.3))
+    return masses + [leaves_on(concat(masses), BUSH_LEAVES, rng)]
+
+
+def leaves_on(m, count, rng):
+    """`count` leaves spread evenly over `m`'s surface, each a diamond folded along its midrib, standing out of it every
+    way and a little upwards."""
+    tris = m.pos[m.idx]
+    area = np.linalg.norm(np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]), axis=1)
+    k = np.minimum(np.searchsorted(np.cumsum(area) / area.sum(), rng.uniform(size=count)), len(tris) - 1)
+    u, v = rng.uniform(size=(2, count))
+    over = u + v > 1
+    u[over], v[over] = 1 - u[over], 1 - v[over]
+    share = np.stack([1 - u - v, u, v], axis=1)[..., None]
+    unit = lambda a: a / np.linalg.norm(a, axis=1, keepdims=True)  # noqa: E731
+    root, out = (tris[k] * share).sum(axis=1), unit((m.nrm[m.idx[k]] * share).sum(axis=1))
+    along = unit(unit(rng.normal(size=(count, 3))) + 0.8 * out + [0.0, 0.3, 0.0])
+    side = unit(np.cross(along, out) + 1e-6)
+    long_ = rng.uniform(*LEAF_M, count)[:, None]
+    rise = np.cross(side, along)
+    tip, edge = root + long_ * along, root + 0.45 * long_ * along + 0.12 * long_ * rise
+    left, right = (edge + s * LEAF_WIDE / 2 * long_ * side for s in (-1, 1))
+    leaf = faceted(np.concatenate([np.stack([root, left, tip], axis=1), np.stack([root, tip, right], axis=1)]), FOLIAGE)
+    own = np.repeat(np.concatenate([out, out]), 3, axis=0)
+    face = leaf.nrm * np.where((leaf.nrm * own).sum(axis=1, keepdims=True) < 0, -1.0, 1.0)
+    turned = (leaf.nrm * own).sum(axis=1)[leaf.idx[:, 0]] < 0
+    idx = leaf.idx.copy()
+    idx[turned] = idx[turned][:, [0, 2, 1]]
+    return Mesh(leaf.pos, unit((1 - LEAF_ROUND) * face + LEAF_ROUND * own), leaf.attr, idx)
+
+
 # ---------------------------------------------------------------- the harbour mouth
 HARBOUR_ROCK, IVY = code("harbour-rock"), code("ivy")
 PORTAL_M, BACK_IN_M, ROOF_PAST_M = -0.5, 2.0, 2.5  # the portal's lip, out over the water; the back wall's in
@@ -1261,6 +1322,12 @@ CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 2.0, 0.8, 2.25, 6.5, 
 # the channel spans only the cut's wet width: fix_harbour lowers 2 m texels, so its banks ramp up inside the 8 m rectangle;
 # the shell reaches past the cut's 4 m half-width by a texel's reach in the terrain's samples (2 m on a grid at 15°)
 IVY_TO_M, IVY_STRAND_M, IVY_PITCH_M = 0.8, 0.3, 0.2
+# the tiers of ivy below the strands that hang from the face: (the roots and the ends over the water, each give or take;
+# how far inside the lip it hangs; its strands' spacing). The last hangs in the arch's shade and trails in the water, close
+# enough that no gap shows through
+IVY_TIERS = ((1.15, 0.15, 0.16, 0.22, 0.04, 0.2), (1.8, 0.1, -0.6, 0.1, 0.45, 0.12))
+IVY_ROOT_M, IVY_SWELL_M, IVY_DEEP_M = 0.4, 0.25, 0.22   # a tier's roots this far behind it, the drop it takes to swell
+                                                         # out from them, and how much its strands differ in depth
 IVY_SPREAD_M, IVY_ABOVE_M = 1.2, 3.0   # the ivy's reach beyond the opening either side, and above its crown
 TUCK_M, PROUD_M = 0.6, 0.3                        # the roof this far under the terrain along its normal, beyond the cut,
                                                   # and this far proud of it where the cut has only just set it back
@@ -1305,7 +1372,7 @@ def uncut(scene, rec):
     e, n = scene.local.to_world(ii, jj)
     inside = shapely.contains_xy(bounds, e, n)
     rel = np.stack([e[inside], n[inside]], -1) - m
-    a, w = rel @ u, rel @ side
+    a, w = dot(rel, u), dot(rel, side)
     edge = lambda s: np.asarray(scene.ground(*(m + a[:, None] * u + s * SHELL_HALF_M * side).T), np.float64)
     f = (w + SHELL_HALF_M) / (2 * SHELL_HALF_M)
     bed = np.array(scene.bed, np.float64)
@@ -1372,7 +1439,7 @@ def surface(scene):
     def height(x, z):
         x, z = np.broadcast_arrays(np.asarray(x, np.float64), np.asarray(z, np.float64))
         rel = np.stack([x, z], -1) - m
-        a, w = rel @ u, rel @ side
+        a, w = dot(rel, u), dot(rel, side)
         roofed = (a >= PORTAL_M) & (a <= a1) & (np.abs(w) <= SHELL_HALF_M)
         out = np.asarray(scene.ground(x, z), np.float64)
         if roofed.any():
@@ -1386,9 +1453,9 @@ def harbour(scene):
     """The exterior mouth of the underground harbour (harbour-local-cutout, harbour-heads-down), over the recess that
     fix_harbour.py cut (meta.extras.harbour): a block of rock roofing the recess back to the cliff's own surface, a low,
     wide arch under it whose crown stands CROWN_M above the water, the channel's rock walls and a closed back wall
-    short of the cut's end (where its bed ramps up), so there is no tunnel beyond; and a curtain of ivy hanging over the opening to IVY_TO_M
-    above the water, through which the boats pass with heads bent. Local frame: x into the cliff from the waterline,
-    y up, z across."""
+    short of the cut's end (where its bed ramps up), so there is no tunnel beyond; and a curtain of ivy that hides the
+    opening down to the water, through which the boats pass, heads bent under the low rock. Local frame: x into the
+    cliff from the waterline, y up, z across."""
     rec = scene.meta["extras"].get("harbour")
     if rec is None:
         return []
@@ -1464,6 +1531,20 @@ def harbour(scene):
     parts.append(toward(faceted(np.array(face), HARBOUR_ROCK), np.array([-1.0, 0.0, 0.0])))
     ivy = []                                    # a curtain of ivy over the opening, draping down the face round it
     ga = np.arange(a0, a1 + 1e-9, 0.25)
+
+    def strand(k, w, ys, at, width):
+        """A strand of leaves hung at `at(y)` into the cliff: pointed at its ends, each pair of lobes tilted the other way
+        from the last and its own size. It is flat, so the sun lights neighbouring strands alike."""
+        rows = [[(at(ys[0]), ys[0], w)]]
+        for r, y in enumerate(ys[1:-1], 1):
+            q1, q2 = (((math.sin(12.9898 * k + 78.233 * r + c) * 43758.5453) % 1.0) for c in (5.3, 7.1))
+            mid, half = w + 0.06 * (2 * q1 - 1), width / 2 * (0.6 + 0.8 * q2)
+            tilt = (0.06 + 0.04 * q1) * (1 if r % 2 else -1)
+            rows.append([(at(y + tilt), y + tilt, mid - half), (at(y - tilt), y - tilt, mid + half)])
+        rows.append([(at(ys[-1]), ys[-1], w)])
+        for upper, lower in zip(rows[:-1], rows[1:]):
+            ivy.append(toward(panel(lower + upper[::-1], IVY), np.array([-1.0, 0.0, 0.0])))
+
     for k, w in enumerate(np.arange(-CHANNEL_HALF_M - IVY_SPREAD_M + IVY_STRAND_M / 2, CHANNEL_HALF_M + IVY_SPREAD_M,
                                     IVY_PITCH_M)):
         h1, h2, h3 = (((math.sin(12.9898 * k + c) * 43758.5453) % 1.0) for c in (4.1, 9.7, 2.3))
@@ -1486,15 +1567,16 @@ def harbour(scene):
                 f = (y - face_at[i0]) / max(face_at[j[0]] - face_at[i0], 1e-6)
                 at_ = ga[i0] + f * (ga[j[0]] - ga[i0])
             return at_ - 0.15 - 0.1 * h3
-        rows = [[(on_face(ys[0]), ys[0], w)]]   # a strand of leaves: pointed at its ends, each pair of lobes
-        for r, y in enumerate(ys[1:-1], 1):     # tilted the other way from the last and its own size
-            q1, q2 = (((math.sin(12.9898 * k + 78.233 * r + c) * 43758.5453) % 1.0) for c in (5.3, 7.1))
-            mid, half = w + 0.06 * (2 * q1 - 1), width / 2 * (0.6 + 0.8 * q2)
-            tilt = (0.06 + 0.04 * q1) * (1 if r % 2 else -1)
-            rows.append([(on_face(y + tilt), y + tilt, mid - half), (on_face(y - tilt), y - tilt, mid + half)])
-        rows.append([(on_face(ys[-1]), ys[-1], w)])
-        for upper, lower in zip(rows[:-1], rows[1:]):
-            ivy.append(toward(panel(lower + upper[::-1], IVY), np.array([-1.0, 0.0, 0.0])))
+        strand(k, w, ys, on_face, width)
+    for tier, (root_m, root_by, end_m, end_by, inside_m, pitch_m) in enumerate(IVY_TIERS, 1):
+        for k, w in enumerate(np.arange(-CHANNEL_HALF_M + 0.05 * tier, CHANNEL_HALF_M, pitch_m), 100 * tier):
+            h1, h2, h3 = (((math.sin(12.9898 * k + c) * 43758.5453) % 1.0) for c in (4.1, 9.7, 2.3))
+            root, end = lake + root_m + root_by * (2 * h3 - 1), lake + end_m + end_by * (2 * h1 - 1)
+            hung = root - IVY_SWELL_M - 0.1                 # the lobes' tilt below the swell, so the leaves below it lie flat
+
+            def swelling(y, root=root, h=h3):
+                return a0 + inside_m - IVY_DEEP_M * h + IVY_ROOT_M * max(1.0 - (root - y) / IVY_SWELL_M, 0.0)
+            strand(k, w, np.array([root, hung, (hung + end) / 2, end]), swelling, IVY_STRAND_M * (0.8 + 0.6 * h2))
     rot, shift = frame(m, u, 0.0)
     return [placed(concat(parts), rot, shift), placed(concat(ivy), rot, shift)]
 
@@ -1544,8 +1626,8 @@ def crossings(scene):
                 continue
             c = line[on].mean(axis=0)
             near = ink[inked.query_ball_point(c, 8.0)]
-            axis = np.linalg.svd(near - near.mean(axis=0))[2][0]
-            across = (ink[inked.query_ball_point(c, 6.0)] - c) @ np.array([-axis[1], axis[0]])
+            axis = principal_axes(near - near.mean(axis=0))[0]
+            across = dot(ink[inked.query_ball_point(c, 6.0)] - c, np.array([-axis[1], axis[0]]))
             out.append((c, axis, float(np.percentile(np.abs(across), 90)), [p, q]))
     return out
 
@@ -1633,10 +1715,10 @@ def bridge(scene, c, axis, half_width, ends, stream=None):
             zx = np.arange(-12.0, 12.1, 0.5)
             while extent[s] > DECK_HALF_M[0] and house(zx, np.full_like(zx, s * extent[s])).min() < HOUSE_CLEAR_M:
                 extent[s] -= 0.25
-        mine = [e for e in ends if float((e - c) @ side) * s > 0]
-        z0 = abs(float((mine[0] - c) @ side)) if mine else 0.0
+        mine = [e for e in ends if float(dot(e - c, side)) * s > 0]
+        z0 = abs(float(dot(mine[0] - c, side))) if mine else 0.0
         face[s] = float(np.clip(z0, extent[s] + PARAPET_THICK_M, extent[s] + FACE_REACH_M))
-        x_end = float((mine[0] - c) @ axis) if mine else 0.0
+        x_end = float(dot(mine[0] - c, axis)) if mine else 0.0
         near = np.linspace(x_end - 4.0, x_end + 4.0, 17)                       # the face stands short of the houses
         while face[s] > extent[s] + PARAPET_THICK_M and house(near, np.full_like(near, s * face[s])).min() < HOUSE_CLEAR_M:
             face[s] = max(face[s] - 0.25, extent[s] + PARAPET_THICK_M)
@@ -1674,7 +1756,7 @@ def bridge(scene, c, axis, half_width, ends, stream=None):
     rect = Polygon([at(x, z) for x, z in ((-40, -extent[-1.0]), (40, -extent[-1.0]), (40, extent[1.0]), (-40, extent[1.0]))])
     beyond = max(face.values()) + 1.0               # a path leaves the road: ink reaching past the faces, not the
     other = unary_union([g for g in pieces_of(other.difference(rect.buffer(0.3)))   # road's own ragged edge
-                         if max(abs((np.asarray(g.exterior.coords) - c) @ side)) > beyond])
+                         if max(abs(dot(np.asarray(g.exterior.coords) - c, side))) > beyond])
     other = other.buffer(0.5) if not other.is_empty else other
     reach = {}
     for s in (1.0, -1.0):                           # the walls stop short of it, but never while the deck stands proud
@@ -1805,21 +1887,27 @@ def build_castle_pieces(scene, asset, keep):
     return {asset: out}
 
 
+def wall_runs(scene, paths):
+    """The boundary walls' outlines, joined across their short breaks but for where paths cross."""
+    walls = sd_bytes(decode(scene.tex["locB"])[..., CHANNELS["locB"].index("wall")])
+    return [g.simplify(0.1, preserve_topology=True) for g in joined(field_polygons(walls, scene.local, -WALL_IN), WALL_JOIN_M, paths)]
+
+
 def build_extras(scene):
     """The boundary walls under their coping and the field hedges with irregular crowns, as the raymarched ones stand
     (the hedge heuristic's line round the garden is the garden's fence, garden-fence, so it carries no hedge); the front
-    gates; Dumbledore's tomb; the harbour mouth's shell; and the bridges where roads cross burns."""
-    walls = sd_bytes(decode(scene.tex["locB"])[..., CHANNELS["locB"].index("wall")])
+    gates; Dumbledore's tomb; the bush on the lake's shore; the harbour mouth's shell; and the bridges where roads cross
+    burns."""
     hedge_field = sd_bytes(scene.locA[..., CHANNELS["locA"].index("hedge")])
     fence = LineString(scene.garden.exterior.coords).buffer(2.5)
     kept = [g for p in field_polygons(hedge_field, scene.local, HEDGE_LEVEL)
             for g in getattr(p.difference(fence), "geoms", [p.difference(fence)])
             if g.geom_type == "Polygon" and not g.is_empty]
     paths = road_ink_polygon(scene)
-    runs = [g.simplify(0.1, preserve_topology=True) for g in joined(field_polygons(walls, scene.local, -WALL_IN), WALL_JOIN_M, paths)]
-    return {"grounds-walls": coped(scene, runs, WALL_HEIGHT_M, step=WALL_SAMPLE_M, stepped=True),
+    return {"grounds-walls": coped(scene, wall_runs(scene, paths), WALL_HEIGHT_M, step=WALL_SAMPLE_M, stepped=True),
             "field-boundaries": hedges(scene, kept, paths),
             "gates": gates(scene),
             "tomb": tomb(scene),
+            "shore-bush": shore_bush(scene),
             "harbour-mouth": harbour(scene),
             "bridges": bridges(scene)}

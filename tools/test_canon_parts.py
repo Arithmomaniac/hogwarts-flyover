@@ -446,8 +446,8 @@ class RulingTests(unittest.TestCase):
                 self.assertEqual(outcome(procedure, **{metric: worse}), then)
 
     def test_the_doorway_without_the_doors_fails(self):
-        self.assertEqual(outcome("astronomy-doors-below-v1"), E.FAIL)
-        self.assertEqual(outcome("astronomy-doors-below-v1", doors_in_view=20.0), E.PASS)
+        self.assertEqual(outcome("astronomy-doors-below-v1"), E.PASS)
+        self.assertEqual(outcome("astronomy-doors-below-v1", doors_in_view=0.0), E.FAIL)
 
 
 if __name__ == "__main__":

@@ -598,6 +598,45 @@ class VillageBuildTests(unittest.TestCase):
             sides.append(np.sign(tangent[0] * (m - near)[1] - tangent[1] * (m - near)[0]))
         self.assertNotEqual(sides[0], sides[1])
 
+    def test_no_house_runs_on_past_the_hogs_head_to_the_streets_end(self):
+        """OotP 16: they "turned up a side-street at the top of which stood a small inn": no building across the side street
+        from the inn reaches farther up it, away from the High Street, than the inn's own front does."""
+        (inn,) = [u for u in self.units() if u.asset == "hogs-head"]
+        mid, out, _ = self.front(inn)
+        up = np.array([-out[1], out[0]])
+        up *= math.copysign(1.0, float(up @ (mid - np.array(self.v._labels()["post-office"]))))
+        span = lambda u: np.asarray(self.front(u)[2]) @ up
+        across = {}
+        for u in (u for us in self.v.units.values() for u in us):                  # the whole village's, sampled or not
+            at, facing, _ = self.front(u)
+            if float(facing @ out) < -0.7 and 0.0 < float((at - mid) @ out) < 25.0 and span(u).max() > span(inn).min() - 30.0:
+                across[u.cid] = round(float(span(u).max() - span(inn).max()), 2)
+        self.assertIn(150, across)
+        self.assertLessEqual(max(across.values()), 0.5, across)
+
+    def test_a_house_is_shortened_at_one_end_and_only_where_it_was_decoded(self):
+        import mesh_village as mv
+        house = rect(-746.94, -1184.12, 11.0, 5.2, math.degrees(math.atan2(3.41, 4.32)))
+        c = {"id": 150, "x": -746.94, "z": -1184.12}
+        kept = mv.shortened(house, c)
+        self.assertAlmostEqual(kept.area, 5.0 * 5.2, places=1)
+        at, wall, by = mv.SHORTENED[150]
+        self.assertAlmostEqual(kept.distance(Point(wall)), by, delta=0.2)               # from the end the wall comes in at
+        with self.assertRaises(ValueError):
+            mv.shortened(house, {**c, "x": -740.0})
+
+    def test_the_shortened_house_keeps_its_ridge_along_the_street(self):
+        # almost square, it would rise to a point under a hipped roof: its ends are gables, as its neighbours' are
+        import mesh_village as mv
+        at, wall, _ = mv.SHORTENED[150]
+        (u,) = [u for u in self.units() if u.cid == 150]
+        street = np.subtract(wall, at) / np.hypot(*np.subtract(wall, at))
+        along = []
+        for (a, b), pitch in zip(mv.plan.edges(u.outline), mv.roof_angles(u)):
+            d = np.subtract(*u.fp.frame.world(np.array([b, a])))
+            along.append((abs(float(d @ street)) / float(np.hypot(*d)) > 0.9, pitch >= 89.999))
+        self.assertEqual(sorted(along), [(False, True), (False, True), (True, False), (True, False)])
+
     def test_the_hogs_head_faces_south_east_and_is_slated(self):
         (u,) = [u for u in self.units() if u.asset == "hogs-head"]
         _, out, _ = self.front(u)

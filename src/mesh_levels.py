@@ -23,6 +23,7 @@ from scipy.spatial import cKDTree
 
 import meshopt
 from mesh_geometry import Mesh
+from portable import dot
 
 REF_ROWS, FOV_DEG = 1080, 50.0
 PIX_REF = 2 * math.tan(math.radians(FOV_DEG / 2)) / REF_ROWS     # radians per output pixel of the reference view
@@ -39,9 +40,11 @@ SIMPLIFY_M = (0.15, 0.6)                                         # the simplifie
 # guards pass a level that looks different. The usual budgets leave the gates' winged boars a few triangles each; and the
 # glasshouses' benches and plants, small and seen through a frame that hides their loss from the silhouettes, all but gone
 # at any distance, so they have no coarser level. Within 0.6 m the castle loses four fifths of its window glass, so it stops
-# at the first budget; and within 0.15 m the Quidditch stands lose most of their timber, so the pitch has no coarser level
+# at the first budget; and within 0.15 m the Quidditch stands lose most of their timber, so the pitch has no coarser level.
+# Within 0.6 m a length of the boundary walls moved by up to 1.69 m, which showed from the air at the switch, so they stop
+# at the first budget too
 GENTLE = {"gates": ((0.03,), DISTANCES[5]), "greenhouses-north": ((), 0.0), "greenhouses-5b": ((), 0.0), "court-glasshouse": ((), 0.0),
-          "castle": (SIMPLIFY_M[:1], 0.0), "pitch": ((), 0.0)}
+          "castle": (SIMPLIFY_M[:1], 0.0), "grounds-walls": (SIMPLIFY_M[:1], 0.0), "pitch": ((), 0.0)}
 SAVING = 0.85                                                    # a level must keep at most this share of the one before
 CREASE_DEG = 40.0
 SMALL_REACH_M = 0.5                                              # a small structure's coarser piece centres within its box
@@ -79,7 +82,7 @@ def silhouettes(meshes, axes, cell):
     """Each mesh's covered cells seen along the normal of the plane of `axes`, on one grid round all of them; None when
     that grid would exceed MAX_CELLS."""
     basis = np.array(axes, float).T
-    uv = [m.pos[m.idx] @ basis for m in meshes]
+    uv = [dot(m.pos[m.idx], basis) for m in meshes]
     lo = np.min([p.reshape(-1, 2).min(axis=0) for p in uv], axis=0)
     hi = np.max([p.reshape(-1, 2).max(axis=0) for p in uv], axis=0)
     size = np.floor((hi - lo) / cell).astype(np.int64) + 1
