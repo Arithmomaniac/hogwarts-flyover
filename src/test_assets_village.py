@@ -41,17 +41,17 @@ _SHARED = {}
 
 
 def high_street(v, mv):
-    """The High Street's footprints, the named buildings', those of the houses with garden walls, STACK_CASES and every
-    footprint whose eaves could reach over a STACK_CASES stack's clearance circle: one within the clearance and the
-    widest eaves of a STACK_CASES footprint, for a stack stands inside its walls."""
+    """The High Street's footprints, the named buildings', the shortened house's, those of the houses with garden walls,
+    STACK_CASES and every footprint whose eaves could reach over a STACK_CASES stack's clearance circle: one within the
+    clearance and the widest eaves of a STACK_CASES footprint, for a stack stands inside its walls."""
     import mesh_village_small as small
     gardens = {min(v.outlines, key=lambda cid: v.outlines[cid].distance(Point(m.pos[:, [0, 2]].mean(axis=0))))
                for m in small.garden_walls(v)}
     reach = mv.STACK["clear"] + max(mv.THATCH["eave"], mv.SLATE["eave"])
     cases = [v.outlines[cid] for cid in STACK_CASES & v.built]
     near = {cid for cid in v.built if any(v.outlines[cid].distance(case) <= reach for case in cases)}
-    return gardens | near | {cid for cid in v.built if v.outlines[cid].distance(v.streets.high) < HIGH_STREET_M
-                             or v.scene.owners[cid] in mv.NAMED}
+    return gardens | near | set(mv.SHORTENED) | {
+        cid for cid in v.built if v.outlines[cid].distance(v.streets.high) < HIGH_STREET_M or v.scene.owners[cid] in mv.NAMED}
 
 
 def shared():
