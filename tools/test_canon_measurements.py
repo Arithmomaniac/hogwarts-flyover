@@ -813,6 +813,9 @@ class ConditionTests(unittest.TestCase):
             records = M.measure(wanted)["rows"]
             with self.assertRaises(ValueError):
                 M.measure(["no-such-v1"])
+            shared = M.measure(wanted, jobs=2)["rows"]
+        self.assertEqual({k: v["observed"] for k, v in shared.items()}, {k: v["observed"] for k, v in records.items()})
+        self.assertEqual(list(shared), list(records))
         rows = {r["id"]: r for r in canon.load(canon.CANON)["rows"]}
         self.assertEqual({r["procedure"] for r in records.values()}, set(wanted))
         for rid, record in records.items():

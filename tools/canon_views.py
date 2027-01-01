@@ -1352,7 +1352,7 @@ def cmd_remeasure(args):
     card = json.loads(args.out.read_text(encoding="utf-8"))
     E.validate_version(card)
     with locks.heavy("measuring the scorecard's rows"):
-        measurements = canon_measurements.measure()
+        measurements = canon_measurements.measure(jobs=args.jobs)
     OUT.mkdir(parents=True, exist_ok=True)
     write_atomic(OUT / "measurements.json", (json.dumps(measurements, indent=1) + "\n").encode("utf-8"))
     page, inputs, today = page_tag(), E.measurement_inputs(ROOT), datetime.date.today().isoformat()
@@ -1487,6 +1487,7 @@ def main(argv):
     s.add_argument("--out", type=Path, default=SCORECARD)
     s = sub.add_parser("remeasure", help="measure every measured row again and put the results into the scorecard")
     s.add_argument("--out", type=Path, default=SCORECARD)
+    s.add_argument("--jobs", type=int, default=1, help="processes to share the work between (default 1)")
     s = sub.add_parser("compare")
     s.add_argument("seats", nargs="+")
     ns = p.parse_args(argv)

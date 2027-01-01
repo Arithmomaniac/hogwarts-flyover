@@ -8,6 +8,7 @@ import copy
 import datetime
 import json
 import math
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -407,17 +408,18 @@ class MeasureTests(unittest.TestCase):
         self.assertEqual(len(parts.close_together(at[2:], 5.0)), 0)
 
 
-class RulingTests(unittest.TestCase):
-    """What the owner accepted on 29 December 2026, after seeing it measured."""
+def outcome(procedure, **values):
+    """How a policy judges the page's own measurement with some of its values changed."""
+    policy = E.MEASUREMENTS[procedure]
+    card = json.loads((ROOT / "canon_scorecard.json").read_text(encoding="utf-8"))
+    record = copy.deepcopy(card["rows"][policy["row"]]["measurement"])
+    record["observed"].update(values)
+    row = next(r for r in canon.load(canon.CANON)["rows"] if r["id"] == policy["row"])
+    return E.measurement_state(row, record, record["page_hash"], record["inputs"])["outcome"]
 
-    def outcome(self, procedure, **values):
-        """How a policy judges the page's own measurement with some of its values changed."""
-        policy = E.MEASUREMENTS[procedure]
-        card = json.loads((ROOT / "canon_scorecard.json").read_text(encoding="utf-8"))
-        record = copy.deepcopy(card["rows"][policy["row"]]["measurement"])
-        record["observed"].update(values)
-        row = next(r for r in canon.load(canon.CANON)["rows"] if r["id"] == policy["row"])
-        return E.measurement_state(row, record, record["page_hash"], record["inputs"])["outcome"]
+
+class RulingTests(unittest.TestCase):
+    """What the owner accepted, after seeing it measured; the figures are those of 29 December 2026."""
 
     def test_every_limit_he_accepted_names_what_was_asked_first_and_follows_a_ruling_on_its_row(self):
         rows = {r["id"]: r for r in canon.load(canon.CANON)["rows"]}
@@ -426,8 +428,9 @@ class RulingTests(unittest.TestCase):
         for policy, condition in ruled:
             with self.subTest(policy["title"], metric=condition["metric"]):
                 self.assertEqual(condition["uncertainty"], 0)
-                self.assertRegex(condition["accepted"], "after seeing the measurement. (A blind reviewer|Our first limit)")
-                self.assertRegex(" ".join(rows[policy["row"]]["reading"]["basis"]), "ruling:[a-z-]+-29dec")
+                self.assertRegex(condition["accepted"], "after seeing the measurement. (A blind reviewer|Our first limit|The register)")
+                day = re.search(r"accepted this on (\d+) December 2026", condition["accepted"])[1]
+                self.assertRegex(" ".join(rows[policy["row"]]["reading"]["basis"]), f"ruling:[a-z-]+-{day}dec")
 
     def test_the_accepted_figures_pass_and_nothing_worse_does(self):
         for procedure, metric, worse, then in (
@@ -439,12 +442,12 @@ class RulingTests(unittest.TestCase):
             ("grawp-place-v1", "tallest_beside", 18.0, E.FAIL),
         ):
             with self.subTest(procedure):
-                self.assertEqual(self.outcome(procedure), E.PASS)
-                self.assertEqual(self.outcome(procedure, **{metric: worse}), then)
+                self.assertEqual(outcome(procedure), E.PASS)
+                self.assertEqual(outcome(procedure, **{metric: worse}), then)
 
     def test_the_doorway_without_the_doors_fails(self):
-        self.assertEqual(self.outcome("astronomy-doors-below-v1"), E.FAIL)
-        self.assertEqual(self.outcome("astronomy-doors-below-v1", doors_in_view=20.0), E.PASS)
+        self.assertEqual(outcome("astronomy-doors-below-v1"), E.FAIL)
+        self.assertEqual(outcome("astronomy-doors-below-v1", doors_in_view=20.0), E.PASS)
 
 
 if __name__ == "__main__":
