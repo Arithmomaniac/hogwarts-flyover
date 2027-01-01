@@ -77,6 +77,11 @@ class PortableTests(unittest.TestCase):
         self.assertGreater(len(products), 1)                     # the setting did change the library's own rounding
         self.assertEqual(len(pieces), 1)
 
+    def test_the_inverse_keeps_the_digits_the_page_was_built_with(self):
+        got = portable.inverse([[0.3, 0.6], [0.2, 0.7]])         # rounded twice, the first would end in 78, not 779
+        self.assertEqual(got.tolist(), [[7.777777777777779, -6.666666666666669], [-2.2222222222222228, 3.333333333333334]])
+        swapped = portable.inverse([[0.2, 0.7], [0.3, 0.6]])     # its rows the other way round: its columns are too
+        self.assertEqual(swapped.tolist(), got[:, ::-1].tolist())
     def test_the_principal_axes_are_those_of_the_spread(self):
         turn = np.array([[0.36, 0.48, -0.8], [-0.8, 0.6, 0.0], [0.48, 0.64, 0.6]])          # three square unit axes
         box = np.array([[x, y, z] for x in (-5, 5) for y in (-2, 2) for z in (-1, 1)], float)
