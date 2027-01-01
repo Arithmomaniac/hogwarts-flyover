@@ -3,6 +3,7 @@
 `@`, np.dot, np.linalg.norm of a single vector and np.linalg's solvers go through OpenBLAS, which picks its routines by
 processor. They round the last digit differently, and where a shape hangs on that digit the scene comes out different.
 These go through NumPy's own loops instead. test_assets_portable keeps the library out of the builders."""
+from fractions import Fraction
 import math
 
 import numpy as np
@@ -20,9 +21,20 @@ def norm(v):
 
 
 def inverse(m):
-    """The inverse of a 2 x 2 matrix."""
-    (a, b), (c, d) = np.asarray(m, np.float64)
-    return np.array([[d, -b], [-c, a]]) / (a * d - b * c)
+    """The inverse of a 2 x 2 matrix, by elimination, the last step rounded once: to the last digit what the library
+    gives on the processor the page was first built on. Every outline traced from the maps goes through it, and where
+    a builder's choices are equal, another last digit moves the castle's windows and the village's chimneys."""
+    rows = np.asarray(m, np.float64).tolist()
+    swap = abs(rows[1][0]) > abs(rows[0][0])
+    (a, b), (c, d) = rows[::-1] if swap else rows
+    over_a = 1.0 / a
+    f = c * over_a
+    over_d = 1.0 / (d - f * b)
+    columns = []
+    for first, second in ((0.0, 1.0), (1.0, 0.0)) if swap else ((1.0, 0.0), (0.0, 1.0)):
+        y = (second - f * first) * over_d
+        columns.append((float(Fraction(first) - Fraction(b) * Fraction(y)) * over_a, y))
+    return np.array(columns).T
 
 
 def principal_axes(points):
