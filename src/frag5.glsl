@@ -58,6 +58,14 @@ vec3 shade(vec3 ro, vec3 rd, Res r) {
     n = rockBump(p, n, pix);
   } else if (r.mat == 3) {
     n = vegNormal(p, s, gn);
+    if (s.tp.w < 0.) {
+      // the canopy sheet stands for crowns, which turn their lit sides to a viewer with the sun behind him and their
+      // shaded ones to a viewer facing it, and which shade one another: its normal leans to the viewer, and its sun is the
+      // mean share that reaches the drawn crowns' visible sides. Fitted to the drawn trees over the same ground from 8:00
+      // to 19:30 in four directions: within 3% of their brightness (median), 10% at worst, where flat light was 17% and 82%
+      n = normalize(n - rd);
+      sh *= 0.68 + 0.3 * L.y;
+    }
     float hue = s.tp.z, crown = 1.;
     if (s.tp.w < 0. && (uDbg & 524288) == 0) {
       // the far canopy sheet, where the trees are too small to draw: each 7 m cell of the tree table takes a crown's
@@ -392,9 +400,15 @@ void main() {                                         // the soft-shadow march f
   float stt = a6.w, sh = 1., it = 0.;                // only marched when uSunDir.y > -0.03, where trace starts at 1
   int maxS = uQual == 0 ? 36 : (uQual == 1 ? 60 : 96);
   int cnt = 0;
+  // past the trees too: from anywhere in their table, however far off, so that a clearing or a crown is lit alike from near
+  // and far, and outside the table from within 900 m of the camera. Not from the canopy sheet, whose light allows for its
+  // trees' shade (shade())
+  bool sheet = (int(texelFetch(tG0, ip, 0).y) & 7) == 3 && texelFetch(tG3, ip, 0).w < 0.;
+  int vm = uDetail == 1 && !sheet && (rt < 900. || max(abs(so.x), abs(so.z)) < TREE_G0 * 7.) ? 1 : 0;
+  float td = vm == 1 ? min(rt, TREE_FAR - 1.) : rt;     // evalTop has the trees themselves only within TREE_FAR
   for (int i = ZERO; i < maxS; i++) {
     it += 1.;
-    vec3 p = so + uSunDir * stt; float td = rt; int vm = (rt < 900. && uDetail == 1) ? 1 : 0;
+    vec3 p = so + uSunDir * stt;
     TS s = evalTop(p, td, vm, 0.);
     float dE = s.g.ed > 0. ? 1e5 : max(1. - s.g.ed, 1.);   // the local grid's edge only limits the step
     float dy = p.y - topOf(s);
@@ -594,7 +608,7 @@ void main() {
   float tc = -dot(o - vec3(0., 0.5 * H, 0.), d) / dot(d, d);
   vec2 hit = treeHit(o + d * tc, d, vA.z, H, con, 0.05 - tc);
   float t = tc + hit.x;
-  if (hit.y == 0. || ((uDbg & 2097152) == 0 && t >= TREE_FAR)) discard;   // the march's sheet from TREE_FAR on (debug: the table's edge)
+  if (hit.y == 0. || ((uDbg & 2097152) != 0 && t >= TREE_FAR)) discard;   // debug: the march's sheet from TREE_FAR on
 #ifdef TREE_REFL
   vec3 hp = cam + rd * t;
   // lit as reflFs lights the mirrored meshes, in shade()'s tree colours; the path length is the mirrored point's
@@ -633,7 +647,6 @@ void main() {
   vec2 dd = hp.xz - vA.xy;
   bool shf = uSunDir.y > -0.03 && (uDbg & 1) == 0;   // trace()'s ST_SHINIT for a tree hit
   float sh = uSunDir.y < -0.03 ? 0. : 1.;
-  if (shf && t >= SUN_NEAR && max(abs(hp.x), abs(hp.z)) < 5040.) { sh = sunCache(hp.xz); shf = false; }
   gOut0 = vec4(t, float(3 + (shf ? 64 : 0)), con ? 1. : 0., 0.);
   gOut1 = vec4(0., 1., 0., vB.x + dot(vB.yz, dd));   // the sheared ground under the hit, as treeSD's gy
   gOut2 = vA;
@@ -713,7 +726,6 @@ void main() {
   if (vPart == 0u && dot(n, d) > 0.) n = -n;        // bark seen from behind (a limb's open end): its near side
   bool con = vB.w >= 2., shf = uSunDir.y > -0.03 && (uDbg & 1) == 0;   // trace()'s ST_SHINIT for a tree hit
   float sh = uSunDir.y < -0.03 ? 0. : 1.;
-  if (shf && t >= SUN_NEAR && max(abs(vP.x), abs(vP.z)) < 5040.) { sh = sunCache(vP.xz); shf = false; }
   // the sun's march starts where its ray leaves this tree as the march sees it, so the tree never shades itself through
   // the shapes it no longer has: its normals and its leaves' depth in the crown (aux) shade it instead
   vec3 o = vP - vec3(vA.x, vB.x, vA.y), sd = uSunDir;

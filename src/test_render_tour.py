@@ -8,9 +8,14 @@ cave, is held to showing that spot: in the frame, EDGE of it inside each edge, a
 not know fails, so a new waypoint says what it shows. Where a view promises the castle whole above what its caption
 names (the station's, tour-station-close), no part of the castle comes within TOP_CLEAR of the frame's top, so its
 towers are not cut off. The path's clearance follows the ground and the trees, not the meshes, so the camera is also
-kept out of every building's box. The page opens without the later books' pieces, and its tour without the stops made to
+kept out of every building's box. On its hops (template_c.html HOPS; decision tour-hops) the camera climbs well above
+both stops and has the next in the frame all the way down, and nowhere on the tour does its speed jump. The page opens
+without the later books' pieces, and its tour without the stops made to
 show them (decision tour-later-stops); with them shown, those stops and the ones beside them are held to the same."""
+import json
+import math
 from pathlib import Path
+import re
 import sys
 from typing import NamedTuple
 import unittest
@@ -44,7 +49,7 @@ SUBJECTS = {
     "Hogwarts Castle": "castle", "The Lake": "lake", "Durmstrang ship": ("ship",), "Gryffindor Tower": "castle",
     "Hogsmeade station": ("station",), "North Tower": "castle", "Greenhouses": ("greenhouses-north", "greenhouses-5b"),
     "Whomping Willow": ("willow",), "Forbidden Forest": "forest", "Aragog's hollow": Clearing("aragogs-hollow"),
-    "Grawp's clearing": Clearing("grawps-clearing"), "Entrance Hall & Great Hall": "castle",
+    "Grawp's clearing": Clearing("grawps-clearing"), "Entrance Hall": "castle",
     "West Tower (Owlery)": "castle", "Hagrid's hut": ("hut",), "Astronomy Tower": "castle",
     "Quidditch pitch": ("pitch",), "Winged-boar gates": ("gates",), "Hogsmeade": VILLAGE,
     "Hogsmeade High Street": tuple(id for id, _, _ in SHOPS),
@@ -64,6 +69,11 @@ NOT_AN_OBJECT = (0, 1, 2, 3)        # sky, ground, water and trees: an asset's b
 CLEAR_M = 3.0                       # how near a building's box the camera may pass
 # an asset spread wider than this is many small pieces (walls, fences, bridges, track, houses), its box mostly empty
 SPREAD_M = 400.0
+HOP_CLIMB_M = 100.0                 # a hop's top over the higher of its two stops, at least
+HOP_DOWN = 0.6                      # the share of a hop's time after which it comes down on the next stop
+FOV_TAN = math.tan(math.radians(25.0))      # half the page's field of view (template_c.html FOV)
+FRAME_S, JUMP_MPS = 1 / 60, 15.0    # the most the camera's velocity changes from one frame to the next
+JOIN_MPS, JOIN_S = 3.0, 0.3         # ... and within JOIN_S of where a hop meets the legs beside it (1.4 m/s, measured)
 GRID = """() => {
     const view = __hog.probe(0, 0), [w, h] = view.res, out = [];
     for (let y = 2; y < h; y += 4) for (let x = 2; x < w; x += 4) { const p = __hog.probe(x, y); out.push([x, y, p.t, p.mat]); }
@@ -215,6 +225,43 @@ class TourFramingTests(PageTestCase):
             return [...out]; }""", tour.STEP_S))
         self.assertEqual(flown, {w[6] for w in self.waypoints()})
         self.assertEqual(flown & LATER_STOPS, LATER_STOPS if self.LATER else set())
+        told = set(await self.page.evaluate("DATA.meta.extras.poi.map((p) => p.name)"))
+        self.assertEqual(flown - {None} - told, set(), "the page shows no caption that its points of interest lack")
+
+    async def hops(self):
+        """[the caption of the stop a hop leaves, when it leaves it and when it reaches the next, the next's waypoint]"""
+        named = json.loads(re.search(r"const HOPS = (\{.*?\});", PAGE.read_text(encoding="utf-8", errors="replace"))[1])
+        wps = self.waypoints()
+        _, positions = await self.page.evaluate(tour.TRACK, tour.STEP_S)
+        times = tour.waypoint_times(positions, wps)
+        self.assertLessEqual(named.keys(), {w[6] for w in wps})
+        return [(w[6], start, end, to) for w, start, end, to in zip(wps, times, times[1:], wps[1:]) if w[6] in named]
+
+    async def test_a_hop_climbs_and_shows_the_next_stop_all_the_way_down(self):
+        for caption, start, end, to in await self.hops():
+            e, n, up = to[3:6]
+            with self.subTest(hop=caption):
+                path = await self.page.evaluate("(ts) => ts.map((t) => __hog.path(t))", np.linspace(start, end, 81).tolist())
+                heights = [p["pos"][1] for p in path]
+                self.assertGreater(max(heights), max(heights[0], heights[-1]) + HOP_CLIMB_M)
+                stop = np.array([e, await self.page.evaluate("([x, z]) => __hog.ground(x, z)[1]", [e, n]) + up, n])
+                for p in path[int(HOP_DOWN * 80):]:
+                    f = np.array(p["fwd"])
+                    right = np.array([f[2], 0, -f[0]]) / math.hypot(f[0], f[2])
+                    x, y, z = (float(np.dot(stop - p["pos"], a)) for a in (right, np.cross(f, right), f))
+                    self.assertGreater(z, 0, "the next stop lies behind the camera")
+                    self.assertLess(max(abs(x) / z * self.VIEWPORT["height"] / self.VIEWPORT["width"], abs(y) / z) / FOV_TAN, 1 - 2 * EDGE)
+
+    async def test_the_cameras_speed_never_jumps(self):
+        total, positions = await self.page.evaluate(tour.TRACK, FRAME_S)
+        velocity = np.diff(np.asarray(positions, float), axis=0) / FRAME_S
+        change = np.linalg.norm(np.diff(velocity, axis=0), axis=1)
+        self.assertLess(change.max(), JUMP_MPS, f"at {change.argmax() * FRAME_S:.1f} s of {total:.0f}")
+        at = FRAME_S * np.arange(1, len(change) + 1)        # change k is between the steps before and after sample k + 1
+        for caption, *ends, _ in await self.hops():
+            for t in ends:
+                with self.subTest(hop=caption, second=round(t, 1)):
+                    self.assertLess(change[np.abs(at - t) <= JOIN_S].max(), JOIN_MPS)
 
     async def test_the_camera_keeps_out_of_every_building(self):
         _, positions = await self.page.evaluate(tour.TRACK, tour.STEP_S)

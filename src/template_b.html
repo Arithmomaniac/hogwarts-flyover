@@ -416,11 +416,11 @@ void main() {
     }
   }
   // to window coordinates as meshVs projects (its jitter), widened by a pixel; nothing when no part lies beyond the
-  // plane. The drawn crowns reach TREE_FAR, where the march's canopy sheet takes over (frag3.glsl evalTop); debug bit
-  // 2097152: to the table's edge
+  // plane. The drawn crowns reach the table's edge, where the march's canopy sheet takes over (frag3.glsl evalTop); debug
+  // bit 2097152: TREE_FAR
   vec2 j = 2. * uJitter / uRes, px = 2. / uRes;
   lo = max(lo - j - px, -1.); hi = min(hi - j + px, 1.);
-  bool off = vF <= 0. || any(greaterThan(lo, hi)) || ((uDbg & 2097152) == 0 && t - aA.z - aA.w - 10. > ${defOf("TREE_FAR")});
+  bool off = vF <= 0. || any(greaterThan(lo, hi)) || ((uDbg & 2097152) != 0 && t - aA.z - aA.w - 10. > ${defOf("TREE_FAR")});
   gl_Position = off ? vec4(2., 2., 2., 1.) : vec4((gl_VertexID & 1) != 0 ? hi.x : lo.x, (gl_VertexID & 2) != 0 ? hi.y : lo.y, 0., 1.);
 }`;
   // the lake's mirror (template_c.html drawReflections): each tree's box mirrored about the lake, every tree drawn whole

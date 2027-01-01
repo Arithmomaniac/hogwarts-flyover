@@ -2,8 +2,8 @@
 struct TS { GS g; float gy; float wy; float vy; float vd; float dens; float conF; vec4 tc; vec4 tp; };
 
 // vm: 0 no vegetation, 1 trees (3D trees near, canopy sheet far), 2 canopy sheet only, 3 mesh trees (MESH_TREES: none
-// within TREE_FAR, which their own pass draws, and mode 1 beyond it, the canopy sheet; debug bit 2097152: none within
-// TREE_EDGE, the drawn crowns reaching the table's edge)
+// within TREE_EDGE, which their own pass draws, and mode 1 beyond it, the canopy sheet; debug bit 2097152: none within
+// TREE_FAR, the drawn crowns giving way to the sheet there)
 // vy: canopy-sheet height (folded into the terrain height); vd: distance bound to the 3D trees
 TS evalTop(vec3 p, float td, int vm, float tOut) {
   TS s;
@@ -17,10 +17,10 @@ TS evalTop(vec3 p, float td, int vm, float tOut) {
       // Inside the table the primary ray need not look for trees until it exits at tOut. A bound by the nearest edge
       // made rays along it run out of steps in mid-air. Keep the bound above the hit epsilon: the edge isn't a tree.
       // A ray reflected off the lake (td 1e5) measures its path from the camera mirrored in the lake, where the
-      // mirror pass's crowns end. Beyond, mode 1 draws the canopy sheet, as the march draws it from TREE_FAR on
+      // mirror pass's crowns end with that bit. Beyond, mode 1 draws the canopy sheet
       float te = TREE_EDGE - max(abs(p.x), abs(p.z));
       float tp = td < 1e5 ? td : distance(p, vec3(uCamPos.x, 2. * LAKE - uCamPos.y, uCamPos.z));
-      if (te > 0. && (tp < TREE_FAR || (uDbg & 2097152) != 0)) { s.vd = max(tOut - td, 1.); return s; }
+      if (te > 0. && (tp < TREE_FAR || (uDbg & 2097152) == 0)) { s.vd = max(tOut - td, 1.); return s; }
       vm = 1;
     }
 #endif
@@ -94,7 +94,9 @@ struct Res {
 #endif
 };
 
-// far-field sun visibility, baked per 7 m tree cell into tTree.a by SUN_PASS (bilinear over cell centres)
+// far-field sun visibility, baked per 7 m tree cell into tTree.a by SUN_PASS (bilinear over cell centres), without the trees'
+// shadows: lite detail, which has none, reads it from SUN_NEAR on. Full detail marches every pixel's sun, so that the trees
+// shade the far forest and its clearings as they do the near
 #define SUN_NEAR 3200.0
 #define SUN_TREF 5000.0
 // the ground normal's finite-difference step (m): wider within the water layer's reach, where a bank drops through one
@@ -128,7 +130,7 @@ bool steepCell(GS g) {                               // the local layer's 2 x 2 
   return max(max(h.x, h.y), max(h.z, h.w)) - min(min(h.x, h.y), min(h.z, h.w)) > ROCK_CELL_M;
 }
 #endif
-#if defined(SPLIT_P1) || defined(TREE_RECORD) || defined(TREE_MESH)
+#ifdef SPLIT_P1
 float sunCache(vec2 xz) {
   vec2 x = xz / 7. + TREE_G0 - 0.5, i = floor(x), f = x - i;
   ivec2 a = clamp(ivec2(i), ivec2(0), ivec2(TREE_N - 1)), b = clamp(ivec2(i) + 1, ivec2(0), ivec2(TREE_N - 1));
@@ -136,8 +138,6 @@ float sunCache(vec2 xz) {
   float v01 = texelFetch(tTree, ivec2(a.x, b.y), 0).a, v11 = texelFetch(tTree, b, 0).a;
   return mix(mix(v00, v10, f.x), mix(v01, v11, f.x), f.y);
 }
-#endif
-#ifdef SPLIT_P1
 
 // The primary march (P1 and FAR_TILE): terrain, water and trees, and each hit's lake reflection. The shadow pass
 // marches the sun term from the start trace() records; the meshes draw themselves over this record where nearer.
@@ -171,7 +171,7 @@ Res trace(vec3 ro, vec3 rd) {
       r.stt = 0.12 + r.t * 0.0015;
       r.sh = uSunDir.y < -0.03 ? 0. : 1.;
       r.shf = uSunDir.y > -0.03 && (uDbg & 1) == 0;
-      if (r.shf && r.t >= SUN_NEAR && max(abs(hp.x), abs(hp.z)) < 5040.) { r.sh = sunCache(hp.xz); r.shf = false; }
+      if (r.shf && uDetail == 0 && r.t >= SUN_NEAR && max(abs(hp.x), abs(hp.z)) < 5040.) { r.sh = sunCache(hp.xz); r.shf = false; }
       st = ST_RINIT;
     }
     if (st == ST_RINIT) {

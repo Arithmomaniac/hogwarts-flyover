@@ -43,9 +43,9 @@ DBG_NO_CONE = 512                           # the primary march starts at the ca
 # class moved into locB's third channel, read with texelFetch, and the mesh casters' shadow layers moved from the shadow
 # pass to the shading pass. The night sky's star map (tStars) is read by the primary march's two programs, not shading.
 # The mesh trees' six programs (the default page's; none with ?trees=raymarched): the drawn crowns, their records, the
-# instances, the species meshes, their shadow layer and the mirror's crowns; and the shadow pass's table of trees apart (tApart)
-SAMPLERS = {"p1": 11, "far": 11, "shadow": 12, "shadeLand": 15, "shadeBuilt": 9, "cone": 9, "sun": 10, "classify": 1, "mesh": 1, "resolve": 1,
-            "trees": 0, "treeRecord": 3, "treeInstances": 6, "treeMeshes": 1, "treeShadow": 0, "treeMirror": 0}
+# instances, the species meshes, their shadow layer and the mirror's crowns; and the shadow pass's table of trees apart (tApart) and tG3 (is it the canopy sheet?)
+SAMPLERS = {"p1": 11, "far": 11, "shadow": 13, "shadeLand": 15, "shadeBuilt": 9, "cone": 9, "sun": 10, "classify": 1, "mesh": 1, "resolve": 1,
+            "trees": 0, "treeRecord": 2, "treeInstances": 6, "treeMeshes": 0, "treeShadow": 0, "treeMirror": 0}
 GRID = """(step) => {
     const v = __hog.probe(0, 0), [w, h] = v.res, out = [];
     for (let y = 1; y < h; y += step) for (let x = 1; x < w; x += step) { const p = __hog.probe(x, y); out.push([p.mat, p.t]); }
@@ -397,7 +397,7 @@ class IntegratedSceneTests(RenderTestCase):
         self.assertGreater(min(s for _, s in looks[False]), 0.9, "with no meshes nothing should shade the court")
 
     async def test_the_castles_shadow_is_its_meshs_in_the_sun_cache(self):
-        # the sun cache (tTree's alpha, per 7 m cell) is what the march reads beyond SUN_NEAR, 3.2 km
+        # the sun cache (tTree's alpha, per 7 m cell) is what the march reads in lite detail beyond SUN_NEAR, 3.2 km
         cache = {}
         for payload in (True, False):
             await self.at_castle_shade(payload)
@@ -1816,13 +1816,15 @@ SLIVER_PROBE = """([sky, ground, far]) => {
     let s = "";
     for (const p of g) s += p[0] === sky ? "s" : (p[0] === ground && p[5] > far ? "f" : "-");
     return [v, s]; }"""
-# the far canopy reads as the trees it stands for (frag5.glsl: the canopy sheet beyond TREE_FAR_M, where the 3D trees
-# stop): seen CANOPY_UP_M over CANOPY_EYE looking north CANOPY_PITCH down at 15:00, the sheet's pixels up to
-# CANOPY_BAND_M beyond TREE_FAR_M have a mean display luminance within CANOPY_MEAN of the 3D trees' up to as far within
-# it, and a local contrast (mean absolute difference from the four neighbours, over the mean) at least CANOPY_CONTRAST of
-# theirs. The smooth sheet measured 0.004 against the trees' 0.25 and read as a lawn from above.
-CANOPY_EYE, CANOPY_UP_M, CANOPY_PITCH = (-500.0, 1291.2), 1600.0, -0.5
-TREE_FAR_M, CANOPY_BAND_M = 2600.0, 400.0
+# the far canopy reads as the trees it stands for (frag5.glsl: the canopy sheet, which the march draws beyond the tree
+# table's edge): over the same ground from CANOPY_NEAR_M off to the table's edge, drawn as trees and, with debug bit
+# DBG_CROWNS_TO_FAR, as the sheet, seen CANOPY_UP_M over CANOPY_EYE looking north CANOPY_PITCH down at each of
+# CANOPY_HOURS, the sun behind the viewer, beside him and before him. The sheet's mean display luminance is within
+# CANOPY_MEAN of the trees', and at the first hour its local contrast (mean absolute difference from the four neighbours,
+# over the mean) is at least CANOPY_CONTRAST of theirs. The smooth sheet measured 0.004 against the trees' 0.25 and read
+# as a lawn from above; lit as flat ground, with no shade from its trees, the sheet was up to a fifth too bright or dark.
+CANOPY_EYE, CANOPY_UP_M, CANOPY_PITCH, CANOPY_HOURS = (-500.0, 1291.2), 1600.0, -0.5, (15.0, 8.0, 18.5)
+CANOPY_NEAR_M, DBG_CROWNS_TO_FAR = 2700.0, 2097152
 CANOPY_MEAN = 0.1
 CANOPY_CONTRAST = 0.35
 # lite detail draws the sheet at every distance: from LITE_UP_M over CANOPY_EYE looking north LITE_PITCH down, where its
@@ -1912,24 +1914,34 @@ class FarTerrainTests(RenderTestCase):
 
     async def test_the_far_canopy_reads_as_the_trees_it_stands_for(self):
         x, z = CANOPY_EYE
-        frames = await self.page.evaluate("([p, q]) => { __hog.tod(15); __hog.camera(p, 0, q); return __hog.frames; }",
-                                          [[x, await self.ground(x, z) + CANOPY_UP_M, z], CANOPY_PITCH])
-        await self.page.wait_for_function(f"__hog.frames >= {frames + 4}", timeout=FRAME_TIMEOUT_S * 1000)
-        w, h, g, c = await self.page.evaluate("""() => { const [w, h] = __hog.probe(0, 0).res;
-            return [w, h, __hog.probeRect(0, 0, w, h).map((p) => [p[0], p[5]]), Array.from(__hog.probeColorRect(0, 0, w, h))]; }""")
-        g = np.array(g, float).reshape(h, w, 2)
-        y = np.array(c, float).reshape(h, w, 4)[..., :3] @ [0.2126, 0.7152, 0.0722]
-        looks = {}
-        for name, lo, hi in (("trees", TREE_FAR_M - CANOPY_BAND_M, TREE_FAR_M - 20.0), ("sheet", TREE_FAR_M + 20.0, TREE_FAR_M + CANOPY_BAND_M)):
-            band = (g[..., 0] == MAT_TREE) & (g[..., 1] > lo) & (g[..., 1] < hi)
-            inner = band[1:-1, 1:-1] & band[:-2, 1:-1] & band[2:, 1:-1] & band[1:-1, :-2] & band[1:-1, 2:]
-            self.assertGreater(inner.sum(), 1000, f"too few {name} in view")
-            around = (y[:-2, 1:-1] + y[2:, 1:-1] + y[1:-1, :-2] + y[1:-1, 2:]) / 4
-            mean = float(y[band].mean())
-            looks[name] = (mean, float(np.abs(y[1:-1, 1:-1] - around)[inner].mean()) / mean)
-        (trees, trees_contrast), (sheet, sheet_contrast) = looks["trees"], looks["sheet"]
-        self.assertLess(abs(sheet / trees - 1.0), CANOPY_MEAN, looks)
-        self.assertGreater(sheet_contrast, CANOPY_CONTRAST * trees_contrast, looks)
+        eye = [x, await self.ground(x, z) + CANOPY_UP_M, z]
+        for hour in CANOPY_HOURS:
+            frames = {}
+            for name, dbg in (("trees", 0), ("sheet", DBG_CROWNS_TO_FAR)):
+                start = await self.page.evaluate("""([p, q, h, b]) => {
+                    __hog.tod(h); __hog.dbg(b); __hog.camera(p, 0, q); return __hog.frames; }""", [eye, CANOPY_PITCH, hour, dbg])
+                await self.page.wait_for_function(f"__hog.frames >= {start + 4}", timeout=FRAME_TIMEOUT_S * 1000)
+                w, h, g, c, tree = await self.page.evaluate("""() => { const [w, h] = __hog.probe(0, 0).res;
+                    return [w, h, __hog.probeRect(0, 0, w, h).map((p) => [p[0], p[5]]), Array.from(__hog.probeColorRect(0, 0, w, h)),
+                            Array.from(__hog.probeTrees(0, 0, w, h)).filter((_, i) => i % 4 === 2)]; }""")
+                g = np.array(g, float).reshape(h, w, 2)
+                far = (g[..., 0] == MAT_TREE) & (g[..., 1] > CANOPY_NEAR_M)
+                drawn = np.array(tree, float).reshape(h, w) > 0      # a tree's crown radius: 0 on the sheet
+                frames[name] = (far & (drawn if name == "trees" else ~drawn),
+                                np.array(c, float).reshape(h, w, 4)[..., :3] @ [0.2126, 0.7152, 0.0722])
+            looks = {}
+            for name, (seen, y) in frames.items():
+                band = seen & frames["trees"][0] & frames["sheet"][0]        # the same pixels, a tree in one and the sheet in the other
+                inner = band[1:-1, 1:-1] & band[:-2, 1:-1] & band[2:, 1:-1] & band[1:-1, :-2] & band[1:-1, 2:]
+                self.assertGreater(inner.sum(), 1000, "too little far canopy in view")
+                around = (y[:-2, 1:-1] + y[2:, 1:-1] + y[1:-1, :-2] + y[1:-1, 2:]) / 4
+                mean = float(y[band].mean())
+                looks[name] = (mean, float(np.abs(y[1:-1, 1:-1] - around)[inner].mean()) / mean)
+            (trees, trees_contrast), (sheet, sheet_contrast) = looks["trees"], looks["sheet"]
+            with self.subTest(hour=hour):
+                self.assertLess(abs(sheet / trees - 1.0), CANOPY_MEAN, looks)
+                if hour == CANOPY_HOURS[0]:
+                    self.assertGreater(sheet_contrast, CANOPY_CONTRAST * trees_contrast, looks)
 
 
 # no tree hangs off a sheer drop (frag5.glsl's tree pass: TREE_DROP_M, TREE_SHEER): treeSD stands a crown on the ground
@@ -2067,7 +2079,7 @@ class LiteDetailTests(RenderTestCase):
 
 # the tour's seconds at which the shading pass's two programs are checked to cover the view between them (the castle over
 # the lake, the castle close to, the station, the High Street), and the places they meet there at least, at scale 0.35
-SEAM_TIMES, SEAMS = (29.5, 48.15, 82.45, 426.35), 200
+SEAM_TIMES, SEAMS = (29.5, 48.15, 82.45, 363.45), 200
 # In-page JS: for each camera [position, yaw, pitch] in turn, over the first frame drawn from it: the pixels whose distance
 # beside the shaded colour is not the G-buffer's (their colour is an older frame's), and how many places a built thing's
 # pixel (materials 4-7) stands beside another's, where the shading pass's two programs meet

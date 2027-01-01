@@ -285,7 +285,7 @@ class WillowTests(unittest.TestCase):
         w = placed()
         hole = w.pos[np.all(w.attr == HOLE, axis=1)]
         facing = bearing(hole[:, [0, 2]].mean(axis=0) - w.at)
-        doors, hut = (bearing(poi(n) - w.at) for n in ("Entrance Hall & Great Hall", "Hagrid's hut"))
+        doors, hut = (bearing(poi(n) - w.at) for n in ("Entrance Hall", "Hagrid's hut"))
         wedge = wrapped(hut - doors)
         self.assertTrue(0 <= wrapped(facing - doors) * np.sign(wedge) <= abs(wedge),
                         (math.degrees(facing), math.degrees(doors), math.degrees(hut)))
