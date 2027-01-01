@@ -31,7 +31,7 @@ DRIVE_MOUTH_M = 18 * 0.3048     # the widened drive is as wide as the gates open
 DRIVE_KEEP_M, DRIVE_TAPER_M = 4.0, 8.0      # DRIVE_TAPER_M from them; within DRIVE_KEEP_M its ink, which places them, stays
 DRIVE_SEEK_M, DRIVE_SMOOTH_M = 4.0, 4.0     # its middle is sought among the road's texels this near, and smoothed this far
 PAD = int(4 * DRIVE_SMOOTH_M)
-HEDGE_BACK_M, HEDGE_NEAR_M, HEDGE_EASE_M = 1.5, 8.0, 12.0   # the hedges within HEDGE_NEAR_M of its middle stand back this
+HEDGE_BACK_M, HEDGE_NEAR_M, HEDGE_EASE_M = 2.0, 8.0, 12.0   # the hedges within HEDGE_NEAR_M of its middle stand back this
                                 # far, easing out over the ground beyond
 KNOLL_TOP_M, KNOLL_ROUND_M = 18.0, 6.0   # a knoll: the radius of its top, and how softly its shoulder rounds
 KNOLL_FALL = 1 / 2.6            # the grade of its flanks
@@ -42,6 +42,11 @@ WOOD_RIDGE = ((196.0, 206.0), (206.0, 150.0), (214.0, 100.0))   # its ridge's cr
 WOOD_RIDGE_HALF_M = 30.0                # from that crest to the ridge's toe
 PATH_CLEAR_M = 6.0                      # the walk to the lake and the roads keep their own ground this far either side,
 RISE_BATTER = railway.CUT               # and beyond it no rise climbs from them more steeply than the railway's rock cuttings
+SHORE_WOOD_M = 7.0                      # the pines reach the lake this far either side of the walk's last stretch (wider,
+                                        # the strip takes in spots where the page grows broadleaved trees), and fill
+SHORE_BAY = ((224.0, 4.0), (232.0, -6.0), (240.0, -13.0), (250.0, -8.0), (258.0, -1.0), (250.0, 10.0), (236.0, 14.0))
+                                        # the bay in the wood's edge between it and the castle;
+SHORE_PATH_M, SHORE_BEACH_M = 2.6, 4.0  # clear of its middle, as his map's stand, and of the water, for the walk round it
 WOOD_M = 1.0                            # ground raised more than this is planted with dense trees
 SCREEN_OUT_M, SCREEN_HALF_M = 24.0, 30.0        # the train's screen: its crest this far out from the track, its flanks
 SCREEN_MAIN_M, SCREEN_LOOP_M = 165.0, 105.0     # either side, broad enough to seat the grounds' boundary wall along it;
@@ -226,6 +231,15 @@ def station_wood(F, E, N, terrace, west, origin, level, rise, crest, land, room,
                         np.where(land, F + np.minimum((level + crest - F) * bump, cap), F))
     new = np.maximum(F, raised)
     return new.astype(np.float32), new - F > WOOD_M
+
+
+def shore_wood(E, N, walk, last, lake_sd):
+    """The ground to plant with dense pines so that the wood reaches the lake with the first-years' path, whose "narrow
+    path had opened suddenly on to the edge of a great black lake" (PS 6): SHORE_WOOD_M either side of the `last` stretch
+    of the `walk`, and the bay of open ground on its castle side (SHORE_BAY), across which the castle showed from farther
+    back. Clear of the walk's own width and of the beach (`lake_sd` metres from the water)."""
+    near = (line_distance(E, N, last)[0] < SHORE_WOOD_M) | shapely.contains_xy(shapely.Polygon(SHORE_BAY), E, N)
+    return near & (line_distance(E, N, resampled(walk))[0] > SHORE_PATH_M) & (lake_sd > SHORE_BEACH_M)
 
 
 def train_screen(F, E, N, route, formation, castle, crest, keep, room):

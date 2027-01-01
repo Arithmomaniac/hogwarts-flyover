@@ -6,13 +6,14 @@ import sys
 import unittest
 
 import numpy as np
+import shapely
 from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import mesh_grounds  # noqa: E402
-from mesh_source import Grid, decode, load_data  # noqa: E402
+from mesh_source import Grid, decode, inside_m, load_data  # noqa: E402
 from render_testing import FRAME_TIMEOUT_S, MAT_GROUND, RenderTestCase  # noqa: E402
 
 DBG_NO_SUN_SHADOWS, DBG_NO_TREES, DBG_NO_CLOUD_SHADOWS, DBG_CLEAN_EDGES = 1, 8, 1024, 2048
@@ -56,6 +57,7 @@ BEDS_TEETH_M = 0.12
 # the Quidditch field's lines (frag4.glsl pitchAlb), from FIELD_VIEW_M above each: a pixel counts as painted where its
 # blue is more than PAINTED of its green (0.25 on the turf, 0.92 in the paint), and a line may stand FIELD_TOL_M out
 FT, FIELD_VIEW_M, PAINTED, FIELD_TOL_M = 0.3048, 12.0, 0.55, 0.06
+FPATH_CLEAR_M = 3.5                 # frag1.glsl: no trunk stands nearer the middle of the Forest's path beyond the 2 m layer
 
 
 def cliff():
@@ -242,14 +244,14 @@ class GroundLookTests(RenderTestCase):
         shaded = [round(s, 3) for _, _, s in await self.cliff_frames(DBG_NO_TREES | DBG_NO_CLOUD_SHADOWS)]
         self.assertLess(max(shaded), ROCK_SHADED, shaded)
 
-    async def ground_from_above(self, at, out, height):
+    async def ground_from_above(self, at, out, height, dbg=0):
         """(the ground's pixels in world (east, north), their colours) from `height` above `at`, facing along `out` and
         tipped 4 degrees from straight down, at noon with the classes' noise and the shadows off."""
         top = await self.ground(float(at[0]), float(at[1]))
         frames = await self.page.evaluate("([p, y, d]) => { __hog.tod(12.5); __hog.dbg(d); __hog.camera(p, y, -1.5); "
                                           "return __hog.frames; }",
                                           [[float(at[0]), top + height, float(at[1])], math.atan2(out[0], out[1]),
-                                           DBG_CLEAN_EDGES | DBG_NO_SUN_SHADOWS | DBG_NO_CLOUD_SHADOWS])
+                                           DBG_CLEAN_EDGES | DBG_NO_SUN_SHADOWS | DBG_NO_CLOUD_SHADOWS | dbg])
         await self.page.wait_for_function(f"__hog.frames >= {frames + 8}", timeout=FRAME_TIMEOUT_S * 1000)
         view, probed, colours = await self.page.evaluate("""() => { const v = __hog.probe(0, 0), [w, h] = v.res;
             return [v, __hog.probeRect(0, 0, w, h), Array.from(__hog.probeColorRect(0, 0, w, h))]; }""")
@@ -277,6 +279,33 @@ class GroundLookTests(RenderTestCase):
         line = await self.beds_edge_line()
         self.assertGreater(int(np.isfinite(line).sum()), 0.9 * len(line), "too little of the beds' edge in view")
         self.assertLess(float(np.sqrt(np.mean(teeth(line) ** 2))), BEDS_TEETH_M)
+
+    async def test_the_forests_path_is_drawn_clear_of_trees_beyond_the_detailed_map(self):
+        """OotP 30: the walk to Grawp leaves a path through the Forest, which White Hound's Forest map carries on past his
+        grounds map. Beyond the 2 m layer, whose ink ends there, the page draws it from its middle line: bare earth, redder
+        than the ground beside it, as wide as the grounds map inks it, and no tree stands on it."""
+        data = load_data()
+        line = np.array(data["meta"]["forest_path"])
+        out = Grid(data["meta"]["local"])
+        beyond = [k for k in range(1, len(line) - 1) if inside_m(out, *line[k]) < 0.0]
+        self.assertGreater(len(beyond), 5)
+        trees = await self.page.evaluate("([a, b, c, d]) => __hog.treeList(a, b, c, d)",
+                                         [*(line.min(axis=0) - 8.0).tolist(), *(line.max(axis=0) + 8.0).tolist()])
+        at = np.array([[t["x"], t["z"]] for t in trees])
+        self.assertGreater(len(at), 50)
+        way = shapely.LineString(line)
+        self.assertGreater(float(shapely.distance(way, shapely.points(at)).min()), FPATH_CLEAR_M - 0.05)
+        for k in beyond[2::4]:
+            along = (line[k + 1] - line[k - 1]) / np.linalg.norm(line[k + 1] - line[k - 1])
+            xz, rgb = await self.ground_from_above(line[k], along, FIELD_VIEW_M, DBG_NO_TREES)
+            off = shapely.distance(way, shapely.points(xz))
+            red = np.log(np.maximum(rgb[:, 0], 1e-4)) - np.log(np.maximum(rgb[:, 1], 1e-4))
+            on, beside = np.median(red[off < 0.8]), np.median(red[(off > 2.5) & (off < 5.0)])
+            edge = [float(np.median(red[(off > r - 0.1) & (off < r + 0.1)])) for r in (1.0, 1.5)]
+            with self.subTest(at=np.round(line[k]).tolist()):
+                self.assertGreater(on - beside, 0.1)
+                self.assertGreater(edge[0], (on + beside) / 2)
+                self.assertLess(edge[1], (on + beside) / 2)
 
     async def test_the_quidditch_fields_lines_are_painted_where_the_book_and_white_hounds_plan_put_them(self):
         """QTtA 6: an oval "five hundred feet long and a hundred and eighty feet wide with a small central circle

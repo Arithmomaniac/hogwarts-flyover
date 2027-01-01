@@ -70,7 +70,7 @@ def assets(ctx):
             materials=["weathered planks on a dark timber frame", "gold hoops", "whitewashed boarding",
                        "dark green doors", "timber shingles"],
             decisions=["stands-full-ring", "pitch-goals-equal-height", "pitch-layout-wh", "pitch-stairs-from-lawn",
-                       "pitch-changing-room-materials", "pitch-podium-clear"]),
+                       "pitch-changing-room-materials", "pitch-podium-clear", "pitch-field-marked"]),
         asset("gates", "grounds", "Winged-boar gates", [
             q(G, "The front gates are set into a wall and flanked on either side by tall stone pillars bearing figures"
                  " of winged boars."),
@@ -139,7 +139,8 @@ def decisions(ctx):
     defaults, offered = ctx.defaults, ctx.offered
     return {
         "hedge-heuristic": decision(
-            "Field boundaries follow the decoded hedge channel as low hedges.",
+            "Field boundaries follow the decoded hedge channel as low hedges; those along the castle drive stand back from"
+            " it where it was widened (castle-drive-width).",
             note("data", "locA hedge channel"), inferred=True),
         "stands-full-ring": decision(
             "Stands run all the way round the pitch, interrupted only by the changing-room block and entrances.",
@@ -152,6 +153,20 @@ def decisions(ctx):
             "The pitch follows White Hound's plan: three tiers, barrier, stairs, podium and changing block.",
             note(G, "pitch_with_stands, Quidditch_pitch and changing_rooms drawings"),
             images=["pitch_with_stands.jpg", "Quidditch_pitch.jpg", "changing_rooms.jpg"]),
+        "pitch-field-marked": decision(
+            "The mown field is the book's 500 by 180 ft oval, with lawn between it and the barrier. The scene had mown all"
+            " the ground inside the barrier, 186 by 92 m, White Hound's offside strip with it. The stands, the goals and"
+            " the levelled ground, which already follow his plan, stay where they are. White lines mark it: the boundary,"
+            " its outer edge the field's; a circle two feet across in the middle; and at each end the arc of a scoring"
+            " area, 80 ft in, on a circle of 80 ft about the field's end, which is how he draws it. His 80 ft is read off"
+            " the book's diagram, not printed in it. The lines are a foot wide, and worn: no source gives a width. The"
+            " page draws the field's edge and lines itself, and dims a line evenly as it grows thinner than a pixel.",
+            q(G, "oval-shaped, five hundred feet long and a hundred and eighty feet wide with a small central circle"
+                 " (approximately two feet in diameter) in the middle"),
+            q(G, "Here we see the addition of what we know as 'scoring areas'"),
+            q(G, "with the scoring areas coming about eighty feet into the pitch"),
+            choice(ctx.choices["ground_fixes"]),
+            images=["pitch_with_stands.jpg"], inferred=True),
         "pitch-stairs-from-lawn": decision(
             "Each of the four 15 ft stairs climbs from the lawn behind the stands to a landing at the top tier, and"
             " continues down through a 15 ft cut in the tiers to the walkway behind the barrier (user: lawn, as White"

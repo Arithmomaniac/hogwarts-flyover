@@ -240,6 +240,12 @@ def main():
     for k in ("tree_ink", "wall", "build", "earth", "white", "wood", "water", "red", "beds"):
         mg[k] = blank(mg[k], DECOR_G); mh[k] = blank(mh[k], DECOR_H)
     blk_g = blank(cg == C_BLACK, DECOR_G); blk_h = blank(ch == C_BLACK, DECOR_H)
+    # the first-years' path, whose ink stops in the pines, carried on to the lake in ink as wide as his, so that it is
+    # drawn, cleared of trees and let through the field hedge as the rest of it is
+    scene = json.load(open(P("src", "mesh_scene.json"), encoding="utf-8"))
+    path_ink = Image.new("L", (G_W, G_H), 0)
+    ImageDraw.Draw(path_ink).line([tuple(p) for p in railway.traced(scene, "station", "path-to-shore")], fill=255)
+    mg["earth"] = mg["earth"] | (np.asarray(path_ink) > 0)
 
     FU, FV = local_grid()
     E, N = ff_to_world(FU, FV)
@@ -436,7 +442,6 @@ def main():
     # wide as the steps and FORECOURT_SIDE_M either side; and a road inked as two lines keeps no grass between them
     named = json.load(open(P("build", "castle_named.json")))
     gates = np.mean(gates_gap(mg["wall"]), axis=0)
-    scene = json.load(open(P("src", "mesh_scene.json"), encoding="utf-8"))
     traced = {t["id"]: t for t in next(a for a in scene["assets"] if a["id"] == "castle")["traced"]}
     plan, _ = mesh_castle.plan_fit(traced["plan-fit"]["plan_px"], named)
     width = mesh_castle.DOOR.width + 2.0 * (mesh_castle.STAIR_MARGIN_M + FORECOURT_SIDE_M)
@@ -643,12 +648,14 @@ def main():
         georef = load_georef()
         al = railway.alignment(scene, {"train": train}, georef)
         terrace = shapely.contains_xy(al.terrace, E, N)
-        room = grounds_grade.room(E, N, railway.lake_walk(al, scene, georef), (road > 0.3) & ~terrace)
+        walk = railway.lake_walk(al, scene, georef)
+        room = grounds_grade.room(E, N, walk, (road > 0.3) & ~terrace)
         rises, wood = [F], np.zeros(F.shape, bool)     # the walk to the lake and the roads keep their own level
         if SITE["station_wood"]:    # from the platform and the walk to the lake
             raised, planted = grounds_grade.station_wood(F, E, N, al.terrace, al.frame[2], al.frame[0], al.level,
                                                          *SITE["station_wood"], land, room)
             rises.append(raised); wood |= planted
+            wood |= land & grounds_grade.shore_wood(E, N, walk, railway.shore_path(scene, georef), lake_sd)
         if SITE["train_screen"]:    # and from the train's last approach, from the portal to the platform
             on_main, on_loop = al.main.s <= grounds_grade.SCREEN_MAIN_M, al.loop.s <= grounds_grade.SCREEN_LOOP_M
             route = np.concatenate([al.main.xz[on_main][::-1], al.loop.xz[on_loop][1:]])
@@ -824,6 +831,13 @@ def main():
         glades += clearings.record("grawps-clearing", "grawps-clearing", "forest", f_grawp, Ef, Nf,
                                    f_den - forest_places.with_pines(f_den, f_grawp) > 0.05)
         f_den = forest_places.with_pines(f_den, f_grawp)
+    if SITE["centaur_clearing"]:    # OotP 33: "a dim, dank clearing" deep in the Forest, among its thickest trees
+        f_centaurs, thick = forest_places.centaur_clearing(Ef, Nf, SITE["centaur_clearing"], FRES)
+        f_den = np.maximum(f_den, thick)
+        glades += clearings.record("centaurs-clearing", "centaurs-clearing", "forest", f_centaurs, Ef, Nf,
+                                   f_den * (1 - f_centaurs) > 0.05)
+        f_den = f_den * f_centaurs
+        f_keep = f_keep * np.where(f_centaurs == 0.0, 0.0, 1.0)      # pack.py's smoothing brings no tree back into it
     print("forest layer", nfx, nfy, "forest elev p50/p90", np.percentile(hf[fden[(FVV.astype(int)).clip(0, FF_H - 1), (FUU.astype(int)).clip(0, FF_W - 1)] > 0.5], [50, 90]))
 
     # ---------------- save ----------------

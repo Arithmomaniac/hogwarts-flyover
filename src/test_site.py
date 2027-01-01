@@ -1296,6 +1296,22 @@ class GroundsGradeTests(unittest.TestCase):
         self.assertLess(at(out, 61.0, -45.0), 0.5 * at(out, 41.0, -45.0))                # easing out past its end
 
 
+    def test_the_pines_reach_the_lake_with_the_path_leaving_it_and_the_beach_clear(self):
+        import grounds_grade
+
+        E, N = self.grid(60.0)
+        E = E + 240.0                                                     # about the walk's last stretch at the site
+        last = np.column_stack([np.full(41, 260.0), np.arange(20.0, -21.0, -1.0)])
+        walk = np.concatenate([np.column_stack([np.full(35, 260.0), np.arange(55.0, 20.0, -1.0)]), last])
+        wood = grounds_grade.shore_wood(E, N, walk, last, N + 20.0)         # the lake south of -20
+        off = np.abs(E - 260.0)
+        self.assertFalse(wood[off < 2.0].any())                             # room for the first-years, and for a walk
+        self.assertFalse(wood[N < -20.0 + 3.5].any())                       # round the lake
+        beside = (off > 3.0) & (off < 6.5) & (N > -15.0) & (N < 20.0)
+        self.assertTrue(wood[beside].all())
+        self.assertTrue(wood[np.hypot(E - 244.0, N) < 4.0].all())           # the bay on the castle's side
+        self.assertFalse(wood[(E > 268.0) | (E < 222.0) | (N > 28.0)].any())
+
     def test_the_trains_screen_rises_on_the_castles_side_of_the_line_and_no_further(self):
         import grounds_grade
 
@@ -1667,6 +1683,18 @@ class ForestPlacesTests(unittest.TestCase):
         np.testing.assert_array_equal(f[~patch], field[~patch])
         with self.assertRaises(ValueError):
             fp.crater(np.where(E < 100.0, 0.0, 0.85), E, N, (30.0, -20.0))
+
+    def test_the_centaurs_clearing_is_bare_and_its_wood_stands_thickest_right_up_to_its_edge(self):
+        import forest_places as fp
+
+        E, N = np.meshgrid(np.arange(-120.0, 121.0, 8.0), np.arange(120.0, -121.0, -8.0))
+        m, thick = fp.centaur_clearing(E, N, (0.0, 0.0), 8.0)
+        r = np.hypot(E, N)
+        wood = np.maximum(np.full(E.shape, 0.4), thick) * m
+        self.assertEqual(float(wood[r <= fp.CENTAUR_CORE_M].max()), 0.0)
+        edge = fp.CENTAUR_CORE_M + 2 * fp.CENTAUR_WOBBLE_M + fp.CENTAUR_FEATHER_M
+        self.assertEqual(float(wood[(r > edge) & (r <= fp.CENTAUR_WOOD_M)].min()), 1.0)
+        self.assertEqual(float(np.ptp(wood[r > fp.CENTAUR_WOOD_M + fp.CENTAUR_EASE_M])), 0.0)      # the wood as drawn
 
     def test_grawps_clearing_keeps_a_few_small_pines_in_its_core_and_the_wood_round_it(self):
         """In its core only the small pines' density (forest_places.PINES) stands, never more than the wood drawn there;
@@ -2579,7 +2607,8 @@ class PackedSiteTests(unittest.TestCase):
         """PS 6: "'Yeh'll get yer firs' sight o' Hogwarts in a sec,' Hagrid called over his shoulder, 'jus' round this bend
         here.' ... The narrow path had opened suddenly on to the edge of a great black lake." From the platform and all
         along the walk down to the lake, short of its last bend, at most a glimpse of the castle shows through the trees;
-        where the walk opens on to the lake, the castle stands in full view."""
+        where the walk opens on to the lake, the castle stands in full view. That last bend comes 9 m from the water: a view
+        that built up over the walk's last 28 m, as it did when the path stopped in the pines, is not sudden."""
         import mesh_transport
 
         al, walk, targets = self.railway_and_castle()
@@ -2591,12 +2620,32 @@ class PackedSiteTests(unittest.TestCase):
         bed = self.layer("locBed")
         ground = lambda p: float(self.ms.sample(bed, self.grid, p[0], p[1])) + 1.6
         path = [(*walk[int(np.searchsorted(s, d))], ground(walk[int(np.searchsorted(s, d))]))
-                for d in np.arange(8.0, s[-1] - 40.0, 12.0)]                 # its last 28 m run west from the bend
+                for d in np.append(np.arange(8.0, s[-1] - 40.0, 12.0), s[-1] - np.array([40.0, 34.0, 28.0, 22.0, 16.0]))]
         eyes = np.array([(x, y, z) for x, z, y in platform + path + [(*walk[-1], ground(walk[-1]))]])
         lines = self.sight_lines(eyes, targets)
         seen = [lines.seen(eye, targets) for eye in eyes]
         self.assertLessEqual(max(seen[:-1]), GLIMPSE * len(targets), seen)
         self.assertGreaterEqual(seen[-1], 0.3 * len(targets))
+
+    def test_the_first_years_path_runs_on_through_the_hedge_to_the_waters_edge(self):
+        """PS 6: "The narrow path had opened suddenly on to the edge of a great black lake." Its ink on White Hound's map
+        stops in the pines behind a field hedge. Carried on, it is drawn all the way to the water, which lies within 3 m of
+        its end, and no hedge, tree or building stands on it."""
+        import railway
+
+        scene, georef = json.loads((ROOT / "src" / "mesh_scene.json").read_text(encoding="utf-8")), self.ms.load_georef()
+        last = railway.shore_path(scene, georef)
+        at = lambda layer: self.ms.sample(layer, self.grid, last[:, 0], last[:, 1])
+        la = self.layer("locA")
+        road, trees = la[..., 0] / 255.0, la[..., 1] / 255.0
+        self.assertGreater(float((at(road) > 0.15).mean()), 0.8)                    # as the rest of it reads
+        self.assertLess(float(at(trees).max()), 0.5)
+        self.assertGreater(float(at(self.ms.sd_bytes(la[..., 2])).min()), 0.45)     # mesh_grounds.HEDGE_LEVEL
+        self.assertGreater(float(at(self.ms.sd_bytes(la[..., 3])).min()), 1.0)
+        i, j = np.nonzero(self.layer("locW") > 0.0)
+        water = np.column_stack(self.grid.to_world(i, j))
+        self.assertLess(float(np.hypot(*(water - last[-1]).T).min()), 3.0)
+        self.assertLess(float(at(self.layer("locW"))[:-4].max()), 0.0)              # and dry but for its last step
 
     def test_beside_the_walk_to_the_lake_no_rise_climbs_more_steeply_than_the_railways_rock_cuttings(self):
         """The wooded rises keeping PS 6's first sight of the castle for the walk's end leave the walk its own ground and
@@ -2697,23 +2746,29 @@ class PackedSiteTests(unittest.TestCase):
         seen = self.sight_lines(window[None, :], targets).seen(window, targets)
         self.assertGreater(seen, len(targets) / 2)
 
+    # the clearings let off clearings.MIN_M2, each with the least area asked of it instead. The centaurs' alone: shown it at
+    # about 900 and about 2,600 m2, the user chose the smaller on 1 January 2027 (decision centaurs-clearing), since the
+    # book calls it "dim" and "dank", and it is cut for no line of sight, which is what his rule was against. It keeps to
+    # every other rule here
+    SMALLER_M2 = {"centaurs-clearing": 800.0}
+
     def test_every_clearing_is_large_and_wide_with_no_long_straight_or_parallel_edges(self):
         """The user: "make sure that the clearings, wherever they are, are large enough to be plausible and not look
         suspiciously like cutouts created just for line of sight purposes". Each clearing the build records, every one
-        that follows no linear feature (clearings.LINEAR lists those), is at least clearings.MIN_M2 in area and
-        MIN_WIDE_M across, with no straight stretch of its edge LONG_M long and no two that run parallel and face each
+        that follows no linear feature (clearings.LINEAR lists those), is at least clearings.MIN_M2 in area (but for
+        SMALLER_M2) and MIN_WIDE_M across, with no straight stretch of its edge LONG_M long and no two that run parallel and face each
         other across it."""
         import clearings
 
         records = self.meta.get("clearings", [])
         configured = {"willow-lawn": self.site["willow_lawn"], "shack-garden": self.site["shack_garden"],
                       "homestead": self.site.get("forest"), "aragogs-hollow": self.site["aragog_hollow"],
-                      "grawps-clearing": self.site["grawp_clearing"]}
+                      "grawps-clearing": self.site["grawp_clearing"], "centaurs-clearing": self.site["centaur_clearing"]}
         self.assertEqual({r["id"] for r in records}, {k for k, on in configured.items() if on})
         for r in records:
             poly = clearings.polygon(r)
             with self.subTest(clearing=r["id"], at=np.round(poly.centroid.coords[0]).tolist()):
-                self.assertGreaterEqual(poly.area, clearings.MIN_M2)
+                self.assertGreaterEqual(poly.area, self.SMALLER_M2.get(r["id"], clearings.MIN_M2))
                 self.assertFalse(poly.buffer(-clearings.MIN_WIDE_M / 2).is_empty)
                 ClearingTests.unlike_a_cutout(self, r["outline"])
 
@@ -3649,6 +3704,29 @@ class PackedSiteTests(unittest.TestCase):
         ground, water, _ = self.ms.page_ground(self.data)(np.interp(t, s, line[:, 0]), np.interp(t, s, line[:, 1]))
         self.assertLess(float(water.max()), -0.9)
         self.assertLess(float(np.abs(np.diff(ground)).max()) / 2.0, 0.3)
+
+    def test_the_centaurs_clearing_lies_deep_in_the_thickest_forest_north_of_the_castle(self):
+        """OotP 33: the centaurs meet in "a dim, dank clearing", so deep in the Forest that the trees shut out the light,
+        with room for about fifty of them. White Hound puts it broadly north of the castle. Every texel of the Forest
+        layer inside it is bare, and round it the wood stands at its thickest from a texel beyond its edge."""
+        import clearings
+        import shapely
+
+        if not self.site["centaur_clearing"]:
+            self.skipTest("this site clears no ground for the centaurs")
+        (record,) = [r for r in self.meta.get("clearings", []) if r["id"] == "centaurs-clearing"]
+        poly = clearings.polygon(record)
+        east, north = poly.centroid.coords[0]
+        self.assertLess(abs(np.degrees(np.arctan2(east, north))), 45.0)
+        self.assertLessEqual(poly.area, 1000.0)                                     # what the user was shown
+        grid = self.ms.Grid(self.meta["forest"])
+        density = self.layer("forest")[..., 0] / 255.0
+        e, n = grid.to_world(*np.mgrid[0:grid.ny, 0:grid.nx])
+        off = shapely.distance(poly, shapely.points(e, n))
+        self.assertEqual(float(density[shapely.contains_xy(poly.buffer(-4.0), e, n)].max()), 0.0)
+        self.assertGreaterEqual(float(density[(off > 12.0) & (off < 30.0)].min()), 0.99)
+        near = np.hypot(e - east, n - north) < 300.0
+        self.assertLess(float((density[near] < 0.05).mean()), 0.1)                  # in unbroken woods
 
     def test_grawps_clearing_lies_in_dry_forest_in_front_of_the_castle(self):
         """White Hound: from "the front steps of the castle, which faces somewhat north of west", Harry can see the area

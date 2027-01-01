@@ -1509,7 +1509,7 @@
       "basis": [{"source": "wh-grounds", "quote": "We do not know where the third entrance is."}]
     },
     "hedge-heuristic": {
-      "text": "Field boundaries follow the decoded hedge channel as low hedges.",
+      "text": "Field boundaries follow the decoded hedge channel as low hedges; those along the castle drive stand back from it where it was widened (castle-drive-width).",
       "basis": [{"source": "data", "note": "locA hedge channel"}],
       "inferred": true
     },
@@ -2037,7 +2037,7 @@
       ]
     },
     "station-wood": {
-      "text": "From the platform and all the way down the walk to the lake the castle stays hidden, but for glimpses through the pines, until the path rounds its last bend and opens on to the lake. At this site the station terrace stands 7.6 m above the flat ground the lake's rim fills west of it, where White Hound's pines grew barely above the eye: the castle stood in full view from the platform (81 to 132 of 150 points on its upper parts) and from the top of the lake path (51). A wooded shelf behind the boundary wall, rising 3 m above the terrace over 20 m, and a wooded ridge west of his path to the boats, its crest 8.4 m above the terrace, both of dense pines (0.10 Mm³ of fill, 1.25 ha), leave at most 5 of the 150 in sight from the platform and 2 from the walk; round the bend 73 show.",
+      "text": "From the platform and all the way down the walk to the lake the castle stays hidden, but for glimpses through the pines, until the path rounds its last bend and opens on to the lake. At this site the station terrace stands 7.6 m above the flat ground the lake's rim fills west of it, where White Hound's pines grew barely above the eye: the castle stood in full view from the platform (81 to 132 of 150 points on its upper parts) and from the top of the lake path (51). A wooded shelf behind the boundary wall, rising 3 m above the terrace over 20 m, and a wooded ridge west of his path to the boats, its crest 8.4 m above the terrace, both of dense pines (0.10 Mm³ of fill, 1.25 ha), left at most 5 of the 150 in sight from the platform and 2 from the walk; round the bend 73 showed. The walk's last stretch, from where White Hound's ink stops to the water, and its pines are the decision first-years-path-to-the-shore.",
       "basis": [
         {"source": "wh-grounds", "quote": "Yeh'll get yer firs' sight o' Hogwarts in a sec"},
         {
@@ -2061,6 +2061,79 @@
           "choice": "book_evidence_rule: Departures from White Hound's conclusions or drawings, and landscape deviations, are fine; nothing may directly contradict the quoted book evidence, and only such contradictions go to the user"
         }
       ]
+    },
+    "first-years-path-to-the-shore": {
+      "text": "White Hound's ink for the path to the boats stops in the pines, 32 m short of the water and behind a field hedge, and from its last 28 m up to 13% of the castle showed. We carry the path on, in ink as wide as his, round one more bend and through the hedge to the water's edge, and the pines with it: 7 m either side of it, and across the bay of open ground between it and the castle, 0.1 ha in all, clear of the beach. The castle stays hidden until the last few metres, and then stands in full view over the water. The stretch, its bend and its pines are ours. The user had agreed to open the hedge; told on 30 December 2026 that the gap alone would show the castle sooner, over open ground, he agreed to carry the path and the pines to the shore instead.",
+      "basis": [
+        {"source": "wh-grounds", "quote": "Yeh'll get yer firs' sight o' Hogwarts in a sec"},
+        {
+          "source": "wh-grounds",
+          "quote": "The narrow path had opened suddenly on to the edge of a great black lake."
+        },
+        {"source": "wh-grounds", "quote": "until the path turns the final bend and opens out onto the lakeside"},
+        {
+          "source": "user",
+          "choice": "ground_fixes: Yes, start on the ground next: of the plan of 30 December 2026, the first-years' path, the castle drive, the Quidditch field, the path to Grawp and the centaurs' clearing"
+        }
+      ],
+      "inferred": true
+    },
+    "castle-drive-width": {
+      "text": "The main drive is 7.5 m wide from the gates to where its turning loop starts, where White Hound's map inks it 3.9 to 6 m, mostly about 5.2. It flares to that from the gates, which keep their 18 ft. The loop and the forecourt at the doors stay as inked. Where field hedges line the drive, near the gates, they stood at its edge, so they stand 2 m further back from it. The book has the drive \"wide\"; that it takes two carriages, about 20 ft, is White Hound's reading, as the user was told, and the rest lets a width read a metre short off the 2 m layers still make 20 ft. The walk from the doors to the Forest crosses only the loop, and keeps its grass.",
+      "basis": [
+        {"source": "wh-grounds", "quote": "set off at a brisk pace down the wide drive to the gates"},
+        {"source": "wh-grounds", "quote": "The carriage picked up speed on the long, sloping drive up to the castle"},
+        {
+          "source": "wh-grounds",
+          "quote": "the driveway must be at least wide enough for two carriages to pass each other"
+        },
+        {
+          "source": "user",
+          "choice": "drive_width: Widen the main drive to about 7 m, and leave the loop by the doors"
+        }
+      ],
+      "inferred": true
+    },
+    "forest-path-towards-grawp": {
+      "text": "The branch of the path into the Forest that runs towards Grawp's clearing goes on past the edge of White Hound's grounds map, as his Forest map draws it: north, then west, for 260 m more. The scene dropped it there before, because its 2 m ground layer, which draws the paths, ends there; beyond it the page draws the path from its middle line, as wide as the grounds map inks it, and keeps the trees off it. His Forest map carries it on further west. From its end about 700 m are left to the clearing, in the 440 to 800 m the user ruled for the walk's last quarter of an hour; before, at least 862 m were.",
+      "basis": [
+        {"source": "wh-forest", "quote": "They walked on in silence for another fifteen minutes"},
+        {"source": "wh-forest", "quote": "About 600 yards after leaving the path"},
+        {
+          "source": "wh-forest",
+          "note": "his Forest map's ink for the path, beyond the grounds map's frame, which is drawn across it"
+        },
+        {
+          "source": "user",
+          "choice": "ground_fixes: Yes, start on the ground next: of the plan of 30 December 2026, the first-years' path, the castle drive, the Quidditch field, the path to Grawp and the centaurs' clearing"
+        }
+      ],
+      "inferred": true
+    },
+    "centaurs-clearing": {
+      "text": "The centaurs' clearing lies about 500 m deep in the Forest, broadly north of the castle, about (-604, 880): some 940 m² of bare ground, 32 m across, room for fifty centaurs. No map draws it. The wood round it stands at its thickest right up to its edge, a tree in every 7 m square the page can stand one in. Crowns cover about 84% of the 20 m round it, measured on a copy of the data before the page was built; the scorecard has the built figure. The user was first told that ordinary trees would reach 65 to 70%, and chose to build it so and add about ten trees by hand later to reach 80%; then that they reach about 80% by themselves. He was told that the 80% is a reviewer's number, not the book's, and that the limit stays as it is. He chose this size over one of about 2,600 m², having seen both drawn with fifty centaurs in them: an exception, for this clearing's area alone, to the 2,500 m² we had set for every clearing from his own words. That number is ours.",
+      "basis": [
+        {"source": "wh-forest", "quote": "as they emerged into a dim, dank clearing"},
+        {
+          "source": "wh-forest",
+          "quote": "they were once again so deep into the Forest that the dense tree canopy blocked out all light"
+        },
+        {"source": "wh-forest", "quote": "the fifty or so centaurs filling the clearing"},
+        {"source": "wh-forest", "quote": "so the clearing is broadly north of the castle"},
+        {
+          "source": "user",
+          "quote": "the clearings, wherever they are, are large enough to be plausible and not look suspiciously like cutouts created just for line of sight purposes"
+        },
+        {
+          "source": "user",
+          "choice": "centaur_clearing: Build it now at 65 to 70%, then add about ten trees by hand in the next batch to reach 80%. The row stays a miss until then"
+        },
+        {
+          "source": "user",
+          "choice": "centaur_clearing_size: The smaller clearing, about 900 m², as an exception to the size rule"
+        }
+      ],
+      "inferred": true
     },
     "train-screen": {
       "text": "From the train's last approach, from the tunnel's portal down the main line, through the junction and along the loop to the platform's end, the castle stays out of sight but for glimpses through the trees, so the first-years' first sight of it is still where the path to the boats opens on to the lake. At this site the portal stands 180 m up the line, and from the 225 m of open line and loop below it the castle stood in full view (64 to 80 of 150 points on its upper parts). A ridge on the castle's side of the line, its crest 10 m above the formation 24 m out and its flanks 30 m either side, planted with dense trees no nearer the track than 10 m along the 270 m from the cutting's mouth to the platform's end (0.12 Mm³ of fill, 0.89 ha), leaves at most 2 in sight from a seated or a standing passenger's eyes at the windows. White Hound's boundary wall of the grounds (3a) runs along the ridge, mostly 15 to 33 m from the track, on its broad back. Costed against it: the tunnel extended to the junction as a covered way, as at Scardroy (155 m of box tunnel under 0.045 Mm³ of fill), still left the junction in view and needed the ridge's last 110 m too (0.022 Mm³); and no route within 1 in 40 and 60 m curves is hidden by the real ground, from which the castle shows everywhere within 350 m north of the junction.",
@@ -2418,6 +2491,23 @@
           "quote": "finally arriving at the Owlery, which was situated at the top of West Tower"
         }
       ]
+    },
+    "pitch-field-marked": {
+      "text": "The mown field is the book's 500 by 180 ft oval, with lawn between it and the barrier. The scene had mown all the ground inside the barrier, 186 by 92 m, White Hound's offside strip with it. The stands, the goals and the levelled ground, which already follow his plan, stay where they are. White lines mark it: the boundary, its outer edge the field's; a circle two feet across in the middle; and at each end the arc of a scoring area, 80 ft in, on a circle of 80 ft about the field's end, which is how he draws it. His 80 ft is read off the book's diagram, not printed in it. The lines are a foot wide, and worn: no source gives a width. The page draws the field's edge and lines itself, and dims a line evenly as it grows thinner than a pixel.",
+      "basis": [
+        {
+          "source": "wh-grounds",
+          "quote": "oval-shaped, five hundred feet long and a hundred and eighty feet wide with a small central circle (approximately two feet in diameter) in the middle"
+        },
+        {"source": "wh-grounds", "quote": "Here we see the addition of what we know as 'scoring areas'"},
+        {"source": "wh-grounds", "quote": "with the scoring areas coming about eighty feet into the pitch"},
+        {
+          "source": "user",
+          "choice": "ground_fixes: Yes, start on the ground next: of the plan of 30 December 2026, the first-years' path, the castle drive, the Quidditch field, the path to Grawp and the centaurs' clearing"
+        }
+      ],
+      "images": ["pitch_with_stands.jpg"],
+      "inferred": true
     },
     "pitch-stairs-from-lawn": {
       "text": "Each of the four 15 ft stairs climbs from the lawn behind the stands to a landing at the top tier, and continues down through a 15 ft cut in the tiers to the walkway behind the barrier (user: lawn, as White Hound writes).",
@@ -3388,7 +3478,7 @@
         {
           "id": "path-to-boats",
           "frame": "wh-grounds-map",
-          "feature": "the path to the boats (1d) on from the lake path's corner, south through the pines (1c) and round its last bend on to the shore",
+          "feature": "the path to the boats (1d) on from the lake path's corner, south through the pines (1c) and round a bend towards the shore, to where his ink stops",
           "plan_px": [
             [1661.3, 774.8],
             [1666.1, 787.6],
@@ -3418,6 +3508,12 @@
             [1619.3, 1033.3],
             [1595.9, 1030.0]
           ]
+        },
+        {
+          "id": "path-to-shore",
+          "frame": "wh-grounds-map",
+          "feature": "the path to the boats carried on from where his ink stops, round a last bend to the water's edge (ours, not his: decision first-years-path-to-the-shore)",
+          "plan_px": [[1595.9, 1030.0], [1586.5, 1030.7], [1578.1, 1039.0], [1566.7, 1043.6], [1555.8, 1040.8]]
         }
       ],
       "dimensions": {"platform_length_m": 155.4},
@@ -4036,7 +4132,8 @@
         "pitch-layout-wh",
         "pitch-stairs-from-lawn",
         "pitch-changing-room-materials",
-        "pitch-podium-clear"
+        "pitch-podium-clear",
+        "pitch-field-marked"
       ]
     },
     {

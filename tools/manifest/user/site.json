@@ -11,6 +11,10 @@
     "gates_cabin: (c) Raise Hagrid's cabin's hollow, about 2.66 Mm³, to a terrace 3.8 m above the gates, with the drive rising gently to it",
     "willow_site: (a) The Willow on its own knoll, about 0.51 Mm³, standing 13.5 m above the lake, plus a tree-free sight corridor about 20 m wide from the northern greenhouses through the woods",
     "book_evidence_rule: Departures from White Hound's conclusions or drawings, and landscape deviations, are fine; nothing may directly contradict the quoted book evidence, and only such contradictions go to the user",
-    "drive_dip: (4) No change: the drive keeps its dip by the lake; 'the bottom of the drive' is its far end, and the gates came into view as you top the cabin's terrace"
+    "drive_dip: (4) No change: the drive keeps its dip by the lake; 'the bottom of the drive' is its far end, and the gates came into view as you top the cabin's terrace",
+    "ground_fixes: Yes, start on the ground next: of the plan of 30 December 2026, the first-years' path, the castle drive, the Quidditch field, the path to Grawp and the centaurs' clearing",
+    "drive_width: Widen the main drive to about 7 m, and leave the loop by the doors",
+    "centaur_clearing: Build it now at 65 to 70%, then add about ten trees by hand in the next batch to reach 80%. The row stays a miss until then",
+    "centaur_clearing_size: The smaller clearing, about 900 m², as an exception to the size rule"
   ]
 }

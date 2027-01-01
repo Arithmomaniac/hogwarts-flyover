@@ -257,9 +257,15 @@ def alignment(scene, meta, georef):
 
 def lake_walk(al, scene, georef):
     """The first-years' whole walk from the platform to the shore (PS 6), every STEP_M: the lake path, then White
-    Hound's path to the boats (1d) on through the pines and round its last bend on to the lakeside."""
+    Hound's path to the boats (1d) on through the pines, and its last stretch (shore_path)."""
     rest = resample(grounds_world(traced(scene, "station", "path-to-boats"), georef))
-    return np.concatenate([al.path.xz, rest[1:]])
+    return np.concatenate([al.path.xz, rest[1:], shore_path(scene, georef)[1:]])
+
+
+def shore_path(scene, georef):
+    """The last stretch of the first-years' walk, every STEP_M: from where White Hound's ink stops in the pines, round one
+    more bend to the water's edge."""
+    return resample(grounds_world(traced(scene, "station", "path-to-shore"), georef))
 
 
 def features(al):

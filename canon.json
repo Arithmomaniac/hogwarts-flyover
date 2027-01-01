@@ -2624,7 +2624,7 @@
    "judge_links": [
     "P0014",
     "P0024",
-    "T:test_site.py:2504"
+    "T:test_site.py:2651"
    ]
   },
   {
@@ -6416,8 +6416,8 @@
    "judge_links": [
     "Sg2137",
     "T:test_assets_integration.py:409",
-    "T:test_render_integrated.py:1305",
-    "T:test_render_integrated.py:731"
+    "T:test_render_integrated.py:1306",
+    "T:test_render_integrated.py:732"
    ]
   },
   {
@@ -21887,8 +21887,8 @@
    },
    "contested": false,
    "judge_links": [
-    "T:test_site.py:1651",
-    "T:test_site.py:2738"
+    "T:test_site.py:1756",
+    "T:test_site.py:2891"
    ]
   },
   {
@@ -32110,8 +32110,8 @@
    },
    "contested": false,
    "judge_links": [
-    "T:test_site.py:2309",
-    "T:test_site.py:2308",
+    "T:test_site.py:2435",
+    "T:test_site.py:2434",
     "P0381",
     "Sg1036",
     "Sg1740",
@@ -36701,7 +36701,7 @@
    },
    "contested": false,
    "judge_links": [
-    "T:test_site.py:2285"
+    "T:test_site.py:2390"
    ]
   },
   {
@@ -169957,11 +169957,11 @@
    "by": "judge",
    "reason": "The cited test covers upright window divisions."
   },
-  "T:test_render_integrated.py:731": {
+  "T:test_render_integrated.py:732": {
    "kind": "test-line",
    "locator": {
     "file": "test_render_integrated.py",
-    "line": 731,
+    "line": 732,
     "book": "PS",
     "chapter": 8
    },
@@ -169969,11 +169969,11 @@
    "by": "judge",
    "reason": "Projected endpoints are inputs to raster continuity; physical height is carried by ps10-goals-approximately-feet-tall."
   },
-  "T:test_render_integrated.py:1305": {
+  "T:test_render_integrated.py:1306": {
    "kind": "test-line",
    "locator": {
     "file": "test_render_integrated.py",
-    "line": 1305,
+    "line": 1306,
     "book": "PS",
     "chapter": 8
    },
@@ -169993,11 +169993,11 @@
    "by": "judge",
    "reason": "Material swatches verify contrast, not window placement; the cited street scene belongs to hbp27-few-fixed-lights-high."
   },
-  "T:test_site.py:1651": {
+  "T:test_site.py:1756": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 1651,
+    "line": 1756,
     "book": "PoA",
     "chapter": 14
    },
@@ -170005,11 +170005,11 @@
    "by": "judge",
    "reason": "The terrain checks preserve rank garden growth rather than tidy lawn or flowering heather."
   },
-  "T:test_site.py:2285": {
+  "T:test_site.py:2390": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 2285,
+    "line": 2390,
     "book": "GoF",
     "chapter": 24
    },
@@ -170017,11 +170017,11 @@
    "by": "judge",
    "reason": "The cited route requires rising ground from the gates toward the cabin."
   },
-  "T:test_site.py:2308": {
+  "T:test_site.py:2434": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 2308,
+    "line": 2434,
     "book": "PoA",
     "chapter": 6
    },
@@ -170029,11 +170029,11 @@
    "by": "judge",
    "reason": "The sampled minimum guards the decision's dip-free cabin approach; a level profile passes, so it cannot establish the book's net descent."
   },
-  "T:test_site.py:2309": {
+  "T:test_site.py:2435": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 2309,
+    "line": 2435,
     "book": "GoF",
     "chapter": 13
    },
@@ -170041,11 +170041,11 @@
    "by": "judge",
    "reason": "The same no-hollow engineering guard has the same decision target; it is not independent proof of a downhill walk."
   },
-  "T:test_site.py:2354": {
+  "T:test_site.py:2480": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 2354,
+    "line": 2480,
     "book": "PoA",
     "chapter": 9
    },
@@ -170053,11 +170053,11 @@
    "by": "judge",
    "reason": "The raised knoll is a documented scene choice, not a required book elevation for the solitary tree."
   },
-  "T:test_site.py:2445": {
+  "T:test_site.py:2571": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 2445,
+    "line": 2571,
     "book": "PS",
     "chapter": 6
    },
@@ -170066,11 +170066,11 @@
    "reason": "Flanking trees preserve the wooded confinement described along the lake approach.",
    "confirm": true
   },
-  "T:test_site.py:2481": {
+  "T:test_site.py:2607": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 2481,
+    "line": 2607,
     "book": "PS",
     "chapter": 6
    },
@@ -170082,11 +170082,11 @@
     "row:ps6-first-view-across-lake"
    ]
   },
-  "T:test_site.py:2504": {
+  "T:test_site.py:2651": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 2504,
+    "line": 2651,
     "book": "PS",
     "chapter": 6
    },
@@ -170094,11 +170094,11 @@
    "by": "judge",
    "reason": "The engineering slope cap establishes no visual reveal; ps6-first-view-across-lake carries the cited first-sight requirement."
   },
-  "T:test_site.py:2586": {
+  "T:test_site.py:2733": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 2586,
+    "line": 2733,
     "book": "DH",
     "chapter": 32
    },
@@ -170107,11 +170107,11 @@
    "reason": "The test directly checks the single clear window's castle outlook.",
    "confirm": true
   },
-  "T:test_site.py:2738": {
+  "T:test_site.py:2891": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 2738,
+    "line": 2891,
     "book": "PoA",
     "chapter": 14
    },
@@ -170119,11 +170119,11 @@
    "by": "judge",
    "reason": "The terrain checks preserve rank garden growth rather than tidy lawn or flowering heather."
   },
-  "T:test_site.py:3411": {
+  "T:test_site.py:3587": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 3411,
+    "line": 3587,
     "book": "CoS",
     "chapter": 15
    },
@@ -170132,11 +170132,11 @@
    "reason": "The measured steep-sided broad hollow matches Aragog's site.",
    "confirm": true
   },
-  "T:test_site.py:3456": {
+  "T:test_site.py:3632": {
    "kind": "test-line",
    "locator": {
     "file": "test_site.py",
-    "line": 3456,
+    "line": 3632,
     "book": "CoS",
     "chapter": 15
    },

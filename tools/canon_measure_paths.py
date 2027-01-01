@@ -952,7 +952,10 @@ def centaur_clearing(world):
     from scipy.spatial import cKDTree
 
     f, best, each = G._local(world), None, {}
-    for name in ("grawps-clearing", "aragogs-hollow"):
+    named = {c["id"] for c in world.data()["meta"]["clearings"]}
+    for name in ("centaurs-clearing", "grawps-clearing", "aragogs-hollow"):
+        if name not in named:
+            continue
         patch = G.clearing(world, name)
         lo, hi = np.array(patch.bounds[:2]) - 26.0, np.array(patch.bounds[2:]) + 26.0
         trees = G.standing_trees(world, lo, hi)

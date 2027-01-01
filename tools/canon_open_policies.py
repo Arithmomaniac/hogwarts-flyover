@@ -1072,9 +1072,10 @@ POLICIES = {
             "depth": "The clearing from the Forest's outer edge",
             "canopy_round": "Crowns over the 20 m round it",
         },
-        "The two clearings the build names in the Forest; the better one is given.",
-        "Chance gaps in the trees are not tried. The best known, at (-602, 886), is 530 m deep with 1,060 square metres free of "
-        "trunks, but crowns cover only 54% of the 20 m round it. How dark it is under the trees is a matter for a picture.",
+        "The clearings the build names in the Forest: since 1 January 2027 the centaurs' own, Grawp's and Aragog's. The one "
+        "that comes nearest to all three limits is given.",
+        "Chance gaps in the trees are not tried. The best known, at (-602, 886), where the centaurs' clearing now lies, had "
+        "crowns over only 54% of the 20 m round it. How dark it is under the trees is a matter for a picture.",
         {"open_ground": "m2", "canopy_round": "%"},
         known=SEEN + "They give 7,264 square metres for Grawp's clearing in forest 76% under crowns."
         " The owner ruled on it on 30 December 2026, after seeing: Grawp's clearing had room, lay 190 m from the "

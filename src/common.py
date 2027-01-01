@@ -36,6 +36,8 @@ to_tm = Transformer.from_crs("EPSG:4326", TM, always_xy=True)
 # - aragog_hollow, grawp_clearing: where (east, north, m from the castle) Aragog's hollow is cut into the ground and
 #   cleared of trees, and where Grawp's clearing is cleared but for a few small pines (forest_places.py), or None for
 #   the places White Hound's Forest map draws, left as drawn;
+# - centaur_clearing: where (east, north, m from the castle) the centaurs' clearing is cleared, its wood at its thickest
+#   round it (forest_places.centaur_clearing), or None for none: White Hound's map draws none;
 # - portal_m: where the main line enters its tunnel, metres up it from the turnout's toe (meta.train.portal_m), or None for
 #   railway.PORTAL_M;
 # - station_wood: (rise, crest) of the wooded shelf behind the station's boundary wall and of the wooded ridge west of
@@ -54,7 +56,7 @@ SITES = {
     "scardroy": {"anchor": (560.0, 2480.0), "lake": 153.0, "dem": "glo30", "carve": {"river": 12.0},
                  "carve_in_maps": True, "graded": False, "fill_pits": False, "bank": None, "base": None,
                  "cabin_terrace": None, "drive_m": None, "willow_knoll": None, "willow_lawn": None, "shack_garden": None,
-                 "aragog_hollow": None, "grawp_clearing": None,
+                 "aragog_hollow": None, "grawp_clearing": None, "centaur_clearing": None,
                  "portal_m": None, "station_wood": None, "train_screen": None,
                  "names": (("Loch Beannacharain",), ("Scardroy Lodge",), ("Creag Coire na Feòla",), ("Bac an Eich",),
                            ("Sgùrr a' Ghlas Leathaid", "Sgurr a' Ghlas Leathaid"), ("Meallan nan Uan",),
@@ -64,6 +66,7 @@ SITES = {
           "carve_in_maps": False, "graded": True, "fill_pits": True, "bank": (12.0, 0.4), "base": "mound",
           "cabin_terrace": 4.1, "drive_m": 7.5, "willow_knoll": 24.0, "willow_lawn": 20.0, "shack_garden": 60.0,
           "aragog_hollow": (-581.0, 1739.0), "grawp_clearing": (-1700.0, 650.0),
+          "centaur_clearing": (-604.0, 880.0),
           "portal_m": 180.0, "station_wood": (3.0, 8.4), "train_screen": 10.0,
           "names": (("Loch Gowan",), ("Loch Carn Mhartuin",), ("Loch Coir' a' Bhuic",), ("Allt Mhartuin",),
                     ("Achnasheen",), ("Cnoc an t-Sìthein", "Cnoc an t-Sithein"), ("Fionn Bheinn",),

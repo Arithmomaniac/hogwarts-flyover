@@ -32,8 +32,12 @@ def assets(ctx):
                      "plan_px": track["lake-path"]},
                     {"id": "path-to-boats", "frame": GM, "feature": "the path to the boats (1d) on from the lake path's"
                                                                      " corner, south through the pines (1c) and round"
-                                                                     " its last bend on to the shore",
-                     "plan_px": track["path-to-boats"]}],
+                                                                     " a bend towards the shore, to where his ink stops",
+                     "plan_px": track["path-to-boats"]},
+                    {"id": "path-to-shore", "frame": GM, "feature": "the path to the boats carried on from where his ink"
+                                                                     " stops, round a last bend to the water's edge (ours,"
+                                                                     " not his: decision first-years-path-to-the-shore)",
+                     "plan_px": track["path-to-shore"]}],
             dimensions={"platform_length_m": round(170 * 3 * FT, 1)},
             parts=["two-room station building", "long narrow platform", "barrier along the back of the platform",
                    "part-length canopy", "exits at both ends", "station terrace"],

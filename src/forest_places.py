@@ -12,6 +12,8 @@ and his:
 The branch of the path into the Forest that runs on towards Grawp's (`path`) leaves the grounds map, whose ink the 2 m
 layer draws, and goes on over his Forest map, beyond that layer: the page draws it there from its middle line (frag1.glsl
 forestPathD), clear of trees.
+The centaurs' clearing (`centaur_clearing`) is on no map of his: his text puts it broadly north of the castle, and a site
+says where.
 Each clearing's edge wanders and the wood thickens back beyond it (clearings.glade), and the build records its outline
 in meta.clearings."""
 import numpy as np
@@ -27,6 +29,10 @@ RIM_M, DEPTH_M, SIDE_DEG = 50.0, 10.0, 45.0     # the hollow's rim round its cen
 HOLLOW_WOBBLE_M, HOLLOW_BLUR_M, HOLLOW_FEATHER_M, HOLLOW_SEED = 6.0, 12.0, 16.0, 13    # its clearing's edge
 GRAWP_CORE_M = 25.0                             # Grawp's clearing holds only small pines this far round its centre,
 GRAWP_WOBBLE_M, GRAWP_BLUR_M, GRAWP_FEATHER_M, GRAWP_SEED = 6.0, 24.0, 16.0, 17        # and as far again as its edge
+CENTAUR_CORE_M = 16.0                           # the centaurs' clearing is open this far round its centre, and as far again
+CENTAUR_WOBBLE_M, CENTAUR_BLUR_M, CENTAUR_FEATHER_M, CENTAUR_SEED = 4.0, 24.0, 4.0, 27      # as its edge wanders, close
+CENTAUR_WOOD_M, CENTAUR_EASE_M = 55.0, 30.0     # under the wood, which stands at its thickest this far round its centre,
+                                                # easing to the wood as drawn over the ground beyond
 PINES = 0.2                                     # wanders; the density of the pines standing there
 CRATER_REACH_M, BARE = 90.0, 0.15               # his crater's bare patch: under this density, all within this reach;
 CRATER_EDGE_M = 12.0                            # and its edge, which the layer's sampling of his map blurs, this far out
@@ -115,6 +121,16 @@ def grawp_clearing(E, N, at, texel):
     core = np.hypot(E - at[0], N - at[1]) <= GRAWP_CORE_M
     return clearings.glade(core, texel, GRAWP_SEED, margin_m=0.0, wobble_m=GRAWP_WOBBLE_M, blur_m=GRAWP_BLUR_M,
                            feather_m=GRAWP_FEATHER_M)
+
+
+def centaur_clearing(E, N, at, texel):
+    """(the multiplier (0 to 1) of the Forest round the centaurs' clearing at `at`, the least density of the wood round
+    it), at a layer's texel centres E, N, `texel` metres apart. Unlike the other clearings', its wood stands at full
+    density up to its edge: OotP 33's "dim, dank clearing" lies so deep that the trees shut out the light."""
+    away = np.hypot(E - at[0], N - at[1])
+    m = clearings.glade(away <= CENTAUR_CORE_M, texel, CENTAUR_SEED, margin_m=0.0, wobble_m=CENTAUR_WOBBLE_M,
+                        blur_m=CENTAUR_BLUR_M, feather_m=CENTAUR_FEATHER_M)
+    return m, np.clip(1.0 - (away - CENTAUR_WOOD_M) / CENTAUR_EASE_M, 0.0, 1.0)
 
 
 def with_pines(density, m, pines=PINES):

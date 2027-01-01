@@ -632,8 +632,9 @@ def grounds_decisions(choices):
             " above the eye: the castle stood in full view from the platform (81 to 132 of 150 points on its upper parts)"
             " and from the top of the lake path (51). A wooded shelf behind the boundary wall, rising 3 m above the"
             " terrace over 20 m, and a wooded ridge west of his path to the boats, its crest 8.4 m above the terrace, both"
-            " of dense pines (0.10 Mm\u00b3 of fill, 1.25 ha), leave at most 5 of the 150 in sight from the platform and 2"
-            " from the walk; round the bend 73 show.",
+            " of dense pines (0.10 Mm\u00b3 of fill, 1.25 ha), left at most 5 of the 150 in sight from the platform and 2"
+            " from the walk; round the bend 73 showed. The walk's last stretch, from where White Hound's ink stops to the"
+            " water, and its pines are the decision first-years-path-to-the-shore.",
             q(G, "Yeh'll get yer firs' sight o' Hogwarts in a sec"),
             q(G, "The narrow path had opened suddenly on to the edge of a great black lake."),
             q(G, "there is some sort of rise in the ground between the station/path and the lake"),
@@ -642,6 +643,58 @@ def grounds_decisions(choices):
             q(G, "There could be a wall or a bank running through the trees, and they pass through a gap in it in the dark,"
                  " without noticing."),
             choice(choices["book_evidence_rule"])),
+        "first-years-path-to-the-shore": decision(
+            "White Hound's ink for the path to the boats stops in the pines, 32 m short of the water and behind a field"
+            " hedge, and from its last 28 m up to 13% of the castle showed. We carry the path on, in ink as wide as his,"
+            " round one more bend and through the hedge to the water's edge, and the pines with it: 7 m either side of it,"
+            " and across the bay of open ground between it and the castle, 0.1 ha in all, clear of the beach. The castle"
+            " stays hidden until the last few metres, and then stands in full view over the water. The stretch, its bend"
+            " and its pines are ours. The user had agreed to open the hedge; told on 30 December 2026 that the gap alone"
+            " would show the castle sooner, over open ground, he agreed to carry the path and the pines to the shore"
+            " instead.",
+            q(G, "Yeh'll get yer firs' sight o' Hogwarts in a sec"),
+            q(G, "The narrow path had opened suddenly on to the edge of a great black lake."),
+            q(G, "until the path turns the final bend and opens out onto the lakeside"),
+            choice(choices["ground_fixes"]), inferred=True),
+        "castle-drive-width": decision(
+            "The main drive is 7.5 m wide from the gates to where its turning loop starts, where White Hound's map inks it"
+            " 3.9 to 6 m, mostly about 5.2. It flares to that from the gates, which keep their 18 ft. The loop and the"
+            " forecourt at the doors stay as inked. Where field hedges line the drive, near the gates, they stood at its"
+            " edge, so they stand 2 m further back from it. The book has the drive \"wide\"; that it takes two carriages,"
+            " about 20 ft, is White Hound's reading, as the user was told, and the rest lets a width read a metre short"
+            " off the 2 m layers still make 20 ft. The walk from the doors to the Forest crosses only the loop, and keeps"
+            " its grass.",
+            q(G, "set off at a brisk pace down the wide drive to the gates"),
+            q(G, "The carriage picked up speed on the long, sloping drive up to the castle"),
+            q(G, "the driveway must be at least wide enough for two carriages to pass each other"),
+            choice(choices["drive_width"]), inferred=True),
+        "forest-path-towards-grawp": decision(
+            "The branch of the path into the Forest that runs towards Grawp's clearing goes on past the edge of White"
+            " Hound's grounds map, as his Forest map draws it: north, then west, for 260 m more. The scene dropped it"
+            " there before, because its 2 m ground layer, which draws the paths, ends there; beyond it the page draws the"
+            " path from its middle line, as wide as the grounds map inks it, and keeps the trees off it. His Forest map"
+            " carries it on further west. From its end about 700 m are left to the clearing, in the 440 to 800 m the user"
+            " ruled for the walk's last quarter of an hour; before, at least 862 m were.",
+            q(F, "They walked on in silence for another fifteen minutes"),
+            q(F, "About 600 yards after leaving the path"),
+            note(F, "his Forest map's ink for the path, beyond the grounds map's frame, which is drawn across it"),
+            choice(choices["ground_fixes"]), inferred=True),
+        "centaurs-clearing": decision(
+            "The centaurs' clearing lies about 500 m deep in the Forest, broadly north of the castle, about (-604, 880): some"
+            " 940 m\u00b2 of bare ground, 32 m across, room for fifty centaurs. No map draws it. The wood round it stands at"
+            " its thickest right up to its edge, a tree in every 7 m square the page can stand one in. Crowns cover about"
+            " 84% of the 20 m round it, measured on a copy of the data before the page was built; the scorecard has the"
+            " built figure. The user was first told that ordinary trees would reach 65 to 70%, and chose to build it so and"
+            " add about ten trees by hand later to reach 80%; then that they reach about 80% by themselves. He was told that the 80% is a"
+            " reviewer's number, not the book's, and that the limit stays as it is. He chose this size over one of about"
+            " 2,600 m\u00b2, having seen both drawn with fifty centaurs in them: an exception, for this clearing's area"
+            " alone, to the 2,500 m\u00b2 we had set for every clearing from his own words. That number is ours.",
+            q(F, "as they emerged into a dim, dank clearing"),
+            q(F, "they were once again so deep into the Forest that the dense tree canopy blocked out all light"),
+            q(F, "the fifty or so centaurs filling the clearing"),
+            q(F, "so the clearing is broadly north of the castle"),
+            {"source": "user", "quote": CLEARINGS_PLAUSIBLE},
+            choice(choices["centaur_clearing"]), choice(choices["centaur_clearing_size"]), inferred=True),
         "train-screen": decision(
             "From the train's last approach, from the tunnel's portal down the main line, through the junction and along"
             " the loop to the platform's end, the castle stays out of sight but for glimpses through the trees, so the"
