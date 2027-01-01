@@ -541,8 +541,9 @@ class WillowLodTests(unittest.TestCase):
         np.testing.assert_allclose(found.reshape(own.shape), own, rtol=0.02)
 
     def test_the_shadow_caster_casts_the_trees_shadow(self):
-        # seen along the sun, the caster covers what the full tree covers
+        # seen along the sun, the caster covers what the full tree covers, but for its whips, which cast none (mesh_thin.UNCAST)
         self.assertGreaterEqual(iou(silhouette(self.levels["shadow"], self.views["sun"]), self.full["sun"]), 0.8)
+        self.assertFalse(np.all(self.levels["shadow"].attr == WHIP, axis=1).any())
 
     def test_every_level_is_wound_with_its_normals_in_its_own_codes(self):
         codes = BARKS | {KNOT, HOLE, LEAVES, WHIP}
