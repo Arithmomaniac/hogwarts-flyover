@@ -13,7 +13,8 @@ Every footprint is built but one whose plan is only specks: a single texel of th
 to but cut off from it by the map's 2 m grid, which the village leaves out (the generic massing stood there as a
 flat-topped pier as tall as the house's eaves). So that the Shrieking Shack stands a little way above the rest of the
 village (PoA 14), the manifest leaves the hamlet on the hill to its north-west unbuilt, and two cottages are built
-across their lane from where the map draws them (MOVED).
+across their lane from where the map draws them (MOVED). So that the Hog's Head stands at the top of its side street
+(OotP 16), the house across from it is built shorter than the map draws it (SHORTENED).
 The village keeps to its share of the payload by spending fine detail where the flyover, passing 50 m and more above it,
 can see it: stacks are capped flush, a raised door's steps are one block, and off the High Street a stack carries one
 pot and a back wall one window.
@@ -39,7 +40,7 @@ import mesh_village_named as bespoke
 import mesh_village_plan as plan
 import mesh_village_roofs as roofs
 from materials import code
-from mesh_geometry import Mesh, concat, indexed, oriented
+from mesh_geometry import Mesh, concat, fit_rectangle, indexed, oriented
 from mesh_source import CHANNELS
 
 FAMILY = "village"
@@ -55,6 +56,10 @@ HIGH_STREET_SPAN_M = 16.0       # road texels this far either side of the traced
 # in degrees about it). Each turns about the lane onto its far side, its front still looking across at the lane.
 MOVED = {23: ((-1242.94, -643.56), (-1268.42, -661.65), 180.0),
          28: ((-1220.83, -685.26), (-1243.84, -730.85), 155.64)}
+# The house across the side street from the Hog's Head, built without the end that ran on past the inn's front (the
+# manifest decision "hogs-head-at-the-street-end"): component -> (its decoded centre; the middle of the wall that comes
+# in, world x and z; how far)
+SHORTENED = {150: ((-746.94, -1184.12), (-742.62, -1180.71), 6.0)}
 
 SINK_M = 1.5                    # walls reach this far below the lowest ground under them
 FLOOR_OVER_M = 0.15             # the floor stands this far above the ground at the front
@@ -250,16 +255,32 @@ def _village(scene):
     return Village(scene)
 
 
+def _decoded_at(c, at, what):
+    """Fail unless component c is still decoded at `at`, where the village `what`: MOVED and SHORTENED name places."""
+    from build_meshes import CLAIM_TOLERANCE_M
+    if math.dist(at, (c["x"], c["z"])) > CLAIM_TOLERANCE_M:
+        raise ValueError(f"component {c['id']} is no longer where the village {what}")
+
+
 def _moved(frame, c, at, to, turn):
     """A footprint part's `frame` turned `turn` degrees about `at`, its component c's decoded centre, and carried with
     that point to `to` (MOVED)."""
-    from build_meshes import CLAIM_TOLERANCE_M
-    if math.dist(at, (c["x"], c["z"])) > CLAIM_TOLERANCE_M:
-        raise ValueError(f"component {c['id']} is no longer where the village moves it from")
+    _decoded_at(c, at, "moves it from")
     t = math.radians(turn)
     dx, dz = frame.ox - at[0], frame.oz - at[1]
     return plan.Frame(to[0] + dx * math.cos(t) - dz * math.sin(t), to[1] + dx * math.sin(t) + dz * math.cos(t),
                       frame.theta + t)
+
+
+def shortened(trace, c):
+    """Component c's traced outline without the end that SHORTENED takes off it: a cut square across its long axis."""
+    at, wall, by = SHORTENED[c["id"]]
+    _decoded_at(c, at, "shortens it")
+    x, z, length, width, along = fit_rectangle(trace)
+    along = along * math.copysign(1.0, float(along @ np.subtract(wall, at)))
+    across = np.array([-along[1], along[0]]) * width
+    near, far = np.array([x, z]) - along * length, np.array([x, z]) + along * (length / 2 - by)
+    return trace.intersection(orient(Polygon([near - across, far - across, far + across, near + across]), 1.0))
 
 
 class Village:
@@ -271,7 +292,7 @@ class Village:
         self.streets = self._streets()
         self.parts = {}
         for cid, c in sorted(self.components.items()):
-            traces = scene.footprint(c)
+            traces = [shortened(t, c) for t in scene.footprint(c)] if cid in SHORTENED else scene.footprint(c)
             found = [fp for k, t in enumerate(traces) for fp in plan.plan_footprint(t, cid * 31 + k)]
             self.parts[cid] = [fp for fp in found if fp.outline.area >= plan.MIN_PART_M2] or \
                 sorted(found, key=lambda fp: -fp.outline.area)[:1]                  # specks go, unless nothing else

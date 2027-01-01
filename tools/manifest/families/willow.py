@@ -21,9 +21,9 @@ def assets(ctx):
             dimensions={"fork_height_m": 2.4, "trunk_radius_m": 0.95, "crown_reach_m": 11.0, "mouth_width_m": 0.75,
                         "mouth_height_m": 0.55, "knot_height_m": 0.4, "branch_clearance_m": 1.0},
             parts=["short thick trunk", "six or seven low sinuous limbs", "knuckles", "flared roots with a gap",
-                   "finer asymmetric growth", "an arching root", "the knot in its burl", "leaves"],
+                   "finer asymmetric growth", "long hanging whips", "an arching root", "the knot in its burl", "leaves"],
             materials=["grey-brown bark with deep fissures along the wood", "a dark knot-hole in a burl", "earthy tunnel mouth", "grey-green willow leaves"],
-            decisions=["willow-root-gap", "willow-limbs", "willow-root-gap-size", "willow-arching-root", "willow-knot",
+            decisions=["willow-root-gap", "willow-limbs", "willow-whips", "willow-root-gap-size", "willow-arching-root", "willow-knot",
                        "willow-branch-clearance", "willow-crown", "willow-in-leaf", "willow-generator", "willow-levels"]),
     ]
 
@@ -42,6 +42,14 @@ def decisions(ctx):
             q(G, "It can clench its twigs like knuckles."),
             q(G, "as thick and gnarled as an ancient oak, but as flexible and whippy as a normal willow"),
             images=["JKR_WW.gif", "St_Pierre_tree.jpg", "Golders_Green_willow.jpg"], inferred=True),
+        "willow-whips": decision(
+            "Twelve long, slender whips spring from the limbs and hang: three over the way in at the roots, the rest round"
+            " the crown, their tips 1.6 to 3.2 m from the ground. Each is at most 26 mm thick and at least fifty times as"
+            " long, where the crown's own twigs are short. They are drawn at every distance the tree is, widened with it"
+            " as the scene's other thin parts are, so none comes or goes.",
+            q(G, "the Willow that protected the secret at its roots with whip-like, slashing branches"),
+            q(G, "as thick and gnarled as an ancient oak, but as flexible and whippy as a normal willow"),
+            inferred=True),
         "willow-root-gap-size": decision(
             "The tunnel mouth is 0.75 m wide and 0.55 m high, set into the trunk's undercut base between two "
             "buttress roots, and dives under the trunk.",

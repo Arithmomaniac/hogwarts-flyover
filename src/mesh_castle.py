@@ -41,6 +41,7 @@ REAL_AUX = code("castle-class-openings")[1]            # class k with real openi
 GLASS, GLASS_LIT, OAK, REVEAL = (code(n)[1] for n in ("castle-glass", "castle-glass-lit", "castle-oak", "castle-reveal"))
 GLASS_DIM = code("castle-glass-dim")[1]               # a pane lit dimly at dusk: the room's candle further from the window
 GLASS_PANES = (GLASS, GLASS_LIT, GLASS_DIM)
+BARE = code("arch-shadow")                             # the dark of the room behind a window without glass
 IRON = code("castle-iron")[1]                          # the oak doors' straps and the joints of their boards
 COURSE = code("castle-course")[1]                      # string courses and cornices
 PLAIN = code("castle-plain")[1]                        # exposed plain masonry (steps): P3 paints no windows or slate on it
@@ -97,6 +98,8 @@ TOWER_WINDOW = Fenestration(0.9, 1.9, 0.6, 0.0, 4.0, 1.0)   # columns on every 2
 # principal storey over it, the ordinary storeys, and a small attic under the eaves, as (width, height) by storey
 STOREYS = {"ground": (0.8, 1.5), "principal": (1.2, 3.0), "attic": (0.8, 1.4)}
 SPACINGS = (2.9, 3.3, 3.8, 4.4)            # each wing spaces its windows by one of these, picked by its position
+HALL_WINDOW = (1.2, 2.6)                   # the bright window beside the steps (hall-window-by-the-steps), as (width, height)
+BARE_DEPTH_M = 1.0                         # an unglazed window opens through the wall's thickness on to the dark
 COURSE_M, COURSE_OUT_M = 0.25, 0.12        # string courses' and the cornice's height and projection
 CORNICE_M = 0.05                           # the cornice's top this far under the eaves, the attic's heads under it
 SLIT_M = 0.2                                # a slender drum's facets take windows down to this narrow (slits)
@@ -104,9 +107,10 @@ TURRET_WINDOW = Fenestration(0.7, 1.6, 0.4, 0.0, 4.0, 2.5)  # Gryffindor's turre
                                                             # the drum's battlements
 TURRET_FACETS = 16
 BOARD_M, STRAP_M = 0.32, 0.07              # the main doors' boards and their iron straps
-# the main doors (castle-norman-openings): a deep doorway stepping in by two orders to oak double doors, its threshold
-# raised for "a flight of stone steps"
-DOOR = Opening(u=0.0, sill=0.0, width=4.4, height=6.6, depth=0.4, fill=(4, OAK), orders=((0.35, 0.35), (0.35, 0.45)))
+# the main doors (front-doors-seen-from-above): a doorway stepping in by two orders to oak double doors, no deeper than the
+# windows are, so that the arch does not hide the leaves from the Astronomy Tower; its threshold raised for "a flight of
+# stone steps"
+DOOR = Opening(u=0.0, sill=0.0, width=4.4, height=6.6, depth=0.25, fill=(4, OAK), orders=((0.35, 0.2), (0.35, 0.25)))
 THRESHOLD_M = 1.2                          # above the castle base
 RISE_M, TREAD_M, LANDING_M = 0.17, 0.38, 1.6
 STAIR_MARGIN_M = 1.0                       # the flight is this much wider than the doorway on each side
@@ -794,6 +798,24 @@ def front_door(walls, aim, cbase, local):
     return w, DOOR._replace(u=u, sill=sill)
 
 
+def hall_window(openings, door):
+    """The openings of the main doors' wall with the first ground-storey window clear of the steps on the Great Hall's side
+    (on the right as one goes in) made the bright window beside them: HALL_WINDOW large and lit (hall-window-by-the-steps)."""
+    width, height = HALL_WINDOW
+    ground = min(o.sill for o in openings if o is not door)
+    clear = door.u + door.width / 2 + STAIR_MARGIN_M + width / 2
+    k = min((k for k, o in enumerate(openings) if o is not door and o.u > clear and o.sill < ground + 0.5),
+            key=lambda k: openings[k].u)
+    return [o._replace(width=width, height=height, fill=(4, GLASS_LIT)) if i == k else o for i, o in enumerate(openings)]
+
+
+def unglazed(found):
+    """A tower's windows {(drum, facet): [Opening]} with those of the top storey open to the air (owlery-without-glass)."""
+    top = max(o.sill for ops in found.values() for o in ops)
+    return {key: [o._replace(depth=BARE_DEPTH_M, fill=BARE) if o.sill > top - 0.5 else o for o in ops]
+            for key, ops in found.items()}
+
+
 def front_steps(p0, p1, door, ground, sunk, attr, drop=THRESHOLD_M, margin=STAIR_MARGIN_M):
     """A flight from a door's threshold down to the grass: a landing, then treads falling RISE_M each through `drop`,
     a few more while the ground keeps falling away, every step a block standing on the terrain."""
@@ -1208,7 +1230,7 @@ def castle(data, csd, castle_grid, local, cbase, keep, ground, sunk, dropped, tr
     specs = [fenestration(m) for m in masses]
     openings = wall_windows([(p0, p1, specs[j], m.eave, j) for j, m, p0, p1 in walls], cbase, local, air)
     w, door = front_door(walls, plan(*traced["front-steps"]["plan_px"]), cbase, local)
-    openings[w] = [door] + openings[w]                  # windows crowding the doorway give way to it
+    openings[w] = hall_window([door] + openings[w], door)     # windows crowding the doorway give way to it
     _, _, p0, p1 = walls[w]
     pieces += front_steps(p0, p1, door, ground, sunk, (4, PLAIN)) + [door_seam(p0, p1, door, (4, GLASS))]
     pieces += door_boards(p0, p1, door, (4, IRON))
@@ -1226,7 +1248,10 @@ def castle(data, csd, castle_grid, local, cbase, keep, ground, sunk, dropped, tr
     head_openings = tower_windows(head, cbase, local, air)
     head_openings[(0, door_facet)] = [head_door] + head_openings.get((0, door_facet), [])
     pieces += head_parts + garden + [tower(head, sunk, (4, REAL_AUX + CASTLE_CLASSES.index("keep")), head_openings)]
-    pieces += [tower(t, sunk, (4, MESH_TOWER_AUX + t["i"]), tower_windows(t, cbase, local, air)) for t in towers]
+    owlery = min(towers, key=lambda t: math.dist((t["x"], t["z"]), named["WT"]))["i"]
+    for t in towers:
+        found = tower_windows(t, cbase, local, air)
+        pieces.append(tower(t, sunk, (4, MESH_TOWER_AUX + t["i"]), unglazed(found) if t["i"] == owlery else found))
     panes = sum(len(o) for o in openings)
     return pieces, towers, report + [f"{panes} wall windows"]
 

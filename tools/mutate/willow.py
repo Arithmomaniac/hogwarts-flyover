@@ -90,6 +90,16 @@ MUTATIONS = [
              rebuild=False),
     Mutation("lod2 crown shrunk", "mesh_willow.py", "Level(1, 3, 0.0, 10, 0, False, 1.2,",
              "Level(1, 3, 0.0, 10, 0, False, 0.6,", LODS, rebuild=False),
-    Mutation("shadow crown shrunk", "mesh_willow.py", "Level(2, 3, 0.0, 10, 1, False, 1.12, False, False)",
-             "Level(2, 3, 0.0, 10, 1, False, 0.5, False, False)", LODS, rebuild=False),
+    Mutation("shadow crown shrunk", "mesh_willow.py", "Level(2, 3, 0.0, 10, 1, False, 1.12,",
+             "Level(2, 3, 0.0, 10, 1, False, 0.5,", LODS, rebuild=False),
+    # the whips (the manifest decision "willow-whips")
+    Mutation("no whips over the way in", "mesh_willow.py",
+             "WHIPS_OVER_GAP = ((-0.3, 1.5, 2.25), (0.05, 1.4, 2.4), (0.4, 1.45, 2.1))", "WHIPS_OVER_GAP = ()", BUILT),
+    Mutation("whips as thick as branches", "mesh_willow.py", "WHIP_R, WHIP_DROP_M = (0.013, 0.006),",
+             "WHIP_R, WHIP_DROP_M = (0.06, 0.03),", SKELETON, rebuild=False),
+    Mutation("the whips shaded as sailcloth", "materials/willow.py", '"alb": "vec3(0.135, 0.118, 0.07)"',
+             '"alb": "vec3(0.16, 0.14, 0.11)"',
+             ("test_render_willow.WillowRenderTests.test_willow_codes_shade_as_bark_knot_mouth_leaves_and_whips",)),
+    Mutation("the whips gone far off", "mesh_willow.py", '"lod2": Level(1, 3, 0.0, 10, 0, False, 1.2, True, False, True)',
+             '"lod2": Level(1, 3, 0.0, 10, 0, False, 1.2, True, False, False)', LODS, rebuild=False),
 ]

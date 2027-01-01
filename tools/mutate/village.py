@@ -270,6 +270,8 @@ MUTATIONS = [
     Mutation("a footprint of the hamlet built above the Shack", "mesh_scene.json",
              '      {"id": 25, "at": [-1086.51, -616.27], "decision": "shack-above-the-village"},\n', "", BUILD,
              rebuild=False),
+    Mutation("the house opposite the Hog's Head at its full length", "mesh_village.py",
+             "SHORTENED = {150: ((-746.94, -1184.12), (-742.62, -1180.71), 6.0)}", "SHORTENED = {}", BUILD, rebuild=False),
     Mutation("cottages left where the map draws them", "mesh_village.py",
              "MOVED = {23: ((-1242.94, -643.56), (-1268.42, -661.65), 180.0),\n"
              "         28: ((-1220.83, -685.26), (-1243.84, -730.85), 155.64)}", "MOVED = {}", BUILD, rebuild=False),

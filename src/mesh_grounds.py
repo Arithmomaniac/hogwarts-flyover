@@ -34,7 +34,9 @@ Walls, hedges and the tomb (walls-coped, cliff-edge-safety-wall, vegetable-patch
 the boundary walls (3a) 2.2 m high under a pale coping; the wall along the cliff's edge (2e) a low coped safety wall on
 the contour near the top of its mapped footprint; the wall at the edge of the vegetable patch (5d) the thick, low,
 broken remnant of the former curtain wall; the field hedges with irregular crowns; and Dumbledore's white marble chest
-tomb on two steps (meta.extras.tomb)."""
+tomb on two steps (meta.extras.tomb).
+
+The bush (shore-bush): one rounded bush at the lake's brink, on the shore nearest the hut."""
 import math
 from pathlib import Path
 from typing import NamedTuple
@@ -45,10 +47,12 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
+import railway
 from materials import code
 from mesh_geometry import (Mesh, bar, box, concat, faceted, fit_rectangle, frame, gabled, lathe, lid, panel, pierced,
                            placed, prism, rod)
 from mesh_source import CHANNELS, decode, field_polygons, sample, sd_bytes
+from mesh_willow import blob
 
 FAMILY = "grounds"
 
@@ -1252,6 +1256,28 @@ def tomb(scene):
     return [placed(concat(parts), rot, shift)]
 
 
+# ---------------------------------------------------------------- the bush on the lake's shore
+BUSH_WATER = (0.68, 0.73)                 # the way the water lies from where it stands
+# each mass of its leaves: along the shore, towards the water and up to its middle; half its width and half its height
+BUSH_MASSES = ((0.0, 0.0, 0.85, 0.9, 1.1), (-0.85, 0.1, 0.55, 0.7, 0.8), (0.85, -0.05, 0.65, 0.75, 0.9),
+               (-0.35, -0.25, 1.15, 0.6, 0.7), (0.4, 0.2, 1.05, 0.6, 0.7))
+BUSH_SUNK_M = 0.15                        # the masses' middles this much lower, so their feet are in the ground
+
+
+def shore_bush(scene):
+    """One bush at the lake's brink to hide behind (shore-bush), where the manifest traces it, of the field hedges'
+    leaves: five lumpy masses run together, about 3 m along the shore, 1.5 m deep and as high as a man."""
+    at = railway.grounds_world(scene.assets["shore-bush"]["traced"][0]["plan_px"], scene.georef)[0]
+    out = np.asarray(BUSH_WATER) / np.hypot(*BUSH_WATER)
+    along = np.array([-out[1], out[0]])
+    masses = []
+    for k, (a, w, up, r, h) in enumerate(BUSH_MASSES):
+        x, z = at + a * along + w * out
+        y = float(np.asarray(scene.ground(np.array([x]), np.array([z])))[0]) + up - BUSH_SUNK_M
+        masses.append(blob(np.array([x, y, z]), np.array([r, h, r]), FOLIAGE, np.random.default_rng([21, k]), 2, lumps=0.3))
+    return masses
+
+
 # ---------------------------------------------------------------- the harbour mouth
 HARBOUR_ROCK, IVY = code("harbour-rock"), code("ivy")
 PORTAL_M, BACK_IN_M, ROOF_PAST_M = -0.5, 2.0, 2.5  # the portal's lip, out over the water; the back wall's in
@@ -1260,7 +1286,10 @@ PORTAL_M, BACK_IN_M, ROOF_PAST_M = -0.5, 2.0, 2.5  # the portal's lip, out over 
 CROWN_M, SPRING_M, CHANNEL_HALF_M, SHELL_HALF_M, FLOOR_M = 2.0, 0.8, 2.25, 6.5, 2.5  # above / below the lake;
 # the channel spans only the cut's wet width: fix_harbour lowers 2 m texels, so its banks ramp up inside the 8 m rectangle;
 # the shell reaches past the cut's 4 m half-width by a texel's reach in the terrain's samples (2 m on a grid at 15°)
-IVY_TO_M, IVY_STRAND_M, IVY_PITCH_M = 0.8, 0.3, 0.2
+IVY_TO_M, IVY_STRAND_M, IVY_PITCH_M = 0.05, 0.3, 0.2   # the ivy hides the opening: its strands end this far over the water
+                                                      # and a little more, ragged, before
+IVY_BACK_IN_M, IVY_BACK_WIDER = 0.12, 1.5             # a second layer, broader strands between them, that hangs from the
+                                                      # arch this far inside the lip and trails in the water
 IVY_SPREAD_M, IVY_ABOVE_M = 1.2, 3.0   # the ivy's reach beyond the opening either side, and above its crown
 TUCK_M, PROUD_M = 0.6, 0.3                        # the roof this far under the terrain along its normal, beyond the cut,
                                                   # and this far proud of it where the cut has only just set it back
@@ -1386,9 +1415,9 @@ def harbour(scene):
     """The exterior mouth of the underground harbour (harbour-local-cutout, harbour-heads-down), over the recess that
     fix_harbour.py cut (meta.extras.harbour): a block of rock roofing the recess back to the cliff's own surface, a low,
     wide arch under it whose crown stands CROWN_M above the water, the channel's rock walls and a closed back wall
-    short of the cut's end (where its bed ramps up), so there is no tunnel beyond; and a curtain of ivy hanging over the opening to IVY_TO_M
-    above the water, through which the boats pass with heads bent. Local frame: x into the cliff from the waterline,
-    y up, z across."""
+    short of the cut's end (where its bed ramps up), so there is no tunnel beyond; and a curtain of ivy that hides the
+    opening down to the water, through which the boats pass, heads bent under the low rock. Local frame: x into the
+    cliff from the waterline, y up, z across."""
     rec = scene.meta["extras"].get("harbour")
     if rec is None:
         return []
@@ -1464,6 +1493,20 @@ def harbour(scene):
     parts.append(toward(faceted(np.array(face), HARBOUR_ROCK), np.array([-1.0, 0.0, 0.0])))
     ivy = []                                    # a curtain of ivy over the opening, draping down the face round it
     ga = np.arange(a0, a1 + 1e-9, 0.25)
+
+    def strand(k, w, ys, at, width):
+        """A strand of leaves hung at `at(y)` into the cliff: pointed at its ends, each pair of lobes tilted the other way
+        from the last and its own size."""
+        rows = [[(at(ys[0]), ys[0], w)]]
+        for r, y in enumerate(ys[1:-1], 1):
+            q1, q2 = (((math.sin(12.9898 * k + 78.233 * r + c) * 43758.5453) % 1.0) for c in (5.3, 7.1))
+            mid, half = w + 0.06 * (2 * q1 - 1), width / 2 * (0.6 + 0.8 * q2)
+            tilt = (0.06 + 0.04 * q1) * (1 if r % 2 else -1)
+            rows.append([(at(y + tilt), y + tilt, mid - half), (at(y - tilt), y - tilt, mid + half)])
+        rows.append([(at(ys[-1]), ys[-1], w)])
+        for upper, lower in zip(rows[:-1], rows[1:]):
+            ivy.append(toward(panel(lower + upper[::-1], IVY), np.array([-1.0, 0.0, 0.0])))
+
     for k, w in enumerate(np.arange(-CHANNEL_HALF_M - IVY_SPREAD_M + IVY_STRAND_M / 2, CHANNEL_HALF_M + IVY_SPREAD_M,
                                     IVY_PITCH_M)):
         h1, h2, h3 = (((math.sin(12.9898 * k + c) * 43758.5453) % 1.0) for c in (4.1, 9.7, 2.3))
@@ -1486,15 +1529,12 @@ def harbour(scene):
                 f = (y - face_at[i0]) / max(face_at[j[0]] - face_at[i0], 1e-6)
                 at_ = ga[i0] + f * (ga[j[0]] - ga[i0])
             return at_ - 0.15 - 0.1 * h3
-        rows = [[(on_face(ys[0]), ys[0], w)]]   # a strand of leaves: pointed at its ends, each pair of lobes
-        for r, y in enumerate(ys[1:-1], 1):     # tilted the other way from the last and its own size
-            q1, q2 = (((math.sin(12.9898 * k + 78.233 * r + c) * 43758.5453) % 1.0) for c in (5.3, 7.1))
-            mid, half = w + 0.06 * (2 * q1 - 1), width / 2 * (0.6 + 0.8 * q2)
-            tilt = (0.06 + 0.04 * q1) * (1 if r % 2 else -1)
-            rows.append([(on_face(y + tilt), y + tilt, mid - half), (on_face(y - tilt), y - tilt, mid + half)])
-        rows.append([(on_face(ys[-1]), ys[-1], w)])
-        for upper, lower in zip(rows[:-1], rows[1:]):
-            ivy.append(toward(panel(lower + upper[::-1], IVY), np.array([-1.0, 0.0, 0.0])))
+        strand(k, w, ys, on_face, width)
+    behind = np.arange(-CHANNEL_HALF_M + IVY_PITCH_M / 2, CHANNEL_HALF_M, IVY_PITCH_M)      # the layer between and behind
+    for k, w in enumerate(behind, 100):
+        h1, h2 = (((math.sin(12.9898 * k + c) * 43758.5453) % 1.0) for c in (4.1, 9.7))
+        ys = np.linspace(lake + float(vault(w)) + 0.3, lake - 0.1 - 0.2 * h1, 7)            # rooted in the rock
+        strand(k, w, ys, lambda y, h=h2: a0 + IVY_BACK_IN_M + 0.1 * h, IVY_STRAND_M * IVY_BACK_WIDER)
     rot, shift = frame(m, u, 0.0)
     return [placed(concat(parts), rot, shift), placed(concat(ivy), rot, shift)]
 
@@ -1808,7 +1848,8 @@ def build_castle_pieces(scene, asset, keep):
 def build_extras(scene):
     """The boundary walls under their coping and the field hedges with irregular crowns, as the raymarched ones stand
     (the hedge heuristic's line round the garden is the garden's fence, garden-fence, so it carries no hedge); the front
-    gates; Dumbledore's tomb; the harbour mouth's shell; and the bridges where roads cross burns."""
+    gates; Dumbledore's tomb; the bush on the lake's shore; the harbour mouth's shell; and the bridges where roads cross
+    burns."""
     walls = sd_bytes(decode(scene.tex["locB"])[..., CHANNELS["locB"].index("wall")])
     hedge_field = sd_bytes(scene.locA[..., CHANNELS["locA"].index("hedge")])
     fence = LineString(scene.garden.exterior.coords).buffer(2.5)
@@ -1821,5 +1862,6 @@ def build_extras(scene):
             "field-boundaries": hedges(scene, kept, paths),
             "gates": gates(scene),
             "tomb": tomb(scene),
+            "shore-bush": shore_bush(scene),
             "harbour-mouth": harbour(scene),
             "bridges": bridges(scene)}

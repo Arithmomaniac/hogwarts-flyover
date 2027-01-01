@@ -5,7 +5,7 @@ import math
 from materials import set_piece
 
 FAMILY = "willow"
-RANGES = ((7, 120, 139),)
+RANGES = ((7, 120, 139), (7, 150, 150))
 # the bark's codes, each naming the direction its furrows run in (x east, y up, z north): 120 for the trunk, 124-131
 # for lying wood every 22.5 degrees from east towards north (either way along it), 132-139 for wood rising at 35 degrees
 # every 45 degrees from east towards north. The builder gives every other piece of wood the code nearest its own direction
@@ -191,4 +191,10 @@ MATERIALS = [
                   "      }"),
               refl="vec3(0.05, 0.072, 0.03)",
               refl_tail="                      // its leaves"),
+    set_piece(150, "willow-whip",
+              note="the Willow's whips: smooth young wood, olive brown",
+              model="speckled", values={"alb": "vec3(0.135, 0.118, 0.07)", "lo": "0.75", "amp": "0.5", "freq": "5.",
+                                        "rise": "4.", "spec": "0.", "shin": "32."},
+              refl="vec3(0.135, 0.118, 0.07)",
+              refl_tail="                 // its whips"),
 ]
