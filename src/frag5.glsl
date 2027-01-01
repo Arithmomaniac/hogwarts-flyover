@@ -258,7 +258,8 @@ void main() {                                         // one texel per tree cell
     vec2 c = cc + vec2(float(k % 5), float(k / 5)) - 2.;
     vec4 h = hash42(c);
     vec2 ctr = (c + 0.25 + 0.5 * h.yz) * 7.;
-    float conF, dn = floor(treeDens(ctr, conF) * 255. + 0.5) / 255.;   // as stored
+    float conF, dn = treeDens(ctr, conF) * step(FPATH_CLEAR_M, forestPathD(ctr));
+    dn = floor(dn * 255. + 0.5) / 255.;               // as stored
     conF = floor(conF * 255. + 0.5) / 255.;
     if (k == 12) { d = dn; cf = conF; }
     if (h.x < dn) {

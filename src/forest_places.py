@@ -9,6 +9,9 @@ and his:
   clearing takes the Forest off it, out to beyond its rim (`hollow_clearing`), and the patch his map draws bare round
   his crater takes the Forest round that patch (`crater`, `restored`);
 - Grawp's clearing is cleared of all but a few small pines (`grawp_clearing`, `with_pines`).
+The branch of the path into the Forest that runs on towards Grawp's (`path`) leaves the grounds map, whose ink the 2 m
+layer draws, and goes on over his Forest map, beyond that layer: the page draws it there from its middle line (frag1.glsl
+forestPathD), clear of trees.
 Each clearing's edge wanders and the wood thickens back beyond it (clearings.glade), and the build records its outline
 in meta.clearings."""
 import numpy as np
@@ -27,6 +30,13 @@ GRAWP_WOBBLE_M, GRAWP_BLUR_M, GRAWP_FEATHER_M, GRAWP_SEED = 6.0, 24.0, 16.0, 17 
 PINES = 0.2                                     # wanders; the density of the pines standing there
 CRATER_REACH_M, BARE = 90.0, 0.15               # his crater's bare patch: under this density, all within this reach;
 CRATER_EDGE_M = 12.0                            # and its edge, which the layer's sampling of his map blurs, this far out
+# the middle of his path into the Forest, in his Forest map's pixels: along the grounds map's ink from 84 m inside the 2 m
+# layer's edge, over which the page fades that layer out, to where the ink stops, then along his Forest map's, which goes
+# on north and then west and past this to the map's edge: the first 260 m of it
+PATH = ((1260.9, 2609.3), (1263.1, 2607.7), (1264.3, 2606.1), (1266.3, 2598.8), (1267.9, 2595.8), (1281.7, 2584.2),
+        (1283.9, 2580.7), (1285.3, 2576.8), (1286.3, 2569.3), (1285.7, 2565.9), (1283.6, 2559.3), (1281.3, 2554.2),
+        (1279.5, 2551.3), (1276.2, 2548.9), (1271.7, 2547.1), (1266.1, 2546.5), (1257.9, 2547.2), (1251.9, 2545.7),
+        (1248.4, 2545.5), (1244.2, 2545.8), (1238.8, 2547.0))
 
 
 def where(site, name):
@@ -34,6 +44,11 @@ def where(site, name):
     it if it moves it, else where his map draws it."""
     moved = site.get(SITE_KEYS[name])
     return tuple(float(v) for v in (moved if moved else ff_to_world(*DRAWN[name])))
+
+
+def path():
+    """The path's middle line beyond the 2 m layer (PATH), [[east, north], ...] in world metres to 0.1 m."""
+    return np.round(np.column_stack(ff_to_world(*np.transpose(PATH))), 1).tolist()
 
 
 def hollow(F, E, N, at, ground, rim_m=RIM_M, depth_m=DEPTH_M, side_deg=SIDE_DEG):

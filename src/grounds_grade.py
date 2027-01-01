@@ -26,6 +26,13 @@ OFF_ROAD_COST = 20.0            # what a texel off the essay map's roads costs t
 SPECK_M2 = 40.0                 # ground a road closes round smaller than this is its ink's two lines, not a lawn: the
                                 # drive's fork by the main doors leaves 20 m2, the village's smallest plot is 88 m2
 PAVING_LINK = 3                 # texels: a chain of paving no longer than this that joins two blocks of it is a link
+LOOP_M2 = 5000.0                # grass the paving encloses, larger than SPECK_M2 and smaller than this, is a turning loop's
+DRIVE_MOUTH_M = 18 * 0.3048     # the widened drive is as wide as the gates open where it leaves them, and its full width
+DRIVE_KEEP_M, DRIVE_TAPER_M = 4.0, 8.0      # DRIVE_TAPER_M from them; within DRIVE_KEEP_M its ink, which places them, stays
+DRIVE_SEEK_M, DRIVE_SMOOTH_M = 4.0, 4.0     # its middle is sought among the road's texels this near, and smoothed this far
+PAD = int(4 * DRIVE_SMOOTH_M)
+HEDGE_BACK_M, HEDGE_NEAR_M, HEDGE_EASE_M = 1.5, 8.0, 12.0   # the hedges within HEDGE_NEAR_M of its middle stand back this
+                                # far, easing out over the ground beyond
 KNOLL_TOP_M, KNOLL_ROUND_M = 18.0, 6.0   # a knoll: the radius of its top, and how softly its shoulder rounds
 KNOLL_FALL = 1 / 2.6            # the grade of its flanks
 KNOLL_TOE_M = 8.0               # how broadly its toe blends into the ground round it
@@ -70,6 +77,55 @@ def drive_line(road, E, N, start, end, margin=150.0):
         path.append(pred[path[-1]])
     i, j = np.unravel_index(np.array(path[::-1]), (h, w))
     return np.column_stack([E[i + r0, j + c0], N[i + r0, j + c0]])
+
+
+def turning_loop(paved, E, N, door):
+    """The grass of the turning loop nearest `door`, as its texels' centres (n, 2): ground that `paved` encloses, larger
+    than the specks between a road's two lines and smaller than a field."""
+    lab, n = ndi.label(~paved)
+    area = np.bincount(lab.ravel(), minlength=n + 1) * abs(float(np.linalg.det(
+        [[E[0, 1] - E[0, 0], N[0, 1] - N[0, 0]], [E[1, 0] - E[0, 0], N[1, 0] - N[0, 0]]])))
+    ring = (area >= SPECK_M2) & (area <= LOOP_M2)
+    ring[np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))] = ring[0] = False
+    if not ring.any():
+        raise ValueError("no turning loop marks where the drive ends")
+    own = lab == lab.flat[int(np.argmin(np.where(ring[lab], np.hypot(E - door[0], N - door[1]), np.inf)))]
+    return np.column_stack([E[own], N[own]])
+
+
+def widened_drive(road, E, N, drive, loop, width, mouth=DRIVE_MOUTH_M):
+    """(the roads with the drive widened, its middle line): PoA 5's "long, sloping drive" and OotP 16's "wide drive" made
+    `width` metres wide along `drive` (drive_line, from the gates), up to where it comes to the grass of its turning
+    `loop`, which keeps the roads as they were. Its middle is the road's own, smoothed, since drive_line cuts its bends; its
+    edges fall between texels, as the road layer's do. From the gates, where it is `mouth` wide, it flares to its full
+    width over DRIVE_TAPER_M. It only ever widens."""
+    ink = np.column_stack([E[road >= 0.5], N[road >= 0.5]])
+    near, line = cKDTree(ink), resampled(drive, 1.0)
+    for _ in range(4):
+        middle = [ink[k].mean(axis=0) if k else p for p, k in zip(line, near.query_ball_point(line, DRIVE_SEEK_M))]
+        middle = np.concatenate([line[:1], middle[1:-1], line[-1:]])            # its ends stay where they are:
+        ends = [2.0 * middle[0] - middle[PAD:0:-1], 2.0 * middle[-1] - middle[-2:-PAD - 2:-1]]   # each turned about itself
+        line = resampled(ndi.gaussian_filter1d(np.concatenate([ends[0], middle, ends[1]]), DRIVE_SMOOTH_M,
+                                               axis=0)[PAD:-PAD], 1.0)
+    res = float(np.hypot(E[0, 1] - E[0, 0], N[0, 1] - N[0, 0]))
+    off_loop = cKDTree(loop).query(line)[0] > width - res
+    line = line[:len(line) if off_loop.all() else int(np.argmin(off_loop))]
+    out = np.hypot(*(line - np.asarray(drive[0], float)).T)
+    half = (mouth + (width - mouth) * np.clip((out - DRIVE_KEEP_M) / (DRIVE_TAPER_M - DRIVE_KEEP_M), 0.0, 1.0)) / 2.0
+    d, k = line_distance(E, N, line)
+    strip = np.where((k > 0) & (k < len(line) - 1) & (out[k] > DRIVE_KEEP_M), 0.5 + (half[k] - d) / res, 0.0)
+    return np.maximum(road, np.clip(strip, 0.0, 1.0)), line
+
+
+def stood_back(E, N, line, by=HEDGE_BACK_M, near=HEDGE_NEAR_M):
+    """Where to read a layer of what stands along a road, such as its hedges, so that it stands `by` metres further from
+    the road's middle `line` than it was drawn: each (E, N) moved that far towards the line, easing out over HEDGE_EASE_M
+    beyond `near` and towards the line's ends."""
+    d, k = line_distance(E, N, line)
+    s = np.minimum(k, len(line) - 1 - k) / 10.0
+    back = by * np.clip(1.0 - (d - near) / HEDGE_EASE_M, 0.0, 1.0) * np.clip(s, 0.0, 1.0)
+    f = np.minimum(back / np.maximum(d, 1e-9), 1.0)
+    return E + (line[k, 0] - E) * f, N + (line[k, 1] - N) * f
 
 
 def _edges_blurred(F, new):

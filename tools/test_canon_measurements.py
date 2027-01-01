@@ -334,6 +334,21 @@ class ForestTests(unittest.TestCase):
         self.assertEqual(int((joined & (f["N"] > 108.0)).sum()), 0)
         self.assertAlmostEqual(max(p.d for p in G.shells(f, G.search(f, entry, joined)[0].reshape(joined.shape))), 130.0, delta=5.0)
 
+    def test_a_path_the_page_carries_past_the_local_layer_runs_on_from_its_ink_or_not_at_all(self):
+        f = layer()
+        track = draw(f, [(100, 10), (100, 90)], width=2.5)
+        dist = np.where(track, 0.0, np.inf)
+        world = mock.Mock()
+        with mock.patch.object(G, "_local", return_value=f):
+            world.data.return_value = {"meta": {"forest_path": [[100.0, 60.0], [100.0, 90.0], [100.0, 300.0]]}}
+            on = G.carried_past(world, dist)
+            world.data.return_value = {"meta": {"forest_path": [[160.0, 60.0], [160.0, 300.0]]}}
+            apart = G.carried_past(world, dist)
+            world.data.return_value = {"meta": {}}
+            none = G.carried_past(world, dist)
+        np.testing.assert_allclose(on[[0, -1]], [[100.0, 93.0], [100.0, 300.0]], atol=2.5)
+        self.assertEqual((len(apart), len(none)), (0, 0))
+
     def test_every_branch_counts_towards_the_whole_path(self):
         stem, right, left = [(100, 10), (100, 90)], [(100, 90), (180, 90)], [(100, 90), (20, 90)]
         alone, both = (G.SHELL_M * len(self.pieces(stem, *more)) for more in ([right], [right, left]))

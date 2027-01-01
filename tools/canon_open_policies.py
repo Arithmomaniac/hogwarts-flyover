@@ -768,8 +768,10 @@ POLICIES = {
             "length": "The field's length",
             "width": "...and width",
         },
-        "The playing surface as the page paves it, inside the barrier.",
-        "A centre circle two feet across would have to be painted, which a picture shows.",
+        "The field's boundary line as the page's shading paints it, outer edge to outer edge, through its middle along it "
+        "and across. Until 1 January 2027 this read the mown squares of the 2 m ground layer, which reach up to half a "
+        "square beyond the field they stand for: a field of exactly the book's size would have read 1.5% too wide.",
+        "How plainly the lines and the centre circle show is for a picture.",
         {"length_off": "%", "width_off": "%"},
         known="The audits had measured about 184 by 90 m, and the row does not hold.",
     ),

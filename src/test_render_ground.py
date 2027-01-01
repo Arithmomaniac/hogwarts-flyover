@@ -11,6 +11,7 @@ from scipy import ndimage as ndi
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import mesh_grounds  # noqa: E402
 from mesh_source import Grid, decode, load_data  # noqa: E402
 from render_testing import FRAME_TIMEOUT_S, MAT_GROUND, RenderTestCase  # noqa: E402
 
@@ -52,6 +53,9 @@ BEDS_SLANT = (15.0, 40.0)
 BEDS_VIEW_M = 25.0
 BEDS_STEP_M, BEDS_HALF_M, BEDS_SPAN_M = 0.25, 12.0, 3.0
 BEDS_TEETH_M = 0.12
+# the Quidditch field's lines (frag4.glsl pitchAlb), from FIELD_VIEW_M above each: a pixel counts as painted where its
+# blue is more than PAINTED of its green (0.25 on the turf, 0.92 in the paint), and a line may stand FIELD_TOL_M out
+FT, FIELD_VIEW_M, PAINTED, FIELD_TOL_M = 0.3048, 12.0, 0.55, 0.06
 
 
 def cliff():
@@ -238,15 +242,13 @@ class GroundLookTests(RenderTestCase):
         shaded = [round(s, 3) for _, _, s in await self.cliff_frames(DBG_NO_TREES | DBG_NO_CLOUD_SHADOWS)]
         self.assertLess(max(shaded), ROCK_SHADED, shaded)
 
-    async def beds_edge_line(self):
-        """The beds' edge (beds_edge) as the page draws it: for each BEDS_STEP_M along it, the offset (m) across it of
-        the line between the beds' colour and the ground's beside them, or NaN where the frame leaves too little."""
-        at, along, out = beds_edge()
+    async def ground_from_above(self, at, out, height):
+        """(the ground's pixels in world (east, north), their colours) from `height` above `at`, facing along `out` and
+        tipped 4 degrees from straight down, at noon with the classes' noise and the shadows off."""
         top = await self.ground(float(at[0]), float(at[1]))
-        # facing across the edge, so that it runs along the frame's width (±17.8 m), tipped 4° from straight down
         frames = await self.page.evaluate("([p, y, d]) => { __hog.tod(12.5); __hog.dbg(d); __hog.camera(p, y, -1.5); "
                                           "return __hog.frames; }",
-                                          [[float(at[0]), top + BEDS_VIEW_M, float(at[1])], math.atan2(out[0], out[1]),
+                                          [[float(at[0]), top + height, float(at[1])], math.atan2(out[0], out[1]),
                                            DBG_CLEAN_EDGES | DBG_NO_SUN_SHADOWS | DBG_NO_CLOUD_SHADOWS])
         await self.page.wait_for_function(f"__hog.frames >= {frames + 8}", timeout=FRAME_TIMEOUT_S * 1000)
         view, probed, colours = await self.page.evaluate("""() => { const v = __hog.probe(0, 0), [w, h] = v.res;
@@ -260,14 +262,46 @@ class GroundLookTests(RenderTestCase):
         rays = rays @ np.array(view["rot"]).reshape(3, 3)
         p = np.array(view["pos"]) + rays / np.linalg.norm(rays, axis=-1, keepdims=True) * g[..., 5:6]
         ground = g[..., 0] == MAT_GROUND
-        s, t = ((p[..., [0, 2]][ground] - at) @ np.column_stack([along, out])).T
-        chroma = np.log(np.maximum(rgb[ground][:, [0, 2]], 1e-4)) - np.log(np.maximum(rgb[ground][:, [1]], 1e-4))
+        return p[..., [0, 2]][ground], rgb[ground]
+
+    async def beds_edge_line(self):
+        """The beds' edge (beds_edge) as the page draws it: for each BEDS_STEP_M along it, the offset (m) across it of
+        the line between the beds' colour and the ground's beside them, or NaN where the frame leaves too little."""
+        at, along, out = beds_edge()
+        xz, rgb = await self.ground_from_above(at, out, BEDS_VIEW_M)     # the edge runs along the frame's width (±17.8 m)
+        s, t = ((xz - at) @ np.column_stack([along, out])).T
+        chroma = np.log(np.maximum(rgb[:, [0, 2]], 1e-4)) - np.log(np.maximum(rgb[:, [1]], 1e-4))
         return edge_line(s, t, chroma)
 
     async def test_the_beds_edge_runs_smooth_not_along_the_texels_steps(self):
         line = await self.beds_edge_line()
         self.assertGreater(int(np.isfinite(line).sum()), 0.9 * len(line), "too little of the beds' edge in view")
         self.assertLess(float(np.sqrt(np.mean(teeth(line) ** 2))), BEDS_TEETH_M)
+
+    async def test_the_quidditch_fields_lines_are_painted_where_the_book_and_white_hounds_plan_put_them(self):
+        """QTtA 6: an oval "five hundred feet long and a hundred and eighty feet wide with a small central circle
+        (approximately two feet in diameter)", and scoring areas, which White Hound has come about 80 ft in. Seen from
+        FIELD_VIEW_M above, each line's outer edge lies where that puts it, and the turf between them stays green."""
+        meta = load_data()["meta"]["pitch"]
+        p = mesh_grounds.pitch_layout(meta)
+        half_long, half_wide = 250 * FT, 90 * FT
+        spots = {"end": ((half_long, 0.0), (1.0, 0.0), half_long), "side": ((0.0, half_wide), (0.0, 1.0), half_wide),
+                 "scoring area": ((half_long - 80 * FT, 0.0), (-1.0, 0.0), 80 * FT - half_long)}
+        for name, (uv, way, outer) in spots.items():
+            xz, rgb = await self.ground_from_above(p.at(*uv), p.along, FIELD_VIEW_M)
+            u, v = ((xz - p.c) @ np.column_stack([p.along, p.across])).T
+            out = u * way[0] + v * way[1]                                        # how far out along the spot's own way
+            near = (np.abs(u * way[1] - v * way[0]) < 0.5) & (np.abs(out - outer) < 3.0)
+            white = rgb[:, 2] > PAINTED * rgb[:, 1]                                # blue against green: turf has a quarter
+            with self.subTest(line=name):
+                self.assertGreater(int((near & white).sum()), 20)
+                self.assertAlmostEqual(float(np.percentile(out[near & white], 98)), outer, delta=FIELD_TOL_M
+                                       if name != "scoring area" else FIELD_TOL_M + 0.15)     # whose line is centred on it
+                self.assertLess(float(np.ptp(np.percentile(out[near & white], (2, 98)))), 0.5)
+        xz, rgb = await self.ground_from_above(p.c, p.along, FIELD_VIEW_M / 2)
+        r = np.hypot(*(xz - p.c).T)[rgb[:, 2] > PAINTED * rgb[:, 1]]
+        self.assertGreater(len(r), 10)
+        self.assertAlmostEqual(2.0 * float(np.percentile(r, 98)), 2 * FT, delta=0.1)
 
 
 if __name__ == "__main__":

@@ -193,6 +193,9 @@ def cpu_defs(data, float_linear=True, trees=True):
     tree_n = s.number("TREE_N")
     defs = {
         "LAKE": fl(meta["lake"]), "PITCH_C": v2(meta["pitch"]["c"]), "PITCH_DIR": v2([math.sin(brg), math.cos(brg)]),
+        "PITCH_FIELD": v2(meta["pitch"]["field"]), "FPATH_N": str(len(meta["forest_path"])),
+        "FPATH": ",".join(v2(p) for p in meta["forest_path"]),
+        "FPATH_LO": v2([min(c) for c in zip(*meta["forest_path"])]), "FPATH_HI": v2([max(c) for c in zip(*meta["forest_path"])]),
         "STATION": v2(poi("Hogsmeade station")), "GRAWP": v2(poi("Grawp's clearing")), "NTW": str(len(towers)),
         "CAS_CLS": f"vec2[6]({','.join(v2(c) for c in meta['castle']['cls'])})", "TREE_N": js_number(tree_n),
         "TREE_G0": fl(tree_n / 2),

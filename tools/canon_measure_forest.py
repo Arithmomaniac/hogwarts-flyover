@@ -41,6 +41,16 @@ def _path_line(world, piece):
     return pulled(f, trace(f, p.pred, np.ravel_multi_index(tuple(ij), p.mask.shape)), p.mask)
 
 
+def _onward_line(world):
+    """The way along the Forest path from its entry to the end of the stretch the page draws past the local layer, or None
+    where it draws none (canon_ground.carried_past)."""
+    p = forest_path(world)
+    if not len(p.beyond):
+        return None
+    start = min(p.pieces, key=lambda s: math.dist(s.at, p.beyond[0]))
+    return np.concatenate([_path_line(world, start), p.beyond])
+
+
 def last_walks(points, outline):
     """Straight distances from points (n, 2) to a clearing's outline."""
     import shapely
@@ -49,11 +59,13 @@ def last_walks(points, outline):
 
 def grawp_walk(world):
     f, p = _local(world), forest_path(world)
-    points = np.column_stack([f["E"][p.mask], f["N"][p.mask]])
+    from tools.canon_measure_paths import deep_at
+    inked = np.column_stack([f["E"][p.mask], f["N"][p.mask]])
+    points = np.concatenate([inked, p.beyond])
     walk = last_walks(points, clearing(world, "grawps-clearing"))
     k = int(np.argmin(walk))
-    return ({"shortest_last_walk": float(walk.min()), "longest_last_walk": float(walk.max()),
-             "leaving_depth": float(forest(world)[1][p.mask][k])},
+    deep = forest(world)[1][p.mask][k] if k < len(inked) else deep_at(world, points[k])[0]
+    return ({"shortest_last_walk": float(walk.min()), "longest_last_walk": float(walk.max()), "leaving_depth": float(deep)},
             {"entry": p.entry.tolist(), "nearest_point_of_path": points[k].tolist(),
              "note": "shortest_last_walk is a lower bound: the least from any point of the mapped path, in a straight line. It "
                      "is not the walk in the story, whose start and course the scene does not mark."})
@@ -61,9 +73,10 @@ def grawp_walk(world):
 
 def forest_path_length(world):
     p = forest_path(world)
-    far = max(p.pieces, key=lambda s: s.d)
-    return ({"farthest_along_path": length(_path_line(world, far)), "whole_path": p.whole},
-            {"entry": p.entry.tolist(), "farthest": far.at.tolist()})
+    lines = [_path_line(world, max(p.pieces, key=lambda s: s.d)), _onward_line(world)]
+    far = max((line for line in lines if line is not None), key=length)
+    return ({"farthest_along_path": length(far), "whole_path": p.whole},
+            {"entry": p.entry.tolist(), "farthest": far[-1].tolist()})
 
 
 def forest_path_fork(world):

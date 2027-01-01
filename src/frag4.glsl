@@ -41,21 +41,38 @@ vec3 classCol(float c, vec2 xz, float pix) {
   if (c < 5.5) return mix(mix(vec3(0.054, 0.045, 0.027), vec3(0.046, 0.038, 0.024), vnoise(xz * 1.3 + 3.)),  // forest floor:
                           vec3(0.046, 0.06, 0.026), smoothstep(0.4, 0.75, vnoise(xz * 0.28)))   // leaf and needle litter,
                    * (0.82 + 0.36 * vnoise(xz * 0.9 + 7.));                        // moss in patches, twigs and hollows
-  if (c < 6.5) return vec3(0.048, 0.115, 0.028);                                   // Quidditch pitch
+  if (c < 6.5) return vec3(0.055, 0.105, 0.028);                                   // the Quidditch field: lawn, mown by pitchAlb
   if (c < 7.5) return vec3(0.12, 0.115, 0.1);                                      // shingle
   return mix(vec3(0.058, 0.068, 0.029), vec3(0.07, 0.062, 0.034), vnoise(xz * 0.21))  // overgrown garden: rank grass and
     * (0.8 + 0.4 * vnoise(xz * 0.8 + 5.));                                          // dead stems, nettle and bramble clumps
 }
 
-vec3 surfCol(float c, vec2 xz, float pix) {          // a class's colour, the pitch's mown stripes included
-  vec3 cc = classCol(c, xz, pix);
-  if (c > 5.5 && c < 6.5) cc *= 0.86 + 0.28 * step(0.5, fract(pitchUV(xz).x / 9.));
-  return cc;
+// how much of a pixel pix across a painted line w wide covers, d from its middle: a line thinner than a pixel dims evenly
+float lineShare(float d, float w, float pix) {
+  vec2 e = clamp(vec2(d + 0.5 * pix, d - 0.5 * pix), -0.5 * w, 0.5 * w);
+  return (e.x - e.y) / pix;
+}
+// the Quidditch field on the lawn a (PITCH_FIELD: half its length and width): mown in stripes, with its boundary line,
+// whose outer edge is the field's, its 2 ft centre circle, and the arcs of its scoring areas, SCORING_M round its ends.
+// Drawn here, since the 2 m layer could hold neither its edge nor a line (tools/canon_measure_paths.py mirrors the lines)
+#define PAINT_M 0.3
+#define SCORING_M 24.384
+vec3 pitchAlb(vec3 a, vec2 xz, float pix) {
+  vec2 q = pitchUV(xz), e = q / PITCH_FIELD;
+  float r = length(e);
+  if (r > 1.1) return a;
+  pix = max(pix, 0.01);
+  float d = (r - 1.) * (r + 1e-6) / (length(e / PITCH_FIELD) + 1e-7);               // metres beyond the edge, near it
+  float turf = clamp(0.5 - d / pix, 0., 1.);
+  a = mix(a, vec3(0.048, 0.115, 0.028) * (0.86 + 0.28 * step(0.5, fract(q.x / 9.))), turf);
+  float paint = lineShare(d + 0.5 * PAINT_M, PAINT_M, pix) + lineShare(length(q) - 0.255, 0.1, pix)
+              + turf * lineShare(length(vec2(abs(q.x) - PITCH_FIELD.x, q.y)) - SCORING_M, PAINT_M, pix);
+  return mix(a, vec3(0.5, 0.5, 0.46), min(paint, 1.) * 0.85);                       // worn whitewash
 }
 float classAt(ivec2 i, ivec2 n) { return floor(texelFetch(tLocB, clamp(i, ivec2(0), n - 1), 0).b * 255. + 0.5); }
-bool hardClass(float c) { return c > 2.5 && c < 6.5 && abs(c - 5.) > 0.5; }    // paths, beds and the pitch
+bool hardClass(float c) { return c > 2.5 && c < 4.5; }                          // paths and beds
 // class c's share of a point by the cubic B-spline over the 4 x 4 texels round it (i: the cell's first texel, w: the
-// point's place in it). The beds and the pitch take a point where it is a half or more, so their edges run smooth where
+// point's place in it). The beds take a point where it is a half or more, so their edges run smooth where
 // the texels step slantwise (read as the four nearest texels weigh them, the beds' edge below the greenhouses traced the
 // texels' steps), and a lone texel (0.44 at most) claims no ground. Paths keep the four nearest texels' weight: a path a
 // texel wide running slantwise reaches a half by the B-spline only at its texels' centres, so it would vanish
@@ -69,13 +86,13 @@ float splineShare(ivec2 i, vec2 w, ivec2 n, float c) {
   return s;
 }
 
-// the colours of the four texels' classes c (8 and up: the overgrown garden), each texel weighed by k. surfCol is called
+// the colours of the four texels' classes c (8 and up: the overgrown garden), each texel weighed by k. classCol is called
 // once for each class, on a constant, which the HLSL compiler folds to that class's colour alone; a call on a texel's
 // class inlines every branch of classCol, and three of them made Edge's compile of the shading pass take a minute and a
 // half (REBUILD.md). Written out class by class: ANGLE asks the compiler to keep loops, so a loop's call is not folded
 vec3 classTerm(vec3 sum, vec4 c, vec4 k, float j, vec2 xz, float pix) {
   float w = dot(k, vec4(equal(c, vec4(j))));
-  if (w > 0.) sum += w * surfCol(j, xz, pix);
+  if (w > 0.) sum += w * classCol(j, xz, pix);
   return sum;
 }
 vec3 classesCol(vec4 c, vec4 k, vec2 xz, float pix) {
@@ -93,7 +110,7 @@ vec3 classesCol(vec4 c, vec4 k, vec2 xz, float pix) {
 
 // the ground's colour from the surface classes of the four texels round luv (the local layer's uv), as bilinear
 // filtering weighs them from their centres: soft classes blend across the texel between them, while a hard class keeps a
-// sharp edge, taking the point wherever its weight is a half or more (the beds and the pitch: their B-spline share)
+// sharp edge, taking the point wherever its weight is a half or more (the beds: their B-spline share)
 vec3 classMix(vec2 luv, vec2 xz, float pix) {
   ivec2 n = textureSize(tLocB, 0);
   vec2 f = luv * vec2(n) - 0.5, w = fract(f);
@@ -167,16 +184,20 @@ vec3 groundAlb(vec3 p, TS s, float t, float pix, vec3 n, float shingle) {
     if ((uDbg & 2048) != 0) j = vec2(0.);           // debug: class edges without their noise
     vec2 luv = vec2(dot(uLocU, vec3(p.xz + j, 1.)), dot(uLocV, vec3(p.xz + j, 1.)));
     vec3 cc = (uDbg & 4) != 0                        // debug: the class of the nearest texel alone
-      ? surfCol(classAt(ivec2(floor(luv * vec2(textureSize(tLocB, 0)))), textureSize(tLocB, 0)), p.xz, pix)
+      ? classCol(classAt(ivec2(floor(luv * vec2(textureSize(tLocB, 0)))), textureSize(tLocB, 0)), p.xz, pix)
       : classMix(luv, p.xz, pix);
     // the lake's shingle from its smooth field (the page blurs its texels at load), the edge broken by the same noise
     cc = mix(cc, classCol(7., p.xz, pix), smoothstep(0.32, 0.48, shingle + 0.125 * j.x));
+    cc = pitchAlb(cc, p.xz, pix);
     float lum = dot(sat, vec3(0.3, 0.55, 0.15));
     cc *= mix(1., clamp(lum / 0.075, 0.65, 1.45), 0.3);
     a = mix(a, cc, g.lw);
     a = mix(a, vec3(0.17, 0.145, 0.11) * (0.85 + 0.3 * vnoise(p.xz * 1.3)), g.la.r * g.lw);
   }
-  a *= mix(1., 0.6, s.dens);
+  float way = 0., e = max(0.35, 0.5 * pix);          // the Forest's path where the local layer gives out
+  if (g.lw < 1. && fw > 0.) way = 1. - smoothstep(FPATH_M - e, FPATH_M + e, forestPathD(p.xz));
+  if (way > 0.) a = mix(a, vec3(0.17, 0.145, 0.11) * (0.85 + 0.3 * vnoise(p.xz * 1.3)), way);
+  a *= mix(1., 0.6, s.dens * (1. - way));
   a *= mix(0.82 + 0.36 * vnoise(p.xz * 0.35), 1., smoothstep(600., 1500., t));
   float rock = smoothstep(0.72, 0.42, n.y) * (1. - 0.5 * g.lw * smoothstep(0.42, 0.6, n.y));
   return rock > 0. ? mix(a, rockAlb(p, n), rock * 0.9) : a;

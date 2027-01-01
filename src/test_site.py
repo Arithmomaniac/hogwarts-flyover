@@ -1157,6 +1157,57 @@ class GroundsGradeTests(unittest.TestCase):
         rows, cols = np.rint((59.0 - line[:, 1]) / 2.0).astype(int), np.rint((line[:, 0] + 59.0) / 2.0).astype(int)
         self.assertEqual(float(road[rows, cols].mean()), 1.0)
 
+    def drive_to_a_loop(self):
+        """(E, N, road, the drive's path from its gates, the loop's grass): a road 4 m wide running north from gates at the
+        south edge, a bend in it, to a loop round 20 m of grass."""
+        import grounds_grade
+
+        E, N = self.grid(100.0)
+        middle = np.where(N < 0.0, 0.0, 12.0 * np.sin(np.clip(N, 0.0, 40.0) / 40.0 * np.pi / 2) ** 2)
+        r = np.hypot(E - 12.0, N - 60.0)
+        road = (((np.abs(E - middle) < 2.0) & (N < 48.0)) | (np.abs(r - 12.0) < 2.0)).astype(float)
+        drive = grounds_grade.drive_line(road, E, N, (0.0, -95.0), (12.0, 72.0))
+        return E, N, road, drive, grounds_grade.turning_loop(road >= 0.5, E, N, (12.0, 80.0))
+
+    def test_the_drive_widens_from_its_gates_to_its_loop_and_leaves_both_as_they_were(self):
+        import grounds_grade
+        from scipy import ndimage as ndi
+
+        E, N, road, drive, loop = self.drive_to_a_loop()
+        self.assertLess(float(np.hypot(loop[:, 0] - 12.0, loop[:, 1] - 60.0).max()), 12.0)
+        out, line = grounds_grade.widened_drive(road, E, N, drive, loop, 7.5)
+        self.assertGreaterEqual(float((out - road).min()), 0.0)                       # it only ever widens
+        across = np.arange(-12.0, 12.0, 0.05)
+        row = lambda layer, n: ndi.map_coordinates(layer, [np.full(across.shape, (99.0 - n) / 2.0), (across + 99.0) / 2.0],
+                                                   order=1)
+        width = lambda layer, n: float((row(layer, n) >= 0.5).sum()) * 0.05
+        for n in (-86.0, -70.0, -40.0, -10.0):
+            self.assertAlmostEqual(width(out, n), 7.5, delta=0.25)
+        self.assertEqual(float(np.abs(out - road)[N < -91.0].max()), 0.0)             # the gates' own ink
+        self.assertLess(width(out, -90.0), 7.2)                                       # flaring from them
+        again = grounds_grade.turning_loop(out >= 0.5, E, N, (12.0, 80.0))
+        np.testing.assert_array_equal(again, loop)                                     # and the loop's grass
+        self.assertEqual(float(np.abs(out - road)[N > 50.0].max()), 0.0)
+        self.assertLess(float(np.hypot(*(line - line[0]).T).max()), 160.0)
+
+    def test_a_hedge_along_the_widened_drive_stands_back_from_it(self):
+        """The field hedges either side of the drive stood at its edge: each keeps its thickness, moved out, and one
+        further off stays where it was drawn."""
+        import grounds_grade
+
+        E, N = self.grid(60.0)
+        line = np.column_stack([np.zeros(101), np.arange(-50.0, 50.5, 1.0)])
+        hedge = lambda e: np.minimum(np.abs(np.abs(e) - 3.5), np.abs(np.abs(e) - 40.0)) - 0.6
+        e, n = grounds_grade.stood_back(E, N, line)
+        mid = np.abs(N) < 30.0
+        want = np.minimum(np.abs(np.abs(E) - 3.5 - grounds_grade.HEDGE_BACK_M), np.abs(np.abs(E) - 40.0)) - 0.6
+        near = mid & (np.abs(E) < grounds_grade.HEDGE_NEAR_M)
+        np.testing.assert_allclose(hedge(e)[near & (np.abs(E) > 2.0)], want[near & (np.abs(E) > 2.0)], atol=1e-6)
+        self.assertGreater(float(hedge(e)[mid & (np.abs(E) < 4.0)].min()), 0.0)
+        far = mid & (np.abs(E) > 30.0)
+        np.testing.assert_allclose(e[far], E[far])
+        np.testing.assert_allclose(n[mid], N[mid], atol=0.51)
+
     def test_a_knoll_lifts_its_tree_with_walkable_flanks_and_meets_the_ground(self):
         import grounds_grade
 
@@ -1641,6 +1692,32 @@ class ForestPlacesTests(unittest.TestCase):
                 np.testing.assert_allclose(fp.where(common.SITES["scardroy"], name), drawn)
                 np.testing.assert_allclose(fp.where(common.SITES["x"], name), common.SITES["x"][key])
                 self.assertGreater(float(np.hypot(*(np.asarray(common.SITES["x"][key]) - drawn))), 100.0)
+
+
+class ForestPathTests(unittest.TestCase):
+    """The path towards Grawp's clearing beyond the 2 m layer (forest_places.PATH)."""
+
+    def test_the_path_follows_the_ink_of_white_hounds_forest_map(self):
+        """OotP 30: Hagrid leads Harry and Hermione along the path into the Forest before they leave it for Grawp's
+        clearing. White Hound's Forest map carries the path on past his grounds map, north and then west: every metre of
+        the stretch the page draws beyond that map's ink lies within a pixel of its path's ink."""
+        import forest_places
+        from scipy.spatial import cKDTree
+
+        ink = np.argwhere(inputs.array("map-layers", "build/cls_ff.npy") == common.C_EARTH)[:, ::-1]
+        drawn = np.array(forest_places.PATH)
+        line = np.concatenate([np.linspace(a, b, 20, endpoint=False) for a, b in zip(drawn[:-1], drawn[1:])] + [drawn[-1:]])
+        beyond = line[line[:, 1] < 2581.0]                       # past the grounds map's frame, drawn across the path
+        self.assertGreater(float(np.hypot(*np.diff(beyond, axis=0).T).sum()) * common.MFF, 200.0)
+        self.assertLessEqual(float(cKDTree(ink).query(beyond)[0].max()), 1.0)
+
+    def test_the_path_lies_well_inside_the_range_of_the_last_walk_to_grawps_clearing(self):
+        """The user's 440 to 800 m for "about fifteen minutes" off the path (OotP 30)."""
+        import forest_places
+
+        end = np.array(forest_places.path()[-1])
+        walk = float(np.hypot(*(end - common.SITES["x"]["grawp_clearing"]))) - 2 * forest_places.GRAWP_CORE_M
+        self.assertTrue(460.0 <= walk <= 780.0, walk)
 
 
 class GroundColourTests(unittest.TestCase):
@@ -2303,6 +2380,27 @@ class PackedSiteTests(unittest.TestCase):
         self.assertGreater(len(upto), 50)
         self.assertGreater(float(z.min() - z[0]), -0.5)
         self.assertGreater(float(z[-1] - z[0]), 3.0)
+
+    def test_the_drive_is_wide_enough_for_two_carriages_between_hedges_that_stand_clear_of_it(self):
+        """OotP 16's "wide drive" and PoA 5's "long, sloping drive", which White Hound takes as about 20 ft wide, for two
+        carriages to pass: from just inside the gates to its turning loop it reads 7.1 m or more across everywhere, 20 ft
+        and the metre by which a width read off the 2 m layers can be out. The map's field hedges, inked at the edge of
+        its narrower drive, stand beside it, not on it."""
+        if not self.site["drive_m"]:
+            self.skipTest("the site's drive is as wide as it is inked")
+        import assets_testing
+        from scipy.spatial import cKDTree
+        from tools import canon_ground, canon_measure_drive
+
+        wide = canon_measure_drive.sweeping_drive(assets_testing)[0]
+        self.assertGreaterEqual(wide["narrowest_width"], 7.1)
+        self.assertLessEqual(wide["usual_width"], 8.0)
+        f, foot = canon_ground._local(assets_testing), canon_ground.steps_foot(assets_testing)
+        way, _ = canon_ground.street_way(assets_testing, canon_ground.gates(assets_testing, -5.0), foot)
+        line, _ = canon_measure_drive.tested_line(f, way.path, canon_measure_drive.island(f, foot)[0])
+        hedge = self.ms.sd_bytes(self.layer("locA")[..., self.ms.CHANNELS["locA"].index("hedge")]) < 0.0
+        self.assertGreaterEqual(float(cKDTree(line).query(np.column_stack([f["E"][hedge], f["N"][hedge]]))[0].min()),
+                                self.site["drive_m"] / 2)
 
     def test_the_lawns_fall_from_the_castles_front_to_hagrids_cabin(self):
         """The books: "they went down the sloping lawns to Hagrid's hut" (PoA 6), and from the foot of the castle's steps
@@ -3129,6 +3227,29 @@ class PackedSiteTests(unittest.TestCase):
         u, v = u[keep], v[keep]
         return P["c"][0] + u * along[0] + v * across[0], P["c"][1] + u * along[1] + v * across[1]
 
+    def test_the_field_is_500_by_180_ft_of_turf_in_a_strip_of_lawn_inside_the_barrier(self):
+        """QTtA 6: the pitch is an oval "five hundred feet long and a hundred and eighty feet wide". White Hound leaves a
+        strip 50 ft wide between it and the stands. The ground's squares hold the field to within a square of its size
+        (the page draws its edge, frag4.glsl pitchAlb), and lawn from there out to the barrier."""
+        import mesh_grounds
+        import shapely
+
+        P, surface = self.meta["pitch"], self.layer("locN")[..., 0]
+        np.testing.assert_allclose(P["field"], (250 * 0.3048, 90 * 0.3048))
+        p = mesh_grounds.pitch_layout(P)
+        E, N = self.grid.to_world(*np.mgrid[0:self.grid.ny, 0:self.grid.nx])
+        rel = np.stack([E - p.c[0], N - p.c[1]], -1)
+        u, v = rel @ p.along, rel @ p.across
+        own = surface == 6
+        for w, half in ((u, P["field"][0]), (v, P["field"][1])):
+            self.assertAlmostEqual(float(np.abs(w[own]).max()), half - 1.0, delta=1.0)
+        t = np.linspace(-np.pi, np.pi, 2000)
+        oval = lambda a, b: shapely.Polygon(np.column_stack([a * np.cos(t), b * np.sin(t)]))
+        inside = oval(P["a"], P["b"]).buffer(-mesh_grounds.BARRIER_IN_M - 2.0)
+        strip = shapely.contains_xy(inside.difference(oval(*P["field"])), u, v)
+        self.assertGreater(float(strip.sum()) * float(np.prod(self.grid.texel_size())), 5000.0)
+        self.assertEqual(set(np.unique(surface[strip]).tolist()), {1})
+
     def test_no_tree_grows_on_the_pitch_or_within_a_crown_of_its_stands(self):
         import build_final
 
@@ -3514,6 +3635,20 @@ class PackedSiteTests(unittest.TestCase):
         small = int((core & pine & (dens <= 0.3)).sum())
         self.assertTrue(3 <= small <= 10, small)
         self.assertLessEqual(float(dens[core].max(initial=0.0)), 0.3)
+
+    def test_the_path_runs_on_from_the_detailed_maps_ink_over_dry_ground(self):
+        """The stretch the page draws from its middle line (meta.forest_path) starts on the path the 2 m layer draws,
+        where that layer is still whole, and runs on over dry ground no steeper than one can walk."""
+        line = np.array(self.meta["forest_path"])
+        self.assertGreaterEqual(float(self.ms.inside_m(self.grid, *line[0])), self.ms.BLEND_M)
+        road = self.layer("locA")[..., 0] / 255.0
+        ink = self.ms.sample(road, self.grid, *line[:4].T)
+        self.assertGreater(float(ink.mean()), 0.3)
+        s = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(line, axis=0).T))])
+        t = np.arange(0.0, s[-1], 2.0)
+        ground, water, _ = self.ms.page_ground(self.data)(np.interp(t, s, line[:, 0]), np.interp(t, s, line[:, 1]))
+        self.assertLess(float(water.max()), -0.9)
+        self.assertLess(float(np.abs(np.diff(ground)).max()) / 2.0, 0.3)
 
     def test_grawps_clearing_lies_in_dry_forest_in_front_of_the_castle(self):
         """White Hound: from "the front steps of the castle, which faces somewhat north of west", Harry can see the area

@@ -45,6 +45,29 @@ def box(x, y, z):
     return tris
 
 
+class FieldTests(unittest.TestCase):
+    """The Quidditch field's measure reads the line the page paints, not the 2 m squares under it."""
+
+    def oval(self, field):
+        data = world.data()
+        data["meta"]["pitch"]["field"] = list(field)
+        with mock.patch.object(world, "data", lambda: data):
+            return paths.pitch_oval(world)
+
+    def test_a_field_of_the_books_size_reads_as_it_whatever_the_squares_under_it(self):
+        got, more = self.oval((76.2, 27.432))
+        self.assertLess(max(got["length_off"], got["width_off"]), 0.1)
+        self.assertAlmostEqual(more["centre_circle"], 0.61, delta=0.03)
+        self.assertAlmostEqual(more["scoring_areas_in_from_ends"], 24.38, delta=0.2)
+        self.assertEqual(outcome("pitch-oval-v1", **got), E.PASS)
+
+    def test_a_field_of_another_size_is_out_by_as_much(self):
+        got, _ = self.oval((76.2 * 1.02, 27.432 * 0.97))
+        self.assertAlmostEqual(got["length_off"], 2.0, delta=0.05)
+        self.assertAlmostEqual(got["width_off"], 3.0, delta=0.05)
+        self.assertEqual(outcome("pitch-oval-v1", **got), E.FAIL)
+
+
 class SharedTests(unittest.TestCase):
     def test_places_are_spread_by_area_and_keep_their_surfaces_facing(self):
         tris = np.concatenate([panel(0, 1, 0, 1), panel(10, 13, 0, 1)])

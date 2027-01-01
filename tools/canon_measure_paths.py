@@ -453,23 +453,64 @@ def coach_park(world, step=0.5):
     }
 
 
+def field_paint(world, uv, pix=0.02):
+    """How much of each place on the pitch (n, 2; metres along it and across from its middle) the page paints white, as a
+    pixel `pix` across sees it: {"edge", "circle", "arcs"}, by frag4.glsl's pitchAlb, its sizes read from there."""
+    import re
+    from pathlib import Path
+
+    glsl = (Path(__file__).resolve().parents[1] / "src" / "frag4.glsl").read_text(encoding="utf-8")
+    line, scoring = (float(re.search(rf"#define {name} ([0-9.]+)", glsl)[1]) for name in ("PAINT_M", "SCORING_M"))
+    [(ring, ring_wide)] = re.findall(r"lineShare\(length\(q\) - ([0-9.]+), ([0-9.]+), pix\)", glsl)
+    field = np.array(world.data()["meta"]["pitch"]["field"], float)
+
+    def share(d, wide):
+        lo, hi = (np.clip(d + k * pix, -0.5 * wide, 0.5 * wide) for k in (-0.5, 0.5))
+        return (hi - lo) / pix
+
+    q = np.asarray(uv, float)
+    e = q / field
+    r = np.hypot(*e.T)
+    d = (r - 1.0) * (r + 1e-6) / (np.hypot(*(e / field).T) + 1e-7)
+    near = r <= 1.1
+    arcs = share(np.hypot(np.abs(q[:, 0]) - field[0], q[:, 1]) - scoring, line) * np.clip(0.5 - d / pix, 0.0, 1.0)
+    edge = share(d + 0.5 * line, line)
+    return {"edge": edge * near, "circle": share(np.hypot(*q.T) - float(ring), float(ring_wide)), "arcs": arcs * near}
+
+
+def painted_across(world, name, way, reach, step=0.01):
+    """The farthest apart two painted places lie on a straight line through the field's middle, along `way`."""
+    s = np.arange(-reach, reach + step, step)
+    on = np.flatnonzero(field_paint(world, s[:, None] * np.asarray(way, float))[name] >= 0.5)
+    return float(s[on[-1]] - s[on[0]]) if len(on) else 0.0
+
+
 def pitch_oval(world):
+    """The field's boundary line as the page paints it, to its outer edge; and, to compare, the squares of the 2 m layer
+    the line covers, which reach up to half a square beyond it."""
     import shapely
 
     f = G._local(world)
-    own = f["surface"] == G.PITCH if hasattr(G, "PITCH") else f["surface"] == 6
+    own = f["surface"] == 6
     pts = np.column_stack([f["E"][own], f["N"][own]])
     half = _texel(f) / 2
     round_ = shapely.buffer(shapely.MultiPoint(pts), half)
     c = np.array(shapely.oriented_envelope(shapely.union_all(round_)).exterior.coords)
-    a, b = sorted((float(np.linalg.norm(c[1] - c[0])), float(np.linalg.norm(c[2] - c[1]))), reverse=True)
+    squares = sorted((float(np.linalg.norm(c[1] - c[0])), float(np.linalg.norm(c[2] - c[1]))), reverse=True)
+    a, b = (painted_across(world, "edge", way, 110.0) for way in ((1.0, 0.0), (0.0, 1.0)))
+    end = a / 2 - painted_across(world, "arcs", (1.0, 0.0), 75.0) / 2
     book = (500 * 0.3048, 180 * 0.3048)
     return {
         "length_off": 100.0 * abs(a / book[0] - 1.0),
         "width_off": 100.0 * abs(b / book[1] - 1.0),
         "length": a,
         "width": b,
-    }, {"oval_area_share": float(own.sum()) * _texel(f) ** 2 / (math.pi / 4 * a * b)}
+    }, {
+        "squares": np.round(squares, 1).tolist(),
+        "squares_area_share": float(own.sum()) * _texel(f) ** 2 / (math.pi / 4 * a * b),
+        "centre_circle": painted_across(world, "circle", (1.0, 0.0), 5.0),
+        "scoring_areas_in_from_ends": end,
+    }
 
 
 @functools.lru_cache(maxsize=None)
@@ -757,14 +798,22 @@ def cabin_oak(world):
     )
 
 
+def apart_from(line, at):
+    return np.hypot(*(np.asarray(line) - np.asarray(at)).T)
+
+
 def forest_line(world, name="grawps-clearing"):
     """The walk by the Forest path to the point of it nearest a named clearing, then straight on to it."""
     import shapely
-    from tools.canon_measure_forest import _path_line
+    from tools.canon_measure_forest import _onward_line, _path_line
 
     p, patch = G.forest_path(world), G.clearing(world, name)
-    piece = min(p.pieces, key=lambda s: patch.distance(shapely.Point(s.at)))
+    away = lambda at: patch.distance(shapely.Point(at))  # noqa: E731
+    piece = min(p.pieces, key=lambda s: away(s.at))
     line = _path_line(world, piece)
+    if len(p.beyond) and away(nearest := min(p.beyond, key=away)) < away(piece.at):
+        onward = _onward_line(world)
+        line = onward[: 1 + int(np.argmin(apart_from(onward, nearest)))]
     end = np.array(shapely.shortest_line(shapely.Point(line[-1]), patch).coords[-1])
     return np.concatenate([line, end[None]]), G.length(line)
 
@@ -934,7 +983,7 @@ def oak_party_cover(world):
     from scipy.spatial import cKDTree
 
     f, p = G._local(world), G.forest_path(world)
-    path = np.column_stack([f["E"][p.mask], f["N"][p.mask]])
+    path = np.concatenate([np.column_stack([f["E"][p.mask], f["N"][p.mask]]), p.beyond])
     trees, kinds = grown(world, path.min(axis=0) - 8.0, path.max(axis=0) + 8.0)
     near = np.maximum(cKDTree(path).query(trees.at)[0] - _texel(f) / 2, 0.0) <= 3.0
     oaks = picked(trees, near & (kinds == "oak"))

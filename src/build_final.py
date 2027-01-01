@@ -25,6 +25,7 @@ CRES = 0.5
 FRES = 8.0                                                 # forest layer resolution (m)
 # castle mass classes (relative top in m, roof type): low wall, wall, range, block, Great Hall, keep
 CAS_CLS = [(2.2, 4), (13.0, 0), (24.0, 1), (32.0, 1), (21.0, 3), (27.0, 0)]
+FIELD_M = (250 * 0.3048, 90 * 0.3048)                       # half the Quidditch field's 500 by 180 ft (QTtA 6)
 PITCH_FLAT_M = 3.0                                         # the pitch's level ground runs past its stands (> TEXEL_REACH_M)
 PITCH_BATTER = 0.4                                         # then cut or filled back to the ground at 1 in 2.5
 WILLOW_LINE_M = 4.0                                        # each greenhouse's line to the Willow is kept clear this far
@@ -320,7 +321,12 @@ def main():
     keep_g = ndi.binary_dilation(mg["wall"], iterations=2) | outline_of(mg, blk_g) | castle_zone
     keep_h = ndi.binary_dilation(mh["wall"], iterations=2) | outline_of(mh, blk_h)
     hedge_g = thin_lines(blk_g, keep_g); hedge_h = thin_lines(blk_h, keep_h)
-    hedge_sd = np.where(useH, sample(sdf(hedge_h, PG), hu, hv, cval=50), np.where(useG, sample(sdf(hedge_g, PG), gu, gv, cval=50), 50.0))
+    sd_hg, sd_hh = sdf(hedge_g, PG), sdf(hedge_h, PG)
+
+    def hedges(e, n):           # the distance to the nearest hedge, read at world points
+        u, v = world_to_ff(e, n)
+        return np.where(useH, sample(sd_hh, *ff_to_h(u, v), cval=50), np.where(useG, sample(sd_hg, *ff_to_g(u, v), cval=50), 50.0))
+    hedge_sd = hedges(E, N)
     print("hedge px g/h", hedge_g.sum(), hedge_h.sum())
 
     # ---------------- buildings with kinds ----------------
@@ -381,6 +387,7 @@ def main():
     t = np.deg2rad(90 - pbrg)
     px_ = (E - pc_e) * np.cos(t) + (N - pc_n) * np.sin(t); py_ = -(E - pc_e) * np.sin(t) + (N - pc_n) * np.cos(t)
     rpitch = np.sqrt((px_ / (pa - 9)) ** 2 + (py_ / (pb - 9)) ** 2)
+    field = (px_ / FIELD_M[0]) ** 2 + (py_ / FIELD_M[1]) ** 2 < 1.0
     turn = np.linspace(-np.pi, np.pi, 4000)
     stands_edge = shapely.Polygon(np.column_stack([pa * np.cos(turn), pb * np.sin(turn)]))
     near_p = (np.abs(px_) < pa + 150.0) & (np.abs(py_) < pb + 150.0)   # as far as the pitch's earthworks may reach
@@ -438,8 +445,17 @@ def main():
     paved &= beyond > 0.0                   # but no path runs under the pitch's stands, whose ring the specks would mend
     sc[paved] = 3
     road = np.where(paved, 1.0, road)
+    if SITE["drive_m"] or SITE["cabin_terrace"]:
+        drive = grounds_grade.drive_line(road, E, N, gates, named["EH"])
+    if SITE["drive_m"]:         # PoA 5's and OotP 16's drive, which the map inks as narrow as a lane, its hedges at its edge
+        loop = grounds_grade.turning_loop((road >= 0.5) | (sc == 3), E, N, named["EH"])
+        wide, middle = grounds_grade.widened_drive(road, E, N, drive, loop, SITE["drive_m"])
+        sc[(wide >= 0.5) & (wide > road)] = 3
+        road = wide
+        hedge_sd = hedges(*grounds_grade.stood_back(E, N, middle))
     sc[(trees > 0.55) & (sc <= 2)] = 5
-    sc[rpitch < 1.0] = 6
+    sc[rpitch < 1.0] = 1                    # lawn inside the stands' barrier, White Hound's 50 ft offside strip,
+    sc[field] = 6                           # round the field, whose edge and markings the page draws (frag4.glsl pitchAlb)
     # the maps' earth, read texel by texel, leaves chains of single texels of paving: round the castle, where the grounds
     # map draws the castle's outline in the earth colour (the roads leave the castle zone out for it), each a blot at
     # its walls' foot (tour/04), and along the footpaths inked a texel wide, specks of bare earth on the grass, joined
@@ -551,7 +567,6 @@ def main():
         sc[rank] = clearings.OVERGROWN                                              # giving way as the trees close in
         accounted |= overgrown < 1.0
     if SITE["cabin_terrace"]:   # White Hound: "The front gates are lower down than Hagrid's cabin."
-        drive = grounds_grade.drive_line(road, E, N, gates, named["EH"])
         F = grounds_grade.cabin_terrace(F, E, N, hut_w, drive, SITE["cabin_terrace"], lake_sd, LAKE)
     if SITE["willow_knoll"]:    # "From the greenhouses it is possible to see at least the upper part of the Whomping Willow"
         F = grounds_grade.knoll(F, E, N, g2w(*WILLOW_G), SITE["willow_knoll"])
@@ -834,13 +849,13 @@ def main():
         A = np.array(A); cu_ = np.linalg.lstsq(A, np.array(bu), rcond=None)[0]; cv_ = np.linalg.lstsq(A, np.array(bv), rcond=None)[0]
         return [list(map(float, cu_)), list(map(float, cv_))]
     meta = {
-        "lake": LAKE, "pitch": {"c": [pc_e, pc_n], "a": pa, "b": pb, "brg": pbrg, "level": level},
+        "lake": LAKE, "pitch": {"c": [pc_e, pc_n], "a": pa, "b": pb, "brg": pbrg, "level": level, "field": list(FIELD_M)},
         "local": {"nx": NX, "ny": NY, "aff": affine_from(lambda i, j: ff_to_world(*local_texel_ff(i, j)), NX, NY)},
         "castle": {"nx": nxc, "ny": nyc, "aff": affine_from(lambda i, j: g2w(CX0 + (j + 0.5) * CRES / PG - 0.5, CY0 + (i + 0.5) * CRES / PG - 0.5), nxc, nyc),
                    "cls": [list(c) for c in CAS_CLS]},
         "forest": {"nx": nfx, "ny": nfy, "aff": affine_from(lambda i, j: ff_to_world((j + 0.5) * FRES / MFF, (i + 0.5) * FRES / MFF), nfx, nfy)},
         "towers": towers_world, "train": train, "hills": hills,
-        "named": named, "clearings": glades,
+        "named": named, "clearings": glades, "forest_path": forest_places.path(),
     }
     json.dump(meta, open(P("build", "final_meta.json"), "w"), indent=1)
     # previews

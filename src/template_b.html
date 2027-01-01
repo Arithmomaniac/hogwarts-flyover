@@ -32,6 +32,9 @@
   const brg = M.pitch.brg * Math.PI / 180, tw = M.towers;
   const defs = {
     LAKE: fl(M.lake), PITCH_C: v2(M.pitch.c), PITCH_DIR: v2([Math.sin(brg), Math.cos(brg)]),
+    PITCH_FIELD: v2(M.pitch.field), FPATH_N: String(M.forest_path.length), FPATH: M.forest_path.map(v2).join(","),
+    FPATH_LO: v2([0, 1].map((k) => Math.min(...M.forest_path.map((p) => p[k])))),
+    FPATH_HI: v2([0, 1].map((k) => Math.max(...M.forest_path.map((p) => p[k])))),
     STATION: v2(poi("Hogsmeade station").p), GRAWP: v2(poi("Grawp's clearing").p), NTW: String(tw.length),
     CAS_CLS: `vec2[6](${M.castle.cls.map((c) => v2(c)).join(",")})`, TREE_N: String(TREE_N), TREE_G0: fl(TREE_N / 2),
     SATGAIN: "1.3", FOG_DENS: "(1.0/24000.0)", MESH_SH_LAYERS: "6",

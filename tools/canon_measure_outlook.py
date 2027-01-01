@@ -470,19 +470,11 @@ def stands(world):
 
 
 def _pitch_layout(world):
-    """(the pitch's middle, the way it runs, its stands' half-length and half-width) from its playing surface."""
-    f = G._local(world)
-    own = f["surface"] == 6
-    pts = np.column_stack([f["E"][own], f["N"][own]])
-    mid = pts.mean(axis=0)
-    axis = np.linalg.svd(pts - mid, full_matrices=False)[2][0]
-    rel = pts - mid
-    return (
-        mid,
-        axis,
-        float(np.abs(rel @ axis).max()) + 10.0,
-        float(np.abs(rel @ np.array([-axis[1], axis[0]])).max()) + 10.0,
-    )
+    """(the pitch's middle, the way it runs, its stands' half-length and half-width), as the build registers them."""
+    import mesh_grounds
+
+    p = mesh_grounds.pitch_layout(world.data()["meta"]["pitch"])
+    return p.c, p.along, p.a, p.b
 
 
 def stadium_from_drive(world):

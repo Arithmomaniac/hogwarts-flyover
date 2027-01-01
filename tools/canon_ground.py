@@ -560,6 +560,7 @@ class ForestPath(NamedTuple):
     pred: np.ndarray
     pieces: list
     whole: float                # metres of every branch of the network it belongs to, inside the Forest
+    beyond: np.ndarray          # its middle line past the local layer, from its farthest end there (meta.forest_path), or empty
 
 
 def carried_on(f, tracks, entry, gap=STREET_GAP_M):
@@ -608,12 +609,30 @@ def forest_path(world):
     everywhere = shells(f, search(f, entry, network)[0].reshape(mask.shape))
     inside = sum(SHELL_M for p in everywhere if body[tuple(p.texels.T)].mean() > 0.5)
     i, j = np.argwhere(entry)[0]
-    return ForestPath(np.array([f["E"][i, j], f["N"][i, j]]), mask, dist, pred, shells(f, dist), float(inside))
+    pieces, beyond = shells(f, dist), carried_past(world, dist)
+    return ForestPath(np.array([f["E"][i, j], f["N"][i, j]]), mask, dist, pred, pieces,
+                      float(inside) + (length(beyond) if len(beyond) else 0.0), beyond)
+
+
+def carried_past(world, dist, gap=STREET_GAP_M):
+    """The stretch of the page's path beyond the local layer's ink (meta.forest_path) that runs on from the ink's nearest
+    texel to it, every metre: (n, 2), or none where the two do not meet within `gap`."""
+    line = world.data()["meta"].get("forest_path")
+    if not line:
+        return np.zeros((0, 2))
+    f, line = _local(world), resampled(line, 1.0)
+    from scipy.spatial import cKDTree
+    on = np.isfinite(dist)
+    off = cKDTree(np.column_stack([f["E"][on], f["N"][on]])).query(line)[0]
+    texel = float(f["grid"].texel_size()[0])
+    drawn = np.flatnonzero(off <= texel)
+    return line[drawn[-1] + 1:] if len(drawn) and off[min(drawn[-1] + 1, len(line) - 1)] <= gap else np.zeros((0, 2))
 
 
 # ---------------------------------------------------------------- the trees the page stands
 TREE_CELL_M = 7.0
 PLANTATIONS_FROM_M = 2500.0            # frag1.glsl vegDensity mixes in the real plantations beyond this
+FPATH_CLEAR_M = 3.5                     # frag1.glsl: no tree stands nearer the middle of the path beyond the local layer
 TREE_DROP_M, TREE_SHEER = 4.0, 2.5      # frag5.glsl: no tree stands where the ground at its crown's edge falls away
 
 
@@ -669,6 +688,9 @@ def standing_trees(world, lo, hi):
     building = np.where(share_local >= 0.01, read(a[..., 3]) * 25.5 - 12.8, 12.7)
     density = ((wood * (1.0 - share_local) + read(a[..., 1]) * share_local) * (water <= -0.9)
                * (1.0 - read(a[..., 0]) * share_local) * _smooth(0.5, 2.5, building))
+    if data["meta"].get("forest_path"):
+        from scipy.spatial import cKDTree
+        density = density * (cKDTree(resampled(data["meta"]["forest_path"], 0.25)).query(at)[0] >= FPATH_CLEAR_M)
     conifers = np.maximum.reduce([np.full(len(at), 0.12),
                                   1.0 - _smooth(120.0, 230.0, np.hypot(*(at - poi["Hogsmeade station"]).T)),
                                   0.85 * (1.0 - _smooth(260.0, 480.0, np.hypot(*(at - poi["Grawp's clearing"]).T)))])

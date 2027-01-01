@@ -556,7 +556,8 @@ def grawp_place(world):
     wet = world.page_ground()(e.ravel(), n.ravel())[1] > 0.0
     to_wet = shapely.distance(patch, shapely.points(e.ravel()[wet], n.ravel()[wet])).min() if wet.any() else 60.0
     f, path = G._local(world), G.forest_path(world)
-    from_path = shapely.distance(patch, shapely.points(f["E"][path.mask], f["N"][path.mask])).min()
+    inked = np.column_stack([f["E"][path.mask], f["N"][path.mask]])
+    from_path = shapely.distance(patch, shapely.points(np.concatenate([inked, path.beyond]))).min()
     beside = trees.height[pine & (from_core <= PINE_NEAR_M)]
     return settled(
         {

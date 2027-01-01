@@ -27,6 +27,7 @@ to_tm = Transformer.from_crs("EPSG:4326", TM, always_xy=True)
 # - base: the castle's base, built by castle_base.py ("mound" or "crag"), or None for the original build's plinth;
 # - cabin_terrace: Hagrid's cabin's hollow raised to a terrace this many metres above the gates' ground, with the drive
 #   climbing to it (grounds_grade.cabin_terrace), or None for the ground as it lies;
+# - drive_m: the drive's width from the gates to its turning loop (m; grounds_grade.widened_drive), or None as inked;
 # - willow_knoll: the Whomping Willow on a knoll this many metres above its ground (grounds_grade.knoll), or None;
 # - willow_lawn: the radius (m) round the Willow kept clear of other trees, in a lawn opened to it from the northern
 #   greenhouses (clearings.glade), or None;
@@ -52,7 +53,7 @@ to_tm = Transformer.from_crs("EPSG:4326", TM, always_xy=True)
 SITES = {
     "scardroy": {"anchor": (560.0, 2480.0), "lake": 153.0, "dem": "glo30", "carve": {"river": 12.0},
                  "carve_in_maps": True, "graded": False, "fill_pits": False, "bank": None, "base": None,
-                 "cabin_terrace": None, "willow_knoll": None, "willow_lawn": None, "shack_garden": None,
+                 "cabin_terrace": None, "drive_m": None, "willow_knoll": None, "willow_lawn": None, "shack_garden": None,
                  "aragog_hollow": None, "grawp_clearing": None,
                  "portal_m": None, "station_wood": None, "train_screen": None,
                  "names": (("Loch Beannacharain",), ("Scardroy Lodge",), ("Creag Coire na Feòla",), ("Bac an Eich",),
@@ -61,7 +62,7 @@ SITES = {
                  "place": "near Scardroy in the River Meig glen", "glen": "Strathconon"},
     "x": {"anchor": (-4550.0, 4675.0), "lake": 284.0, "dem": "fabdem", "carve": {"river": 4.0, "stream": 2.5},
           "carve_in_maps": False, "graded": True, "fill_pits": True, "bank": (12.0, 0.4), "base": "mound",
-          "cabin_terrace": 4.1, "willow_knoll": 24.0, "willow_lawn": 20.0, "shack_garden": 60.0,
+          "cabin_terrace": 4.1, "drive_m": 7.5, "willow_knoll": 24.0, "willow_lawn": 20.0, "shack_garden": 60.0,
           "aragog_hollow": (-581.0, 1739.0), "grawp_clearing": (-1700.0, 650.0),
           "portal_m": 180.0, "station_wood": (3.0, 8.4), "train_screen": 10.0,
           "names": (("Loch Gowan",), ("Loch Carn Mhartuin",), ("Loch Coir' a' Bhuic",), ("Allt Mhartuin",),

@@ -89,7 +89,8 @@ CLASS_BLEND_TOL = 0.15
 # off them in any direction, change, the pixels' median distance from the centred weights' share is below SHIFT_MISFIT
 # of the least any half-texel-off one's comes to (0.31 of it measured, 4.1 with the class read half a texel off)
 SHIFT_MISFIT = 0.5
-HARD_CLASSES = (3, 4, 6)                    # paths, the beds and the pitch keep their own edges (frag4.glsl hardClass)
+HARD_CLASSES = (3, 4)                       # paths and the beds keep their own edges (frag4.glsl hardClass), and
+FIELD = 6                                   # the Quidditch field is mown and painted over its class (pitchAlb)
 HARD_SIDE = (0.1, 0.4)
 HARD_TOL = 0.1
 HARD_RISE, HARD_CLEAR_TEXELS = 0.5, 3       # the beds' edge, on their hollow's rim among the greenhouses
@@ -266,10 +267,10 @@ def class_edge(classes, with_class=None, rise_max=0.1, clear_texels=8):
 
 
 def soft_classes(plain=False):
-    """The soft surface classes: not HARD_CLASSES, nor the shingle the page re-draws; with `plain`, only those that
+    """The soft surface classes: not HARD_CLASSES, nor the field, nor the shingle the page re-draws; with `plain`, only those that
     classCol colours with one colour and no noise."""
     return [k for k, (colours, noise) in class_colours().items()
-            if k not in HARD_CLASSES and k != SHINGLE and (not plain or (len(colours) == 1 and not noise))]
+            if k not in HARD_CLASSES and k not in (SHINGLE, FIELD) and (not plain or (len(colours) == 1 and not noise))]
 
 
 def class_weights(cls, grid, world, a, b, shift=(0.0, 0.0)):
