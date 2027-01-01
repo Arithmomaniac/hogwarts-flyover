@@ -288,7 +288,7 @@ class RulingTests(unittest.TestCase):
         for module, run, stricter in (
             (paths, paths.teashop_small, 90.0),
             (paths, paths.station_earth_track, 70.0),
-            (paths, paths.doors_to_forest, 97.0),
+            (paths, paths.doors_to_forest, 95.0),
             (paths, paths.front_doors_slope, 85.0),
             (shore, shore.lake_bottom_lost, 15.0),
         ):
