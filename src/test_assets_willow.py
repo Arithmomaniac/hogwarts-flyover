@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import assets_testing as world  # noqa: E402
+import mesh_thin  # noqa: E402
 import mesh_willow  # noqa: E402
 from materials import code  # noqa: E402
 import materials.willow as bark  # noqa: E402
@@ -529,6 +530,15 @@ class WillowLodTests(unittest.TestCase):
         for level, tris in enumerate(whips[1:], 1):
             with self.subTest(level=level):
                 np.testing.assert_array_equal(tris, whips[0])
+
+    def test_every_ring_of_a_whip_widens_by_its_own_radius(self):
+        # a ring with another radius than its own widens too little far off, where the whip would break into dashes
+        m = self.levels["lod0"]
+        on, whip = np.all(m.attr == WHIP, axis=1), mesh_willow.WHIP_SAMPLES * mesh_willow.WHIP_SIDES + 1
+        found = mesh_thin.radii(m, [WHIP])[on].reshape(-1, whip)[:, :-1]                       # but for each whip's end
+        rings = m.pos[on].reshape(-1, whip, 3)[:, :-1].reshape(-1, mesh_willow.WHIP_SIDES, 3)
+        own = np.linalg.norm(rings - rings.mean(axis=1, keepdims=True), axis=2)
+        np.testing.assert_allclose(found.reshape(own.shape), own, rtol=0.02)
 
     def test_the_shadow_caster_casts_the_trees_shadow(self):
         # seen along the sun, the caster covers what the full tree covers

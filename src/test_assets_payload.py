@@ -201,7 +201,7 @@ class MeshPayloadTests(unittest.TestCase):
         y = world.datum()
         rod = lambda x, name: lathe(x, 3.0, [(0.01, y), (0.01, y + 6.0)], code(name), 12, cap=False)
         whip, twig = rod(2.0, "willow-whip"), rod(4.0, "willow-bark")
-        with mock.patch.dict(mesh_thin.UNCAST, {"pitch": ("willow-whip",)}), \
+        with mock.patch.dict(mesh_thin.UNCAST, {"pitch": mesh_thin.UNCAST["willow"]}), \
                 mock.patch.dict(mesh_thin.POLICY, {"pitch": ("willow-whip",)}):
             found = self.full_level(build_meshes.encode_payload({"hut": [self.hut()], "pitch": [whip, twig]}, self.SCENE))
         kept, bare = (c for c in found if c["asset"] == "pitch")

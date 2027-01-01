@@ -38,7 +38,7 @@ POLICY = {"pitch": ("gold",), "willow": ("willow-whip",), "gates": ("black-iron"
           "greenhouses-5b": ("building-glass",), "court-glasshouse": ("building-glass",)}
 # asset -> the widest radius (metres) its parts are widened to, where they stand in rows; the goals widen however far off.
 # The glasshouses' rafters stand 1.2 m apart and the gates' rails 1.1 m or more: at the most, a fifth of that is iron.
-# The Willow's whips, 26 mm thick, stay thin lines, no thicker than the branches they spring from
+# The Willow's whips, under 30 mm thick, stand in no rows but stay thin lines, no thicker than the branches they spring from
 WIDEST_M = {"willow": 0.04, "gates": 0.12, "greenhouses-north": 0.12, "greenhouses-5b": 0.12, "court-glasshouse": 0.12}
 # asset -> the materials of its parts that cast no shadow: the sun's own width blurs the shadow of a whip 20 mm thick and
 # metres up to nothing, and the finest a shadow layer can draw, a line a texel wide (9 cm), fell on the lawn as a dark band

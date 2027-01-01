@@ -1319,9 +1319,9 @@ class HarbourMouthTests(unittest.TestCase):
         hanging = np.abs(w) < mesh_grounds.CHANNEL_HALF_M - 0.3
         self.assertLess(float(h[hanging].min()), 1.0)                                # and low across the opening
 
-    def test_the_ivy_before_the_opening_is_a_ragged_curtain(self):
-        # tiers of strands, not a flat green door: what one sees of it lies at different depths and the foremost strands end
-        # at different heights. Nor stripes: neighbouring leaves face the same way, so the sun lights them alike
+    def ivy_seen(self):
+        """What level lines of sight from a boat 8 m out meet first of the ivy before the opening, a row of them per height:
+        (how far off, inf where nothing, and its normal)."""
         tris, attr, normal = self.shell()
         mine = np.all(attr == mesh_grounds.IVY, axis=1)
         tris, normal = tris[mine], normal[mine]
@@ -1343,16 +1343,28 @@ class HarbourMouthTests(unittest.TestCase):
             b, d = q @ ray / det, q @ e2 / det
             hit = (a >= 0) & (b >= 0) & (a + b <= 1) & (d < far)
             far[hit], faces[hit] = d[hit], n
+        return far.reshape(rows), faces.reshape(*rows, 3)
+
+    def test_the_ivy_before_the_opening_is_a_ragged_curtain(self):
+        # tiers of strands, not a flat green door: what one sees of it lies at different depths and the foremost strands end
+        # at different heights
+        far, _ = self.ivy_seen()
         seen = np.isfinite(far)
         self.assertGreater(float(seen.mean()), 0.95)
         self.assertGreater(float(far[seen].std()), 0.08)
-        faces = np.where(seen[:, None], faces, np.nan).reshape(*rows, 3)
-        turn = np.degrees(np.arccos(np.clip((faces[:, 1:] * faces[:, :-1]).sum(axis=-1), -1, 1)))
-        self.assertLess(float((turn[np.isfinite(turn)] > 15.0).mean()), 0.25)
-        a, across, up = self.local(tris.reshape(-1, 3))
+        tris, attr, _ = self.shell()
+        half = mesh_grounds.CHANNEL_HALF_M
+        a, across, up = self.local(tris[np.all(attr == mesh_grounds.IVY, axis=1)].reshape(-1, 3))
         front = (a < mesh_grounds.PORTAL_M) & (np.abs(across) < half - 0.2)
         ends = [float(up[front & (np.abs(across - c) < 0.1)].min()) for c in np.arange(-half + 0.3, half - 0.3, 0.2)]
         self.assertGreater(float(np.ptp(ends)), 0.4)
+
+    def test_neighbouring_leaves_of_the_ivy_light_alike(self):
+        # not pale and dark stripes in the morning sun: most leaves side by side face nearly the same way
+        far, faces = self.ivy_seen()
+        faces = np.where(np.isfinite(far)[..., None], faces, np.nan)
+        turn = np.degrees(np.arccos(np.clip((faces[:, 1:] * faces[:, :-1]).sum(axis=-1), -1, 1)))
+        self.assertLess(float((turn[np.isfinite(turn)] > 15.0).mean()), 0.25)
 
     def test_the_ivy_hides_the_opening_from_a_boat(self):
         # "a curtain of ivy which hid a wide opening in the cliff face": from a seated passenger's eye all the way in,

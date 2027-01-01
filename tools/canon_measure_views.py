@@ -771,7 +771,7 @@ def astronomy_doors_below(world):
     side = along_face(door)
     eyes = tower_eyes(world, "astronomy-tower", LEAN_OUT_M, lambda d: d.rim + LEAN_UP_M)
     face = wall_face(world, door)
-    leaves = face_grid(door, 5, 9, 0.12, 0.2)
+    leaves = face_grid(door, 15, 27, 0.02, 0.2)            # on the oak: seen so steeply, points well out from it show more
     edge = at_height(
         [door.plan + (face - 0.05) * door.out + u * door.width * 0.4 * side for u in (-1, 0, 1)], door.sill + 0.05
     )

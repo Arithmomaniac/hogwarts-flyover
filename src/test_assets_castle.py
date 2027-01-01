@@ -460,13 +460,13 @@ class CastleEntranceTests(unittest.TestCase):
         half = np.abs((self.door - centre) @ side).max()
         foot, spring = self.door[:, 1].min(), self.door[:, 1].max() - half
         rows = np.linspace(foot + 0.05, spring, 12)
-        leaves = np.array([[*(centre + side * s * half + self.out * 0.06)[:1], y, *(centre + side * s * half + self.out * 0.06)[2:]]
+        leaves = np.array([[*(centre + side * s * half + self.out * 0.02)[:1], y, *(centre + side * s * half + self.out * 0.02)[2:]]
                            for y in rows for s in np.linspace(-0.9, 0.9, 5)])
         a = np.radians(np.arange(180.0, 360.0, 5.0))                                       # the west side of its parapet
         eyes = np.column_stack([x + reach * np.sin(a), np.full(len(a), top + 0.3), z + reach * np.cos(a)])
         starts = np.repeat(eyes, len(leaves), axis=0)
         hidden = segment_hits(starts, np.tile(leaves, (len(eyes), 1)) - starts, 0.9995, self.tris)
-        self.assertGreater(1.0 - hidden.reshape(len(eyes), -1).mean(axis=1).min(), 0.2)
+        self.assertGreater(1.0 - hidden.reshape(len(eyes), -1).mean(axis=1).min(), 0.1)
 
     def test_a_low_bright_window_stands_by_the_steps_before_the_great_hall(self):
         """CoS 5: Ron, "dropping his trunk at the foot of the front steps and crossing quietly to look through a brightly lit

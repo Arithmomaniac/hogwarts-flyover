@@ -2388,7 +2388,7 @@
       "inferred": true
     },
     "front-doors-seen-from-above": {
-      "text": "The main doors stand 0.7 m back in their arch, not the 1.2 m they did, so that about a third of their leaves shows from the Astronomy Tower's parapet, where the arch hid them before.",
+      "text": "The main doors stand 0.7 m back in their arch, not the 1.2 m they did, so that about a seventh of their leaves shows from the Astronomy Tower's parapet, where the arch hid them before.",
       "basis": [
         {
           "source": "wh-castle",
@@ -2474,7 +2474,7 @@
       "inferred": true
     },
     "shore-bush": {
-      "text": "One bush stands at the lake's brink on the shore nearest Hagrid's house, about 3 m along the shore and as high as a man, of the field hedges' green, its surface broken into leaves a hand long, the same at every distance. From behind it the West Tower and the windows to the right of it are in view, and the far bank lies some 90 m away over the water. White Hound's map draws scrub along this shore without a label; the bush stands at the south end of it, where the drawn trees leave the most of the tower in view. Her labelled bushes by the lake (7b), on the point below the castle, are a clump apart and are not built.",
+      "text": "One bush stands at the lake's brink on the shore nearest Hagrid's house, about 3 m along the shore and as high as a man, of the field hedges' green, its surface broken into leaves a hand long, the same until more than a kilometre off. From behind it the West Tower and the windows to the right of it are in view, and the far bank lies some 90 m away over the water. White Hound's map draws scrub along this shore without a label; the bush stands at the south end of it, where the drawn trees leave the most of the tower in view. Her labelled bushes by the lake (7b), on the point below the castle, are a clump apart and are not built.",
       "basis": [
         {
           "source": "wh-grounds",

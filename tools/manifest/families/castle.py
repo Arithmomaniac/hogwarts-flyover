@@ -102,7 +102,7 @@ def decisions(ctx):
             q(C, "you can see the front door, past the Astronomy tower"),
             choice(choices["astronomy_doors"])),
         "front-doors-seen-from-above": decision(
-            "The main doors stand 0.7 m back in their arch, not the 1.2 m they did, so that about a third of their leaves"
+            "The main doors stand 0.7 m back in their arch, not the 1.2 m they did, so that about a seventh of their leaves"
             " shows from the Astronomy Tower's parapet, where the arch hid them before.",
             q(C, "the front doors of the castle opened directly below the parapet where he was standing"),
             q(C, "pointing to the foot of the castle where the front doors had opened again"), inferred=True),

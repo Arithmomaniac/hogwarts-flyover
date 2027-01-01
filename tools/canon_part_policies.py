@@ -485,7 +485,7 @@ POLICIES = {
             "threshold_in_view": "The threshold's outer edge in clear view from it",
             "drop": "The eye above the sill",
         },
-        "Eyes every 5 degrees round the parapet; 45 points over the doors' leaves, three on the threshold's edge, one "
+        "Eyes every 5 degrees round the parapet; 405 points on the doors' leaves, three on the threshold's edge, one "
         "on each step "
         "and nine on the ground beyond.",
         "The owner ruled on 29 December 2026 that the doors themselves must show; the tenth of them is a reviewer's figure. "

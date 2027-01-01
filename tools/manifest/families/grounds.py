@@ -242,8 +242,8 @@ def decisions(ctx):
             q(G, "a curtain of ivy which hid a wide opening in the cliff face"), inferred=True),
         "shore-bush": decision(
             "One bush stands at the lake's brink on the shore nearest Hagrid's house, about 3 m along the shore and as"
-            " high as a man, of the field hedges' green, its surface broken into leaves a hand long, the same at every"
-            " distance. From behind it the West Tower and the windows to the right of"
+            " high as a man, of the field hedges' green, its surface broken into leaves a hand long, the same until"
+            " more than a kilometre off. From behind it the West Tower and the windows to the right of"
             " it are in view, and the far bank lies some 90 m away over the water. White Hound's map draws scrub along"
             " this shore without a label; the bush stands at the south end of it, where the drawn trees leave the most of"
             " the tower in view. Her labelled bushes by the lake (7b), on the point below the castle, are a clump apart"

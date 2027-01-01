@@ -42,7 +42,7 @@ WHIPS_OVER_GAP = ((-0.3, 1.5, 2.25), (0.05, 1.4, 2.4), (0.4, 1.45, 2.1))
 WHIP_GROUPS, WHIP_FAN_DEG, WHIP_REACH, WHIP_TIP_M = (3, 2, 3, 2), 38.0, (1.3, 2.6), (1.7, 3.0)
 WHIP_R, WHIP_DROP_M = ((0.0, 0.024), (0.12, 0.013), (1.0, 0.004)), 1.0   # radius by the share of its length from the limb;
                                         # the least fall from the limb to the tip
-WHIP_APART_M, WHIP_BARE_M = 0.16, 0.25  # a group's shoots this far apart along the limb, and this far out of the leaves
+WHIP_APART_M, WHIP_BARE_M = 0.16, 0.25  # a group's shoots this far apart along the limb, or together at its tip; out of the leaves
 WHIP_SAMPLES, WHIP_SIDES = 10, 8        # eight sides are the fewest that widen with distance (mesh_thin.SIDES)
 CROWN_M = 11.0                      # no growth reaches further from the trunk's axis
 ROOTS, ROOT_LEN, ROOT_R = 7, (2.0, 2.4), 0.36
@@ -267,7 +267,7 @@ def whips(branches, ground, gap, seed):
     tips = np.array([[r * math.cos(gap + a), 0.0, r * math.sin(gap + a)] for a, r, _ in WHIPS_OVER_GAP])
     tips[:, 1] = [over(x, z) + up for (x, _, z), (_, _, up) in zip(tips, WHIPS_OVER_GAP)]
     mid, out = tips.mean(axis=0), []
-    far, i, k = min((math.hypot(*(p - mid)[[0, 2]]) + 0.4 * (p[1] - mid[1]), i, k) for i, b in enumerate(limbs)
+    _, i, k = min((math.hypot(*(p - mid)[[0, 2]]) + 0.4 * (p[1] - mid[1]), i, k) for i, b in enumerate(limbs)
                     for k, p in enumerate(b.pts) if p[1] - tips[:, 1].max() > WHIP_DROP_M)
     for j, tip in enumerate(tips):
         start = along(limbs[i], k, j, len(tips))
@@ -321,9 +321,10 @@ def segments_of(r):
     return int(np.clip(round(r * 28) + 4, 5, 16))
 
 
-def tube(pts, r, attr, segments, radius=None, cap=True, angles=None):
+def tube(pts, r, attr, segments, radius=None, cap=True, angles=None, smooth=False):
     """A swept tube with outward normals; `radius(radial, i)` overrides r per ring vertex, and `angles` (about the
-    first ring's frame, increasing) the even spacing of `segments` round each ring."""
+    first ring's frame, increasing) the even spacing of `segments` round each ring. A `smooth` tube's normals point straight
+    out from its line, whatever its bends and taper, so mesh_thin reads each ring's own radius from them."""
     n = len(pts)
     t = np.gradient(pts, axis=0)
     t /= np.linalg.norm(t, axis=1, keepdims=True)
@@ -350,8 +351,8 @@ def tube(pts, r, attr, segments, radius=None, cap=True, angles=None):
         last = (n - 1) * segments
         idx = np.vstack([idx, np.stack([last + np.arange(segments), last + (np.arange(segments) + 1) % segments,
                                         np.full(segments, tip)], -1)])
-    return Mesh(pos, vertex_normals(pos, idx, fallback), np.tile(np.asarray(attr, np.uint8), (len(pos), 1)),
-                idx.astype(np.uint32))
+    return Mesh(pos, fallback if smooth else vertex_normals(pos, idx, fallback),
+                np.tile(np.asarray(attr, np.uint8), (len(pos), 1)), idx.astype(np.uint32))
 
 
 def vertex_normals(pos, idx, fallback):
@@ -611,7 +612,7 @@ def meshes(branches, ground, gap, seed=SEED, level=LEVELS["lod0"]):
     wood.append(concat(piece))
     leaves = foliage(branches, seed, level.leaves, level.clumps, level.grow)
     half = len(leaves) // 2
-    rods = [tube(pts, r, WHIP, WHIP_SIDES) for pts, r in whips(branches, ground, gap, seed)] if level.whips else []
+    rods = [tube(pts, r, WHIP, WHIP_SIDES, smooth=True) for pts, r in whips(branches, ground, gap, seed)] if level.whips else []
     return [concat(base)] + wood + [concat(leaves[:half]), concat(leaves[half:])] + ([concat(rods)] if rods else [])
 
 

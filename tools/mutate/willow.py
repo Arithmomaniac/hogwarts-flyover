@@ -94,7 +94,9 @@ MUTATIONS = [
              "Level(2, 3, 0.0, 10, 1, False, 0.5,", LODS, rebuild=False),
     # the whips (the manifest decision "willow-whips")
     Mutation("no whips over the way in", "mesh_willow.py",
-             "WHIPS_OVER_GAP = ((-0.3, 1.5, 2.25), (0.05, 1.4, 2.4), (0.4, 1.45, 2.1))", "WHIPS_OVER_GAP = ()", BUILT),
+             "    for j, tip in enumerate(tips):", "    for j, tip in enumerate(tips[:0]):", BUILT),
+    Mutation("whips that break into dashes far off", "mesh_willow.py", "WHIP_SIDES, smooth=True)", "WHIP_SIDES)",
+             ("test_assets_willow.WillowLodTests.test_every_ring_of_a_whip_widens_by_its_own_radius",), rebuild=False),
     Mutation("whips as thick as branches", "mesh_willow.py", "WHIP_R, WHIP_DROP_M = ((0.0, 0.024), (0.12, 0.013), (1.0, 0.004)),",
              "WHIP_R, WHIP_DROP_M = ((0.0, 0.09), (0.12, 0.05), (1.0, 0.02)),", SKELETON, rebuild=False),
     Mutation("whips scattered singly along the limbs", "mesh_willow.py", "WHIP_APART_M, WHIP_BARE_M = 0.16, 0.25",
