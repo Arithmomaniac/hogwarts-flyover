@@ -29,15 +29,20 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import ConvexHull, QhullError
 
 from materials import code
+from portable import dot, principal_axes
 
 # asset -> the materials of its thin round parts. The goals' poles and hoops (PS 8: "three golden poles with hoops on
 # the end ... fifty feet high") are the pitch's only gold; the gates' frame and rails and the glasshouses' frames are
-# round bars (mesh_geometry.rod).
-POLICY = {"pitch": ("gold",), "gates": ("black-iron",), "greenhouses-north": ("building-glass",),
+# round bars (mesh_geometry.rod), and the Willow's whips are single slender rods.
+POLICY = {"pitch": ("gold",), "willow": ("willow-whip",), "gates": ("black-iron",), "greenhouses-north": ("building-glass",),
           "greenhouses-5b": ("building-glass",), "court-glasshouse": ("building-glass",)}
 # asset -> the widest radius (metres) its parts are widened to, where they stand in rows; the goals widen however far off.
-# The glasshouses' rafters stand 1.2 m apart and the gates' rails 1.1 m or more: at the most, a fifth of that is iron
-WIDEST_M = {"gates": 0.12, "greenhouses-north": 0.12, "greenhouses-5b": 0.12, "court-glasshouse": 0.12}
+# The glasshouses' rafters stand 1.2 m apart and the gates' rails 1.1 m or more: at the most, a fifth of that is iron.
+# The Willow's whips, under 30 mm thick, stand in no rows but stay thin lines, no thicker than the branches they spring from
+WIDEST_M = {"willow": 0.04, "gates": 0.12, "greenhouses-north": 0.12, "greenhouses-5b": 0.12, "court-glasshouse": 0.12}
+# asset -> the materials of its parts that cast no shadow: the sun's own width blurs the shadow of a whip 20 mm thick and
+# metres up to nothing, and the finest a shadow layer can draw, a line a texel wide (9 cm), fell on the lawn as a dark band
+UNCAST = {"willow": ("willow-whip",)}
 SIDES = 8                            # the fewest sides of a round part that 2 * THIN_PX pixels across keep a pixel wide
 UNIT_M = 1e-4                        # radii travel as u16 steps of 0.1 mm; 0 is a vertex that never widens
 MAX_M = 0.5                          # a rounder surface of a listed material keeps its true size
@@ -93,7 +98,7 @@ def least_width(points):
         return 0.0
     edge = np.roll(hull, -1, axis=0) - hull
     across = np.column_stack([-edge[:, 1], edge[:, 0]]) / np.linalg.norm(edge, axis=1)[:, None]
-    return float(np.ptp(hull @ across.T, axis=0).min())
+    return float(np.ptp(dot(hull, across.T), axis=0).min())
 
 
 def widths(mesh, weld):
@@ -122,9 +127,9 @@ def widths(mesh, weld):
         if len(vs) < 3:
             continue
         q = mesh.pos[vs] - mesh.pos[vs].mean(axis=0)
-        axes = np.linalg.svd(q, full_matrices=False)[2]
-        extent = np.ptp(q @ axes.T, axis=0)
-        width = least_width(q @ axes[1:].T) if extent[1:].max() <= CAST_M and extent[0] >= LONG * extent[1:].max() \
+        axes = principal_axes(q)
+        extent = np.ptp(dot(q, axes.T), axis=0)
+        width = least_width(dot(q, axes[1:].T)) if extent[1:].max() <= CAST_M and extent[0] >= LONG * extent[1:].max() \
             else np.inf
         r = tightest[vs]
         round_ = (r > 0) & (r <= CAST_M / 2)
@@ -135,12 +140,26 @@ def widths(mesh, weld):
             found.append((tris, mesh.pos[vs].mean(axis=0), axes[0], extent[0]))
     centre, axis = np.array([f[1] for f in found]).reshape(-1, 3), np.array([f[2] for f in found]).reshape(-1, 3)
     for k, (tris, c, a, length) in enumerate(found):
-        along = (centre - c) @ a
+        along = dot(centre - c, a)
         across = np.linalg.norm(centre - c - np.outer(along, a), axis=1)
-        crowded = (np.abs(axis @ a) > PARALLEL) & (np.abs(along) < length / 2) & (across < CROWD_M)
+        crowded = (np.abs(dot(axis, a)) > PARALLEL) & (np.abs(along) < length / 2) & (across < CROWD_M)
         crowded[k] = False
         if crowded.any():
             out[tris] = np.inf
+    return out
+
+
+def cast_apart(mesh, asset):
+    """[(part of `mesh`, whether it casts a shadow)]: its triangles of the asset's UNCAST materials apart from the rest."""
+    bare = of(mesh, [code(name) for name in UNCAST.get(asset, ())])[mesh.idx[:, 0]] if len(mesh.idx) else np.zeros(0, bool)
+    if not bare.any():
+        return [(mesh, True)]
+    out = []
+    for mine, casts in ((~bare, True), (bare, False)):
+        if mine.any():
+            used, idx = np.unique(mesh.idx[mine].ravel(), return_inverse=True)
+            out.append((mesh._replace(pos=mesh.pos[used], nrm=mesh.nrm[used], attr=mesh.attr[used],
+                                      idx=idx.reshape(-1, 3).astype(np.uint32)), casts))
     return out
 
 

@@ -8,6 +8,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
 
 import mesh_village_plan as plan
+from portable import dot, norm
 
 LAMP = {"every": 30.0, "out": 1.6, "end": 0.3, "clear": 0.6,
         "plinth": 0.46, "plinth_top": 0.6, "foot": 0.3, "post": (0.16, 0.08), "post_top": 3.4,
@@ -38,7 +39,7 @@ def high_street_fronts(v):
                 a, b = plan.edges(u.outline)[u.front]
                 f = u.fp.frame
                 n = f.world((a + b) / 2 + plan.outward(a, b)) - f.world((a + b) / 2)
-                out.append((f.world(a), f.world(b), n / np.linalg.norm(n)))
+                out.append((f.world(a), f.world(b), n / norm(n)))
     return out
 
 
@@ -49,16 +50,16 @@ def lamps(v):
     of every building."""
     line = v.streets.high
     start, end = np.asarray(line.coords[0]), np.asarray(line.coords[-1])
-    axis = (end - start) / np.linalg.norm(end - start)
+    axis = (end - start) / norm(end - start)
     left = np.array([-axis[1], axis[0]])
     spots = []                                      # (along the street, side, spot, along its front)
     for a, b, n in high_street_fronts(v):
         for p, q in ((a, b), (b, a)):
-            t = (q - p) / np.linalg.norm(q - p)
+            t = (q - p) / norm(q - p)
             spot = p + t * LAMP["end"] + n * LAMP["out"]
-            spots.append((float((spot - start) @ axis), n @ left > 0.0, spot, t))
+            spots.append((float(dot(spot - start, axis)), dot(n, left) > 0.0, spot, t))
     out = []
-    for k, target in enumerate(np.arange(LAMP["every"] / 2, float((end - start) @ axis), LAMP["every"])):
+    for k, target in enumerate(np.arange(LAMP["every"] / 2, float(dot(end - start, axis)), LAMP["every"])):
         for side in ((True, False) if k % 2 == 0 else (False, True)):
             near = sorted(((abs(s - target), i) for i, (s, sd, _, _) in enumerate(spots)
                            if sd == side and abs(s - target) < LAMP["every"] / 2))
@@ -138,7 +139,7 @@ def footway(v):
             f = u.fp.frame
             A, B = f.world(a), f.world(b)
             n = f.world((a + b) / 2 + plan.outward(a, b)) - f.world((a + b) / 2)
-            n /= np.linalg.norm(n)
+            n /= norm(n)
             back = 2 * FOOTWAY["into"]                          # the walls cut it back to `into` inside them
             strips.append(Polygon([A - n * back, B - n * back, B + n * FOOTWAY["wide"], A + n * FOOTWAY["wide"]]))
             fronts.append(LineString([A, B]))
@@ -191,7 +192,7 @@ def _noded(poly, lines, gap=1e-4):
             out.append(a)
             d = b - a
             length = float(np.hypot(*d))
-            s = np.unique((shapely.get_coordinates(hit) - a) @ d / length) if length else np.empty(0)
+            s = np.unique(dot(shapely.get_coordinates(hit) - a, d) / length) if length else np.empty(0)
             s = s[(s > gap) & (s < length - gap)]
             out.extend(a + s[:, None] * d / length)
         return out + [p[-1]]
@@ -248,7 +249,7 @@ def kirkyard_wall(v):
     ring = np.asarray(orient(world.buffer(KIRKYARD["out"], join_style=2), 1.0).exterior.coords)
     out = []
     for p, q in zip(ring[:-1], ring[1:]):
-        n = max(1, math.ceil(float(np.linalg.norm(q - p)) / KIRKYARD["piece"]))
+        n = max(1, math.ceil(float(norm(q - p)) / KIRKYARD["piece"]))
         for i in range(n):
             a, b = p + (q - p) * i / n, p + (q - p) * (i + 1) / n
             along = a + (b - a) * np.linspace(0.0, 1.0, 5)[:, None]
@@ -275,13 +276,13 @@ def _headstones(v, nave, kirk, inside):
     off its place in the rows, turned and leaning a little, and some places have none (HEADSTONE)."""
     f = nave.fp.frame
     edges = plan.edges(nave.outline)
-    k = max(range(len(edges)), key=lambda j: np.linalg.norm(edges[j][1] - edges[j][0]))
+    k = max(range(len(edges)), key=lambda j: norm(edges[j][1] - edges[j][0]))
     porch = [u for u in kirk if u is not nave]
     a, b = edges[k]
-    if porch and float((np.asarray(porch[0].outline.centroid.coords[0]) - (a + b) / 2) @ plan.outward(a, b)) > 0.0:
+    if porch and float(dot(np.asarray(porch[0].outline.centroid.coords[0]) - (a + b) / 2, plan.outward(a, b))) > 0.0:
         k = (k + 2) % len(edges)                       # the opposite long wall, away from the porch
         a, b = edges[k]
-    t, n, length = (b - a) / np.linalg.norm(b - a), plan.outward(a, b), float(np.linalg.norm(b - a))
+    t, n, length = (b - a) / norm(b - a), plan.outward(a, b), float(norm(b - a))
     rng = np.random.default_rng(nave.cid * 13 + 5)
     out = []
     for row in range(HEADSTONE["rows"]):
@@ -298,7 +299,7 @@ def _headstones(v, nave, kirk, inside):
             g = float(v.scene.ground(*p))
             turn = math.radians(turn)                  # its width runs out from the wall, so its faces look along the
             across = f.world(at + (n * math.cos(turn) + t * math.sin(turn)) * 0.5) - p    # nave to its ends
-            side = across / np.linalg.norm(across) * wide / 2
+            side = across / norm(across) * wide / 2
             out.append(_slab(p - side, p + side, thick, g - HEADSTONE["foot"], g + high, "pale-stone",
                              lean=(high + HEADSTONE["foot"]) * math.tan(math.radians(lean))))
     return out
@@ -311,9 +312,9 @@ def _slab(a, b, thick, y0, y1, mat, lean=0.0, bottom=False):
     from materials import code
     from mesh_geometry import concat, panel
 
-    d = (b - a) / np.linalg.norm(b - a)
+    d = (b - a) / norm(b - a)
     w = np.array([-d[1], d[0]]) * thick / 2
-    shift = w / np.linalg.norm(w) * lean
+    shift = w / norm(w) * lean
     ring = [a - w, b - w, b + w, a + w]
     lo = [np.array([p[0], y0, p[1]]) for p in ring]
     hi = [np.array([p[0] + shift[0], y1, p[1] + shift[1]]) for p in ring]
@@ -346,12 +347,12 @@ def garden_walls(v, whole=False):
             if line.distance(Point(mid)) > GARDEN["near"]:
                 continue
             n = f.world((a + b) / 2 + plan.outward(a, b)) - mid
-            n /= np.linalg.norm(n)
+            n /= norm(n)
             road = next((r for r in np.arange(0.5, GARDEN["reach"], 0.25) if v.streets.road_share([mid + n * r]) > 0.0),
                         None)
             if road is None or road < GARDEN["deep"]:
                 continue
-            length = float(np.linalg.norm(B - A))
+            length = float(norm(B - A))
             t = (B - A) / length
             centres, _ = mv.bays(length)
             gate = centres[len(centres) // 2]
@@ -371,7 +372,7 @@ def garden_walls(v, whole=False):
 def _stands_clear(v, a, b):
     """Whether a run of garden wall from a to b (world x, z) stands off the road and GARDEN['short'] or more from every
     building."""
-    d = (b - a) / np.linalg.norm(b - a)
+    d = (b - a) / norm(b - a)
     side = np.array([-d[1], d[0]]) * GARDEN["pier"] / 2
     along = a + (b - a) * np.linspace(0.0, 1.0, 9)[:, None]
     run = LineString([a, b]).buffer(GARDEN["thick"] / 2, cap_style=2)
@@ -391,7 +392,7 @@ def _garden(scene, p0, g0, g1, p1, t, whole=False, returns=()):
     ground = lambda *pts: np.asarray(scene.ground(np.array([p[0] for p in pts]), np.array([p[1] for p in pts])))
 
     def lengths(a, b):
-        span = float(np.linalg.norm(b - a))
+        span = float(norm(b - a))
         count = math.ceil(span / GARDEN["step"]) if span >= 0.3 else 0
         out = []
         for i in range(count):

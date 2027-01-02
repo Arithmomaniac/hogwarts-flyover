@@ -2,11 +2,12 @@
 
 The skeleton follows White Hound and JKR's sketch: a short thick trunk that splits low into six or seven thick, sinuous
 limbs, each bent at knuckles (a kink with a bulge); unevenly spread finer branches and whippy twigs whose tips curl in
-like clenched fingers; flared buttress roots, one arching out of the ground, framing a gap with a tunnel mouth that
-faces the lawn between the castle doors and Hagrid's hut (willow-root-gap); a knot low on the trunk; and lower branches
-that stay clear of the ground. It is in leaf, as the scene is: grey-green clumps on the twigs, light enough to show the
-limbs. Everything is built in a local frame on the trunk's base (x east, y up, z north) over the ground relative to it,
-then moved to the mapped place. One seed fixes the tree, so the payload rebuilds byte for byte."""
+like clenched fingers; long whips that hang round it and over the way in; flared buttress roots, one arching out of the
+ground, framing a gap with a tunnel mouth that faces the lawn between the castle doors and Hagrid's hut
+(willow-root-gap); a knot low on the trunk; and lower branches that stay clear of the ground. It is in leaf, as the
+scene is: grey-green clumps on the twigs, light enough to show the limbs. Everything is built in a local frame on the
+trunk's base (x east, y up, z north) over the ground relative to it, then moved to the mapped place. One seed fixes the
+tree, so the payload rebuilds byte for byte."""
 import math
 from typing import NamedTuple
 
@@ -15,9 +16,11 @@ import numpy as np
 from materials import code
 from materials.willow import BARK_AXES
 from mesh_geometry import Mesh, concat
+from portable import dot, norm
 
 FAMILY = "willow"
-BARK, KNOT, HOLE, LEAVES = (code(n) for n in ("willow-bark", "willow-knot", "willow-root-hole", "willow-leaves"))
+BARK, KNOT, HOLE, LEAVES, WHIP = (code(n) for n in ("willow-bark", "willow-knot", "willow-root-hole", "willow-leaves",
+                                                   "willow-whip"))
 SEED = 1971                         # "They planted the Whomping Willow the same year that I arrived at Hogwarts."
 
 TRUNK_R, FORK_R, FORK_M, SINK_M = 0.95, 0.72, 2.4, 1.0
@@ -32,6 +35,15 @@ KNUCKLE = 1.35                      # a knuckle's bulge over the limb's radius
 BRANCHES, BRANCH_LEN = (2, 6), (1.8, 4.2)
 TWIGS, TWIG_LEN, TWIG_R = (2, 5), (0.9, 2.0), 0.015
 BRANCH_STEP_M, TWIG_STEP_M = 0.2, 0.24  # sample spacing along branches and twigs
+# the whips (willow-whips): long, slender shoots that spring in small groups from bare places on the limbs, fan out and
+# hang. Those over the way in, each's tip as (radians round from the gap, metres from the trunk's axis, metres over the
+# ground); then how many each other group has, the groups spread round the tree
+WHIPS_OVER_GAP = ((-0.3, 1.5, 2.25), (0.05, 1.4, 2.4), (0.4, 1.45, 2.1))
+WHIP_GROUPS, WHIP_FAN_DEG, WHIP_REACH, WHIP_TIP_M = (3, 2, 3, 2), 38.0, (1.3, 2.6), (1.7, 3.0)
+WHIP_R, WHIP_DROP_M = ((0.0, 0.024), (0.12, 0.013), (1.0, 0.004)), 1.0   # radius by the share of its length from the limb;
+                                        # the least fall from the limb to the tip
+WHIP_APART_M, WHIP_BARE_M = 0.16, 0.25  # a group's shoots this far apart along the limb, or together at its tip; out of the leaves
+WHIP_SAMPLES, WHIP_SIDES = 10, 8        # eight sides are the fewest that widen with distance (mesh_thin.SIDES)
 CROWN_M = 11.0                      # no growth reaches further from the trunk's axis
 ROOTS, ROOT_LEN, ROOT_R = 7, (2.0, 2.4), 0.36
 ROOT_START_M = 0.45                 # roots start deep in the trunk, so their open ends stay hidden
@@ -58,12 +70,12 @@ class Branch(NamedTuple):
 
 
 def unit(v):
-    return v / np.linalg.norm(v)
+    return v / norm(v)
 
 
 def rotate(v, axis, angle):
     axis = unit(axis)
-    return v * math.cos(angle) + np.cross(axis, v) * math.sin(angle) + axis * (axis @ v) * (1 - math.cos(angle))
+    return v * math.cos(angle) + np.cross(axis, v) * math.sin(angle) + axis * dot(axis, v) * (1 - math.cos(angle))
 
 
 def perpendicular(d):
@@ -76,7 +88,7 @@ def spline(ctrl, spacing):
     out, at = [], []
     for i in range(1, len(c) - 2):
         p0, p1, p2, p3 = c[i - 1], c[i], c[i + 1], c[i + 2]
-        n = max(1, int(math.ceil(np.linalg.norm(p2 - p1) / spacing)))
+        n = max(1, int(math.ceil(norm(p2 - p1) / spacing)))
         at.append(len(out))
         for t in np.arange(n) / n:
             out.append(0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
@@ -156,7 +168,7 @@ def bark_code(direction):
     """The bark code whose furrows run nearest along `direction`, either way: a lying or rising one, as the trunk's own
     code wraps its furrows round the trunk's axis."""
     d = unit(np.asarray(direction, float))
-    aux = max((a for a in BARK_AXES if a != BARK[1]), key=lambda a: (abs(float(d @ BARK_AXES[a])), -a))
+    aux = max((a for a in BARK_AXES if a != BARK[1]), key=lambda a: (abs(float(dot(d, BARK_AXES[a]))), -a))
     return (BARK[0], aux)
 
 
@@ -230,6 +242,59 @@ def pruned(b):
     return Branch(b.pts[:keep], b.r[:keep], b.level)
 
 
+def whips(branches, ground, gap, seed):
+    """The whips (willow-whips), as (points, radii), group by group: each group springs from one bare place on a limb, out of
+    the leaves where it can be seen, and its shoots fan out, arch over and hang, thick where they leave the limb and
+    fine at their tips. Drawn from a generator of their own, so the rest of the tree keeps its shape."""
+    rng = np.random.default_rng([seed, 3])
+    limbs = [b for b in branches if b.level == 1]
+    leaves = [(mid, r) for mid, r, _ in masses(branches)]
+    over = lambda x, z: float(ground(np.array([x]), np.array([z]))[0])
+    bare = [np.array([min(norm((p - mid) / [1.0, 0.75, 1.0]) - r for mid, r in leaves) > WHIP_BARE_M for p in b.pts]) for b in limbs]
+
+    def shoot(start, tip, spring):
+        reach, flat = norm(tip - start), (tip - start) * [1.0, 0.0, 1.0]
+        bend = np.array([start, start + 0.45 * reach * spring, tip + 0.35 * reach * Y - 0.3 * flat, tip])
+        t = np.linspace(0.0, 1.0, WHIP_SAMPLES)[:, None]
+        pts = (1 - t) ** 3 * bend[0] + 3 * (1 - t) ** 2 * t * bend[1] + 3 * (1 - t) * t ** 2 * bend[2] + t ** 3 * bend[3]
+        return pts, np.interp(arc_of(pts) / arc_of(pts)[-1], *zip(*WHIP_R))
+
+    def along(limb, k, j, n):                   # the j-th of a group's n places about the limb's k-th sample
+        arc = arc_of(limb.pts)
+        s = np.clip(arc[k] + (j - (n - 1) / 2) * WHIP_APART_M, 0.0, arc[-1])
+        return np.array([np.interp(s, arc, limb.pts[:, a]) for a in range(3)])
+
+    tips = np.array([[r * math.cos(gap + a), 0.0, r * math.sin(gap + a)] for a, r, _ in WHIPS_OVER_GAP])
+    tips[:, 1] = [over(x, z) + up for (x, _, z), (_, _, up) in zip(tips, WHIPS_OVER_GAP)]
+    mid, out = tips.mean(axis=0), []
+    _, i, k = min((math.hypot(*(p - mid)[[0, 2]]) + 0.4 * (p[1] - mid[1]), i, k) for i, b in enumerate(limbs)
+                    for k, p in enumerate(b.pts) if p[1] - tips[:, 1].max() > WHIP_DROP_M)
+    for j, tip in enumerate(tips):
+        start = along(limbs[i], k, j, len(tips))
+        out.append(shoot(start, tip, unit(unit((tip - start) * [1.0, 0.0, 1.0]) + rng.uniform(0.7, 1.1) * Y)))
+    used = {i}
+    for g, n in enumerate(WHIP_GROUPS, 1):
+        want = gap + 2 * np.pi * g / (len(WHIP_GROUPS) + 1)
+        found = []
+        for i, b in enumerate(limbs):
+            high = np.flatnonzero(bare[i] & (b.pts[:, 1] > WHIP_TIP_M[1] + WHIP_DROP_M))
+            if i not in used and len(high):
+                p = b.pts[high[-1]]              # as far out as it is bare
+                found.append((-math.cos(math.atan2(p[2], p[0]) - want), i, int(high[-1])))
+        if not found:
+            continue
+        _, i, k = min(found)
+        used.add(i)
+        for j in range(n):
+            start = along(limbs[i], k, j, n)
+            a = math.atan2(start[2], start[0]) + math.radians(WHIP_FAN_DEG) * (j - (n - 1) / 2 + rng.uniform(-0.2, 0.2))
+            flat = np.array([math.cos(a), 0.0, math.sin(a)])
+            tip = start + rng.uniform(*WHIP_REACH) * flat
+            tip[1] = over(tip[0], tip[2]) + rng.uniform(*WHIP_TIP_M)
+            out.append(shoot(start, tip, unit(flat + rng.uniform(0.5, 1.0) * Y)))
+    return out
+
+
 def roots(rng, ground, gap):
     """Buttress roots following the ground, leaving the gap clear; the one beside the gap arches out of the ground."""
     free = 2 * math.radians(ROOT_GAP_DEG)
@@ -256,17 +321,18 @@ def segments_of(r):
     return int(np.clip(round(r * 28) + 4, 5, 16))
 
 
-def tube(pts, r, attr, segments, radius=None, cap=True, angles=None):
+def tube(pts, r, attr, segments, radius=None, cap=True, angles=None, smooth=False):
     """A swept tube with outward normals; `radius(radial, i)` overrides r per ring vertex, and `angles` (about the
-    first ring's frame, increasing) the even spacing of `segments` round each ring."""
+    first ring's frame, increasing) the even spacing of `segments` round each ring. A `smooth` tube's normals point straight
+    out from its line, whatever its bends and taper, so mesh_thin reads each ring's own radius from them."""
     n = len(pts)
     t = np.gradient(pts, axis=0)
     t /= np.linalg.norm(t, axis=1, keepdims=True)
     nx = np.empty_like(pts)
     nx[0] = perpendicular(t[0])
     for i in range(1, n):
-        v = nx[i - 1] - (nx[i - 1] @ t[i]) * t[i]
-        nx[i] = v / np.linalg.norm(v)
+        v = nx[i - 1] - dot(nx[i - 1], t[i]) * t[i]
+        nx[i] = v / norm(v)
     bx = np.cross(t, nx)
     a = 2 * np.pi * np.arange(segments) / segments if angles is None else np.asarray(angles)
     segments = len(a)
@@ -285,8 +351,8 @@ def tube(pts, r, attr, segments, radius=None, cap=True, angles=None):
         last = (n - 1) * segments
         idx = np.vstack([idx, np.stack([last + np.arange(segments), last + (np.arange(segments) + 1) % segments,
                                         np.full(segments, tip)], -1)])
-    return Mesh(pos, vertex_normals(pos, idx, fallback), np.tile(np.asarray(attr, np.uint8), (len(pos), 1)),
-                idx.astype(np.uint32))
+    return Mesh(pos, fallback if smooth else vertex_normals(pos, idx, fallback),
+                np.tile(np.asarray(attr, np.uint8), (len(pos), 1)), idx.astype(np.uint32))
 
 
 def vertex_normals(pos, idx, fallback):
@@ -327,7 +393,7 @@ def lumpy(v, rng, amp, waves=5, freq=2.6):
     k = rng.normal(size=(waves, 3))
     k *= freq / np.linalg.norm(k, axis=1, keepdims=True)
     phase = rng.uniform(0, 2 * np.pi, waves)
-    return v * (1 + amp * np.sin(v @ k.T + phase).mean(axis=1, keepdims=True))
+    return v * (1 + amp * np.sin(dot(v, k.T) + phase).mean(axis=1, keepdims=True))
 
 
 def faces_out(pos, idx, centre):
@@ -345,7 +411,7 @@ def blob(centre, radii, attr, rng, subdivisions=0, lumps=0.15, outward=None):
     v, f = icosahedron(subdivisions)
     yaw = rng.uniform(0, 2 * np.pi)
     rot = np.array([[math.cos(yaw), 0, -math.sin(yaw)], [0, 1, 0], [math.sin(yaw), 0, math.cos(yaw)]])
-    pos = centre + (lumpy(v, rng, lumps) * radii) @ rot.T
+    pos = centre + dot(lumpy(v, rng, lumps) * radii, rot.T)
     f, nrm = faces_out(pos, f, centre)
     if outward is not None:
         nrm = 0.7 * nrm + 0.3 * unit(outward)
@@ -372,7 +438,7 @@ def trunk_mesh(trunk, gap, segments=TRUNK_SEGMENTS, knot=None, fine=False):
         t0 = unit(lean)
         nx = perpendicular(t0)
         u = np.array([math.cos(knot[0]), 0.0, math.sin(knot[0])])
-        centre = math.atan2(u @ np.cross(t0, nx), u @ nx)       # the knot's angle about the tube's own frame
+        centre = math.atan2(dot(u, np.cross(t0, nx)), dot(u, nx))       # the knot's angle about the tube's own frame
         reach = float(trunk_radius(np.array([knot[0]]), np.array([knot[1]]), gap)[0])
         span, step = BURL_SPAN_M / reach, BURL_STEP_M / reach
         even = 2 * np.pi * np.arange(segments) / segments
@@ -448,7 +514,7 @@ def mouth(ground, gap):
         idx = np.vstack([idx, np.stack([last + (np.arange(16) + 1) % 16, last + np.arange(16), np.full(16, end)], -1)])
         return pos, idx.astype(np.uint32)
 
-    axis = lambda p: rim + np.clip((p - rim) @ d, 0, None)[:, None] * d
+    axis = lambda p: rim + np.clip(dot(p - rim, d), 0, None)[:, None] * d
     pos, idx = sleeve(1.3, np.linspace(1.0, 0.55, 9))
     nrm = axis(pos) - pos                              # seen from inside: normals towards the tunnel's axis
     nrm[-1] = -d
@@ -466,23 +532,29 @@ def oriented_by(m):
     return m._replace(idx=idx)
 
 
-def foliage(branches, seed, subdivisions=2, clumps=True, grow=1.0):
-    """Leaves: a lumpy mass round each branch's twig ends (grown by `grow` where coarser levels drop the clumps), and
-    small clumps on twigs that reach out of it, their normals leaning out from the crown's middle so the canopy lights
-    as one. Each mass and clump has its own seeded lumps, so every level puts them in the same places."""
-    groups, tips = [], [b.pts[-1] for b in branches if b.level >= 2]
-    centre = np.mean(tips, axis=0)
+def masses(branches, grow=1.0):
+    """The leaf masses, one round each branch's twig ends, as (middle, radius across, those ends)."""
+    groups, out = [], []
     for b in branches:
         if b.level == 2:
             groups.append([b])
         elif b.level == 3 and groups:
             groups[-1].append(b)
-    out = []
-    for k, group in enumerate(groups):
+    for group in groups:
         ends = np.array([b.pts[-1] for b in group])
         mid = ends.mean(axis=0) + 0.2 * Y
         r = float(np.clip(0.8 * np.linalg.norm(ends - mid, axis=1).max() + 0.6, *MASS_M))
-        r = max(min(r * grow, (CROWN_M + 0.3 - math.hypot(mid[0], mid[2])) / (1 + MASS_LUMPS)), MASS_M[0] / 2)
+        out.append((mid, max(min(r * grow, (CROWN_M + 0.3 - math.hypot(mid[0], mid[2])) / (1 + MASS_LUMPS)), MASS_M[0] / 2), ends))
+    return out
+
+
+def foliage(branches, seed, subdivisions=2, clumps=True, grow=1.0):
+    """Leaves: a lumpy mass round each branch's twig ends (grown by `grow` where coarser levels drop the clumps), and
+    small clumps on twigs that reach out of it, their normals leaning out from the crown's middle so the canopy lights
+    as one. Each mass and clump has its own seeded lumps, so every level puts them in the same places."""
+    centre = np.mean([b.pts[-1] for b in branches if b.level >= 2], axis=0)
+    out = []
+    for k, (mid, r, ends) in enumerate(masses(branches, grow)):
         out.append(blob(mid, (r, 0.75 * r, r), LEAVES, np.random.default_rng([seed, 1, k]), subdivisions=subdivisions,
                         lumps=MASS_LUMPS, outward=mid - centre))
         if clumps:
@@ -503,13 +575,14 @@ class Level(NamedTuple):
     grow: float         # the leaf masses' growth, standing in for dropped twigs and clumps
     roots: bool
     details: bool       # the tunnel mouth
+    whips: bool         # whole wherever the tree is seen; they cast no shadow (mesh_thin.UNCAST)
 
 
 LEVELS = {
-    "lod0": Level(3, 1, 1.0, TRUNK_SEGMENTS, 2, True, 1.0, True, True),
-    "lod1": Level(2, 2, 0.5, 24, 1, False, 1.12, True, True),
-    "lod2": Level(1, 3, 0.0, 10, 0, False, 1.2, True, False),
-    "shadow": Level(2, 3, 0.0, 10, 1, False, 1.12, False, False),
+    "lod0": Level(3, 1, 1.0, TRUNK_SEGMENTS, 2, True, 1.0, True, True, True),
+    "lod1": Level(2, 2, 0.5, 24, 1, False, 1.12, True, True, True),
+    "lod2": Level(1, 3, 0.0, 10, 0, False, 1.2, True, False, True),
+    "shadow": Level(2, 3, 0.0, 10, 1, False, 1.12, False, False, False),
 }
 
 
@@ -539,7 +612,8 @@ def meshes(branches, ground, gap, seed=SEED, level=LEVELS["lod0"]):
     wood.append(concat(piece))
     leaves = foliage(branches, seed, level.leaves, level.clumps, level.grow)
     half = len(leaves) // 2
-    return [concat(base)] + wood + [concat(leaves[:half]), concat(leaves[half:])]
+    rods = [tube(pts, r, WHIP, WHIP_SIDES, smooth=True) for pts, r in whips(branches, ground, gap, seed)] if level.whips else []
+    return [concat(base)] + wood + [concat(leaves[:half]), concat(leaves[half:])] + ([concat(rods)] if rods else [])
 
 
 def levels(ground, gap=-math.pi / 2, seed=SEED):

@@ -194,10 +194,8 @@ def owlery_bare_windows(world):
     order = np.argsort(r[wall])
     share = np.cumsum(size[wall][order]) / size[wall].sum()
     a, m, b = (float(np.interp(q, share, r[wall][order])) for q in (0.05, 0.5, 0.95))
-    return {"glazed_windows": len(windows), "windows": len(windows), "out_of_round": 100.0 * max(b - m, m - a) / m}, {
-        "wall_radius": m,
-        "note": "the build gives this storey's windows a pane each, and leaves none of them open",
-    }
+    glazed = sum(all(p is not q for q in P.bare_windows(world)) for p in windows)
+    return {"glazed_windows": glazed, "windows": len(windows), "out_of_round": 100.0 * max(b - m, m - a) / m}, {"wall_radius": m}
 
 
 def carriage_steps(world):

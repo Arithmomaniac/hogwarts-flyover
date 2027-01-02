@@ -241,6 +241,23 @@ class CastleOpeningTests(unittest.TestCase):
             with self.subTest(tower=name):
                 self.assertGreaterEqual(int((np.hypot(self.centre[:, 0] - x, self.centre[:, 2] - z) < 1.3 * r + 1.0).sum()), 3)
 
+    def test_none_of_the_owlerys_windows_has_glass(self):
+        # GoF 15: "The Owlery was a circular stone room, rather cold and draughty, because none of the windows had glass in
+        # them", "situated at the top of West Tower": the tower's top storey opens on the dark room, its storeys below glazed
+        x, z = self.meta["named"]["WT"]
+        base = world.levels()["platform"]
+        bare = np.all(self.attr == mesh_castle.BARE, axis=1)
+        self.assertGreater(int(bare.sum()), 0)
+        mid = self.tris[bare].mean(axis=1)
+        self.assertLess(float(np.hypot(mid[:, 0] - x, mid[:, 2] - z).max()), 4.6)          # nowhere else in the castle
+        sills = self.tris[bare][:, :, 1].min()
+        near = np.hypot(self.centre[:, 0] - x, self.centre[:, 2] - z) < 4.6
+        below = self.centre[near, 1] - self.size[near, 1] / 2
+        self.assertGreaterEqual(int(near.sum()), 10)                                      # the glazed storeys
+        self.assertGreater(sills - base, 30.0)                                            # "at the top"
+        self.assertGreater(sills, float(below.max()) + 3.0)                               # and every pane is lower
+        feet = {tuple(np.round(t.mean(axis=0)[[0, 2]] * 2)) for t in self.tris[bare] if np.ptp(t[:, 1]) > 1.0}
+        self.assertGreaterEqual(len(feet), 3)
     def test_gryffindors_turrets_and_the_thin_columns_have_windows(self):
         towers = self.meta["towers"]
         pick = lambda name: min(range(len(towers)), key=lambda i: math.dist(towers[i][:2], self.meta["named"][name]))
@@ -429,6 +446,48 @@ class CastleEntranceTests(unittest.TestCase):
         last = self.tris[treads][np.isclose(self.tris[treads][:, :, 1].mean(axis=1), levels[-1], atol=0.01)]
         front = last.reshape(-1, 3)[np.argmax((last.reshape(-1, 3) - centre) @ self.out)]
         self.assertLess(levels[-1] - self.ground(front + self.out * 0.2), 0.4)   # one short step down to the grass
+
+    def test_the_front_doors_show_from_the_astronomy_towers_parapet(self):
+        """OotP 31: "the front doors of the castle opened directly below the parapet where he was standing". Someone leaning
+        0.3 m out over the parapet sees the lower part of the leaves themselves, past the arch they are set back under."""
+        i = min(range(len(self.meta["towers"])), key=lambda k: math.dist(self.meta["towers"][k][:2], self.meta["named"]["AT"]))
+        tower = self.tris[np.all(self.attr == (4, mesh_castle.MESH_TOWER_AUX + i), axis=1)].reshape(-1, 3)
+        x, z = self.at
+        top = tower[:, 1].max()
+        reach = np.hypot(tower[:, 0] - x, tower[:, 2] - z)[tower[:, 1] > top - 3.0].max() + 0.3
+        centre = (self.door.min(axis=0) + self.door.max(axis=0)) / 2
+        side = np.array([-self.out[2], 0.0, self.out[0]])
+        half = np.abs((self.door - centre) @ side).max()
+        foot, spring = self.door[:, 1].min(), self.door[:, 1].max() - half
+        rows = np.linspace(foot + 0.05, spring, 12)
+        leaves = np.array([[*(centre + side * s * half + self.out * 0.02)[:1], y, *(centre + side * s * half + self.out * 0.02)[2:]]
+                           for y in rows for s in np.linspace(-0.9, 0.9, 5)])
+        a = np.radians(np.arange(180.0, 360.0, 5.0))                                       # the west side of its parapet
+        eyes = np.column_stack([x + reach * np.sin(a), np.full(len(a), top + 0.3), z + reach * np.cos(a)])
+        starts = np.repeat(eyes, len(leaves), axis=0)
+        hidden = segment_hits(starts, np.tile(leaves, (len(eyes), 1)) - starts, 0.9995, self.tris)
+        self.assertGreater(1.0 - hidden.reshape(len(eyes), -1).mean(axis=1).min(), 0.1)
+
+    def test_a_low_bright_window_stands_by_the_steps_before_the_great_hall(self):
+        """CoS 5: Ron, "dropping his trunk at the foot of the front steps and crossing quietly to look through a brightly lit
+        window", peers in at the Great Hall. On the Hall's side of the doors, the right as one goes in, a lit window stands
+        low enough for a boy to look through and wide enough for two. The Hall itself lies 4.8 m from it, behind the front
+        block, so this is not a window of the Hall (decision hall-window-by-the-steps)."""
+        centre = (self.door.min(axis=0) + self.door.max(axis=0)) / 2
+        right = np.array([-self.out[2], 0.0, self.out[0]])                                # facing the doors from outside
+        lit = self.tris[np.all(self.attr == (4, mesh_castle.GLASS_LIT), axis=1)]
+        rel = lit.mean(axis=1) - centre
+        mine = (rel @ right > 2.5) & (rel @ right < 10.0) & (np.abs(rel @ self.out) < 2.0) & (lit[:, :, 1].min(axis=1) < centre[1])
+        self.assertTrue(mine.any())
+        pts = lit[mine].reshape(-1, 3)
+        self.assertAlmostEqual(float(np.ptp(pts @ right)), mesh_castle.HALL_WINDOW[0], delta=0.02)
+        self.assertAlmostEqual(float(np.ptp(pts[:, 1])), mesh_castle.HALL_WINDOW[1], delta=0.05)    # its arch is faceted
+        self.assertGreater(float(np.ptp(pts @ right)), 1.0)
+        at = pts.mean(axis=0)
+        self.assertLess(pts[:, 1].min() - self.ground(at + self.out * 1.5), 1.5)
+        inside = castle_class_sd(world.data())[..., CASTLE_CLASSES.index("great_hall")] < 0.0
+        east, north = Grid(self.meta["castle"]).to_world(*np.nonzero(inside))
+        self.assertGreater(float(np.hypot(east - at[0], north - at[2]).min()), 4.0)
 
 
 class CastlePendTests(unittest.TestCase):

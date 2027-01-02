@@ -19,8 +19,12 @@ import numpy as np
 from shapely.geometry import box
 from shapely.geometry.polygon import orient
 
+from portable import dot, norm
+
 BACKENDS = ("cgal", "inrepo")
 BACKEND = "cgal"
+FACE_EPS_M = 1e-9     # how far a face's corners may be out by rounding: where one touches itself, manifold3d's own
+                      # allowance is too small for it, and folds the face's triangles over each other by the last digit
 
 
 def roof(outline, angles, backend=None, cap=None):
@@ -87,11 +91,11 @@ def _cgal(rings, per_ring, cap):
         for i in range(len(p)):                      # Newell's normal
             a, b = p[i], p[(i + 1) % len(p)]
             n += [(a[1] - b[1]) * (a[2] + b[2]), (a[2] - b[2]) * (a[0] + b[0]), (a[0] - b[0]) * (a[1] + b[1])]
-        n /= np.linalg.norm(n)
+        n /= norm(n)
         u = np.cross(n, [0.0, 0.0, 1.0] if abs(n[2]) < 0.9 else [1.0, 0.0, 0.0])
-        u /= np.linalg.norm(u)
+        u /= norm(u)
         w = np.cross(n, u)
-        for t in np.asarray(m3.triangulate([np.column_stack([p @ u, p @ w])])):
+        for t in np.asarray(m3.triangulate([np.column_stack([dot(p, u), dot(p, w)])], FACE_EPS_M)):
             tris.append([face[k] for k in t])
     return v, np.asarray(tris, np.int64)
 
@@ -150,7 +154,7 @@ def _inset(rings, per_ring, h):
         for k in range(len(ring)):
             a, b = ring[k], ring[(k + 1) % len(ring)]
             d = b - a
-            n = np.array([d[1], -d[0]]) / np.linalg.norm(d)            # out of the material, for either ring
+            n = np.array([d[1], -d[0]]) / norm(d)            # out of the material, for either ring
             run = 0.0 if angles[k] >= 89.999 else h / math.tan(math.radians(angles[k]))
             lines.append((a - n * run, d))
         pts = []

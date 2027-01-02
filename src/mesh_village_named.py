@@ -21,6 +21,7 @@ from shapely.geometry import LineString, Polygon, box
 from shapely.geometry.polygon import orient
 
 import mesh_village_plan as plan
+from portable import dot, norm
 
 HOGS_HEAD, SHACK, HONEYDUKES, BROOMSTICKS = "hogs-head", "shrieking-shack", "honeydukes", "three-broomsticks"
 KIRK, SCHOOL, DISTILLERY, HALL, HANGAR = "kirk", "school", "distillery", "village-hall", "carriage-hangar"
@@ -288,7 +289,7 @@ def _shack(b):
     u, st, f = b.u, b.st, b.fp.frame
     free = [k for k in range(len(b.edges)) if k not in u.party]
     centre = f.world(np.asarray(u.outline.centroid.coords[0]))
-    castle = max(free, key=lambda k: float(_facing(b, k) @ (-centre / np.linalg.norm(centre))))
+    castle = max(free, key=lambda k: float(dot(_facing(b, k), -centre / norm(centre))))
     zf, upper = b.z_floor, b.z_floor + mv.STOREY_M + mv.SILL_M - 0.1
     for k in free:
         _, _, _, length = b._facade(k)
@@ -330,7 +331,7 @@ def _fence(b):
     ring = np.asarray(orient(b.u.outline.buffer(FENCE["out"], join_style=2), 1.0).exterior.coords)
     pts = []
     for p, q in zip(ring[:-1], ring[1:]):
-        n = max(1, math.ceil(float(np.linalg.norm(q - p)) / FENCE["post"]))
+        n = max(1, math.ceil(float(norm(q - p)) / FENCE["post"]))
         pts += [p + (q - p) * i / n for i in range(n)]
     pts = np.array(pts)
     world = b.fp.frame.world(pts)
@@ -355,7 +356,7 @@ def _facing(b, k):
     a, c = b.edges[k]
     mid = (a + c) / 2
     n = b.fp.frame.world(mid + plan.outward(a, c)) - b.fp.frame.world(mid)
-    return n / np.linalg.norm(n)
+    return n / norm(n)
 
 
 def _kirk(b):
@@ -366,12 +367,12 @@ def _kirk(b):
     lengths = [b._facade(k)[3] for k in range(len(b.edges))]
     sides = [k for k, length in enumerate(lengths) if length > max(lengths) - 0.01]
     west, east = sorted((k for k in range(len(lengths)) if k not in sides),
-                        key=lambda k: -float(_facing(b, k) @ np.array([-1.0, 0.0])))
+                        key=lambda k: -float(dot(_facing(b, k), np.array([-1.0, 0.0]))))
     porches = [w.outline for w in b.v.units[u.cid] if w.part == u.part and w is not u]
     for k in sides:
         a, t, n, length = b._facade(k)
         taken = [(float(min(p)), float(max(p))) for p in
-                 (((np.asarray(g.exterior.coords) - a) @ t) for g in porches
+                 (dot(np.asarray(g.exterior.coords) - a, t) for g in porches
                   if g.distance(LineString([a, a + t * length])) < 0.05)]
         count = max(2, int((length - 2.0) // LANCET["every"]))
         bay = (length - 2.0) / count
@@ -545,7 +546,7 @@ def _kiln(b):
     b._window(k, length / 2 + 1.6, zf + mv.SILL_M, 0.7, 1.0)
     v, _ = roofs.roof(b.u.outline, b.angles)
     peak = v[v[:, 2] >= v[:, 2].max() - 1e-6][:, :2].mean(axis=0)
-    s, o = float((peak - a) @ t), float((peak - a) @ n)
+    s, o = float(dot(peak - a, t)), float(dot(peak - a, n))
     w = VENT["wide"]
     z0 = b.z_ridge - w / 2 * math.tan(math.radians(b.st.pitch)) - 0.1       # down to meet the slopes at its sides
     z1 = b.z_ridge + VENT["high"]
@@ -586,16 +587,16 @@ def _owl_loft(b):
     v, f = roofs.roof(b.u.outline, b.angles)
     top = v[:, 2] >= v[:, 2].max() - 1e-6
     p, q = max(((v[i, :2], v[j, :2]) for tri in f for i, j in zip(tri, np.roll(tri, -1)) if top[i] and top[j]),
-               key=lambda e: float(np.linalg.norm(e[1] - e[0])))
-    span = float(np.linalg.norm(q - p))
+               key=lambda e: float(norm(e[1] - e[0])))
+    span = float(norm(q - p))
     d = (q - p) / span
     a, t, _, length = b._facade(b.u.front)
-    front = float((a + t * length / 2 - p) @ d) if abs(float(t @ d)) > 0.7 else span / 2
+    front = float(dot(a + t * length / 2 - p, d)) if abs(float(dot(t, d))) > 0.7 else span / 2
     long, wide = min(LOFT["long"], span), LOFT["wide"]
     c = p + d * min(max(front, long / 2), span - long / 2)
-    k = max(range(len(b.edges)), key=lambda k: abs(float(b._facade(k)[1] @ d)))     # a facade along the ridge
+    k = max(range(len(b.edges)), key=lambda k: abs(float(dot(b._facade(k)[1], d))))     # a facade along the ridge
     a, t, n, _ = b._facade(k)
-    s, o = float((c - a) @ t), float((c - a) @ n)
+    s, o = float(dot(c - a, t)), float(dot(c - a, n))
     z0 = b.z_ridge - wide / 2 * math.tan(math.radians(b.st.pitch)) - 0.1
     z1 = b.z_ridge + LOFT["high"]
     b.feature(b._local_box(k, s, o - wide / 2, o + wide / 2, z0, z1, long, "weatherboard", back=True))
@@ -707,14 +708,14 @@ def _bay(b, k, s):
     top = b.z_floor + BAY["top"]
     b.solids.append((b._prism(poly, b.z_bottom, top), mv._material(b.st.wall), "feature"))
     sides = plan.edges(poly)
-    against = [abs(float(((p + q) / 2 - c) @ n) + BAY["into"]) < 1e-6 for p, q in sides]
+    against = [abs(float(dot((p + q) / 2 - c, n)) + BAY["into"]) < 1e-6 for p, q in sides]
     angles = [90.0 if w else BAY["pitch"] for w in against]
     rise = (d + BAY["into"]) * math.tan(math.radians(BAY["pitch"]))
     b.solids.append((b._roof_mesh(poly, angles, top, cap=rise), mv._material(b.st.roof_material), "feature"))
     for (p, q), w in zip(sides, against):
         if w:
             continue
-        span = float(np.linalg.norm(q - p))
+        span = float(norm(q - p))
         tf = (q - p) / span
         b._opening((p + q) / 2, tf, plan.outward(p, q), b.z_floor + BAY["sill"], min(0.8, span - 0.36),
                    BAY["head"] - BAY["sill"], "glass-dark", b.st.wall)

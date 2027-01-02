@@ -5,7 +5,8 @@ from pathlib import Path
 from tools.manifest.common import CP, FOOTPRINT, G, GM, H, HM, asset, choice, decision, ft, labels, note, q
 
 FAMILY = "grounds"
-BUILT = {"hut", "hut-garden", "pitch", "gates", "grounds-walls", "field-boundaries", "tomb", "harbour-mouth", "bridges"}
+BUILT = {"hut", "hut-garden", "pitch", "gates", "grounds-walls", "field-boundaries", "tomb", "shore-bush", "harbour-mouth",
+         "bridges"}
 CENSUS = {22: (-291.55, -191.53), 66: (-243.6, -535.64)}
 STANDS = (59, 61, 62, 64, 67, 68, 69, 71)
 GARDEN = Path(__file__).resolve().parents[1] / "data" / "grounds" / "garden-trace.json"
@@ -102,13 +103,25 @@ def assets(ctx):
               dimensions={"length_m": 3.4, "width_m": 2.0, "height_m": 1.78}, parts=["two steps", "plinth", "chest",
                                                                                      "ridged lid"],
               decisions=["tomb-chest", "later-books-hidden"]),
+        asset("shore-bush", "grounds", "The bush at the edge of the lake", [
+            q(G, "There was a bush at the very edge of the water."),
+            q(G, "on the side nearest to Hagrid's house, and which commands a view of the West Tower and windows to the"
+                 " right of it")],
+              inputs=["meta.lake"],
+              traced=[{"id": "shore-bush", "frame": GM,
+                       "feature": "the south end, at the water's edge, of the scrub drawn along the shore nearest"
+                                  " Hagrid's house",
+                       "plan_px": [[965.7, 1233.8]]}],
+              dimensions={"height_m": 1.8, "width_m": 3.0}, parts=["one rounded, leafy bush"],
+              materials=["the field hedges' green"],
+              decisions=["shore-bush"]),
         asset("harbour-mouth", "grounds", "Cliff opening to the underground harbour", [
             q(G, "a wide, ivy-curtained opening which leads into a water-filled channel which penetrates the"
                  " cliff-face")],
             labels=labels(GM, "1f") + labels(CP, "WG"), inputs=["meta.lake", "meta.extras.harbour"],
             traced=[{"id": "harbour-mouth", "frame": GM, "feature": "tunnel mouth (1f) near map px (1424, 944)",
                      "plan_px": [[1424.0, 944.0]]}],
-            dimensions={"opening_width_m": 4.5, "crown_above_water_m": 2.0, "ivy_to_above_water_m": 1.0,
+            dimensions={"opening_width_m": 4.5, "crown_above_water_m": 2.0, "ivy_into_water_m": 0.6,
                         "recess_depth_m": 10.0},
             parts=["recessed cliff opening", "rock roof and closed back", "ivy curtain"],
             materials=["dark cliff rock", "ivy"], decisions=["harbour-local-cutout", "harbour-heads-down"]),
@@ -220,10 +233,25 @@ def decisions(ctx):
             q(G, "a wide, ivy-curtained opening which leads into a water-filled channel which penetrates the"
                  " cliff-face")),
         "harbour-heads-down": decision(
-            "The opening is wide and low: a wide elliptical arch whose crown stands 2 m above the water, curtained by"
-            " ivy hanging to 1 m above it, so the boats pass in under the ivy with heads bent.",
+            "The opening is wide and low: a wide elliptical arch whose crown stands 2 m above the water, hidden by"
+            " a curtain of ivy in tiers of flat, ragged strands: the ones that hang from the rock above it, to about 1 m"
+            " over the water, and the same again from behind them, to uneven ends at the water. A last tier in the arch's"
+            " shade trails in the water and closes the gaps. The boats push in through the ivy, under the low arch, with"
+            " heads bent. Only the first tier hung there before, and left the lower half of the opening in plain view.",
             q(G, "yelled Hagrid as the first boats reached the cliff"), q(G, "they all bent their heads"),
             q(G, "a curtain of ivy which hid a wide opening in the cliff face"), inferred=True),
+        "shore-bush": decision(
+            "One bush stands at the lake's brink on the shore nearest Hagrid's house, about 3 m along the shore and as"
+            " high as a man, of the field hedges' green, its surface broken into leaves a hand long, the same until"
+            " more than a kilometre off. From behind it the West Tower and the windows to the right of"
+            " it are in view, and the far bank lies some 90 m away over the water. White Hound's map draws scrub along"
+            " this shore without a label; the bush stands at the south end of it, where the drawn trees leave the most of"
+            " the tower in view. Her labelled bushes by the lake (7b), on the point below the castle, are a clump apart"
+            " and are not built.",
+            q(G, "There was a bush at the very edge of the water. Harry threw himself behind it"),
+            q(G, "began counting the windows to the right of the West Tower"),
+            q(G, "The attack by the Dementors on Sirius took place on the opposite bank"),
+            note(GM, "scrub drawn along the west shore, north of the pitch's near end"), inferred=True),
         "bridges-stone-arch": decision(
             "Wherever a road or path runs between two pieces of a burn in the data, a small rubble-stone bridge carries"
             " it over as one structure: a spandrel wall at each face, where the burn leaves the road's bank, rising into"

@@ -11,6 +11,7 @@ import shapely
 from shapely.geometry import Polygon
 
 from mesh_geometry import Mesh, concat, heights, indexed, oriented
+from portable import dot, norm
 
 ARCH_FACET_M = 0.45        # arch heads are faceted about this finely, with an odd count so the crown is level
 EDGE_M = 0.3               # least masonry between an opening and the wall's edges or another opening
@@ -120,8 +121,8 @@ def tube(near, far, attr):
     quads = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
     centre = quads.mean(axis=1)
     p0, p1 = near.mean(axis=0), far.mean(axis=0)
-    axis = (p1 - p0) / np.linalg.norm(p1 - p0)
-    inward = p0 + np.outer((centre - p0) @ axis, axis) - centre
+    axis = (p1 - p0) / norm(p1 - p0)
+    inward = p0 + np.outer(dot(centre - p0, axis), axis) - centre
     n = np.cross(quads[:, 1] - quads[:, 0], quads[:, 2] - quads[:, 0])
     n /= np.linalg.norm(n, axis=1, keepdims=True)
     n *= np.where(np.einsum("ij,ij->i", n, inward) < 0, -1.0, 1.0)[:, None]
