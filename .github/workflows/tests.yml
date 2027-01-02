@@ -23,11 +23,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Asset tests, suite: assets }
-          - { name: "Asset tests, ground raised 140 m", suite: assets --shift 140 }
-          - { name: "Asset tests, ground lowered 140 m", suite: assets --shift -140 }
-          - { name: Tools tests, suite: tools }
-          - { name: Page checks, suite: checks }
+          - { name: Site tests, suite: site }
+          - { name: Build without its cache, suite: uncached }
     env:
       PYTHONUTF8: "1"
     steps:
@@ -51,12 +48,14 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           uv pip sync requirements.lock.txt --python .venv\Scripts\python.exe
       - name: Fetch Blender and the star catalogue, which the tools tests read
-        if: matrix.suite == 'tools'
         shell: pwsh
         run: |
           .venv\Scripts\python.exe -X utf8 -m tools.blender.fetch
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .venv\Scripts\python.exe -X utf8 -m tools.stars fetch
+      - name: Print every suite's key
+        shell: pwsh
+        run: .venv\Scripts\python.exe -X utf8 .github\keys.py
       - name: Run the tests
         shell: python
         env:
