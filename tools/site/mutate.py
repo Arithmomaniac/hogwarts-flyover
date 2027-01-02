@@ -531,7 +531,7 @@ MUTATIONS = [
     Mutation("the pines across the path to the lake", "src/grounds_grade.py", "SHORE_PATH_M, SHORE_BEACH_M = 2.6, 4.0",
              "SHORE_PATH_M, SHORE_BEACH_M = 0.0, 4.0",
              (GRADE + "test_the_pines_reach_the_lake_with_the_path_leaving_it_and_the_beach_clear",)),
-    Mutation("the drive left as narrow as its ink", "src/common.py", '"drive_m": 7.5,', '"drive_m": None,',
+    Mutation("the drive left as narrow as its ink", "src/common.py", '"drive_m": 7.7,', '"drive_m": None,',
              (PACKED + "test_the_drive_is_wide_enough_for_two_carriages_between_hedges_that_stand_clear_of_it",), rebuild="x"),
     Mutation("the drive widened over its loop's grass", "src/grounds_grade.py",
              "    line = line[:len(line) if off_loop.all() else int(np.argmin(off_loop))]\n", "",

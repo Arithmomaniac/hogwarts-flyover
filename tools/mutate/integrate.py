@@ -344,7 +344,14 @@ MUTATIONS = [
     Mutation("the field's boundary line centred on its edge", "frag4.glsl",
              "lineShare(d + 0.5 * PAINT_M, PAINT_M, pix)", "lineShare(d, PAINT_M, pix)",
              ("test_render_ground.GroundLookTests."
-              "test_the_quidditch_fields_lines_are_painted_where_the_book_and_white_hounds_plan_put_them",)),
+              "test_the_page_paints_the_field_where_the_scorecard_reads_its_lines",)),
+    Mutation("the field's lines not painted at all", "frag4.glsl",
+             "  return mix(a, vec3(0.5, 0.5, 0.46), min(paint, 1.) * 0.85); ", "  return a; ",
+             ("test_render_ground.GroundLookTests."
+              "test_the_page_paints_the_field_where_the_scorecard_reads_its_lines",)),
+    Mutation("the Forest's path a solid strip past the grounds map", "frag4.glsl",
+             "rid * rid * rid * rid * (0.6 + 0.3 * vnoise(p.xz * 0.35))", "smoothstep(0.55, 0.7, rid)",
+             ("test_render_ground.GroundLookTests.test_the_forests_path_is_drawn_clear_of_trees_beyond_the_detailed_map",)),
     Mutation("trees left standing on the Forest's path", "frag5.glsl",
              " * step(FPATH_CLEAR_M, forestPathD(ctr));", ";",
              ("test_render_ground.GroundLookTests.test_the_forests_path_is_drawn_clear_of_trees_beyond_the_detailed_map",)),

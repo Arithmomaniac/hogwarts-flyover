@@ -240,7 +240,7 @@ float detailH(vec2 xz, GS g, float t) {
 // metres from the middle of White Hound's path towards Grawp's clearing (meta.forest_path), where his Forest map carries
 // it on past the grounds map, whose paths the local layer draws: that layer's 2 m texels end there, and the Forest
 // layer's, 8 m wide, would cut a ride for it. 1e3 or so farther off than FPATH_FAR
-#define FPATH_M 1.25              // half its width, as the grounds map inks it
+#define FPATH_SOFT_M2 3.          // its earth thins as exp(-d2 / this), as the local layer draws the path that leads here
 #define FPATH_CLEAR_M 3.5         // no trunk stands nearer its middle, as round the grounds map's
 #define FPATH_FAR 12.
 const vec2 FPATHS[FPATH_N] = vec2[FPATH_N](FPATH);

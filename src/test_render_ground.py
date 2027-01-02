@@ -10,7 +10,7 @@ import shapely
 from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 
 import mesh_grounds  # noqa: E402
 from mesh_source import Grid, decode, inside_m, load_data  # noqa: E402
@@ -57,6 +57,7 @@ BEDS_TEETH_M = 0.12
 # the Quidditch field's lines (frag4.glsl pitchAlb), from FIELD_VIEW_M above each: a pixel counts as painted where its
 # blue is more than PAINTED of its green (0.25 on the turf, 0.92 in the paint), and a line may stand FIELD_TOL_M out
 FT, FIELD_VIEW_M, PAINTED, FIELD_TOL_M = 0.3048, 12.0, 0.55, 0.06
+FIELD_PIXEL_M = 0.02                # about a pixel's width on the turf from there
 FPATH_CLEAR_M = 3.5                 # frag1.glsl: no trunk stands nearer the middle of the Forest's path beyond the 2 m layer
 
 
@@ -283,29 +284,33 @@ class GroundLookTests(RenderTestCase):
     async def test_the_forests_path_is_drawn_clear_of_trees_beyond_the_detailed_map(self):
         """OotP 30: the walk to Grawp leaves a path through the Forest, which White Hound's Forest map carries on past his
         grounds map. Beyond the 2 m layer, whose ink ends there, the page draws it from its middle line: bare earth, redder
-        than the ground beside it, as wide as the grounds map inks it, and no tree stands on it."""
+        than the ground beside it, as wide and as strong as the 2 m layer draws the path that leads to it, and no tree
+        stands on it."""
         data = load_data()
         line = np.array(data["meta"]["forest_path"])
         out = Grid(data["meta"]["local"])
         beyond = [k for k in range(1, len(line) - 1) if inside_m(out, *line[k]) < 0.0]
         self.assertGreater(len(beyond), 5)
+        stands_out = {"layer": [], "line": []}
         trees = await self.page.evaluate("([a, b, c, d]) => __hog.treeList(a, b, c, d)",
                                          [*(line.min(axis=0) - 8.0).tolist(), *(line.max(axis=0) + 8.0).tolist()])
         at = np.array([[t["x"], t["z"]] for t in trees])
         self.assertGreater(len(at), 50)
         way = shapely.LineString(line)
         self.assertGreater(float(shapely.distance(way, shapely.points(at)).min()), FPATH_CLEAR_M - 0.05)
-        for k in beyond[2::4]:
+        for k in [*range(1, 4), *beyond[2::4]]:             # the line starts where the 2 m layer still draws the path
             along = (line[k + 1] - line[k - 1]) / np.linalg.norm(line[k + 1] - line[k - 1])
             xz, rgb = await self.ground_from_above(line[k], along, FIELD_VIEW_M, DBG_NO_TREES)
             off = shapely.distance(way, shapely.points(xz))
             red = np.log(np.maximum(rgb[:, 0], 1e-4)) - np.log(np.maximum(rgb[:, 1], 1e-4))
             on, beside = np.median(red[off < 0.8]), np.median(red[(off > 2.5) & (off < 5.0)])
-            edge = [float(np.median(red[(off > r - 0.1) & (off < r + 0.1)])) for r in (1.0, 1.5)]
+            edge = [float(np.median(red[(off > r - 0.1) & (off < r + 0.1)])) for r in (1.25, 2.25)]
+            stands_out["line" if k in beyond else "layer"].append(on - beside)
             with self.subTest(at=np.round(line[k]).tolist()):
                 self.assertGreater(on - beside, 0.1)
                 self.assertGreater(edge[0], (on + beside) / 2)
                 self.assertLess(edge[1], (on + beside) / 2)
+        self.assertAlmostEqual(np.median(stands_out["line"]) / np.median(stands_out["layer"]), 1.0, delta=0.3)
 
     async def test_the_quidditch_fields_lines_are_painted_where_the_book_and_white_hounds_plan_put_them(self):
         """QTtA 6: an oval "five hundred feet long and a hundred and eighty feet wide with a small central circle
@@ -331,6 +336,40 @@ class GroundLookTests(RenderTestCase):
         r = np.hypot(*(xz - p.c).T)[rgb[:, 2] > PAINTED * rgb[:, 1]]
         self.assertGreater(len(r), 10)
         self.assertAlmostEqual(2.0 * float(np.percentile(r, 98)), 2 * FT, delta=0.1)
+
+    async def test_the_page_paints_the_field_where_the_scorecard_reads_its_lines(self):
+        """The scorecard measures the field from canon_measure_paths.field_paint, a copy of pitchAlb's sums: so that a line
+        drawn elsewhere, or not at all, cannot pass there, the page's own pixels hold the copy to what is drawn. Seen from
+        above, at both ends of both axes, at both scoring areas and in the middle, each pixel is white where the copy says
+        so and green where it says not, and the boundary's outer edge, the arcs and the circle lie where it puts them."""
+        import assets_testing
+        from tools.canon_measure_paths import field_paint
+
+        p = mesh_grounds.pitch_layout(load_data()["meta"]["pitch"])
+        long_, wide, deep = 250 * FT, 90 * FT, 80 * FT
+        spots = {"west end": ("edge", (long_, 0.0), (1.0, 0.0)), "east end": ("edge", (-long_, 0.0), (-1.0, 0.0)),
+                 "south side": ("edge", (0.0, wide), (0.0, 1.0)), "north side": ("edge", (0.0, -wide), (0.0, -1.0)),
+                 "west scoring area": ("arcs", (long_ - deep, 0.0), (1.0, 0.0)),
+                 "east scoring area": ("arcs", (deep - long_, 0.0), (-1.0, 0.0)),
+                 "centre circle": ("circle", (0.0, 0.0), None)}
+        for name, (line, uv, way) in spots.items():
+            height = FIELD_VIEW_M / 2 if way is None else FIELD_VIEW_M
+            xz, rgb = await self.ground_from_above(p.at(*uv), p.along, height)
+            at = (xz - p.c) @ np.column_stack([p.along, p.across])
+            said = field_paint(assets_testing, at, FIELD_PIXEL_M)
+            white, every = rgb[:, 2] > PAINTED * rgb[:, 1], sum(said.values())
+            out = np.hypot(*at.T) if way is None else at @ np.array(way)
+            near = np.full(len(at), True) if way is None else np.abs(at @ np.array([-way[1], way[0]])) < 0.5
+            near &= np.abs(out - (0.0 if way is None else float(np.dot(uv, way)))) < 2.0
+            with self.subTest(at=name):
+                self.assertGreater(int((said[line] > 0.95).sum()), 30)
+                self.assertGreater(float(white[every > 0.95].mean()), 0.97)
+                self.assertLess(float(white[every < 0.01].mean()), 0.005)
+                drawn, copied = out[near & white], out[near & (said[line] >= 0.5)]
+                self.assertGreater(len(drawn), 20)
+                for end in (2, 98):                         # the line's inner edge and its outer
+                    self.assertAlmostEqual(float(np.percentile(drawn, end)), float(np.percentile(copied, end)),
+                                           delta=FIELD_TOL_M)
 
 
 if __name__ == "__main__":

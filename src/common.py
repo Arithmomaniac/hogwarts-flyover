@@ -64,7 +64,7 @@ SITES = {
                  "place": "near Scardroy in the River Meig glen", "glen": "Strathconon"},
     "x": {"anchor": (-4550.0, 4675.0), "lake": 284.0, "dem": "fabdem", "carve": {"river": 4.0, "stream": 2.5},
           "carve_in_maps": False, "graded": True, "fill_pits": True, "bank": (12.0, 0.4), "base": "mound",
-          "cabin_terrace": 4.1, "drive_m": 7.5, "willow_knoll": 24.0, "willow_lawn": 20.0, "shack_garden": 60.0,
+          "cabin_terrace": 4.1, "drive_m": 7.7, "willow_knoll": 24.0, "willow_lawn": 20.0, "shack_garden": 60.0,
           "aragog_hollow": (-581.0, 1739.0), "grawp_clearing": (-1700.0, 650.0),
           "centaur_clearing": (-604.0, 880.0),
           "portal_m": 180.0, "station_wood": (3.0, 8.4), "train_screen": 10.0,

@@ -657,7 +657,7 @@ def grounds_decisions(choices):
             q(G, "until the path turns the final bend and opens out onto the lakeside"),
             choice(choices["ground_fixes"]), inferred=True),
         "castle-drive-width": decision(
-            "The main drive is 7.5 m wide from the gates to where its turning loop starts, where White Hound's map inks it"
+            "The main drive is 7.7 m wide from the gates to where its turning loop starts, where White Hound's map inks it"
             " 3.9 to 6 m, mostly about 5.2. It flares to that from the gates, which keep their 18 ft. The loop and the"
             " forecourt at the doors stay as inked. Where field hedges line the drive, near the gates, they stood at its"
             " edge, so they stand 2 m further back from it. The book has the drive \"wide\"; that it takes two carriages,"

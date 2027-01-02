@@ -192,12 +192,15 @@ vec3 groundAlb(vec3 p, TS s, float t, float pix, vec3 n, float shingle) {
     float lum = dot(sat, vec3(0.3, 0.55, 0.15));
     cc *= mix(1., clamp(lum / 0.075, 0.65, 1.45), 0.3);
     a = mix(a, cc, g.lw);
-    a = mix(a, vec3(0.17, 0.145, 0.11) * (0.85 + 0.3 * vnoise(p.xz * 1.3)), g.la.r * g.lw);
   }
-  float way = 0., e = max(0.35, 0.5 * pix);          // the Forest's path where the local layer gives out
-  if (g.lw < 1. && fw > 0.) way = 1. - smoothstep(FPATH_M - e, FPATH_M + e, forestPathD(p.xz));
-  if (way > 0.) a = mix(a, vec3(0.17, 0.145, 0.11) * (0.85 + 0.3 * vnoise(p.xz * 1.3)), way);
-  a *= mix(1., 0.6, s.dens * (1. - way));
+  float earth = g.la.r * g.lw, rid = 0.;             // the paths' bare earth, and the strip clear of trees about one
+  if (g.lw < 1. && fw > 0.) {                        // the Forest's path where the local layer gives out, drawn as it does
+    float d = forestPathD(p.xz);
+    rid = exp(-d * d / (4. * FPATH_SOFT_M2));
+    earth = max(earth, rid * rid * rid * rid * (0.6 + 0.3 * vnoise(p.xz * 0.35)));
+  }
+  if (earth > 0.) a = mix(a, vec3(0.17, 0.145, 0.11) * (0.85 + 0.3 * vnoise(p.xz * 1.3)), earth);
+  a *= mix(1., 0.6, s.dens * (1. - rid));
   a *= mix(0.82 + 0.36 * vnoise(p.xz * 0.35), 1., smoothstep(600., 1500., t));
   float rock = smoothstep(0.72, 0.42, n.y) * (1. - 0.5 * g.lw * smoothstep(0.42, 0.6, n.y));
   return rock > 0. ? mix(a, rockAlb(p, n), rock * 0.9) : a;
