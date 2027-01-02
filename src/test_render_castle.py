@@ -55,10 +55,10 @@ class CastleRenderTests(RenderTestCase):
         for attr in ((4, 40), (4, 41)):
             await self.show([box], at=(x - 15.0, z), height=45.0, pitch=-0.5, attr=attr)
             glow[attr] = await self.page.evaluate("""() => {
-                const [w, h] = __hog.probe(0, 0).res, out = [];
+                const [w, h] = __hog.probe(0, 0).res, g = __hog.probeRect(0, 0, w, h), c = __hog.probeColorRect(0, 0, w, h), out = [];
                 for (let y = 1; y < h; y += 3) for (let x = 1; x < w; x += 3) {
-                  const p = __hog.probe(x, y), c = __hog.probeColor(x, y);
-                  if (p.mat === 4 && p.n[0] < -0.9) out.push(0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
+                  const i = y * w + x, [mat, nx] = g[i];
+                  if (mat === 4 && nx < -0.9) out.push(0.2126 * c[4 * i] + 0.7152 * c[4 * i + 1] + 0.0722 * c[4 * i + 2]);
                 }
                 return out; }""")
             self.assertGreater(len(glow[attr]), 200)
@@ -81,11 +81,12 @@ class CastleRenderTests(RenderTestCase):
         await self.show([], at=(x - 15.0, z), height=lift + 2.0, pitch=0.35, soffits=[box], attr=(4, 22))
         faces = await self.page.evaluate("""() => {
             const [w, h] = __hog.probe(0, 0).res, out = { under: [], wall: [] };
+            const g = __hog.probeRect(0, 0, w, h), c = __hog.probeColorRect(0, 0, w, h);
             for (let y = 1; y < h; y += 3) for (let x = 1; x < w; x += 3) {
-              const p = __hog.probe(x, y), c = __hog.probeColor(x, y);
-              if (p.mat !== 4) continue;
-              if (p.n[1] < -0.9) out.under.push(0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
-              else if (p.n[0] < -0.9) out.wall.push(0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
+              const i = y * w + x, [mat, nx, ny] = g[i], lum = 0.2126 * c[4 * i] + 0.7152 * c[4 * i + 1] + 0.0722 * c[4 * i + 2];
+              if (mat !== 4) continue;
+              if (ny < -0.9) out.under.push(lum);
+              else if (nx < -0.9) out.wall.push(lum);
             }
             return out; }""")
         self.assertGreater(len(faces["under"]), 200)

@@ -171,11 +171,12 @@ class RenderTestCase(PageTestCase):
         await self.show([box], at=(x - 15.0, z), height=45.0 + lift, pitch=-0.5, attr=attr)
         faces = await self.page.evaluate("""([mat, sunlit]) => {
             const [w, h] = __hog.probe(0, 0).res, out = { top: [], wall: [] };
+            const g = __hog.probeRect(0, 0, w, h), c = __hog.probeColorRect(0, 0, w, h);
             for (let y = 1; y < h; y += 3) for (let x = 1; x < w; x += 3) {
-              const p = __hog.probe(x, y);
-              if (p.mat !== mat || (sunlit && __hog.probeSun(x, y) < 0.95)) continue;
-              if (p.n[1] > 0.9) out.top.push(__hog.probeColor(x, y).slice(0, 3));
-              else if (p.n[0] < -0.9) out.wall.push(__hog.probeColor(x, y).slice(0, 3));
+              const i = y * w + x, [m, nx, ny] = g[i], colour = Array.from(c.subarray(4 * i, 4 * i + 3));
+              if (m !== mat || (sunlit && __hog.probeSun(x, y) < 0.95)) continue;
+              if (ny > 0.9) out.top.push(colour);
+              else if (nx < -0.9) out.wall.push(colour);
             }
             return out; }""", [attr[0], sunlit])
         looks = {k: np.array(v, float).reshape(-1, 3) for k, v in faces.items()}
@@ -196,9 +197,15 @@ class RenderTestCase(PageTestCase):
         frames = await self.page.evaluate("__hog.frames")
         await self.page.wait_for_function(f"__hog.frames >= {frames + 40}")
         return np.array(await self.page.evaluate("""(mat) => {
-            const [w, h] = __hog.probe(0, 0).res, out = [];
+            const [w, h] = __hog.probe(0, 0).res, g = __hog.probeRect(0, 0, w, h), out = [];
+            // the whole displayed frame, read as probeScreen reads one of its pixels
+            const cv = document.querySelector("canvas"), gl = cv.getContext("webgl2"), shown = new Uint8Array(4 * cv.width * cv.height);
+            gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
+            gl.readPixels(0, 0, cv.width, cv.height, gl.RGBA, gl.UNSIGNED_BYTE, shown);
             for (let y = 2; y < h - 2; y += 3) for (let x = 2; x < w - 2; x += 3) {
-              const p = __hog.probe(x, y);
-              if (p.mat === mat && p.n[0] < -0.9) out.push(__hog.probeScreen((x + 0.5) / w, (y + 0.5) / h));
+              const [m, nx] = g[y * w + x];
+              if (m !== mat || !(nx < -0.9)) continue;
+              const i = Math.floor((y + 0.5) / h * cv.height) * cv.width + Math.floor((x + 0.5) / w * cv.width);
+              out.push(Array.from(shown.subarray(4 * i, 4 * i + 3)));
             }
             return out; }""", attr[0]), float).reshape(-1, 3)

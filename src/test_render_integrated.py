@@ -47,8 +47,8 @@ DBG_NO_CONE = 512                           # the primary march starts at the ca
 SAMPLERS = {"p1": 11, "far": 11, "shadow": 13, "shadeLand": 15, "shadeBuilt": 9, "cone": 9, "sun": 10, "classify": 1, "mesh": 1, "resolve": 1,
             "trees": 0, "treeRecord": 2, "treeInstances": 6, "treeMeshes": 0, "treeShadow": 0, "treeMirror": 0}
 GRID = """(step) => {
-    const v = __hog.probe(0, 0), [w, h] = v.res, out = [];
-    for (let y = 1; y < h; y += step) for (let x = 1; x < w; x += step) { const p = __hog.probe(x, y); out.push([p.mat, p.t]); }
+    const [w, h] = __hog.probe(0, 0).res, g = __hog.probeRect(0, 0, w, h), out = [];
+    for (let y = 1; y < h; y += step) for (let x = 1; x < w; x += step) { const p = g[y * w + x]; out.push([p[0], p[5]]); }
     return out; }"""
 # ground in a court of the castle that at 16:30 only the castle shades, 30 m from any ground that does not qualify
 # (found on the page before integration: shaded with the castle's meshes or the raymarched castle, sunlit with neither)
@@ -833,9 +833,9 @@ class IntegratedSceneTests(RenderTestCase):
             runs = {}
             for dbg in (0, DBG_NO_CONE):
                 await self.page.evaluate(f"__hog.dbg({dbg})")
-                frames = await self.each_frame(f"""() => {{ const v = __hog.probe(0, 0), [w, h] = v.res, out = [];
-                    for (let y = 3; y < h; y += 8) for (let x = 3; x < w; x += 8) {{ const p = __hog.probe(x, y); out.push([p.mat, p.t]); }}
-                    return [v.jit, out]; }}""")                  # a whole jitter cycle each, so their phases pair up
+                frames = await self.each_frame("""() => { const v = __hog.probe(0, 0), [w, h] = v.res, g = __hog.probeRect(0, 0, w, h), out = [];
+                    for (let y = 3; y < h; y += 8) for (let x = 3; x < w; x += 8) { const p = g[y * w + x]; out.push([p[0], p[5]]); }
+                    return [v.jit, out]; }""")                  # a whole jitter cycle each, so their phases pair up
                 runs[dbg] = {tuple(j): np.array(out) for j, out in frames}
             pairs = [(runs[0][j], runs[DBG_NO_CONE][j]) for j in runs[0] if j in runs[DBG_NO_CONE]]
             with self.subTest(view=name):

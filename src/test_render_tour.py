@@ -75,8 +75,8 @@ FOV_TAN = math.tan(math.radians(25.0))      # half the page's field of view (tem
 FRAME_S, JUMP_MPS = 1 / 60, 15.0    # the most the camera's velocity changes from one frame to the next
 JOIN_MPS, JOIN_S = 3.0, 0.3         # ... and within JOIN_S of where a hop meets the legs beside it (1.4 m/s, measured)
 GRID = """() => {
-    const view = __hog.probe(0, 0), [w, h] = view.res, out = [];
-    for (let y = 2; y < h; y += 4) for (let x = 2; x < w; x += 4) { const p = __hog.probe(x, y); out.push([x, y, p.t, p.mat]); }
+    const view = __hog.probe(0, 0), [w, h] = view.res, g = __hog.probeRect(0, 0, w, h), out = [];
+    for (let y = 2; y < h; y += 4) for (let x = 2; x < w; x += 4) { const p = g[y * w + x]; out.push([x, y, p[5], p[0]]); }
     return { view, out }; }"""
 
 
