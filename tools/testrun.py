@@ -167,6 +167,8 @@ class Recorder(unittest.TextTestResult):
         super().stopTest(test)
         record = self.records.setdefault(test.id(), {"outcome": "pass", "detail": ""})
         record["seconds"] = round(time.perf_counter() - self._t0.pop(test.id()), 3)
+        if getattr(test, "note", None):          # what a test says of its own run, whatever its outcome
+            record["note"] = test.note
         cls = type(test)
         if getattr(cls, "adapter", None):
             self.adapters.add(cls.adapter)
@@ -456,6 +458,8 @@ def run(name, gpu=None, shift=None, pattern=None):
         stream.write(f"\n{'outcome':14s} {'seconds':>8s}  test\n")
         for test_id, r in final.items():
             stream.write(f"{r['outcome']:14s} {r.get('seconds', 0.0):8.1f}  {test_id}\n")
+            if r.get("note"):
+                stream.write(f"{'':14s} {'':8s}  NOTE: {r['note']}\n")
         for cls, seconds in loads.items():
             stream.write(f"{'page load':14s} {seconds:8.1f}  {cls}\n")
         for p in problems:

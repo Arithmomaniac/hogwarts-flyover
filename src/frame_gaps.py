@@ -1,14 +1,17 @@
 """The flyover's frame gaps as it plays, with what explains a long one: a Chrome trace and the machine's load.
 
 record() plays a stretch of the page while the browser keeps a rolling trace and this process samples every process's
-CPU time. When the longest gap between two frames passes LONG_MS it saves both, so a freeze that may not come again can
-still be traced to its cause: NAME.trace.json.gz opens in ui.perfetto.dev or edge://tracing, and NAME.load.json holds
-the cores each process kept busy round the gap.
+CPU time. When the longest gap between two frames passes LONG_MS, or the caller's own limit, it saves both, so a freeze
+that may not come again can still be traced to its cause: NAME.trace.json.gz opens in ui.perfetto.dev or edge://tracing,
+and NAME.load.json holds the cores each process kept busy round the gap.
 """
 import asyncio
 import base64
 import contextlib
+import datetime
 import json
+import re
+import subprocess
 import time
 from typing import NamedTuple
 
@@ -18,6 +21,7 @@ LONG_MS = 500                      # a gap traced
 LATE_MS = 25                       # a gap at which a display of 60 frames a second has missed a refresh
 CATEGORIES = ("toplevel", "devtools.timeline", "gpu", "gpu.angle")
 SAMPLE_S = 0.5
+STANDBY, AWAKE = "506", "507"       # Kernel-Power's events as Windows enters and leaves Modern Standby
 # every animation frame's time since the page began, the internal scale the page last reported (%), and `shown`, the
 # index of the frame that took the loading screen away: the page's own callback runs after this one, so that is the
 # frame before the first to find it gone
@@ -105,8 +109,22 @@ def load_round(samples, start, end):
             "processes": sorted(busy, key=lambda p: -p["cores"])[:15]}
 
 
-async def record(browser, play, folder, name):
-    """The Play of `play()`, a coroutine function returning (gaps, scales) as frames_from() does. A gap over LONG_MS
+def standby(start, end):
+    """Whether Windows was in Modern Standby, with the screen off, all the way from `start` to `end` (epoch s), by its
+    own log. False when the log doesn't say."""
+    query = f"*[System[Provider[@Name='Microsoft-Windows-Kernel-Power'] and (EventID={STANDBY} or EventID={AWAKE})]]"
+    log = subprocess.run(["wevtutil", "qe", "System", f"/q:{query}", "/rd:true", "/c:20", "/f:xml"], capture_output=True, text=True).stdout
+    for event, when in re.findall(r"<EventID>(\d+)</EventID>.*?SystemTime='([^']{26})", log):        # the latest first
+        at = datetime.datetime.fromisoformat(when + "+00:00").timestamp()
+        if at <= end and event == AWAKE:
+            return False
+        if at <= start:
+            return True
+    return False
+
+
+async def record(browser, play, folder, name, long_ms=LONG_MS):
+    """The Play of `play()`, a coroutine function returning (gaps, scales) as frames_from() does. A gap over `long_ms`
     saves the trace and the load round the longest to `folder`."""
     session, samples = await start_trace(browser), [sample()]
     sampler = asyncio.create_task(sampling(samples))
@@ -115,7 +133,7 @@ async def record(browser, play, folder, name):
         gaps, scales = await play()
         await asyncio.sleep(2 * SAMPLE_S)            # a sample from after the last gap
         end, longest = max(gaps, key=lambda g: g[1])
-        if longest > LONG_MS:
+        if longest > long_ms:
             saved = [folder / f"{name}.trace.json.gz", folder / f"{name}.load.json"]
     finally:
         sampler.cancel()

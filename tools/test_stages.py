@@ -1,6 +1,7 @@
 """tools.stages: what a stage's key covers, when the ledger lets a verdict be reused, the staleness gate, and the stages
 that must be blocked rather than passed."""
 import contextlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -9,6 +10,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+import dodo
 from tools import stages
 from tools.inputs import Blocked
 from tools.paths import ROOT
@@ -197,6 +199,94 @@ class LedgerTests(unittest.TestCase):
             (entry,) = stages.history("s0")
             self.assertEqual(entry["verdict"], "blocked")
             self.assertIn("data-before-railway", entry["note"])
+
+
+class TestingRuleTests(unittest.TestCase):
+    """Before publishing, NVIDIA's full tests and AMD's spot check; AMD's full tests stay owed until they really pass."""
+    READY = (*stages.NVIDIA_FULL, *stages.AMD_SPOT)
+
+    @staticmethod
+    @contextlib.contextmanager
+    def ledger():
+        """An empty ledger, with each suite's inputs only its name and GPU: sandbox() hashes the real ones."""
+        with state(), mock.patch.object(stages, "suite_inputs", lambda suite, gpu: {"suite": suite, "gpu": gpu}):
+            yield
+
+    def ran(self, *names, verdict="pass"):
+        for name in names:
+            suite, gpu = name.removeprefix("s4:").split(":")
+            stages.record({"stage": name, "key": stages.key_of(stages.suite_inputs(suite, gpu)), "verdict": verdict, "time": 0.0})
+
+    def test_nvidias_full_tests_and_amds_spot_check_count_as_tested_and_leave_amds_full_run_owed(self):
+        with sandbox() as root:
+            self.assertFalse(stages.testing()[0])
+            self.ran(*self.READY)
+            tested, lines = stages.testing()
+            self.assertTrue(tested, lines)
+            owed = next(line for line in lines if line.startswith("OWED"))
+            for name in stages.AMD_FULL:
+                self.assertIn(name, owed)
+                self.assertIn(f"{name} not run", lines[0])
+                self.assertEqual(stages.history(name), [])                   # never recorded as passed
+            self.ran(*stages.AMD_FULL)
+            self.assertEqual((stages.testing()[0], len(stages.testing()[1])), (True, 1))      # nothing owed
+            (root / "hogwarts-flyover.html").write_text("another page", encoding="utf-8")
+            self.assertFalse(stages.testing()[0])
+
+    def test_a_page_that_lacks_any_of_them_is_not_tested(self):
+        for missing in self.READY:
+            for verdict in (None, "blocked"):
+                with self.subTest(missing=missing, verdict=verdict), self.ledger():
+                    self.ran(*(name for name in self.READY if name != missing))
+                    if verdict:
+                        self.ran(missing, verdict=verdict)
+                    tested, lines = stages.testing()
+                    self.assertFalse(tested)
+                    self.assertIn(f"before publishing: doit {missing}", lines)
+
+    def test_a_failed_spot_check_brings_amds_full_tests_first_and_they_clear_a_smoke_failure_but_never_a_speed_one(self):
+        for failed in stages.AMD_SPOT:
+            for verdict in stages.BAD:
+                with self.subTest(failed=failed, verdict=verdict), self.ledger():
+                    self.ran(failed, verdict=verdict)
+                    self.ran(*self.READY)
+                    tested, lines = stages.testing()
+                    self.assertFalse(tested)
+                    self.assertIn(f"before publishing: doit {' '.join(stages.AMD_FULL)}", lines)
+                    self.ran(*stages.AMD_FULL)
+                    tested, lines = stages.testing()
+                    self.assertEqual(tested, failed != stages.AMD_SPEED)
+                    self.assertEqual(lines[0].startswith("NOT TESTED"), failed == stages.AMD_SPEED)
+                    self.assertEqual(any("the owner decides" in line for line in lines), failed == stages.AMD_SPEED)
+                    self.assertTrue(any("FAILED" in line and failed in line for line in lines))      # still said
+
+    def test_a_replay_stays_visible_whatever_follows_it(self):
+        report = lambda verdict, note: {"verdict": verdict, "log": "run.log", "started": float("inf"), "tests": {
+            "test_motion.MotionTests.test_cold": {"outcome": verdict, "note": note}, "test_motion.MotionTests.test_castle": {"outcome": "pass"}}}
+        with sandbox() as root:
+            self.ran(*(name for name in self.READY if name != stages.AMD_SPEED))
+            stage = stages.suite_stage(stages.AMD_SPEED, "motion", "amd", cached=False)
+            for verdict, note in (("blocked", "passed on none of 3 attempts"), ("pass", "passed on attempt 2 of 3, after 460 ms in standby"), ("pass", None)):
+                def python(*args, log, env=None):
+                    (root / "build/logs" / f"motion-amd-{stages.page_tag()}.json").write_text(json.dumps(report(verdict, note)), encoding="utf-8")
+                    return stages.EXIT[verdict]
+                with mock.patch.object(stages, "python", python):
+                    self.assertEqual(stages.execute(stage), verdict == "pass")
+                self.assertEqual(stages.testing()[0], verdict == "pass")
+            lines = stages.testing()[1]
+            self.assertIn(f"NOTE, {stages.AMD_SPEED} blocked: test_cold passed on none of 3 attempts", lines)
+            self.assertIn(f"NOTE, {stages.AMD_SPEED} pass: test_cold passed on attempt 2 of 3, after 460 ms in standby", lines)
+
+    def test_a_page_whose_owed_run_fails_no_longer_counts_as_tested(self):
+        with self.ledger():
+            self.ran(*self.READY)
+            self.ran("s4:render:amd", verdict="fail")
+            self.assertFalse(stages.testing()[0])
+
+    def test_doit_s4_runs_nvidias_full_tests_and_amds_only_by_name(self):
+        tasks = list(dodo.task_s4())
+        self.assertEqual({f"s4:{t['name']}" for t in tasks if "name" in t}, set(stages.NVIDIA_FULL))
+        self.assertEqual({t["basename"] for t in tasks if "name" not in t}, set(stages.AMD_FULL))
 
 
 class StalenessTests(unittest.TestCase):

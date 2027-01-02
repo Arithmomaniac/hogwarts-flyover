@@ -178,7 +178,7 @@ def reusable(stage, key):
 class Stage:
     name: str
     inputs: Callable[[], dict]                      # the key's parts; raises Blocked when the stage cannot run
-    run: Callable[[str], tuple]                     # (key) -> (verdict, log path or None, {output path: sha256})
+    run: Callable[[str], tuple]                     # (key) -> (verdict, log path or None, {output path: sha256}[, note])
     cached: bool = True                             # timing measures the machine, so its verdicts are not reused
     extra: dict = field(default_factory=dict)
 
@@ -200,8 +200,7 @@ def execute(stage):
               f" in {hit['worktree']}; log {hit.get('log')})", flush=True)
         return True
     try:
-        verdict, log, outputs = stage.run(key)
-        note = None
+        verdict, log, outputs, note = (*stage.run(key), None)[:4]
     except Blocked as e:
         verdict, log, outputs, note = "blocked", None, {}, str(e)
     return _finish(stage, key, verdict, log, outputs, started, note)
@@ -424,7 +423,8 @@ def suite_stage(name, suite, gpu=None, shift=None, cached=True):
         found = json.loads(report.read_text(encoding="utf-8")) if report.is_file() else {}
         if status not in (0, 1, 3) or found.get("started", 0) < started:
             return "error", log, {}
-        return found["verdict"], Path(found["log"]), {}
+        notes = [f"{test.rpartition('.')[2]} {r['note']}" for test, r in found["tests"].items() if r.get("note")]
+        return found["verdict"], Path(found["log"]), {}, "; ".join(notes) or None
     return Stage(name, lambda: suite_inputs(suite, gpu, shift), run, cached=cached)
 
 
@@ -471,6 +471,51 @@ def probe_command(gpu):
 
 def heavy(label):
     return locks.heavy(f"{label} in {ROOT.name}")
+
+
+# what a page needs before it is published (REBUILD.md, "Before publishing"): NVIDIA's full tests and AMD's spot check.
+# AMD's full tests follow some night, unless its spot check failed: then they come first. They don't measure speed, so
+# they never clear a failed AMD_SPEED
+NVIDIA_FULL, AMD_FULL = ("s4:render:nvidia", "s4:ui:nvidia"), ("s4:render:amd", "s4:ui:amd")
+AMD_SPEED = "motion:amd"
+AMD_SPOT = ("smoke:amd", AMD_SPEED)
+BAD = ("fail", "error")
+
+
+def testing():
+    """(whether the page counts as tested, the lines that say why), from the ledger's verdicts on the page, the tests and
+    the machine as they are now. AMD's full tests count as owed until they pass on exactly those. What a run noted of
+    itself, such as a test that passed only when played again, is said whatever followed it."""
+    entries, runs, notes = history(), {}, []
+    try:
+        for name in (*NVIDIA_FULL, *AMD_FULL, *AMD_SPOT):
+            suite, gpu = name.removeprefix("s4:").split(":")
+            key = key_of(suite_inputs(suite, gpu))
+            mine = [e for e in entries if e["stage"] == name and e["key"] == key]
+            runs[name] = [e["verdict"] for e in mine]
+            notes += [f"NOTE, {name} {e['verdict']}: {e['note']}" for e in mine if e.get("note")]
+    except Blocked as e:
+        return False, [f"NOT TESTED: {e}"]
+    last = {name: found[-1] if found else "not run" for name, found in runs.items()}
+    failed = [name for name in AMD_SPOT if any(v in BAD for v in runs[name])]      # once is enough: no trying again until it passes
+    unrun = [name for name in AMD_SPOT if last[name] in ("not run", "blocked") and name not in failed
+             and not (name == "smoke:amd" and last["s4:render:amd"] == "pass")]    # which holds every smoke test
+    open_ = [name for name in AMD_FULL if last[name] != "pass"]
+    first = failed or any(last[name] in BAD for name in AMD_FULL)
+    needed = [name for name in NVIDIA_FULL if last[name] != "pass"] + unrun + (open_ if first else [])
+    tested = not needed and AMD_SPEED not in failed
+    lines = [f"{'TESTED' if tested else 'NOT TESTED'}: " + ", ".join(f"{name} {verdict}" for name, verdict in last.items()), *notes]
+    if failed:
+        lines.append(f"AMD's spot check FAILED ({', '.join(failed)}): its full tests must pass before publishing")
+    if AMD_SPEED in failed:
+        lines.append("AMD's speed check failed, which no other test can clear: the owner decides")
+    if needed:
+        lines.append(f"before publishing: doit {' '.join(needed)}")
+    elif open_:
+        before = max((e["time"] for e in entries if e["stage"] in open_ and e["verdict"] == "pass"), default=None)
+        since = time.strftime("last passed on %Y-%m-%d, on another page or other tests", time.localtime(before)) if before else "never passed"
+        lines.append(f"OWED, some night: AMD's full tests ({since}): doit -n 2 {' '.join(open_)}")
+    return tested, lines
 
 
 def summary(names):
