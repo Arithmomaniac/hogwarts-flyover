@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -78,10 +79,12 @@ class SharedBrowserTests(unittest.TestCase):
 
 
 class FrameGapTests(unittest.TestCase):
-    """frame_gaps on a blank page whose own code blocks it."""
+    """frame_gaps on a browser of its own. Once in its first two seconds a new Edge stops every page for 0.3 to 0.7 s, while
+    its GPU process compiles what it draws the browser's own window with, and starting a trace can take ten seconds. So
+    the smooth stretch's gaps are given rather than measured, and the stalled page's are counted from the recording on."""
 
-    def recorded(self, stall_ms):
-        """The Play of a page that ran on for half a second either side of a stall."""
+    def recorded(self, play):
+        """The Play of `play(page)`, a coroutine function as frame_gaps.record takes, on a blank page; and the files left."""
         edge = pagetest.SharedEdge()
         self.addCleanup(edge.close)
         folder = tempfile.TemporaryDirectory()
@@ -92,19 +95,23 @@ class FrameGapTests(unittest.TestCase):
             page = await browser.new_page()
             await page.goto("about:blank")
             await page.evaluate(frame_gaps.LOGGER)
-
-            async def play():
-                await page.wait_for_timeout(500)
-                await page.evaluate("""ms => { setTimeout(function stall() {
-                    for (const end = performance.now() + ms; performance.now() < end;); }); }""", stall_ms)
-                await page.wait_for_timeout(stall_ms + 500)
-                return await frame_gaps.frames_from(page, 0)
-            return await frame_gaps.record(browser, play, Path(folder.name), "stall")
-        return edge.event_loop().run_until_complete(run())
+            return await frame_gaps.record(browser, lambda: play(page), Path(folder.name), "stall")
+        return edge.event_loop().run_until_complete(run()), sorted(Path(folder.name).iterdir())
 
     def test_a_long_gap_saves_a_trace_that_covers_it_and_the_load_round_it(self):
-        play = self.recorded(frame_gaps.LONG_MS + 200)
+        stall_ms = frame_gaps.LONG_MS + 200
+
+        async def stalled(page):
+            first = await page.evaluate("__gaps.at.length")
+            await page.wait_for_timeout(500)
+            await page.evaluate("""ms => { setTimeout(function stall() {
+                for (const end = performance.now() + ms; performance.now() < end;); }); }""", stall_ms)
+            await page.wait_for_timeout(stall_ms + 500)
+            return await frame_gaps.frames_from(page, first)
+        play, files = self.recorded(stalled)
         self.assertGreater(play.summary()["longestMs"], frame_gaps.LONG_MS + 100)
+        self.assertEqual([path.name for path in files], ["stall.load.json", "stall.trace.json.gz"])
+        self.assertEqual(sorted(play.saved), files)
         trace, load = play.saved
         with gzip.open(trace, "rt", encoding="utf-8") as f:
             events = json.load(f)["traceEvents"]
@@ -118,4 +125,7 @@ class FrameGapTests(unittest.TestCase):
         self.assertIn("msedge.exe", {p["name"] for p in found["processes"]})      # the page that stalled kept a core busy
 
     def test_a_smooth_page_saves_nothing(self):
-        self.assertEqual(self.recorded(frame_gaps.LONG_MS // 4).saved, [])
+        async def smooth(page):
+            return [(time.time(), ms) for ms in (17.0, float(frame_gaps.LONG_MS), 17.0)], []
+        play, files = self.recorded(smooth)
+        self.assertEqual((play.saved, files), ([], []))
