@@ -811,7 +811,7 @@ POLICIES = {
     # ------------------------------------------------------------ the station and the ways in
     "station-exits-v1": policy(
         "new-station-separated-exits",
-        "2e91039b741e01bbf2b7022b2c0b6e6bdf2da38b3a43fd67eb774030fb03f0bc",
+        "52a039d0207e27a8a470c61df0e00cac3ff4b99ff2a55ca343d724df84ace3e9",
         "The station's two ways out",
         [
             most("lake_way_from_end", 25, 2),
@@ -864,7 +864,7 @@ POLICIES = {
     ),
     "grounds-entrances-v1": policy(
         "redo2c2-grounds-access-entrances",
-        "a0884cc1a232cc1ff0822fef36961df301cfed50ab6c6ece5ea8cccd9d1d4557",
+        "efcf1161fcaa381a1d4c22bfcb1566547d650975834c3ce4d9e3c0ba61e50dfe",
         "Ways into the school grounds",
         [
             least("entrances", 2),

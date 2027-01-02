@@ -283,15 +283,15 @@ class GroundLookTests(RenderTestCase):
 
     async def test_the_forests_path_is_drawn_clear_of_trees_beyond_the_detailed_map(self):
         """OotP 30: the walk to Grawp leaves a path through the Forest, which White Hound's Forest map carries on past his
-        grounds map. Beyond the 2 m layer, whose ink ends there, the page draws it from its middle line: bare earth, redder
-        than the ground beside it, as wide and as strong as the 2 m layer draws the path that leads to it, and no tree
-        stands on it."""
+        grounds map. Beyond the 2 m layer, whose ink ends there, the page draws it from its middle line: bare earth, paler
+        than the Forest's floor beside it, as wide and as bright as the 2 m layer draws the path that leads to it, and no
+        tree stands on it."""
         data = load_data()
         line = np.array(data["meta"]["forest_path"])
         out = Grid(data["meta"]["local"])
         beyond = [k for k in range(1, len(line) - 1) if inside_m(out, *line[k]) < 0.0]
         self.assertGreater(len(beyond), 5)
-        stands_out = {"layer": [], "line": []}
+        bright = {"layer": [], "line": []}
         trees = await self.page.evaluate("([a, b, c, d]) => __hog.treeList(a, b, c, d)",
                                          [*(line.min(axis=0) - 8.0).tolist(), *(line.max(axis=0) + 8.0).tolist()])
         at = np.array([[t["x"], t["z"]] for t in trees])
@@ -302,15 +302,15 @@ class GroundLookTests(RenderTestCase):
             along = (line[k + 1] - line[k - 1]) / np.linalg.norm(line[k + 1] - line[k - 1])
             xz, rgb = await self.ground_from_above(line[k], along, FIELD_VIEW_M, DBG_NO_TREES)
             off = shapely.distance(way, shapely.points(xz))
-            red = np.log(np.maximum(rgb[:, 0], 1e-4)) - np.log(np.maximum(rgb[:, 1], 1e-4))
-            on, beside = np.median(red[off < 0.8]), np.median(red[(off > 2.5) & (off < 5.0)])
-            edge = [float(np.median(red[(off > r - 0.1) & (off < r + 0.1)])) for r in (1.25, 2.25)]
-            stands_out["line" if k in beyond else "layer"].append(on - beside)
+            lum = np.log(np.maximum(rgb @ [0.2126, 0.7152, 0.0722], 1e-4))
+            on, beside = np.median(lum[off < 0.8]), np.median(lum[(off > 2.5) & (off < 5.0)])
+            edge = [float(np.median(lum[(off > r - 0.1) & (off < r + 0.1)])) for r in (1.25, 2.25)]
+            bright["line" if k in beyond else "layer"].append(on)
             with self.subTest(at=np.round(line[k]).tolist()):
-                self.assertGreater(on - beside, 0.1)
+                self.assertGreater(on - beside, 0.3)
                 self.assertGreater(edge[0], (on + beside) / 2)
                 self.assertLess(edge[1], (on + beside) / 2)
-        self.assertAlmostEqual(np.median(stands_out["line"]) / np.median(stands_out["layer"]), 1.0, delta=0.3)
+        self.assertAlmostEqual(np.median(bright["line"]), np.median(bright["layer"]), delta=0.1)
 
     async def test_the_quidditch_fields_lines_are_painted_where_the_book_and_white_hounds_plan_put_them(self):
         """QTtA 6: an oval "five hundred feet long and a hundred and eighty feet wide with a small central circle

@@ -113,7 +113,7 @@ POLICIES = {
     ),
     "first-view-castle-v1": policy(
         "ps6-first-view-across-lake",
-        "34eef2adb7ff098013acab2869e8e79dcc35305c4a4dbcc1021f4c9e7d9e93d5",
+        "b34c85aa1bcf4e6c9b4fa9ab620316cf6c83f40a47cd61bd80cd3f0260ecc618",
         "The castle across the water from the end of the first-years' walk",
         [
             least("seen_at_end", 100 * 20 / 60, 3),
@@ -1057,7 +1057,7 @@ POLICIES = {
     ),
     "centaur-clearing-v1": policy(
         "new-forest-centaur-gathering-space",
-        "684763680792d91ca4dd077daa5f91ced4892bca341e2c7fcd60e783c09e6724",
+        "73011d81958b214c68ad96b397706959aa3ffabe3124696af246b41a2d6a4c10",
         "A clearing deep in the Forest for fifty centaurs",
         [
             least("open_ground", 500, 10),

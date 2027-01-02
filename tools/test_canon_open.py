@@ -330,8 +330,6 @@ class RulingTests(unittest.TestCase):
     def test_the_refused_rows_fail_until_the_scene_has_what_they_lack(self):
         for procedure, better in (
             ("train-wild-country-v1", {"line": 3100.0}),
-            ("first-view-castle-v1", {"seen_farther_back": 3.0}),
-            ("centaur-clearing-v1", {"depth": 310.0, "canopy_round": 85.0}),
             ("stadium-under-edge-trees-v1", {"stadium_in_view": 60.0}),
             ("willow-gap-screened-v1", {"places": 1}),
             ("hideout-steps-willow-v1", {"places": 1}),
@@ -345,6 +343,8 @@ class RulingTests(unittest.TestCase):
             ("shore-cover-two-banks-v1", {"places": 0}),
             ("ivy-opening-v1", {"hidden": 31.0}),
             ("willow-whips-v1", {"whips": 0}),
+            ("first-view-castle-v1", {"seen_farther_back": 13.0}),
+            ("centaur-clearing-v1", {"depth": 190.0}),
         ):
             with self.subTest(procedure):
                 self.assertEqual(outcome(procedure), E.PASS)

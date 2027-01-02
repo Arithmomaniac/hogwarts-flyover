@@ -2251,8 +2251,8 @@
    "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure."
   },
   "station-exits-v1": {
-   "condition_key": "c732556cb9454489721ddfa7a9513a1b95695de62217f382d0a512435f76d423",
-   "fixed": "2026-12-30T03:55:30+00:00",
+   "condition_key": "dfb2d923b3d86c357c107def2ebacbbb8aae144644053850a5f461a95931f575",
+   "fixed": "2027-01-02T21:12:27+00:00",
    "row": "new-station-separated-exits",
    "conditions": [
     {
@@ -2345,6 +2345,43 @@
      "uncertainty_m": 0.25,
      "known_before": "A first run had been seen when the rule was corrected: the path's own end lay 32 m from the water.",
      "replaced_because": "The owner ruled on this row on 29 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling first-years-path-29dec: pass. It accepts the 88 m walk round the hedge, which the blind reviewer had left for him to judge."
+    },
+    {
+     "condition_key": "c732556cb9454489721ddfa7a9513a1b95695de62217f382d0a512435f76d423",
+     "fixed": "2026-12-30T03:55:30+00:00",
+     "row": "new-station-separated-exits",
+     "conditions": [
+      {
+       "metric": "lake_way_from_end",
+       "maximum": 25,
+       "uncertainty": 2
+      },
+      {
+       "metric": "lake_way_short",
+       "maximum_m": 5.0,
+       "uncertainty": 2.0
+      },
+      {
+       "metric": "beyond_path",
+       "maximum_m": 88.0,
+       "uncertainty": 0.0,
+       "pass_only": true,
+       "accepted": "The owner accepted this on 29 December 2026, after seeing the measurement. A blind reviewer had left a walk round a barrier for him to judge."
+      },
+      {
+       "metric": "platform_doors",
+       "minimum": 1,
+       "uncertainty": 0
+      },
+      {
+       "metric": "road_way_short",
+       "maximum_m": 5.0,
+       "uncertainty": 2.0
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "A first run had been seen when the rule was corrected: the path's own end lay 32 m from the water. The owner ruled on it on 29 December 2026, after seeing: the path's end lay 32 m from the water behind a hedge, and the walk round was 88 m.",
+     "replaced_because": "Only the wording of the row's reading changed, on 2 January 2027, after its new measurement had been seen: it described the scene before the ground was rebuilt. Every limit, its allowance and the procedure are as they were."
     }
    ]
   },
@@ -2368,8 +2405,8 @@
    "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure."
   },
   "grounds-entrances-v1": {
-   "condition_key": "7c962495dde1c721539ab9a7f97191b8eeb69a32fce7986e95da6a17ffd1905b",
-   "fixed": "2026-12-30T03:55:30+00:00",
+   "condition_key": "7fb39a05700701b3515c5202a26ea49d39986fa82fb4f42161c5fcdf66f047de",
+   "fixed": "2027-01-02T21:12:27+00:00",
    "row": "redo2c2-grounds-access-entrances",
    "conditions": [
     {
@@ -2417,6 +2454,28 @@
      "uncertainty_m": 0.25,
      "known_before": "A first run had been seen when the rule was corrected: the gates' way was found and the lake's was not, for the same 32 m.",
      "replaced_because": "The owner ruled on this row on 29 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling first-years-path-29dec: pass. It accepts the 88 m walk round the hedge, which the blind reviewer had left for him to judge."
+    },
+    {
+     "condition_key": "7c962495dde1c721539ab9a7f97191b8eeb69a32fce7986e95da6a17ffd1905b",
+     "fixed": "2026-12-30T03:55:30+00:00",
+     "row": "redo2c2-grounds-access-entrances",
+     "conditions": [
+      {
+       "metric": "entrances",
+       "minimum": 2,
+       "uncertainty": 0
+      },
+      {
+       "metric": "beyond_path",
+       "maximum_m": 88.0,
+       "uncertainty": 0.0,
+       "pass_only": true,
+       "accepted": "The owner accepted this on 29 December 2026, after seeing the measurement. A blind reviewer had left a walk round a barrier for him to judge."
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "A first run had been seen when the rule was corrected: the gates' way was found and the lake's was not, for the same 32 m. The owner ruled on it on 29 December 2026, after seeing: both ways were found, the second with the same 88 m walk round the hedge.",
+     "replaced_because": "Only the wording of the row's reading changed, on 2 January 2027, after its new measurement had been seen: it described the scene before the ground was rebuilt. Every limit, its allowance and the procedure are as they were."
     }
    ]
   },
@@ -2933,8 +2992,8 @@
    "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say the walk is 266.7 m long and loses 7.6 m."
   },
   "first-view-castle-v1": {
-   "condition_key": "ad9c675bf88444ad722dbf6ecb49de128423ac6d54461bdb7dfb17770dd1f258",
-   "fixed": "2026-12-30T17:36:48+00:00",
+   "condition_key": "453bedbe94267f4fc835942b10120477188012b07398223a05305e4d8b035122",
+   "fixed": "2027-01-02T21:12:27+00:00",
    "row": "ps6-first-view-across-lake",
    "conditions": [
     {
@@ -3223,6 +3282,59 @@
      "uncertainty_m": 0.25,
      "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the platform rises 7.3 degrees from there and the castle's top 20.7.",
      "replaced_because": "The owner ruled on this row on 30 December 2026, after seeing its measurement, so this is not a limit fixed beforehand. Ruling sudden-view-30dec: fail. The limits are unchanged; a view that builds up over the last 28 m no longer leaves the row open."
+    },
+    {
+     "condition_key": "ad9c675bf88444ad722dbf6ecb49de128423ac6d54461bdb7dfb17770dd1f258",
+     "fixed": "2026-12-30T17:36:48+00:00",
+     "row": "ps6-first-view-across-lake",
+     "conditions": [
+      {
+       "metric": "seen_at_end",
+       "minimum": 33.333333333333336,
+       "uncertainty": 3
+      },
+      {
+       "metric": "seen_farther_back",
+       "maximum": 3.3333333333333335,
+       "uncertainty": 0
+      },
+      {
+       "metric": "towers_in_view",
+       "minimum": 5,
+       "uncertainty": 0
+      },
+      {
+       "metric": "turrets_in_view",
+       "minimum": 2,
+       "uncertainty": 0
+      },
+      {
+       "metric": "towers_in_all",
+       "minimum": 10,
+       "uncertainty": 0
+      },
+      {
+       "metric": "castle_long",
+       "minimum_m": 250
+      },
+      {
+       "metric": "looks_wide",
+       "minimum": 10,
+       "uncertainty": 0.5
+      },
+      {
+       "metric": "base_above_water",
+       "minimum_m": 20
+      },
+      {
+       "metric": "over_water",
+       "minimum": 50,
+       "uncertainty": 5
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They say that the platform rises 7.3 degrees from there and the castle's top 20.7. The owner ruled on it on 30 December 2026, after seeing: the view is there from the walk's end, but 13% of the castle showed from 16 m back and 9% from 28 m.",
+     "replaced_because": "Only the wording of the row's reading changed, on 2 January 2027, after its new measurement had been seen: it described the scene before the ground was rebuilt. Every limit, its allowance and the procedure are as they were."
     }
    ]
   },
@@ -4481,8 +4593,8 @@
    ]
   },
   "centaur-clearing-v1": {
-   "condition_key": "aea92a21ef73b12e5c96060f2acef281cf27af20cdd59c466dc717f9ed5ab58c",
-   "fixed": "2026-12-30T18:22:33+00:00",
+   "condition_key": "f4b35bb4ec525812fe9a4d789a14325fa1a8e0bfc4f8923486249125a01b79f5",
+   "fixed": "2027-01-02T21:12:27+00:00",
    "row": "new-forest-centaur-gathering-space",
    "conditions": [
     {
@@ -4574,6 +4686,30 @@
      "uncertainty_m": 0.25,
      "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give 7,264 square metres for Grawp's clearing in forest 76% under crowns. The owner ruled on it on 30 December 2026, after seeing: Grawp's clearing had room, lay 190 m from the edge and had crowns over 69% of the ground round it; and three deeper gaps in the trees, which nobody made as clearings.",
      "replaced_because": "The rule is unchanged. The register now marks White Hound's northern clearing as not used, because the spot taken for it, near (-983, 1582), is outside the Forest, and a row's readings are part of what its condition is tied to."
+    },
+    {
+     "condition_key": "aea92a21ef73b12e5c96060f2acef281cf27af20cdd59c466dc717f9ed5ab58c",
+     "fixed": "2026-12-30T18:22:33+00:00",
+     "row": "new-forest-centaur-gathering-space",
+     "conditions": [
+      {
+       "metric": "open_ground",
+       "minimum": 500,
+       "uncertainty": 10
+      },
+      {
+       "metric": "depth",
+       "minimum_m": 300
+      },
+      {
+       "metric": "canopy_round",
+       "minimum": 80,
+       "uncertainty": 3
+      }
+     ],
+     "uncertainty_m": 0.25,
+     "known_before": "The audits' older figures for this row were in the register and its checks were read while the condition was written; nothing was measured with this procedure. They give 7,264 square metres for Grawp's clearing in forest 76% under crowns. The owner ruled on it on 30 December 2026, after seeing: Grawp's clearing had room, lay 190 m from the edge and had crowns over 69% of the ground round it; and three deeper gaps in the trees, which nobody made as clearings.",
+     "replaced_because": "Only the wording of the row's reading changed, on 2 January 2027, after its new measurement had been seen: it described the scene before the ground was rebuilt. Every limit, its allowance and the procedure are as they were."
     }
    ]
   },

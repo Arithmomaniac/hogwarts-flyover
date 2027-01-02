@@ -438,9 +438,9 @@ These are the results of 26 December 2026, on page `6d0e41549af9`, with any figu
 
 | Procedure | Row | Measured | Result |
 |---|---|---|---|
-| `gates-hut-walk-v2` | `gof24-rise-gates-towards-cabin` | Hut's front 3.98 m above the gates, 355 m on foot | Passes |
+| `gates-hut-walk-v2` | `gof24-rise-gates-towards-cabin` | Hut's front 3.96 m above the gates, 355 m on foot | Passes |
 | `puddifoots-inn-run-v1` | `new-puddifoots-inn-direction-distance` | 387.5 m by the streets (at most 450 m), with a 75 degree right turn after 22 m | Passes |
-| `grawp-last-walk-v1` | `ootp30-further-substantial-walk-deep` | At least 862 m (at most 800 m): a lower bound, the least from any point of the path, not the walk in the story | Fails |
+| `grawp-last-walk-v1` | `ootp30-further-substantial-walk-deep` | At least 703 m (at most 800 m), from a point of the path 372 m inside the Forest: a lower bound, the least from any point of the path, not the walk in the story | Passes |
 | `stadium-grass-walk-v1` | `redo-stadium-lawn-forest-route` | 212 m over grass from the stands to the Forest, crossing the drive once | Passes |
 | `cabin-window-crowd-v1` | `redo2a-cabin-crowd-window-capacity` | 12 pupils with their faces at the glass at every width (at least 11); 8 if their whole bodies had to fit in the openings | Passes |
 | `first-task-way-in-trees-v1` | `redo2a-task-ground-adjoining-trees` | Seven trees border the way in and are passed before the clearing (at least 2), all on its right | Passes |
@@ -454,11 +454,11 @@ These are the results of 26 December 2026, on page `6d0e41549af9`, with any figu
 | `inn-school-route-v1` | `redo-broomsticks-school-high-street-route` | The walk from the gates to Honeydukes goes down the street past the inn's front, within 5.3 m | Passes |
 | `high-street-gates-climb-v1` | `gof24-trip-high-street-castle` | Gates 2.66 m above the inn's door, after 32.7 m of climbing over 1,055 m | Passes |
 | `castle-hut-walk-v1` | `ps8-walk-castle-hagrids-hut` | 276 m, 3.7 minutes (at most 450 m) | Passes |
-| `drive-far-end-v1` | `hbp25-gates-drives-lower-far` | Gates 15.9 m below the steps and farther off than the rest of the 626 m drive | Passes |
+| `drive-far-end-v1` | `hbp25-gates-drives-lower-far` | Gates 15.9 m below the steps and farther off than the rest of the 624 m drive | Passes |
 | `station-gates-lane-v1` | `ootp11-lane-between-station-gates` | 2,606 m (at least 1 km), gates 11.7 m above its start, two boars, gates 2.56 m above the Three Broomsticks | Passes |
 | `lakeside-hut-slope-v1` | `ps16-lakeside-grassy-slope-scrambled` | 97% lawn (at least 80%), climbing 22.6 m (at least 10 m) | Passes |
 | `castle-lawns-down-v1` | `ps9-lawns-run-down-pitch` | The lawns fall 20.3 m to the smooth lawn itself, 262 m on a side; climbs of 31.7 m from the pitch and 22.2 m from the Willow; all at least 94% lawn | Passes |
-| `forest-path-length-v1` | `cos15-path-before-leaving-aragog` | 1,024 m to its farthest point (at least 1,000 m, give or take 25 m); 1,384 m with every branch | Unsettled |
+| `forest-path-length-v1` | `cos15-path-before-leaving-aragog` | 1,282 m to its farthest point (at least 1,000 m, give or take 25 m); 1,639 m with every branch | Passes |
 | `forest-path-fork-v1` | `ps15-walk-forest-split-left` | One fork, 181 m in (at most 300 m) | Passes |
 | `forest-path-stream-v1` | `ps15-running-water-within-wood` | The path fords a burn 422 m in | Passes |
 | `aragog-return-drive-v1` | `cos15-return-through-trees-takes` | One way of 2,109 m from 41 m inside the hollow, up a side 65% steep at most, with no trunk within 1.2 m and no turn too tight for the car: 12.7 km/h over ten minutes (3 to 30 allowed) | Passes |
@@ -470,7 +470,7 @@ These are the results of 26 December 2026, on page `6d0e41549af9`, with any figu
 | `lake-stony-shallows-v1` | `new-lake-far-end-shallows` | The stony bed stops at 0.79 m deep, short of waist depth (1.0 m) | Unsettled |
 | `castle-high-ground-v1` | `poa22-departing-train-eventually-lose` | The skyline is only 0.4 degrees up where the railway heads (at least 1), though 86% of bearings are hidden; its course beyond the tunnel is not modelled | Unsettled |
 | `hogs-head-lane-end-v1` | `ootp16-hogs-head-lies-side` | Zonko's, the Post Office 28 m on and the side street 30 m past that; no house runs on past the inn's front: the one across from it stops 0.2 m beyond, give or take 1.5 m (at most 2 m) | Passes |
-| `sweeping-drive-v1` | `poa5-long-sloping-sweeping-drive` | 567 m, 16.1 m up, with broad curves (tightest radius 28 m, one turn of 85 degrees); but usually 5.2 m wide and 3.9 m at the narrowest (at least 6.1 m) | Fails |
+| `sweeping-drive-v1` | `poa5-long-sloping-sweeping-drive` | 561 m, 16.1 m up, with broad curves (tightest radius 30 m, one turn of 86 degrees); 7.7 m wide and 7.35 m at the narrowest (at least 6.1 m, give or take 1 m) | Passes |
 | `castle-hut-lawn-v1` | `gof13-route-herbology-toward-hut` | 319 m of unbroken lawn from the paving at the steps to 2.3 m from the hut, which is 12.0 m lower; under 6 m wide for 0.7 m of it, where it is 4.1 m; 3.2 m of climbing | Passes |
 | `lake-swimming-depth-v1` | `gof26-swimmable-depth-offshore-relative` | 12 m at the deepest; the water deepens to 3 m from 1,812 of 2,005 places along the shore | Passes |
 | `ship-anchorage-v1` | `gof15-ship-move-shallow-water` | The water shoals all the way to a bank 8.9 m off, but the keel, 5 m down, reads 0.26 m into the bed (at least 0.5 m clear) | Fails |
@@ -512,7 +512,7 @@ These are the results of 29 December 2026, on page `5f49e691a5bf`, with the ruli
 | `office-sunset-v1` | `hbp25-high-office-also-admits` | The sun in clear view down to 0.5 degrees above the hills, from one window (at most 5) | Passes |
 | `office-sunrise-ridge-v1` | `ootp37-mountain-horizon-over-sun` | The sun's edge in view with its middle still 0.08 degrees below a ridge 233 m above the castle's ground (at least 150 m) | Passes |
 | `window-flyer-v1` | `dh30-classroom-window-figure-flying` | 35 of 256 upper windows see all three places on the way to the wall, on 18 bearings | Passes |
-| `window-tree-below-v1` | `gof31-upper-castle-window-look` | 11 of 389 upper windows look down on a tree and on someone beside it | Passes |
+| `window-tree-below-v1` | `gof31-upper-castle-window-look` | 8 of 417 upper windows look down on a tree and on someone beside it | Passes |
 | `corridor-pitch-lake-v1` | `ootp38-succession-corridor-windows-gives` | Five rows of windows show both, the longest of two windows (at least 2) | Passes |
 | `window-lake-south-v1` | `poa6-lake-water-seen-southerly` | 15 of 150 windows, the nearest water 158 m off | Passes |
 | `window-pitch-player-v1` | `ps11-someone-pitch-seen-castles` | 17 of 200 upper windows, from 361 m | Passes |
@@ -541,10 +541,10 @@ These are the results of 29 December 2026, on page `5f49e691a5bf`, with the ruli
 | `hogs-head-side-door-v1` | `redo2a-hogshead-side-street-entry` | A door 1 m by 2.05 m, no step over 0.16 m (at most 0.22 m), on mapped streets all the way | Passes |
 | `dervish-poster-window-v1` | `redo2a-dervish-poster-window` | An A2 poster fits in all seven windows; the largest is 2.3 by 2 m of clear glass | Passes |
 | `dervish-mountain-way-v1` | `gof27-way-village-centre-mountain` | The way passes 8.2 m from the shop's front (at most 10 m) and goes on 298 m | Passes |
-| `station-exits-v1` | `new-station-separated-exits` | The lake way leaves from the platform's end; its path stops 32 m from the water behind a hedge, 88 m round on foot (accepted by ruling); the road door is 6 m from the road | Passes |
+| `station-exits-v1` | `new-station-separated-exits` | The lake way leaves from the platform's end, and its path runs to the shore, 2 m from the water; the road door is 6 m from the road | Passes |
 | `front-coach-v1` | `redo-train-front-prefects-carriage` | Nine coaches; the front one's middle is 10% of the way back from the locomotive's end (at most half) | Passes |
-| `grounds-entrances-v1` | `redo2c2-grounds-access-entrances` | Two: the gates, 620 m by road, and the way by path and boat, with the same 88 m walk round the hedge (accepted by ruling) | Passes |
-| `pines-lake-walk-v1` | `ootp10-pines-walk-lake` | Trees on both sides for 70% of the wooded stretch, 80% of them pines on the left and 72% on the right (accepted by ruling; a reviewer asked for 75% of each) | Passes |
+| `grounds-entrances-v1` | `redo2c2-grounds-access-entrances` | Two: the gates, 614 m by road, and the way by path and boat, 299 m to the shore | Passes |
+| `pines-lake-walk-v1` | `ootp10-pines-walk-lake` | Trees on both sides for 73% of the wooded stretch, 81% of them pines on the left and 76% on the right (70%, 80% and 72% accepted by ruling; a reviewer asked for 75% of each) | Passes |
 | `yew-pair-v1` | `ootp21-mature-yews-stand-together` | 155 yews there; the closest two old ones stand 5.6 m apart (accepted by ruling; a reviewer asked for 5 m) | Passes |
 | `lake-edge-beech-v1` | `ootp28-shade-giving-beech-grows` | Four beeches, with crowns up to 4.6 m in radius (at least 3 m) | Passes |
 | `grawp-place-v1` | `ootp30-grawps-place-lies-far` | 1,612 m from the hut, dry, with 36 m of bare ground (at least 5 m); the tallest pine beside it is 18.7 m (accepted by ruling; a reviewer asked for 20 m) | Passes |
@@ -580,19 +580,19 @@ Each condition was fixed before its procedure was written: from the register's o
 | `redo-forest-hideout-castle-steps-view` | No place has half of both the steps and the Willow in view | One place | Fails |
 | `poa21-lakeshore-reached-willow-castle` | No hedge or bush by the water sees the West Tower | One place | Fails |
 
-The other row, `hbp22-vegetable-patch-night-cabins`, needs a picture. Two of these rows carry facts worth knowing before anyone looks again:
+Two of the rows ruled failures have passed since the ground was rebuilt in January 2027: `ps6-first-view-across-lake`, whose path now runs to the shore through pines that hide the castle until the last few metres, and `new-forest-centaur-gathering-space`, whose clearing now lies deep. The other row, `hbp22-vegetable-patch-night-cabins`, needs a picture. Two of these rows carry facts worth knowing before anyone looks again:
 
 - **The arriving train.** The first run tried its windows every 10 m and found 9.3%; every metre finds 11.3%. The most shows from the front coach where it stands at the platform.
-- **The centaurs' clearing.** Three natural gaps in the trees lie more than 300 m deep and have room for fifty. The best is at (-602, 886), 530 m deep, with 1,060 square metres free of trunks, but crowns cover only 54% of the ground round it. The spot that the register notes at (-983, 1582) is in another wood.
+- **The centaurs' clearing.** Three natural gaps in the trees lie more than 300 m deep and have room for fifty. The best is at (-602, 886), 530 m deep, with 1,060 square metres free of trunks, but crowns cover only 54% of the ground round it. The spot that the register notes at (-983, 1582) is in another wood. In January 2027 a clearing was cut near that best gap, at (-604, 880), and the wood round it filled.
 
 These are the results of 30 December 2026, on page `5f49e691a5bf`, with the rulings applied and any figure that has changed since brought up to date.
 
 | Procedure | Row | Measured | Result |
 |---|---|---|---|
 | `train-wild-country-v1` | `ps6-approaches-rail-run-through` | Woods within 50 m of 60% of the line (at least 25%) and mountains on both sides all along it, but only 1.1 km is laid (at least 3 km) | Fails |
-| `castle-first-sight-v1` | `ps6-castle-opens-view-first` | 43% of the castle from the walk's end (at least 30%), and before it none from the platform, 4% from the walk and up to 11.3% from the train (at most the 11.3% accepted) | Passes |
-| `first-years-downhill-v1` | `ps6-downhill-walk-station-first` | Falls 7.6 m (at least 5 m), 27 degrees at its steepest (at least 15) | Passes |
-| `first-view-castle-v1` | `ps6-first-view-across-lake` | Seven towers and turrets at least half in view (at least 5), over 37 degrees, across the water; but 13% of the castle already shows 16 m back (at most 3%) | Fails |
+| `castle-first-sight-v1` | `ps6-castle-opens-view-first` | 55% of the castle from the walk's end (at least 30%), and before it none from the platform, 4% from the walk and up to 11.3% from the train (at most the 11.3% accepted) | Passes |
+| `first-years-downhill-v1` | `ps6-downhill-walk-station-first` | Falls 8.1 m (at least 5 m), 27 degrees at its steepest (at least 15) | Passes |
+| `first-view-castle-v1` | `ps6-first-view-across-lake` | Seven towers and turrets at least half in view (at least 5), over 60 degrees, across the water; from 16 m back and farther at most 1.3% of the castle shows (at most 3%) | Passes |
 | `ivy-opening-v1` | `ps6-low-opening-cliff-screened` | The ivy and the cliff hide 99.9% of the opening from a boat (at least 95%; from 50% the owner decides) | Passes |
 | `harbour-passage-v1` | `ps6-opening-let-boat-continue` | The ivy stops every line at the mouth, and a stone wall stands 10 m in behind it | Fails |
 | `shaded-shallows-v1` | `ps16-lake-warm-shallows-wade` | 383 grassy banks one can wade from (at least 20), six of them under a tree (at least 1) | Passes |
@@ -617,11 +617,11 @@ These are the results of 30 December 2026, on page `5f49e691a5bf`, with the ruli
 | `high-street-windows-v1` | `ootp25-villages-main-street-shopfronts` | All six shops on the street have windows to look into | Passes |
 | `street-skyline-v1` | `dh28-skyline-beyond-hogsmeade-show` | Mountains up to 11 degrees high over 61 degrees of skyline (at least 10), and a 37-degree bend 59 m ahead (at least 30 within 100 m) | Passes |
 | `shack-sealed-v1` | `poa14-outside-shack-cannot-simply` | No gap larger than 0.05 square metres, and the door is boarded | Passes |
-| `station-earth-track-v1` | `poa5-track-beyond-station-takes` | 79% of the road about the station is earth (at least 60%), and 67% of the first 30 m from the door (at least the 67% accepted) | Passes |
+| `station-earth-track-v1` | `poa5-track-beyond-station-takes` | 78% of the road about the station is earth (at least 60%), and 67% of the first 30 m from the door (at least the 67% accepted) | Passes |
 | `coach-park-v1` | `redo2b-station-hundred-coach-capacity` | Room for 33 coaches, or 78 packed solid with no way out (at least 90) | Fails |
-| `stadium-from-drive-v1` | `ootp25-people-way-school-village` | Players over the stands in view from 374 m of the drive, which passes 53 m from them (at most the 53 m accepted) | Passes |
-| `stadium-under-edge-trees-v1` | `ootp30-people-emerging-forest-see` | All six hoops' tops from under the last trees, but none of the stands (at least half) | Fails |
-| `pitch-oval-v1` | `new-pitch-canon-oval-dimensions` | 186 by 92 m, 22% too long and 68% too wide (within 1%) | Fails |
+| `stadium-from-drive-v1` | `ootp25-people-way-school-village` | Players over the stands in view from 368 m of the drive, which passes 51 m from them (at most the 53 m accepted) | Passes |
+| `stadium-under-edge-trees-v1` | `ootp30-people-emerging-forest-see` | Four of the six hoops' tops from under the last trees, but none of the stands (at least half) | Fails |
+| `pitch-oval-v1` | `new-pitch-canon-oval-dimensions` | 152.4 by 54.9 m, within 0.1% both ways (within 1%), read from the boundary line the page draws | Passes |
 | `boundary-wall-climb-v1` | `hbp8-school-enclosing-wall-addition` | The flight crosses it once, where it is 2.1 m high (0.9 to 2.5 m) | Passes |
 | `patch-detour-v1` | `hbp22-vegetable-patch-night-cabins` | 194 m longer by way of the beds, beside a 1.3 m wall; trees leave it open whether half of a hut window shows | Unsettled |
 | `doors-to-forest-v1` | `ootp33-front-doors-down-steps` | A straight walk of 229 m, 92.6% of it grass (at least the 92.6% accepted) | Passes |
@@ -634,8 +634,8 @@ These are the results of 30 December 2026, on page `5f49e691a5bf`, with the ruli
 | `screened-willow-view-v1` | `poa21-screened-location-near-forest` | 116 places among the edge's trees see the Willow, and the best is hidden on 53% of the bearings from open ground (at least the 53% accepted) | Passes |
 | `willow-gap-screened-v1` | `new-willow-gap-outlooks` | Five such places see the hole at its roots, hidden on 11% of the bearings at best (at least 75%) | Fails |
 | `hideout-steps-willow-v1` | `redo-forest-hideout-castle-steps-view` | No place at the Forest's edge sees half of both the main steps and the Willow (at least 1) | Fails |
-| `forest-low-branches-v1` | `new-forest-low-branches` | No branch under 2 m, and one under 3 m, over 1.3 km of the walk to Grawp (at least two of each within 50 m) | Fails |
-| `centaur-clearing-v1` | `new-forest-centaur-gathering-space` | Grawp's clearing has 3,480 square metres of open ground (at least 500), but lies 190 m deep (at least 300 m) among trees that cover 69% (at least 80%) | Fails |
+| `forest-low-branches-v1` | `new-forest-low-branches` | No branch under 3 m over 1.4 km of the walk to Grawp (at least two of each within 50 m) | Fails |
+| `centaur-clearing-v1` | `new-forest-centaur-gathering-space` | The centaurs' clearing has 920 square metres of open ground (at least 500) and lies 501 m deep (at least 300 m) among trees that cover 83.6% (at least 80%, give or take 3). Its outline is the leafiest of 240 tried; a typical one has about 80% | Passes |
 | `oak-party-cover-v1` | `redo2a-forest-oak-party-cover` | The widest oak by the path is 0.41 m thick (at least 1.5 m) and the tallest 12 m (at least 25 m) | Fails |
 | `grawp-pines-v1` | `ootp31-grawp-uproot-some-pines` | The shortest of 281 pines is 9.8 m (5.5 to 6.7 m) | Fails |
 
@@ -674,7 +674,7 @@ Rows about the dark are shot at 21:30, with every lamp lit; rows about evening s
 
 `canon_scorecard.json` at the root holds the cameras in world metres, each seat's verdicts, the council's verdict and its agreement with `holds`. The council's verdict is what every seat that could tell agrees on; with three or more such seats, a strict majority. A row the register measures to hold, whose stills the council finds without the thing, is `unseen` rather than `disagree`: the camera may miss the thing, or the scene may lack it, and only a look settles which. It also keeps each row's last judged result. The scorecard only reports: nothing here changes `holds` or gates a build. Like `canon.json`, it is an input of the tools suite and of no other stage.
 
-The committed file holds two kinds of result. The 145 measured rows have those of the last `remeasure`; on 1 January 2027, on page `e1ab01bd37ee`, they were 112 supported passes, 21 supported failures and 12 unresolved. The image reviews are older: they were assembled on 17 December 2026 from evidence on page `9fd37e79a05b`, when 178 rows passed, 31 failed and 193 were unresolved, over the register's 402 rows. The page has changed since, so the 257 rows without a measurement stay unresolved until their pictures are judged again, and the public page shows their earlier results as last judged ones. Those rows predate the `last_judged` field, so readers take it from each row's `assessment`, and the next refresh stores it in the field. The 11 rows excluded on 25 December 2026 were deleted from the file by hand, because `refresh` needs the stored calls in `build/canon`, which is not in Git.
+The committed file holds two kinds of result. The 145 measured rows have those of the last `remeasure`; on 2 January 2027, on page `7cc3b2cbbf87`, they were 118 supported passes, 16 supported failures and 11 unresolved. The image reviews are older: they were assembled on 17 December 2026 from evidence on page `9fd37e79a05b`, when 178 rows passed, 31 failed and 193 were unresolved, over the register's 402 rows. The page has changed since, so the 257 rows without a measurement stay unresolved until their pictures are judged again, and the public page shows their earlier results as last judged ones. Those rows predate the `last_judged` field, so readers take it from each row's `assessment`, and the next refresh stores it in the field. The 11 rows excluded on 25 December 2026 were deleted from the file by hand, because `refresh` needs the stored calls in `build/canon`, which is not in Git.
 
 The judges are not deterministic. Two full runs of the same seats on the same stills (one through subagents, one through `judge`) gave the same verdict on 372 (Opus) and 395 (Astra) of 432 rows; almost all the rest moved between a verdict and `cannot-tell`, and 8 between holding and failing. So every row where the council and the register conflict (neither `agree` nor `cannot-tell`) is judged at least three times per seat (`judge --runs 3 --unsettled`), and so is every `cannot-tell` row (`--agreement cannot-tell`); the seat's verdict is the majority of its runs, or `cannot-tell` without one. A row whose runs differ is marked `unstable`.
 
