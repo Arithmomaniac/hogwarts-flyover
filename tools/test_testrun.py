@@ -283,10 +283,10 @@ class ResumeTests(unittest.TestCase):
         self.trace.unlink(missing_ok=True)
         return found
 
-    def run_suite(self, pattern=None):
+    def run_suite(self, pattern=None, shift=None):
         """The tests that ran, the verdict and the report of one run of the suite."""
         with contextlib.redirect_stderr(io.StringIO()):
-            verdict, report = testrun.run("resume", pattern=pattern)
+            verdict, report = testrun.run("resume", pattern=pattern, shift=shift)
         return self.ran(), verdict, json.loads(Path(report).read_text(encoding="utf-8"))
 
     def test_a_rerun_after_an_interruption_runs_only_the_unfinished_classes(self):
@@ -358,6 +358,25 @@ class ResumeTests(unittest.TestCase):
         self.assertEqual(self.run_suite(pattern="*.A.*")[:2], (["A.test_one", "A.test_two"], "pass"))
         self.assertEqual(self.run_suite(pattern="*.C.*")[:2], (["C.test_one"], "pass"))
         self.assertEqual(self.run_suite()[0], ["B.test_one", "C.test_one", "D.test_one"])
+
+    def test_a_shifted_run_lists_a_module_that_never_reads_the_world_as_not_repeated_never_as_a_pass(self):
+        apart, listed = f"{self.module}_apart", "AloneTests.test_listed"
+        (self.tests / f"{apart}.py").write_text(
+            f"import unittest\n\nEXPECTED_FAILURES = ('{listed}',)\n\n\nclass AloneTests(unittest.TestCase):\n"
+            "    def test_one(self):\n        self.assertEqual(1, 1)\n\n"
+            "    def test_listed(self):\n        self.fail('not built yet')\n", encoding="utf-8")
+        self.addCleanup(sys.modules.pop, apart, None)
+        self.addCleanup(os.environ.pop, "HOG_DATUM_SHIFT_M", None)
+        alone = [f"{apart}.AloneTests.test_one", f"{apart}.{listed}"]
+        ran, verdict, report = self.run_suite(shift=140)
+        self.assertEqual((ran, verdict), (EVERY, "pass"))       # the module that keeps a trace in files is repeated
+        self.assertEqual({t: report["tests"][t]["outcome"] for t in alone}, dict.fromkeys(alone, "not-repeated"))
+        self.assertIn("neither the module nor what it imports reads the world", report["tests"][alone[0]]["detail"])
+        self.assertEqual(report["counts"], {"pass": len(EVERY), "not-repeated": 2})
+        self.assertIn(report["tests"][alone[0]]["detail"], Path(report["log"]).read_text(encoding="utf-8"))
+        self.assertEqual(self.run_suite(pattern="*AloneTests*", shift=140)[1], "blocked")     # nothing ran: no pass
+        _, _, report = self.run_suite()                         # on the registered world every test runs
+        self.assertEqual([report["tests"][t]["outcome"] for t in alone], ["pass", "expected-fail"])
 
 
 class BrowserTests(unittest.TestCase):

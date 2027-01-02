@@ -14,7 +14,9 @@ Each test ends as one of:
   pass, fail, error;
   expected-fail: listed in its module's EXPECTED_FAILURES, and failing or erroring;
   skipped;
-  blocked: skipped for a reason starting "blocked:", such as an unavailable GPU or tool, or its class's setup was.
+  blocked: skipped for a reason starting "blocked:", such as an unavailable GPU or tool, or its class's setup was;
+  not-repeated: left out of a --shift run, with the reason, because nothing its module uses reads the world
+    (tools.shifted_runs), so it could only do again what it did on the registered world. It never counts as a pass.
 A listed test that passes, or that did not run, fails the gate however the counts compare. The verdict is error if
 any test errored, else fail, else blocked (also when nothing ran), else pass. Exit status: 0 pass, 1 fail or error,
 3 blocked, 2 usage.
@@ -44,7 +46,7 @@ import time
 import unittest
 from unittest.suite import _ErrorHolder
 
-from tools import locks
+from tools import locks, shifted_runs
 from tools.inputs import Blocked
 from tools.paths import LOGS, ROOT, SRC, page_tag, write_atomic
 
@@ -330,6 +332,13 @@ class Store:
             print(f"note: {cls} was not recorded ({e}), so a rerun runs it again", file=sys.stderr, flush=True)
 
 
+def not_repeated(tests):
+    """{test module: why} for the modules that a run on a shifted world leaves out: those that never read the world."""
+    judged = {m: shifted_runs.judge(getattr(sys.modules[m], "__file__", None) or m)
+              for m in sorted({type(t).__module__ for t in tests})}
+    return {m: why for m, (reads, why) in judged.items() if not reads}
+
+
 def set_environment(gpu, shift):
     """HOG_GPU and HOG_DATUM_SHIFT_M for this run, from its arguments: never inherited from the shell."""
     os.environ["HOG_GPU"] = gpu or ""
@@ -391,14 +400,18 @@ def run(name, gpu=None, shift=None, pattern=None):
         tests = list(tests_in(suite))
         ids = [t.id() for t in tests]
         expected = expected_failures(everything)
-        reused = store.reusable(tests) if store else {}
+        aside = not_repeated(tests) if shift else {}
+        for module, why in aside.items():
+            stream.write(f"{module}: {why}\n\n")
+        repeated = [t for t in tests if type(t).__module__ not in aside]
+        reused = store.reusable(repeated) if store else {}
         if reused:
             stream.write(f"The {len(reused)} classes that passed under this suite's key ({store.key[:12]}) before "
                          "this run was resumed, not run again:\n")
             for record in reused.values():
                 stream.write(record["transcript"])
             stream.write("\nThis run:\n")
-        todo = [t for t in tests if class_id(type(t)) not in reused]
+        todo = [t for t in repeated if class_id(type(t)) not in reused]
         planned, held = {}, {}
         for t in todo:
             planned.setdefault(class_id(type(t)), []).append(t.id())
@@ -432,6 +445,8 @@ def run(name, gpu=None, shift=None, pattern=None):
         finally:
             shut_browser()
         records = {i: r for record in reused.values() for i, r in record["tests"].items()} | result.records
+        records |= {t.id(): {"outcome": "not-repeated", "detail": aside[type(t).__module__], "seconds": 0.0}
+                    for t in tests if type(t).__module__ in aside}
         final, problems, verdict = gate(ids, records, result.fixtures, expected, {t.id() for t in everything})
         if broken:
             verdict = "error"
