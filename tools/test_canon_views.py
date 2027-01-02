@@ -732,7 +732,7 @@ class VerdictTests(unittest.TestCase):
 class JudgeRuntimeTests(unittest.IsolatedAsyncioTestCase):
     async def test_v2_judge_preserves_isolation_attachments_and_records_runtime_provenance(self):
         case = self
-        runtime = object()
+        runtime, cli = object(), r"C:\somewhere\copilot.exe"
         payload = b"verified image bytes"
         image = {"file": "still.png"}
         verdict = {"verdict": "holds", "confidence": 0.8, "images": [image["file"]], "reason": "Open arches are visible."}
@@ -767,6 +767,7 @@ class JudgeRuntimeTests(unittest.IsolatedAsyncioTestCase):
         sdk = SimpleNamespace(CopilotClient=Client, RuntimeConnection=connection)
         recorded = mock.Mock()
         with mock.patch.dict(sys.modules, {"copilot": sdk}), \
+                mock.patch("shutil.which", return_value=cli), \
                 mock.patch("importlib.metadata.version", return_value="test-sdk"), \
                 mock.patch.object(V, "verified_image_bytes", return_value=[payload]), \
                 mock.patch.object(V, "verdict_type", return_value=object), \
@@ -776,6 +777,7 @@ class JudgeRuntimeTests(unittest.IsolatedAsyncioTestCase):
                 {"row-a": {"request": {}, "prompt": "Inspect the arches."}}, recorded)
         self.assertEqual(failed, [])
         connection.for_spawned_stdio.assert_called_once()
+        self.assertEqual(connection.for_spawned_stdio.call_args.kwargs["path"], cli)
         self.assertEqual(connection.for_spawned_stdio.call_args.kwargs["base_directory"], str(V.JUDGE_HOME.resolve()))
         attachments = session.send_and_wait_typed.call_args.kwargs["attachments"]
         self.assertEqual(base64.b64decode(attachments[0]["data"]), payload)
