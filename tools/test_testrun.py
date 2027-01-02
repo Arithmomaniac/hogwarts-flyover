@@ -283,10 +283,10 @@ class ResumeTests(unittest.TestCase):
         self.trace.unlink(missing_ok=True)
         return found
 
-    def run_suite(self, pattern=None, shift=None):
+    def run_suite(self, pattern=None, shift=None, github=False):
         """The tests that ran, the verdict and the report of one run of the suite."""
         with contextlib.redirect_stderr(io.StringIO()):
-            verdict, report = testrun.run("resume", pattern=pattern, shift=shift)
+            verdict, report = testrun.run("resume", pattern=pattern, shift=shift, github=github)
         return self.ran(), verdict, json.loads(Path(report).read_text(encoding="utf-8"))
 
     def test_a_rerun_after_an_interruption_runs_only_the_unfinished_classes(self):
@@ -304,6 +304,37 @@ class ResumeTests(unittest.TestCase):
             cls, method = test.split(".")
             self.assertRegex(log, rf"{method} \({re.escape(self.module)}\.{cls}(\.{method})?\) \.\.\. ok")
             self.assertRegex(log, rf"\npass +[0-9.]+  {re.escape(f'{self.module}.{test}')}\n")
+
+    def there(self, problems=(), **outcomes):
+        """Has GitHub hold a report of the suite in which every test passed but those given as Class_test_method=outcome."""
+        tests = {f"{self.module}.{t}": {"outcome": outcomes.get(t.replace(".", "_"), "pass"), "detail": "", "seconds": 1.0} for t in EVERY}
+        patch = mock.patch.object(testrun.github_runs, "report", lambda stem, key: ({"problems": list(problems), "tests": tests}, "RUN"))
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def test_a_class_that_passed_on_github_is_not_run_here_and_is_shown_as_from_there(self):
+        self.there(A_test_two="blocked", B_test_one="fail")
+        ran, verdict, report = self.run_suite(github=True)
+        self.assertEqual((ran, verdict), (["A.test_one", "A.test_two", "B.test_one"], "pass"))      # a class counts whole or not at all
+        taken = [f"{self.module}.C", f"{self.module}.D"]
+        self.assertEqual(report["github"], {"run": "RUN", "classes": taken, "tests": 2, "failed": [f"{self.module}.B.test_one"]})
+        self.assertEqual({t for t, r in report["tests"].items() if r.get("on") == "GitHub"}, {f"{c}.test_one" for c in taken})
+        self.assertEqual(set(report["tests"]), {f"{self.module}.{t}" for t in EVERY})
+        log = Path(report["log"]).read_text(encoding="utf-8")
+        self.assertIn(f"{taken[0]}.test_one (on GitHub)\n", log)
+        self.assertNotIn("A.test_one (on GitHub)", log)
+
+    def test_nothing_is_taken_from_github_unasked_or_from_a_run_with_a_problem_or_when_it_cannot_be_asked(self):
+        self.there()
+        self.assertEqual(self.run_suite()[0], EVERY)
+        self.there(problems=["tearDownModule: it failed"])
+        shutil.rmtree(testrun.LOGS)
+        self.assertEqual(self.run_suite(github=True)[0], EVERY)
+        shutil.rmtree(testrun.LOGS)
+        with mock.patch.object(testrun.github_runs, "report", mock.Mock(side_effect=OSError("no network"))):
+            ran, verdict, report = self.run_suite(github=True)
+        self.assertEqual((ran, verdict, report["github"]), (EVERY, "pass", None))
+        self.assertIn("no network", Path(report["log"]).read_text(encoding="utf-8"))
 
     def test_a_changed_input_reruns_every_class(self):
         self.assertEqual(self.run_suite()[:2], (EVERY, "pass"))

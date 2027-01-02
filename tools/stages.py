@@ -389,7 +389,7 @@ def suite_inputs(suite, gpu=None, shift=None):
     base = ROOT / spec.get("dir", "src")
     tests = sorted({p for pattern in spec.get("patterns", ()) for p in base.glob(pattern)}
                    | {SRC / f"{m}.py" for m in spec.get("modules", ())})
-    parts = {"suite": suite, "shift": shift, "tests": code(*(rel(t) for t in tests), "tools/testrun.py"),
+    parts = {"suite": suite, "shift": float(shift) if shift else None, "tests": code(*(rel(t) for t in tests), "tools/testrun.py"),
              "generated": files(*GENERATED), "data": files(*ROOT_DATA), **environment()}
     if suite in ("assets", "uncached", "checks", "site", "tools"):
         parts["src"] = tree("src")                   # CPU gates: any source, builders loaded by name included
@@ -416,7 +416,8 @@ def suite_inputs(suite, gpu=None, shift=None):
 
 def suite_stage(name, suite, gpu=None, shift=None, cached=True):
     def run(key):
-        args = ["-m", "tools.testrun", suite, *(["--gpu", gpu] if gpu else []), *(["--shift", shift] if shift else [])]
+        args = ["-m", "tools.testrun", suite, *(["--gpu", gpu] if gpu else []), *(["--shift", shift] if shift else []),
+                *([] if gpu else ["--github"])]
         log, started = log_path(name, key), time.time()
         status = python(*args, log=log)
         report = LOGS / f"{suite}{f'{float(shift):+g}m' if shift else ''}-{gpu or 'cpu'}-{page_tag()}.json"
@@ -424,6 +425,10 @@ def suite_stage(name, suite, gpu=None, shift=None, cached=True):
         if status not in (0, 1, 3) or found.get("started", 0) < started:
             return "error", log, {}
         notes = [f"{test.rpartition('.')[2]} {r['note']}" for test, r in found["tests"].items() if r.get("note")]
+        if there := found.get("github"):
+            here = len(found["tests"]) - there["tests"]
+            notes.append(f"{there['tests']} tests passed on GitHub ({there['run']}), " + (f"the other {here} were left to this PC" if here else "all of them")
+                         + (f", {len(there['failed'])} of those after failing there" if there["failed"] else ""))
         return found["verdict"], Path(found["log"]), {}, "; ".join(notes) or None
     return Stage(name, lambda: suite_inputs(suite, gpu, shift), run, cached=cached)
 
@@ -474,6 +479,11 @@ def heavy(label):
 
 
 # what a page needs before it is published (REBUILD.md, "Before publishing"): NVIDIA's full tests and AMD's spot check.
+# the datum shifts of the asset tests: site X raises the lake 131.0 m and the castle platform 131.6 m, and an exact shift
+# must be a whole number of every height layer's quantum (down to 0.5 m)
+SHIFT_M = 140
+PROCESSOR = {"s3:assets": ("assets", None), "s3:assets+140": ("assets", SHIFT_M), "s3:assets-140": ("assets", -SHIFT_M),
+             "s3:checks": ("checks", None), "s3:site": ("site", None), "s3:tools": ("tools", None)}      # (suite, shift)
 # AMD's full tests follow some night, unless its spot check failed: then they come first. They don't measure speed, so
 # they never clear a failed AMD_SPEED
 NVIDIA_FULL, AMD_FULL = ("s4:render:nvidia", "s4:ui:nvidia"), ("s4:render:amd", "s4:ui:amd")
@@ -482,15 +492,22 @@ AMD_SPOT = ("smoke:amd", AMD_SPEED)
 BAD = ("fail", "error")
 
 
+def suite_args(name):
+    """(suite, GPU, shift) of a suite's stage, as suite_inputs takes them."""
+    if name in PROCESSOR:
+        return PROCESSOR[name][0], None, PROCESSOR[name][1]
+    return (*name.removeprefix("s4:").split(":"), None)
+
+
 def testing():
     """(whether the page counts as tested, the lines that say why), from the ledger's verdicts on the page, the tests and
     the machine as they are now. AMD's full tests count as owed until they pass on exactly those. What a run noted of
-    itself, such as a test that passed only when played again, is said whatever followed it."""
+    itself, such as the tests that passed on GitHub or a test that passed only when played again, is said whatever
+    followed it."""
     entries, runs, notes = history(), {}, []
     try:
-        for name in (*NVIDIA_FULL, *AMD_FULL, *AMD_SPOT):
-            suite, gpu = name.removeprefix("s4:").split(":")
-            key = key_of(suite_inputs(suite, gpu))
+        for name in (*PROCESSOR, *NVIDIA_FULL, *AMD_FULL, *AMD_SPOT):
+            key = key_of(suite_inputs(*suite_args(name)))
             mine = [e for e in entries if e["stage"] == name and e["key"] == key]
             runs[name] = [e["verdict"] for e in mine]
             notes += [f"NOTE, {name} {e['verdict']}: {e['note']}" for e in mine if e.get("note")]
@@ -502,7 +519,7 @@ def testing():
              and not (name == "smoke:amd" and last["s4:render:amd"] == "pass")]    # which holds every smoke test
     open_ = [name for name in AMD_FULL if last[name] != "pass"]
     first = failed or any(last[name] in BAD for name in AMD_FULL)
-    needed = [name for name in NVIDIA_FULL if last[name] != "pass"] + unrun + (open_ if first else [])
+    needed = [name for name in (*PROCESSOR, *NVIDIA_FULL) if last[name] != "pass"] + unrun + (open_ if first else [])
     tested = not needed and AMD_SPEED not in failed
     lines = [f"{'TESTED' if tested else 'NOT TESTED'}: " + ", ".join(f"{name} {verdict}" for name, verdict in last.items()), *notes]
     if failed:

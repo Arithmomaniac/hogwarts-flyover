@@ -123,6 +123,7 @@ class KeyTests(unittest.TestCase):
         with sandbox() as root:
             key = lambda shift: stages.key_of(stages.suite_inputs("assets", shift=shift))
             before = {shift: key(shift) for shift in (None, 140)}
+            self.assertEqual(key(140.0), before[140])            # as the command line gives it, here or on GitHub
             builder = root / "tools" / "shifted_part.py"
             builder.write_text(builder.read_text(encoding="utf-8") + "\n# edited\n", encoding="utf-8")
             self.assertEqual(key(None), before[None])
@@ -202,20 +203,23 @@ class LedgerTests(unittest.TestCase):
 
 
 class TestingRuleTests(unittest.TestCase):
-    """Before publishing, NVIDIA's full tests and AMD's spot check; AMD's full tests stay owed until they really pass."""
-    READY = (*stages.NVIDIA_FULL, *stages.AMD_SPOT)
+    """Before publishing, the processor suites, NVIDIA's full tests and AMD's spot check; AMD's full tests stay owed until
+    they really pass."""
+    READY = (*stages.PROCESSOR, *stages.NVIDIA_FULL, *stages.AMD_SPOT)
 
     @staticmethod
     @contextlib.contextmanager
     def ledger():
-        """An empty ledger, with each suite's inputs only its name and GPU: sandbox() hashes the real ones."""
-        with state(), mock.patch.object(stages, "suite_inputs", lambda suite, gpu: {"suite": suite, "gpu": gpu}):
-            yield
+        """An empty ledger, with each suite's inputs only its name, GPU and shift: sandbox() hashes the real ones. Yields
+        the folder of the stages' logs and reports."""
+        with state() as folder, mock.patch.object(stages, "suite_inputs", lambda *args: {"args": args}), \
+                mock.patch.object(stages, "LOGS", folder / "logs"):
+            stages.LOGS.mkdir()
+            yield stages.LOGS
 
     def ran(self, *names, verdict="pass"):
         for name in names:
-            suite, gpu = name.removeprefix("s4:").split(":")
-            stages.record({"stage": name, "key": stages.key_of(stages.suite_inputs(suite, gpu)), "verdict": verdict, "time": 0.0})
+            stages.record({"stage": name, "key": stages.key_of(stages.suite_inputs(*stages.suite_args(name))), "verdict": verdict, "time": 0.0})
 
     def test_nvidias_full_tests_and_amds_spot_check_count_as_tested_and_leave_amds_full_run_owed(self):
         with sandbox() as root:
@@ -260,15 +264,32 @@ class TestingRuleTests(unittest.TestCase):
                     self.assertEqual(any("the owner decides" in line for line in lines), failed == stages.AMD_SPEED)
                     self.assertTrue(any("FAILED" in line and failed in line for line in lines))      # still said
 
+    def test_what_passed_on_github_is_shown_as_from_there(self):
+        tests = {f"test_hut.HutTests.test_{k}": {"outcome": "pass"} for k in range(5)}
+        for there, words in (({"tests": 5, "failed": []}, "5 tests passed on GitHub (RUN), all of them"),
+                             ({"tests": 3, "failed": ["test_hut.HutTests.test_0"]}, "3 tests passed on GitHub (RUN), the other 2 were left to this PC, 1 of those after failing there")):
+            with self.subTest(words), self.ledger() as logs:
+                asked = []
+
+                def python(*args, log, env=None):
+                    asked.append(args)
+                    (logs / f"checks-cpu-{stages.page_tag()}.json").write_text(json.dumps(
+                        {"verdict": "pass", "log": "run.log", "started": float("inf"), "tests": tests, "github": {"run": "RUN", **there}}), encoding="utf-8")
+                    return 0
+                with mock.patch.object(stages, "python", python):
+                    self.assertTrue(stages.execute(stages.suite_stage("s3:checks", *stages.suite_args("s3:checks"))))
+                self.assertIn("--github", asked[0])
+                self.assertIn(f"NOTE, s3:checks pass: {words}", stages.testing()[1])
+
     def test_a_replay_stays_visible_whatever_follows_it(self):
         report = lambda verdict, note: {"verdict": verdict, "log": "run.log", "started": float("inf"), "tests": {
             "test_motion.MotionTests.test_cold": {"outcome": verdict, "note": note}, "test_motion.MotionTests.test_castle": {"outcome": "pass"}}}
-        with sandbox() as root:
+        with self.ledger() as logs:
             self.ran(*(name for name in self.READY if name != stages.AMD_SPEED))
             stage = stages.suite_stage(stages.AMD_SPEED, "motion", "amd", cached=False)
             for verdict, note in (("blocked", "passed on none of 3 attempts"), ("pass", "passed on attempt 2 of 3, after 460 ms in standby"), ("pass", None)):
                 def python(*args, log, env=None):
-                    (root / "build/logs" / f"motion-amd-{stages.page_tag()}.json").write_text(json.dumps(report(verdict, note)), encoding="utf-8")
+                    (logs / f"motion-amd-{stages.page_tag()}.json").write_text(json.dumps(report(verdict, note)), encoding="utf-8")
                     return stages.EXIT[verdict]
                 with mock.patch.object(stages, "python", python):
                     self.assertEqual(stages.execute(stage), verdict == "pass")

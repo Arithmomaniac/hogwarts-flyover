@@ -30,9 +30,6 @@ from tools.paths import ROOT  # noqa: E402
 DOIT_CONFIG = {"default_tasks": ["s3"], "verbosity": 2, "dep_file": "build/.doit.json", "backend": "json",
                "par_type": "thread"}
 GPUS = ("amd", "nvidia")
-# the datum shifts of the asset tests: site X raises the lake 131.0 m and the castle platform 131.6 m, and an exact shift
-# must be a whole number of every height layer's quantum (down to 0.5 m)
-SHIFT_M = 140
 SHEETS = sorted(p.stem for p in (ROOT / "tools" / "review").glob("*.py") if p.stem not in ("__init__", "sheet"))
 
 
@@ -75,10 +72,10 @@ def task_uncached():
 
 
 def task_s3():
-    """S3: the CPU gates (asset tests, also on a world raised and lowered 140 m; page checks; site checks; tool tests)."""
-    for name, suite, shift in (("assets", "assets", None), ("assets+140", "assets", SHIFT_M), ("assets-140", "assets", -SHIFT_M),
-                               ("checks", "checks", None), ("site", "site", None), ("tools", "tools", None)):
-        yield {**run(stages.suite_stage(f"s3:{name}", suite, shift=shift)), "name": name, "task_dep": ["s2"]}
+    """S3: the CPU gates (asset tests, also on a world raised and lowered 140 m; page checks; site checks; tool tests). Each
+    runs only what hasn't passed on GitHub's machines from the same sources."""
+    for name in stages.PROCESSOR:
+        yield {**run(stages.suite_stage(name, *stages.suite_args(name))), "name": name.removeprefix("s3:"), "task_dep": ["s2"]}
 
 
 def task_s4():
@@ -148,8 +145,8 @@ def task_ledger():
     """The latest verdict of each stage in this worktree, and whether its page counts as tested."""
     def show():
         names = ["manifest", "s0", *(f"s1:{f}" for f in stages.families()), "s2", "stale", "uncached",
-                 *(f"s3:{n}" for n in ("assets", "assets+140", "assets-140", "checks", "site", "tools")),
-                 *(f"s1:{stages.part_label(f, s)}" for s in (SHIFT_M, -SHIFT_M) for f in stages.families()),
+                 *stages.PROCESSOR,
+                 *(f"s1:{stages.part_label(f, s)}" for s in (stages.SHIFT_M, -stages.SHIFT_M) for f in stages.families()),
                  *(f"s4:{s}:{g}" for s in ("render", "ui") for g in GPUS), *(f"smoke:{g}" for g in GPUS), *(f"motion:{g}" for g in GPUS),
                  *(f"s5:{f}" for f in SHEETS), *(f"s6:{g}" for g in GPUS), *(f"passes:{g}" for g in GPUS),
                  *(f"passes_candidate:{g}" for g in GPUS)]

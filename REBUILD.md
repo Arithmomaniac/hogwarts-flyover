@@ -130,7 +130,7 @@ S0 starts from `data-before-railway-x`. Unlike the other inputs, it is built in 
 | `s2` | S2 page | Merges the parts, then assembles the page | `build/meshes.js`, `hogwarts-flyover.html` |
 | `stale` | Gate | Checks that HEAD's generated files equal a rebuild of HEAD's sources; fails while any other file differs from HEAD or is untracked | |
 | `uncached` | Trunk gate | Rebuilds the payload from the sources without the part cache and checks it equals S2's, which would catch a part key that misses an input; about 3.5 min, so only the trunk keeper runs it, at merges | Logs |
-| `s3:SUITE` | S3 CPU gates | Asset tests, those that read the world also on one raised and lowered by 140 m (site X raises the lake 131.0 m and the castle platform 131.6 m); page checks (material registry, assembly, glslang); site checks; tool tests | Logs |
+| `s3:SUITE` | S3 CPU gates | Asset tests, those that read the world also on one raised and lowered by 140 m (site X raises the lake 131.0 m and the castle platform 131.6 m); page checks (material registry, assembly, glslang); site checks; tool tests. Each runs only what hasn't [passed on GitHub](#test-suites) | Logs |
 | `s4:SUITE:GPU` | S4 GPU correctness | Rendering and UI tests. `s4` runs NVIDIA's; AMD's run only when named (see [Before publishing](#before-publishing)) | Logs |
 | `smoke:GPU` | S4 subset | The rendering tests tagged `@smoke` | Logs |
 | `s5:FAMILY` | S5 review sheets | A labelled sheet of the family's views, rendered on NVIDIA | `build/review/FAMILY-PAGEHASH.png` |
@@ -142,7 +142,7 @@ S0 starts from `data-before-railway-x`. Unlike the other inputs, it is built in 
 
 ```powershell
 .venv\Scripts\doit.exe s2               # rebuild what is out of date: about 2.5 min from scratch (mostly the village's level-of-detail guards), 1 to 2 s when nothing changed
-.venv\Scripts\doit.exe -n 3 s3          # the CPU gates (the default task): about 1 min
+.venv\Scripts\doit.exe -n 3 s3          # the CPU gates (the default task): what GitHub's machines haven't passed from the same sources
 .venv\Scripts\doit.exe stale            # the staleness gate, on a committed tree
 .venv\Scripts\doit.exe -n 3 s4 smoke:amd   # before publishing: NVIDIA's full rendering and UI tests (about 30 min in December 2026) and AMD's smoke subset, side by side
 .venv\Scripts\doit.exe motion:amd       # and AMD's loading and frame gaps, alone on the machine: about 3 min
@@ -167,7 +167,7 @@ A verdict is **pass**, **fail**, **error** or **blocked**. Blocked means the sta
 
 ### Before publishing
 
-A merge to `main` publishes the page. The owner set what it needs first on 31 December 2026:
+A merge to `main` publishes the page. The processor suites must pass first (`doit -n 3 s3`), on GitHub's machines or here. The owner set what else it needs on 31 December 2026:
 
 1. **NVIDIA runs the full rendering and UI tests** (`doit s4`).
 2. **AMD gets a spot check:** the smoke suite (`doit smoke:amd`), then loading and frame gaps (`doit motion:amd`).
@@ -176,7 +176,7 @@ A merge to `main` publishes the page. The owner set what it needs first on 31 De
 5. **Those tests can clear a smoke failure, but not a speed one** (`motion:amd`), since they don't measure speed. The page stays `NOT TESTED`, and the owner decides whether to publish it; the pull request says what he decided.
 6. **A replay stays visible.** When the motion suite had to play something again, because the machine was busy or its screen was off, `doit tested` says so, even after a clean run: for example `passed on attempt 2 of 3, after a gap of 460 ms`.
 
-`doit tested` applies the rule to the page, tests and machine as they are now, from the ledger. It says `TESTED` or `NOT TESTED`, and what to run. Until AMD's full tests pass on that page it also says they are **owed**, and `doit ledger` repeats it. Nothing records them as passed but a run of their own. If the owed run fails, the page no longer counts as tested.
+`doit tested` applies the rule to the page, tests and machine as they are now, from the ledger. It says `TESTED` or `NOT TESTED`, what to run, and how many of a suite's tests passed on GitHub, in which run. Until AMD's full tests pass on that page it also says they are **owed**, and `doit ledger` repeats it. Nothing records them as passed but a run of their own. If the owed run fails, the page no longer counts as tested.
 
 ### Test suites
 
@@ -201,6 +201,8 @@ A suite run without `-k` resumes where an earlier one stopped. Each class that p
 A run's rendering classes share one Edge (`pagetest.EDGE`), because opening the page is most of a class's cost and only a running browser keeps the programs it has compiled. On NVIDIA in November 2026 the first class's page took about 90 s to open, nearly all of it compiling one program, and each later class's 3–5 s; `RaymarchedDialTests`, whose page (`&trees=raymarched`) needs programs of its own, still took 77 s. A fresh browser on a profile kept on disk took 75–83 s, and two browsers on one GPU about 115 s each. Each class opens a context and page of its own in `setUpClass` and closes them in `tearDownClass`. A class whose setup or teardown fails closes Edge, so the next class launches a fresh one, and `tools.testrun` closes Edge before it lets the GPU go. The classes still share Edge's GPU process, which leaves a residue on frame time (see Locks and timing), so never time frames in a suite run. The residue does not show in test times: on AMD in November 2026, on an otherwise idle machine, `IntegratedSceneTests` took 232 s after `GlazingTests` in one Edge and 237 s in a fresh one. Other work on the CPUs does slow the suites, on either GPU: the same class took 483 s in a full run while S3's three asset suites ran alongside. The UI tests in `src/test_ui.py` share Edge too, but each opens a context and page of its own in `setUp` and closes them in `tearDown`, because they change more of the page than the `__hog` hooks restore; a test whose setup fails or whose context fails to close closes Edge in the same way. On NVIDIA in November 2026 sharing Edge took the UI suite from 840 s to 135 s: its first test took 89 s, nearly all of it opening the page, and each later test 6–11 s, against 102–134 s each with a browser of its own.
 
 A rendering test that looks at many pixels should read them as one rectangle (`__hog.probeRect`, `__hog.probeColorRect`) and pick its samples from that, not call `__hog.probe` or `__hog.probeColor` for each. Every read waits for the GPU, whatever its size: by the test times of December 2026 a single-pixel read took about 0.4 ms on AMD and 0.3 ms on NVIDIA, and `RenderTestCase.castle_box` made about 23,000 of them for each material it checked.
+
+The owner wants the processor suites run on GitHub's machines rather than his laptop. A workflow there runs them on every push to a branch, and uploads each run's report under the suite's name and input key. `doit s3`, or `testrun SUITE --github`, looks for a report under its own key, takes up every class whose tests all passed there, and runs only the rest here, such as the tests that need White Hound's pages. The key covers the sources, the Python version and the packages, so a pass counts only for exactly the same ones. Reports last 90 days. One uploaded from a fork never counts, since anyone could make it. If GitHub can't be asked, everything runs here. This needs `gh`, signed in.
 
 Measure heights from the lake or the castle platform (`assets_testing.levels()`), from `assets_testing.datum()` for synthetic fixtures, or from the sampled ground, never as absolute levels. `test_assets_datum` fails on any float literal within 8 m of the registered lake or platform level. `HOG_DATUM_SHIFT_M=METRES` (or `--shift`) reruns the asset tests on a raised world, which `src/datum_shift.py` raises. Its payload is merged from family parts built on that world (`tools/shifted_part.py`), which S1 caches keyed on the shift, so a rerun reuses every part whose sources have not changed (`s1:FAMILY+140m` in the ledger). A part that fails to build on the raised world makes the run an error.
 

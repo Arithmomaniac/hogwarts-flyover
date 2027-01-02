@@ -1,6 +1,6 @@
 """Run a test suite with each test's outcome and time, always logged, and gate it on exact test IDs.
 
-    python -X utf8 -m tools.testrun SUITE [--gpu amd|nvidia] [--shift METRES] [-k PATTERN] [--list]
+    python -X utf8 -m tools.testrun SUITE [--gpu amd|nvidia] [--shift METRES] [-k PATTERN | --github] [--list]
 
 Suites: assets, checks, site and tools (the tests under tools/) run on the CPU; render, smoke (the render tests tagged
 @smoke), ui, probe and motion drive Edge and need --gpu. A browser suite holds that GPU's machine-wide lock, and every suite registers as heavy work, so it waits
@@ -30,6 +30,11 @@ loses only the class it was in (in a module with a tearDownModule or module clea
 and its log and report still cover every test, the recorded classes' parts first. A
 class that fails, errors or is blocked is never recorded and always runs again, as does one whose tests all skip; a
 changed input changes the key and reruns every class. A -k run neither skips nor records.
+
+--github, which the S3 stages pass, also takes up the classes whose every test passed on GitHub's machines under the same
+key (tools.github_runs), and runs only the others here. The log, the report and the ledger say which passed there, and in
+which run. It takes nothing from a run with a problem outside its tests, and when GitHub can't be asked, every class runs
+here.
 """
 import argparse
 from collections import Counter
@@ -45,8 +50,9 @@ import sys
 import time
 import unittest
 from unittest.suite import _ErrorHolder
+import zipfile
 
-from tools import locks, shifted_runs
+from tools import github_runs, locks, shifted_runs
 from tools.inputs import Blocked
 from tools.paths import LOGS, ROOT, SRC, page_tag, write_atomic
 
@@ -303,7 +309,7 @@ class Store:
     key."""
 
     def __init__(self, stem, key):
-        self.key, self.folder = key, LOGS / "testrun" / stem / key[:16]
+        self.stem, self.key, self.folder = stem, key, LOGS / "testrun" / stem / key[:16]
         if self.folder.parent.is_dir():
             for other in self.folder.parent.iterdir():
                 if other != self.folder:
@@ -332,6 +338,26 @@ class Store:
                                                                    **record}, indent=1).encode("utf-8"))
         except OSError as e:
             print(f"note: {cls} was not recorded ({e}), so a rerun runs it again", file=sys.stderr, flush=True)
+
+
+def from_github(store, tests, say):
+    """({class ID: {test ID: record}} of the classes among `tests` whose every test passed on GitHub under the store's
+    key, what the report says of it), or ({}, None)."""
+    held = {}
+    for t in tests:
+        held.setdefault(class_id(type(t)), []).append(t.id())
+    try:
+        found = github_runs.report(store.stem, store.key) if held else None
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError, zipfile.BadZipFile) as e:
+        say(f"note: GitHub could not be asked for a pass, so every class runs here: {e}\n\n")
+        return {}, None
+    if not found or found[0]["problems"]:
+        return {}, None
+    there, address = found[0]["tests"], found[1]
+    passed = {c: {i: {**there[i], "on": "GitHub"} for i in ids} for c, ids in held.items()
+              if {i for i in there if i.rpartition(".")[0] == c} == set(ids) and gate(ids, there, [], set())[2] == "pass"}
+    failed = [i for c, ids in held.items() if c not in passed for i in ids if there.get(i, {}).get("outcome") in ("fail", "error")]
+    return passed, {"run": address, "classes": list(passed), "tests": sum(map(len, passed.values())), "failed": failed}
 
 
 def not_repeated(tests):
@@ -373,9 +399,9 @@ def shut_browser():
         pagetest.EDGE.close()
 
 
-def run(name, gpu=None, shift=None, pattern=None):
-    """Run suite `name`, resuming an earlier run under the same key (Store) unless `pattern` filters it; (verdict, path
-    of the JSON report)."""
+def run(name, gpu=None, shift=None, pattern=None, github=False):
+    """Run suite `name`, resuming an earlier run under the same key (Store) unless `pattern` filters it, and taking up what
+    passed on GitHub if `github` is set; (verdict, path of the JSON report)."""
     spec = SUITES[name]
     if spec.get("gpu") and gpu is None:
         raise SystemExit(f"the {name} suite drives Edge: pass --gpu amd or --gpu nvidia")
@@ -414,6 +440,11 @@ def run(name, gpu=None, shift=None, pattern=None):
                 stream.write(record["transcript"])
             stream.write("\nThis run:\n")
         todo = [t for t in repeated if class_id(type(t)) not in reused]
+        remote, source = from_github(store, todo, stream.write) if github and store else ({}, None)
+        if remote:
+            stream.write(f"{source['tests']} tests of {len(remote)} classes passed on GitHub under this suite's key "
+                         f"({store.key[:12]}), not run here: {source['run']}\n\n")
+        todo = [t for t in todo if class_id(type(t)) not in remote]
         planned, held = {}, {}
         for t in todo:
             planned.setdefault(class_id(type(t)), []).append(t.id())
@@ -447,6 +478,7 @@ def run(name, gpu=None, shift=None, pattern=None):
         finally:
             shut_browser()
         records = {i: r for record in reused.values() for i, r in record["tests"].items()} | result.records
+        records |= {i: r for tests_ in remote.values() for i, r in tests_.items()}
         records |= {t.id(): {"outcome": "not-repeated", "detail": aside[type(t).__module__], "seconds": 0.0}
                     for t in tests if type(t).__module__ in aside}
         final, problems, verdict = gate(ids, records, result.fixtures, expected, {t.id() for t in everything})
@@ -457,7 +489,7 @@ def run(name, gpu=None, shift=None, pattern=None):
         wall = time.time() - started
         stream.write(f"\n{'outcome':14s} {'seconds':>8s}  test\n")
         for test_id, r in final.items():
-            stream.write(f"{r['outcome']:14s} {r.get('seconds', 0.0):8.1f}  {test_id}\n")
+            stream.write(f"{r['outcome']:14s} {r.get('seconds', 0.0):8.1f}  {test_id}{' (on GitHub)' if 'on' in r else ''}\n")
             if r.get("note"):
                 stream.write(f"{'':14s} {'':8s}  NOTE: {r['note']}\n")
         for cls, seconds in loads.items():
@@ -467,14 +499,14 @@ def run(name, gpu=None, shift=None, pattern=None):
         counts = Counter(r["outcome"] for r in final.values())
         reused_s = round(sum(r.get("seconds", 0.0) for c in reused.values() for r in c["tests"].values()), 1)
         resumed = (f", resuming {len(reused)} classes that passed under this key before ({reused_s:.1f} s of tests)"
-                   if reused else "")
+                   if reused else "") + (f", {source['tests']} of them on GitHub ({source['run']})" if remote else "")
         stream.write(f"\n{name}: {verdict.upper()} ({', '.join(f'{v} {k}' for k, v in sorted(counts.items()))}) in "
                      f"{wall:.1f} s{resumed}; log {log_path}\n")
     report = {"suite": name, "gpu": gpu, "shift_m": shift, "pattern": pattern, "verdict": verdict, "counts": dict(counts),
               "wall_s": round(wall, 1), "started": started, "page_tag": page_tag(), "head": head,
               "worktree": str(ROOT), "python": platform.python_version(), "adapters": adapters,
               "page_loads_s": loads, "problems": problems, "tests": final, "log": str(log_path),
-              "key": store.key if store else None, "resumed": {"classes": list(reused), "seconds": reused_s}}
+              "key": store.key if store else None, "resumed": {"classes": list(reused), "seconds": reused_s}, "github": source if remote else None}
     write_atomic(json_path, json.dumps(report, indent=1).encode("utf-8"))
     return verdict, json_path
 
@@ -485,15 +517,18 @@ def main(argv=None):
     parser.add_argument("--gpu", choices=locks.GPUS)
     parser.add_argument("--shift", type=float, help="raise the world by this many metres (assets)")
     parser.add_argument("-k", dest="pattern", help="only tests whose name matches (unittest -k)")
+    parser.add_argument("--github", action="store_true", help="take up what passed on GitHub under the same key, and run only the rest")
     parser.add_argument("--list", action="store_true", help="print the suite's test IDs and exit")
     args = parser.parse_args(argv)
+    if args.github and (args.pattern or SUITES[args.suite].get("gpu")):
+        parser.error("--github is for a whole suite that runs on the processor")
     if args.list:
         os.environ["HOG_GPU"] = args.gpu or ""
         suite, broken, _ = load(args.suite, args.pattern)
         for t in [*tests_in(suite)]:
             print(t.id())
         return 1 if broken else 0
-    verdict, _ = run(args.suite, args.gpu, args.shift, args.pattern)
+    verdict, _ = run(args.suite, args.gpu, args.shift, args.pattern, args.github)
     return EXIT[verdict]
 
 
