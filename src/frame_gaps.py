@@ -21,7 +21,9 @@ LONG_MS = 500                      # a gap traced
 LATE_MS = 25                       # a gap at which a display of 60 frames a second has missed a refresh
 CATEGORIES = ("toplevel", "devtools.timeline", "gpu", "gpu.angle")
 SAMPLE_S = 0.5
-STANDBY, AWAKE = "506", "507"       # Kernel-Power's events as Windows enters and leaves Modern Standby
+# Windows' events as it enters and leaves Modern Standby (Kernel-Power) and as it starts (Kernel-General): one that lost
+# its power in standby never says that it left
+STANDBY, AWAKE, STARTED = "506", "507", "12"
 # every animation frame's time since the page began, the internal scale the page last reported (%), and `shown`, the
 # index of the frame that took the loading screen away: the page's own callback runs after this one, so that is the
 # frame before the first to find it gone
@@ -112,11 +114,12 @@ def load_round(samples, start, end):
 def standby(start, end):
     """Whether Windows was in Modern Standby, with the screen off, all the way from `start` to `end` (epoch s), by its
     own log. False when the log doesn't say."""
-    query = f"*[System[Provider[@Name='Microsoft-Windows-Kernel-Power'] and (EventID={STANDBY} or EventID={AWAKE})]]"
+    query = (f"*[System[(Provider[@Name='Microsoft-Windows-Kernel-Power'] and (EventID={STANDBY} or EventID={AWAKE})) or "
+             f"(Provider[@Name='Microsoft-Windows-Kernel-General'] and EventID={STARTED})]]")
     log = subprocess.run(["wevtutil", "qe", "System", f"/q:{query}", "/rd:true", "/c:20", "/f:xml"], capture_output=True, text=True).stdout
     for event, when in re.findall(r"<EventID>(\d+)</EventID>.*?SystemTime='([^']{26})", log):        # the latest first
         at = datetime.datetime.fromisoformat(when + "+00:00").timestamp()
-        if at <= end and event == AWAKE:
+        if at <= end and event != STANDBY:
             return False
         if at <= start:
             return True

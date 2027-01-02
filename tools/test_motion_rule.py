@@ -86,11 +86,12 @@ class ColdStartRuleTests(unittest.TestCase):
 class StandbyTests(unittest.TestCase):
     def test_only_a_stretch_spent_wholly_in_standby_counts(self):
         at = lambda second: datetime.datetime(2027, 1, 1, 7, 0, second, tzinfo=datetime.timezone.utc).timestamp()
-        events = [(frame_gaps.AWAKE, 50), (frame_gaps.STANDBY, 20), (frame_gaps.AWAKE, 10)]         # the latest first, as asked for
+        events = [(frame_gaps.STARTED, 57), (frame_gaps.STANDBY, 53), (frame_gaps.AWAKE, 50), (frame_gaps.STANDBY, 20),
+                  (frame_gaps.AWAKE, 10)]           # the latest first, as asked for; it lost its power in the last standby
         log = "".join(f"<Event><System><EventID>{event}</EventID><TimeCreated SystemTime='2027-01-01T07:00:{second}.1234567Z'/></System></Event>\n"
                       for event, second in events)
         with mock.patch.object(frame_gaps.subprocess, "run", lambda *args, **kwargs: mock.Mock(stdout=log)):
-            for start, end, dark in ((25, 45, True), (12, 18, False), (15, 30, False), (30, 55, False), (51, 55, False), (1, 5, False)):
+            for start, end, dark in ((25, 45, True), (12, 18, False), (15, 30, False), (30, 52, False), (51, 52, False), (1, 5, False), (54, 56, True), (54, 59, False), (58, 59, False)):
                 with self.subTest(start=start, end=end):
                     self.assertEqual(frame_gaps.standby(at(start), at(end)), dark)
         with mock.patch.object(frame_gaps.subprocess, "run", lambda *args, **kwargs: mock.Mock(stdout="")):
